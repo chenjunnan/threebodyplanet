@@ -136,6 +136,13 @@ class LocalRunController:
                     .is_file()
                     and not (self.root / "outcomes" / job.run_id).is_symlink()
                 ),
+                "integrated_environment": (
+                    (
+                        self.root / "integrated_environments" / job.run_id
+                        / "integrated_environment_manifest.json"
+                    ).is_file()
+                    and not (self.root / "integrated_environments" / job.run_id).is_symlink()
+                ),
             },
             "control_semantics": "requests take effect at a committed segment boundary",
         }
@@ -204,6 +211,7 @@ class LocalRunController:
                 self.root / "environments" / run_id,
                 self.root / "outcomes" / run_id,
                 self.root / "thermal_checkpoints" / run_id,
+                self.root / "integrated_environments" / run_id,
                 self._analysis_record_path(run_id),
             )
             if any(path.exists() or path.is_symlink() for path in stale_namespaces):
@@ -262,7 +270,10 @@ class LocalRunController:
                 job = self._jobs[run_id]
                 job.analysis = analysis
                 job.analysis_status = (
-                    "PARTIAL" if analysis["thermal"].startswith("UNAVAILABLE:")
+                    "PARTIAL" if any(
+                        analysis[name].startswith("UNAVAILABLE:")
+                        for name in ("thermal", "integrated_environment")
+                    )
                     else "COMPLETED"
                 )
                 self._save_analysis(job)

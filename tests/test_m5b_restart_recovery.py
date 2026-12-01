@@ -71,6 +71,9 @@ def test_real_archive_survives_web_server_restart_and_resume(tmp_path, resolved)
                 break
             time.sleep(.02)
         assert status["analysis_status"] == "COMPLETED", status
+        assert status["analysis"]["integrated_environment"] == (
+            "NOT_APPLICABLE_LEGACY_NO_ATMOSPHERE_PRIOR"
+        )
     finally:
         second.close()
     third = LocalRunController(tmp_path)
@@ -78,6 +81,7 @@ def test_real_archive_survives_web_server_restart_and_resume(tmp_path, resolved)
         restored = third.status("restarted")
         assert restored["phase"] == "COMPLETED"
         assert restored["physical"]["simulation_time_s"] == 60
+        assert restored["analysis"] == status["analysis"]
         queued = third.analyze("restarted")
         assert queued["analysis_status"] in {"QUEUED", "RUNNING", "COMPLETED"}
         with pytest.raises(ConfigError):

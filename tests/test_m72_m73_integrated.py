@@ -36,6 +36,7 @@ from threebody.web.integrated_environment_science import (
     query_integrated_environment_series,
     query_integrated_environment_tile,
 )
+from threebody.web.pipeline import derive_run_science
 from threebody.web.worldsets import simulation_settings
 
 
@@ -424,6 +425,11 @@ def test_public_environment_http_apis_share_one_committed_archive(
     manifest = run_integrated_environment_archive(
         source, environment, integrated_config(), end_t_s=86400.0
     )
+    manifest_path = environment / "integrated_environment_manifest.json"
+    original_manifest = manifest_path.read_bytes()
+    analysis = derive_run_science(tmp_path, run_id)
+    assert analysis["integrated_environment"] == "VERIFIED_EXISTING"
+    assert manifest_path.read_bytes() == original_manifest
     with _server(tmp_path) as base:
         status, _, point = _request(
             f"{base}/api/v1/environment/{run_id}/point"
@@ -576,14 +582,26 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         assert "NaN" not in page.locator("#position").inner_text()
         assert diagnostics["environmentHash"] == manifest["result_sha256"]
         assert diagnostics["webGlVersion"] == 2
-        initial_position = page.locator("#position").inner_text()
+        movement_speed = page.get_by_label("移动速度")
+        assert movement_speed.input_value() == "1000"
+        movement_speed.select_option("1")
+        assert page.locator("#speed").input_value() == "60"
+        movement_speed.select_option("1000")
         page.keyboard.down("KeyW")
-        page.wait_for_timeout(600)
-        page.keyboard.up("KeyW")
         page.wait_for_function(
-            "(initial) => document.querySelector('#position').textContent !== initial",
-            arg=initial_position,
+            "initial => window.__P1_DIAGNOSTICS__.latitudeDeg > initial",
+            arg=diagnostics["latitudeDeg"],
         )
+        latitude_after_blur = page.evaluate("""() => {
+            window.dispatchEvent(new Event('blur'));
+            return window.__P1_DIAGNOSTICS__.latitudeDeg;
+        }""")
+        page.evaluate(
+            "() => new Promise(resolve => requestAnimationFrame("
+            "() => requestAnimationFrame(resolve)))"
+        )
+        assert page.evaluate("window.__P1_DIAGNOSTICS__.latitudeDeg") == latitude_after_blur
+        page.keyboard.up("KeyW")
         assert "透过率" in page.locator("#stars").inner_text()
         assert "地表材质" in page.locator("#material").inner_text()
         assert "UNAVAILABLE" not in page.locator("#weather").inner_text()
@@ -597,6 +615,22 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         page.wait_for_function("() => window.__P1_DIAGNOSTICS__.firstPerson === true")
         page.keyboard.press("KeyR")
         page.wait_for_function("() => window.__P1_METRICS__.rebaseP95Ms !== null")
+        with page.expect_response(
+            lambda response: "/point?" in response.url
+            and "latitude_deg=45&longitude_deg=90" in response.url
+        ) as destination_environment:
+            page.locator("#map-canvas").click(position={"x": 225, "y": 40})
+        assert destination_environment.value.ok
+        page.wait_for_function(
+            "() => document.querySelector('#position').textContent.includes('45.000000°')"
+        )
+        destination = page.evaluate("window.__P1_DIAGNOSTICS__")
+        assert destination["latitudeDeg"] == pytest.approx(45)
+        assert destination["longitudeDeg"] == pytest.approx(90)
+        assert destination["terrainMeshes"] == 81
+        assert page.locator("#map-canvas").evaluate(
+            "canvas => Array.from(canvas.getContext('2d').getImageData(225,40,1,1).data)"
+        ) == [255, 211, 90, 255]
         page.locator("#time").evaluate(
             "node => {node.value=node.max;"
             "node.dispatchEvent(new Event('input',{bubbles:true}));}"

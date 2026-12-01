@@ -10,6 +10,7 @@ import {
   planetSurfaceBasis,
   stellarAngularRadius,
   terrainHeight,
+  wrapLongitudeDeg,
 } from '../src/physics.ts';
 
 test('double precision local frame round trip stays below one micrometre', () => {
@@ -99,4 +100,14 @@ test('unknown terrain contracts fail instead of silently creating NaN vertices',
 test('floating origin has a deterministic SI-metre threshold', () => {
   assert.equal(floatingOriginRequired(900, 1200), false);
   assert.equal(floatingOriginRequired(901, 1200), true);
+});
+
+test('crossing the antimeridian uses a nearby terrain offset in both directions', () => {
+  const radius = 6_371_000;
+  const eastM = wrapLongitudeDeg(-179.999 - 179.999) * Math.PI / 180 * radius;
+  const westM = wrapLongitudeDeg(179.999 - (-179.999)) * Math.PI / 180 * radius;
+  assert.ok(eastM > 222 && eastM < 223);
+  assert.ok(Math.abs(eastM + westM) < 1e-6);
+  assert.equal(floatingOriginRequired(eastM, 0), false);
+  assert.equal(wrapLongitudeDeg(-1261), 179);
 });

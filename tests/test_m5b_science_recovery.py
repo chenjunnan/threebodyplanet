@@ -96,16 +96,27 @@ def test_legacy_completed_run_can_rebuild_both_missing_science_archives(
         assert code == 200
         assert before["phase"] == "COMPLETED"
         assert before["analysis_status"] == "NOT_STARTED"
-        assert before["artifacts_present"] == {"thermal": False, "outcome": False}
+        assert before["artifacts_present"] == {
+            "thermal": False,
+            "outcome": False,
+            "integrated_environment": False,
+        }
         code, accepted = _request(
             f"{base}/api/v1/runs/{run_id}/analyze", {},
         )
         assert code == 202, accepted
         result = _until_finished(f"{base}/api/v1/jobs/{run_id}")
         assert result["analysis_status"] == "COMPLETED", result
-        assert result["artifacts_present"] == {"thermal": True, "outcome": True}
+        assert result["artifacts_present"] == {
+            "thermal": True,
+            "outcome": True,
+            "integrated_environment": False,
+        }
         assert result["analysis"]["thermal"] == "COMPLETED"
         assert result["analysis"]["outcome"] == "COMPLETED"
+        assert result["analysis"]["integrated_environment"] == (
+            "NOT_APPLICABLE_LEGACY_NO_ATMOSPHERE_PRIOR"
+        )
         for kind in ("environment", "outcome"):
             code, data = _request(f"{base}/api/v1/runs/{run_id}/{kind}")
             assert code == 200, data
@@ -118,7 +129,12 @@ def test_legacy_completed_run_can_rebuild_both_missing_science_archives(
         code, recovered = _request(f"{base}/api/v1/jobs/{run_id}")
         assert code == 200
         assert recovered["analysis_status"] == "COMPLETED"
-        assert recovered["artifacts_present"] == {"thermal": True, "outcome": True}
+        assert recovered["analysis"] == result["analysis"]
+        assert recovered["artifacts_present"] == {
+            "thermal": True,
+            "outcome": True,
+            "integrated_environment": False,
+        }
 
 
 def test_analysis_error_survives_controller_restart(
@@ -174,7 +190,13 @@ def test_same_name_stale_outcome_is_preserved_then_recomputed(
 ):
     run_id = old_completed_run.name
     first = derive_run_science(tmp_path, run_id)
-    assert first == {"thermal": "COMPLETED", "outcome": "COMPLETED"}
+    assert first == {
+        "thermal": "COMPLETED",
+        "outcome": "COMPLETED",
+        "integrated_environment": (
+            "NOT_APPLICABLE_LEGACY_NO_ATMOSPHERE_PRIOR"
+        ),
+    }
     outcome = tmp_path / "outcomes" / run_id
     manifest_path = outcome / "long_outcome_manifest.json"
     stale = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -183,7 +205,13 @@ def test_same_name_stale_outcome_is_preserved_then_recomputed(
 
     repaired = derive_run_science(tmp_path, run_id)
 
-    assert repaired == {"thermal": "VERIFIED_EXISTING", "outcome": "COMPLETED"}
+    assert repaired == {
+        "thermal": "VERIFIED_EXISTING",
+        "outcome": "COMPLETED",
+        "integrated_environment": (
+            "NOT_APPLICABLE_LEGACY_NO_ATMOSPHERE_PRIOR"
+        ),
+    }
     current = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert current["world_id"] != stale["world_id"]
     quarantine = tmp_path / "stale_derived" / run_id

@@ -19,6 +19,9 @@ export const add=(a:Vec3,b:Vec3):Vec3=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
 export const sub=(a:Vec3,b:Vec3):Vec3=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 export const scale=(a:Vec3,s:number):Vec3=>[a[0]*s,a[1]*s,a[2]*s];
 export function geodeticUnit(latD:number,lonD:number):Vec3{const a=latD*Math.PI/180,b=lonD*Math.PI/180;return[Math.cos(a)*Math.cos(b),Math.cos(a)*Math.sin(b),Math.sin(a)]}
+export function wrapLongitudeDeg(degrees: number): number {
+ return ((degrees % 360 + 540) % 360) - 180;
+}
 export function unitToGeodetic(v:Vec3){const n=normalize(v);return{latitudeDeg:Math.asin(n[2])*180/Math.PI,longitudeDeg:Math.atan2(n[1],n[0])*180/Math.PI}}
 // Exact port of the archived continuous spherical terrain contract.
 export function terrainHeight(n0:Vec3,modes:TerrainMode[],m:TerrainModel,relief:number,exponent:number):number{

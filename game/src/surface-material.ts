@@ -26,6 +26,41 @@ export interface SurfacePalette {
   label: string;
 }
 
+function hash32(value: number): number {
+  let x = value >>> 0;
+  x ^= x >>> 16;
+  x = Math.imul(x, 0x7feb352d);
+  x ^= x >>> 15;
+  x = Math.imul(x, 0x846ca68b);
+  return (x ^ (x >>> 16)) >>> 0;
+}
+
+/** Deterministic mineral-scale albedo detail; display-only, never physics input. */
+export function surfaceTextureTexel(
+  seed: number,
+  x: number,
+  y: number,
+  style: SurfaceStyle,
+  profile?: MaterialProfile,
+): [number, number, number] {
+  const dominant = compositionColor(profile).dominant;
+  const materialCode = Object.keys(MINERAL_COLORS).indexOf(dominant) + 1;
+  const fine = hash32(seed ^ Math.imul(x + 1, 73856093) ^ Math.imul(y + 1, 19349663));
+  const coarse = hash32(
+    (seed + 0x4d373154) ^ Math.imul((x >> 3) + 1, 83492791)
+      ^ Math.imul((y >> 3) + 1, 2654435761),
+  );
+  let brightness = 0.72 + (fine & 255) / 255 * 0.23 + (coarse & 255) / 255 * 0.12;
+  // Sparse seams, strata and grains prevent the terrain from reading as a
+  // single flat colour while retaining a bounded, reproducible display proxy.
+  const seam = ((x * (materialCode + 2) + y * (materialCode + 5) + (seed & 31)) % 47) < 2;
+  if (seam) brightness *= dominant === 'water_ice' ? 1.12 : 0.58;
+  const palette = surfacePalette(style, profile);
+  return palette.diffuse.map((channel) => (
+    Math.max(0, Math.min(255, Math.round(channel * brightness * 255)))
+  )) as [number, number, number];
+}
+
 const MINERAL_COLORS: Record<MaterialId, [number, number, number]> = {
   basaltic_silicate: [0.24, 0.22, 0.2],
   granitic_silicate: [0.5, 0.43, 0.35],
