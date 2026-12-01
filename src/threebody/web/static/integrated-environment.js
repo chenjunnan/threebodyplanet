@@ -63,7 +63,10 @@
     const response=await fetch(`/api/v1/environment/${encodeURIComponent(run)}/point?${params}`);
     const data=await response.json();if(!response.ok)throw Error(data.message||data.error);
     const f=data.fields,w=data.weather;
-    point.textContent=`${data.query.latitude_deg.toFixed(2)}°, ${data.query.longitude_deg.toFixed(2)}° · 地表 ${f.surface_temperature.value.toFixed(2)} K · 空气 ${f.air_temperature.value===null?'不可用':f.air_temperature.value.toFixed(2)+' K'} · 压强 ${f.surface_pressure.value.toPrecision(5)} Pa · 湿度 ${f.relative_humidity.value===null?'不可用':(100*f.relative_humidity.value).toFixed(1)+'%'} · 风 ${f.eastward_wind.value===null?'不可用':Math.hypot(f.eastward_wind.value,f.northward_wind.value).toFixed(2)+' m/s'} · ${w.state} · 质量 ${w.quality}`;
+    const dew=f.dew_point;
+    const dewText=typeof dew?.value==='number'?`${dew.value.toFixed(2)} K（参数化）`:
+      dew?.quality==='UNCERTAIN'?'不确定':'不可用';
+    point.textContent=`${data.query.latitude_deg.toFixed(2)}°, ${data.query.longitude_deg.toFixed(2)}° · 地表 ${f.surface_temperature.value.toFixed(2)} K · 空气 ${f.air_temperature.value===null?'不可用':f.air_temperature.value.toFixed(2)+' K'} · 压强 ${f.surface_pressure.value.toPrecision(5)} Pa · 湿度 ${f.relative_humidity.value===null?'不可用':(100*f.relative_humidity.value).toFixed(1)+'%'} · 露点 ${dewText} · 风 ${f.eastward_wind.value===null?'不可用':Math.hypot(f.eastward_wind.value,f.northward_wind.value).toFixed(2)+' m/s'} · ${w.state} · 质量 ${w.quality}`;
     await loadSeries(cell.latitude_deg,cell.longitude_deg);
   }
   async function loadTile(index=Number(time.value)){

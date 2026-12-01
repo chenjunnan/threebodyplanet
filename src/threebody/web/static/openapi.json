@@ -638,7 +638,7 @@
     "/api/v1/environment/{run_id}/point": {
       "get": {
         "operationId": "getIntegratedEnvironmentPoint",
-        "description": "Linearly interpolate numeric fields from one verified committed environment archive; categorical fields use the nearest committed state.",
+        "description": "Linearly interpolate numeric fields from one verified committed environment archive. Categorical fields use the nearest committed state. fields.dew_point is a nullable liquid-water diagnostic in K with quality and method_id, derived from the interpolated vapor column.",
         "parameters": [
           {"name": "run_id", "in": "path", "required": true, "schema": {"type": "string"}},
           {"name": "t_s", "in": "query", "required": true, "schema": {"type": "number"}},
@@ -651,7 +651,7 @@
     "/api/v1/environment/{run_id}/series": {
       "get": {
         "operationId": "getIntegratedEnvironmentSeries",
-        "description": "Bounded time series and parameterized weather events from the same committed archive.",
+        "description": "Bounded time series and parameterized weather events from the same committed archive. Each row includes the liquid-water dew-point diagnostic with the same field contract as the point response.",
         "parameters": [
           {"name": "run_id", "in": "path", "required": true, "schema": {"type": "string"}},
           {"name": "latitude_deg", "in": "query", "required": true, "schema": {"type": "number"}},

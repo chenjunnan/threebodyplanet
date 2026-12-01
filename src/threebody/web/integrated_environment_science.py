@@ -8,6 +8,7 @@ from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import (
     IntegratedEnvironmentArchiveReader,
 )
+from threebody.physics.environment.integrated_solver import liquid_water_dew_point_k
 
 
 def _cell_id(latitude_deg: float, longitude_deg: float, latitude_count: int,
@@ -50,6 +51,18 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
 
     categorical = first if fraction < 0.5 else second
     quality = categorical.quality
+    flags = set(first.uncertainty_flags) | set(second.uncertainty_flags)
+    vapor = interpolate("water_vapor_kg_m2")
+    source_quality = {first.quality["humidity"], second.quality["humidity"]}
+    dew_point = None
+    if "UNCERTAIN" in source_quality or "SUPERCRITICAL_WATER_UNCERTAIN" in flags:
+        dew_quality = "UNCERTAIN"
+    elif "UNAVAILABLE" in source_quality or vapor is None or vapor == 0.0:
+        dew_quality = "UNAVAILABLE"
+    else:
+        # Match the vapor-pressure proxy used by the solver's humidity diagnostic.
+        dew_point = liquid_water_dew_point_k(reader.config.surface_gravity_m_s2 * vapor)
+        dew_quality = "PARAMETERIZED" if dew_point is not None else "UNCERTAIN"
     gas = {
         name: first.gas_mole_fractions[name] + fraction * (
             second.gas_mole_fractions[name] - first.gas_mole_fractions[name]
@@ -106,6 +119,10 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
             "relative_humidity": _field(
                 interpolate("relative_humidity"), "1", quality["humidity"]
             ),
+            "dew_point": {
+                **_field(dew_point, "K", dew_quality),
+                "method_id": "m73_bolton_liquid_dew_point_v1",
+            },
             "eastward_wind": _field(
                 interpolate("eastward_wind_m_s"), "m/s", quality["wind"]
             ),
@@ -123,9 +140,7 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
                 interpolate("liquid_water_kg_m2"), "kg/m2", "COMPUTED"
             ),
             "ice": _field(interpolate("ice_kg_m2"), "kg/m2", "COMPUTED"),
-            "water_vapor": _field(
-                interpolate("water_vapor_kg_m2"), "kg/m2", quality["humidity"]
-            ),
+            "water_vapor": _field(vapor, "kg/m2", quality["humidity"]),
             "supercritical_water": _field(
                 interpolate("supercritical_water_kg_m2"), "kg/m2",
                 quality["surface_phase"],
@@ -147,9 +162,7 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
             "quality": quality["precipitation"],
         },
         "water_phase_regime": categorical.water_phase_regime,
-        "uncertainty_flags": sorted(set(
-            (*first.uncertainty_flags, *second.uncertainty_flags)
-        )),
+        "uncertainty_flags": sorted(flags),
     }
 
 
