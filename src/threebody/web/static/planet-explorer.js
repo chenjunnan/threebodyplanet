@@ -120,14 +120,22 @@
     const visibilityLabel=s=>s.direct_disc_visibility==='VISIBLE_DIRECT_DISC'?'直达星盘可见':
       s.direct_disc_visibility==='ATMOSPHERIC_EXTINCTION_BELOW_DISPLAY_FLOOR'?
         '几何可见但被大气消光':'几何地平线下方';
-    document.querySelector('#planet-sky').textContent=scene.sky.map(s=>s.id+' 方位 '+
+    const optical=scene.atmospheric_optics_v3;
+    const stars=scene.sky.map(s=>s.id+' 方位 '+
       s.azimuth_deg.toFixed(2)+'° / 高度 '+s.altitude_deg.toFixed(2)+'° · 大气外 '+
       s.top_of_atmosphere_irradiance_w_m2.toPrecision(4)+' W/m² / 地表直达代理 '+
       s.surface_direct_irradiance_proxy_w_m2.toPrecision(4)+' W/m² '+
-      visibilityLabel(s)).join(' · ')+
+      visibilityLabel(s)).join(' · ');
+    document.querySelector('#planet-sky').textContent=(optical?optical.stars.map(star=>{
+      const [e,u,n]=star.direction_local;
+      const azimuth=(360+Math.atan2(e,n)*180/Math.PI)%360;
+      return star.id+' '+star.effective_temperature_k.toFixed(0)+' K · 方位 '+azimuth.toFixed(2)+
+        '° / 高度 '+(Math.asin(u)*180/Math.PI).toFixed(2)+'° · 直达可见辐照 '+
+        (star.disk_integrated_visible_irradiance_w_m2?.toPrecision(4)??'不可用')+' W/m²';
+    }).join(' · '):stars)+
       (ground?'':' · WebGL2不可用，保留地图与数值');
     document.querySelector('#planet-limitations').textContent='参数场景，不是地质/气候预测。'+
-      scene.limitations.join(' ');
+      scene.limitations.join(' ')+(optical?' · '+optical.model_id+' · '+optical.warnings.join(' / '):'');
     window.currentPlanetExplorationScene=scene;
     ground?.load(scene);ground?.lockStar(lockSelect.value,scene);globe?.load(scene);
     document.querySelector('#planet-export').disabled=false;

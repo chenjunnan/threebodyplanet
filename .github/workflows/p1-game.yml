@@ -6,6 +6,10 @@ on:
     paths:
       - 'game/**'
       - 'src/threebody/web/**'
+      - 'src/threebody/physics/environment/atmospheric_optics.py'
+      - 'src/threebody/resources/atmospheric_optics_v3.csv'
+      - 'tests/test_atmospheric_optics.py'
+      - 'tests/test_p12_atmospheric_rendering.py'
       - 'tests/test_p1_game_contract.py'
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_m72_m73_integrated.py'
@@ -15,6 +19,10 @@ on:
     paths:
       - 'game/**'
       - 'src/threebody/web/**'
+      - 'src/threebody/physics/environment/atmospheric_optics.py'
+      - 'src/threebody/resources/atmospheric_optics_v3.csv'
+      - 'tests/test_atmospheric_optics.py'
+      - 'tests/test_p12_atmospheric_rendering.py'
       - 'tests/test_p1_game_contract.py'
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_m72_m73_integrated.py'
@@ -63,10 +71,12 @@ jobs:
           with ZipFile(wheels[0]) as archive:
               names = archive.namelist()
               assert 'threebody/web/static/game/index.html' in names
+              assert 'threebody/resources/atmospheric_optics_v3.csv' in names
               assert any(name.endswith('.js') and '/game/assets/' in name for name in names)
               assert any(name.endswith('.css') and '/game/assets/' in name for name in names)
           PY
-          pytest -q tests/test_p1_game_contract.py tests/test_p1_game_worlds.py
+          pytest -q tests/test_p1_game_contract.py tests/test_p1_game_worlds.py tests/test_atmospheric_optics.py
       - name: Real archived-world Chromium acceptance
         run: >-
           pytest -q tests/test_m72_m73_integrated.py::test_p1_chromium_enters_archived_world_moves_and_restores
+          tests/test_p12_atmospheric_rendering.py

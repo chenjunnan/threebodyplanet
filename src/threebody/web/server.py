@@ -335,7 +335,8 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 )
                 endpoint = environment_match.group(2)
                 required = {"t_s", "latitude_deg", "longitude_deg"}
-                allowed = required if endpoint == "point" else {
+                optics_parameters = {"observer_height_m", "view_elevation_deg", "view_azimuth_deg"}
+                allowed = required | optics_parameters if endpoint == "point" else {
                     "latitude_deg", "longitude_deg", "start_s", "end_s",
                     "max_points",
                 }
@@ -360,15 +361,22 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 longitude = finite_parameter("longitude_deg")
                 assert latitude is not None and longitude is not None
                 if endpoint == "point":
-                    if set(params) != required:
+                    if not required <= set(params):
                         raise ValueError(
                             "point query requires t_s, latitude_deg and longitude_deg"
                         )
                     t_s = finite_parameter("t_s")
                     assert t_s is not None
+                    optics_view = None
+                    if optics_parameters & set(params):
+                        height = finite_parameter("observer_height_m")
+                        elevation = finite_parameter("view_elevation_deg")
+                        azimuth = finite_parameter("view_azimuth_deg")
+                        assert height is not None and elevation is not None and azimuth is not None
+                        optics_view = (height, elevation, azimuth)
                     result = query_integrated_environment_point(
                         derived, source, t_s=t_s, latitude_deg=latitude,
-                        longitude_deg=longitude,
+                        longitude_deg=longitude, optics_view=optics_view,
                     )
                 else:
                     if not {"latitude_deg", "longitude_deg"} <= set(params):

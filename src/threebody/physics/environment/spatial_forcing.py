@@ -83,6 +83,8 @@ class M5ASpatialForcing:
         self.luminosities = np.asarray([
             self._luminosity(bodies[f"star-{index}"]) for index in range(1, 4)
         ])
+        # A display consumer can use these verified radii without rereading M5A.
+        self.star_radii_m = tuple(bodies[f"star-{index}"].radius_m for index in range(1, 4))
         times = []
         relative = []
         for sample in reader.iter_samples():

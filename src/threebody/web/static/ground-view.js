@@ -84,6 +84,7 @@
       }`);
     const fs=compile(gl.FRAGMENT_SHADER,`#version 300 es
       precision highp float;in vec3 shade;in vec3 worldPos;out vec4 result;uniform bool sky;uniform bool pointSource;uniform vec3 fogColor;
+      uniform float diskFraction;
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float noise(vec2 p){
         vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
@@ -100,7 +101,7 @@
             1.0-smoothstep(.44,.5,radius);
           if(alpha<=.001)discard;
           float core=pointSource?1.0+.35*exp(-24.0*radius*radius):1.0;
-          result=vec4(min(vec3(1.0),shade*core),alpha);
+          result=vec4(min(vec3(1.0),shade*core),alpha*diskFraction);
         }
         else{
           vec2 uv=worldPos.xz*100000.0;
@@ -130,9 +131,9 @@
       gl.uniform1f(loc('terrainNear'),terrainNear);gl.uniform1f(loc('terrainFar'),terrainFar);
       gl.uniform3fv(loc('fogColor'),skyColor);
       gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-      const batches=[[terrain,false,1,false],[decorativeStars,true,3,true],
-        ...realStars.map(star=>[star.data,true,star.pointSize,star.pointSource])];
-      for(const [data,sky,size,pointSource] of batches){
+      const batches=[[terrain,false,1,false,1],[decorativeStars,true,3,true,1],
+        ...realStars.map(star=>[star.data,true,star.pointSize,star.pointSource,star.diskFraction??1])];
+      for(const [data,sky,size,pointSource,diskFraction] of batches){
         if(!data.length)continue;
         if(sky){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
         else gl.disable(gl.BLEND);
@@ -142,6 +143,7 @@
           gl.vertexAttribPointer(p,3,gl.FLOAT,false,24,offset);
         }
         gl.uniform1f(loc('pointSize'),size);
+        gl.uniform1f(loc('diskFraction'),diskFraction);
         gl.uniform1i(loc('sky'),sky?1:0);gl.uniform1i(loc('pointSource'),pointSource?1:0);
         gl.drawArrays(sky?gl.POINTS:gl.TRIANGLES,0,data.length/6);
       }
@@ -186,10 +188,8 @@
     function load(scene){
       terrain=[];decorativeStars=[];realStars=[];
       if(!scene){skyColor=[.025,.045,.09];draw();return;}
-      const optical=scene.atmospheric_optics;
-      const intensity=optical?.sky_scattered_intensity_proxy_w_m2||0;
-      const exposure=1-Math.exp(-intensity/500);
-      skyColor=(optical?.sky_display_srgb||[0,0,0]).map(v=>.012+v*.48*exposure);
+      const spectral=scene.atmospheric_optics_v3;
+      skyColor=spectral?.sky.display_srgb||[0,0,0];
       const p=scene.parameters,phi=p.latitude_deg*Math.PI/180,lambda=p.longitude_deg*Math.PI/180;
       // Terrain coordinates use 100 km per unit. Keep the near plane below
       // the eye height so the foreground ground is not clipped away.
@@ -218,8 +218,14 @@
         const length=Math.hypot(dx,1,dz),normal=[-dx/length,1/length,-dz/length];
         if(water)normal.splice(0,3,0,1,0);
         const total=Math.max(1e-12,scene.sky.reduce((sum,s)=>sum+s.irradiance_w_m2,0));
-        let light=(scene.pressure_pa>0?.10:.035)*(.45+.55*normal[1]);
-        for(const star of scene.sky){
+        let light=spectral ? .035+spectral.sky.xyz[1]/60 :
+          (scene.pressure_pa>0?.10:.035)*(.45+.55*normal[1]);
+        if(spectral)for(const star of spectral.stars){
+          const [e,u,n]=star.direction_local;
+          light+=Math.max(0,normal[0]*e+normal[1]*u-normal[2]*n)*
+            Math.min(2,star.direct.xyz[1]/150)*star.geometric_visible_disk_fraction;
+        }
+        else for(const star of scene.sky){
           const a=star.azimuth_deg*Math.PI/180,b=star.altitude_deg*Math.PI/180;
           const direction=[Math.cos(b)*Math.sin(a),Math.sin(b),-Math.cos(b)*Math.cos(a)];
           if(star.above_geometric_horizon)light+=.84*Math.max(0,
@@ -242,12 +248,22 @@
         }
       }
       // Decorative star field is explicitly separate from the three archived stars.
-      if(scene.visualization?.background_stars_visible!==false)for(let i=0;i<150;i++){
+      const showBackground=spectral?Math.max(...skyColor)<.15:
+        scene.visualization?.background_stars_visible!==false;
+      if(showBackground)for(let i=0;i<150;i++){
         const az=i*2.399963,alt=Math.asin((i+.5)/150);
         decorativeStars.push(100*Math.cos(alt)*Math.sin(az),100*Math.sin(alt),
           -100*Math.cos(alt)*Math.cos(az),.25,.3,.4);
       }
-      for(const star of scene.sky){
+      if(spectral)for(const star of spectral.stars){
+        if(!star.display_disk)continue;
+        const [e,u,n]=star.direction_local;
+        const sprite=starSpriteMetrics(star.angular_radius_rad,canvas.height,fov,5,maximumPointSize);
+        realStars.push({pointSize:sprite.pointSize,pointSource:sprite.pointSource,
+          diskFraction:star.geometric_visible_disk_fraction,
+          data:[99*e,99*u,-99*n,...star.composited_display_srgb]});
+      }
+      else for(const star of scene.sky){
         if(!star.above_geometric_horizon)continue;
         const az=star.azimuth_deg*Math.PI/180,alt=star.altitude_deg*Math.PI/180;
         const irradiance=star.surface_direct_irradiance_proxy_w_m2;
