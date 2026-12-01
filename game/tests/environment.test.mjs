@@ -5,7 +5,7 @@ import {
   surfaceStyle,
   weatherState,
 } from '../src/environment.ts';
-import { surfacePalette } from '../src/surface-material.ts';
+import { surfacePalette, surfaceTextureTexel } from '../src/surface-material.ts';
 
 const environment = {
   fields: {
@@ -88,4 +88,22 @@ test('surface palette follows temperature, composition, ice, and melt state', ()
   }, profile);
   assert.ok(molten.emissive[0] > 0.7);
   assert.ok(molten.diffuse[0] > molten.diffuse[1] * 3);
+});
+
+test('surface mineral texture is deterministic and spatially non-uniform', () => {
+  const style = {
+    liquidWater: 0,
+    ice: 0,
+    magma: 0,
+    temperatureK: 754,
+    temperatureQuality: 'COMPUTED',
+    uncertain: false,
+  };
+  const profile = {
+    components: [{ material_id: 'basaltic_silicate', mass_fraction: 1 }],
+  };
+  const first = surfaceTextureTexel(20261117, 4, 9, style, profile);
+  assert.deepEqual(first, surfaceTextureTexel(20261117, 4, 9, style, profile));
+  assert.notDeepEqual(first, surfaceTextureTexel(20261117, 21, 33, style, profile));
+  assert.ok(first.every((channel) => Number.isInteger(channel) && channel >= 0 && channel <= 255));
 });

@@ -9,13 +9,13 @@ import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
 import {Scene} from '@babylonjs/core/scene';
 import {bodies,environmentPoint,listRuns,scenario,trajectory,type Body,type EnvironmentPoint,type Scenario,type TrajectoryPoint} from './api';
 import {environmentField,formatField,surfaceStyle,weatherState} from './environment';
-import {dot,length,normalize,planetSurfaceBasis,stellarAngularRadius,sub,type Vec3} from './physics';
+import {dot,length,normalize,planetSurfaceBasis,stellarAngularRadius,sub,wrapLongitudeDeg,type Vec3} from './physics';
 import {loadPlayer,storePlayer} from './save';
 import {surfacePalette} from './surface-material';
 import {TerrainManager} from './terrain-manager';
 import {WeatherVisual} from './weather-visual';
 
-interface Ui{canvas:HTMLCanvasElement;chooser:HTMLElement;runs:HTMLSelectElement;state:HTMLElement;hud:HTMLElement;map:HTMLElement;crosshair:HTMLElement;time:HTMLInputElement;timeText:HTMLElement;play:HTMLButtonElement;speed:HTMLSelectElement;quality:HTMLSelectElement}
+interface Ui{canvas:HTMLCanvasElement;chooser:HTMLElement;runs:HTMLSelectElement;state:HTMLElement;hud:HTMLElement;map:HTMLElement;crosshair:HTMLElement;time:HTMLInputElement;timeText:HTMLElement;play:HTMLButtonElement;speed:HTMLSelectElement;movementSpeed:HTMLSelectElement;quality:HTMLSelectElement}
 interface Metrics{firstFrameMs:number|null;frameP50Ms:number|null;frameP95Ms:number|null;rebaseP95Ms:number|null;readyMs:number|null;samples:number;heapUsedMiB:number|null;transferMiB:number}
 declare global{interface Window{__P1_GAME_READY__?:boolean;__P1_METRICS__?:Metrics;__P1_DIAGNOSTICS__?:{runId:string;latitudeDeg:number;longitudeDeg:number;terrainMeshes:number;uniqueTileKeys:number;environmentHash:string|null;webGlVersion:number;firstPerson:boolean}}}
 function get<T extends HTMLElement>(selector:string):T{const node=document.querySelector<T>(selector);if(!node)throw Error('missing '+selector);return node}
@@ -32,12 +32,16 @@ function makeUi(root:HTMLElement):Ui{
   '<select id="speed"><option value="1">1×</option><option value="60" selected>60×</option>',
   '<option value="3600">3600×</option></select></div>',
   '<small>WASD · Shift 奔跑 · Space 跳跃 · V 视角 · R 重置 · Esc 释放鼠标</small></div>',
-  '<aside id="map" hidden><canvas width="300" height="160"></canvas><div>全球位置 · 黄色为玩家</div></aside>',
+  '<aside id="map" hidden><canvas id="map-canvas" width="300" height="160" aria-label="全球传送地图"></canvas>',
+  '<div>点击地图传送 · 黄点为当前位置</div></aside>',
   '<aside id="settings" hidden>画质 <select id="graphics-quality"><option value="1">高</option>',
-  '<option value="1.5" selected>中</option><option value="2">低</option></select></aside>',
+  '<option value="1.5" selected>中</option><option value="2">低</option></select> ',
+  '<label>移动速度 <select id="movement-speed"><option value="1">1×</option>',
+  '<option value="10">10×</option><option value="100">100×</option>',
+  '<option value="1000" selected>1000×</option></select></label></aside>',
   '<div id="crosshair" hidden>＋</div>',
  ].join('');
- return{canvas:get('#world'),chooser:get('#chooser'),runs:get('#runs'),state:get('#state'),hud:get('#hud'),map:get('#map'),crosshair:get('#crosshair'),time:get('#time'),timeText:get('#time-text'),play:get('#play'),speed:get('#speed'),quality:get('#graphics-quality')};
+ return{canvas:get('#world'),chooser:get('#chooser'),runs:get('#runs'),state:get('#state'),hud:get('#hud'),map:get('#map'),crosshair:get('#crosshair'),time:get('#time'),timeText:get('#time-text'),play:get('#play'),speed:get('#speed'),movementSpeed:get('#movement-speed'),quality:get('#graphics-quality')};
 }
 
 class Game{
@@ -67,8 +71,24 @@ class Game{
   this.ready=performance.now();window.__P1_GAME_READY__=true;this.metrics();
  }
  private controls(){
-  addEventListener('keydown',e=>{this.keys.add(e.code);if(e.code==='KeyV')this.first=!this.first;if(e.code==='KeyR')this.reset()});
+  addEventListener('keydown',e=>{
+   if(e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement)return;
+   this.keys.add(e.code);
+   if(!e.repeat && e.code==='KeyV')this.first=!this.first;
+   if(!e.repeat && e.code==='KeyR')this.reset();
+  });
+  addEventListener('blur',()=>this.keys.clear());
   addEventListener('keyup',e=>this.keys.delete(e.code));this.ui.canvas.onclick=()=>void this.ui.canvas.requestPointerLock();
+  const mapCanvas=get<HTMLCanvasElement>('#map-canvas');
+  mapCanvas.addEventListener('click',event=>{
+   const bounds=mapCanvas.getBoundingClientRect();
+   if(!bounds.width || !bounds.height)return;
+   const x=(event.clientX-bounds.left)/bounds.width;
+   const y=(event.clientY-bounds.top)/bounds.height;
+   const latitude=Math.max(-89.9,Math.min(89.9,90-180*y));
+   this.relocate(latitude,wrapLongitudeDeg(360*x-180));
+   this.save();
+  });
   addEventListener('mousemove',e=>{if(document.pointerLockElement!==this.ui.canvas)return;this.camera.rotation.y+=e.movementX*.002;this.camera.rotation.x=Math.max(-1.35,Math.min(1.35,this.camera.rotation.x+e.movementY*.002))});
   addEventListener('resize',()=>this.engine.resize());this.ui.play.onclick=()=>{this.playing=!this.playing;this.ui.play.textContent=this.playing?'暂停':'播放'};
   this.ui.time.oninput=()=>{this.t=Number(this.ui.time.value);this.playing=false;this.ui.play.textContent='播放';void this.refresh(true)};
@@ -118,16 +138,79 @@ class Game{
   const now=performance.now(),dt=Math.min(.05,(now-this.lastFrame)/1000);this.frames.push(now-this.lastFrame);if(this.frames.length>600)this.frames.shift();this.lastFrame=now;
   if(this.playing){this.t=Math.min(this.endT,this.t+dt*Number(this.ui.speed.value));this.ui.time.value=String(this.t);if(this.t>=this.endT){this.playing=false;this.ui.play.textContent='播放'}}
   let forward=0,side=0;if(this.keys.has('KeyW'))forward++;if(this.keys.has('KeyS'))forward--;if(this.keys.has('KeyD'))side++;if(this.keys.has('KeyA'))side--;const mag=Math.hypot(forward,side);if(mag>1){forward/=mag;side/=mag}
-  const speed=this.keys.has('ShiftLeft')?12:5,yaw=this.camera.rotation.y,east=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt,north=(Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt,r=this.sc.radius_m;
-  this.lat=Math.max(-89.9,Math.min(89.9,this.lat+north/r*180/Math.PI));this.lon=((this.lon+east/(r*Math.max(1e-5,Math.cos(this.lat*Math.PI/180)))*180/Math.PI+540)%360)-180;
+  const running=this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
+  const speed=(running?12:5)*Number(this.ui.movementSpeed.value);
+  const yaw=this.camera.rotation.y,r=this.sc.radius_m;
+  const east=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
+  const north=(Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
+  this.lat=Math.max(-89.9,Math.min(89.9,this.lat+north/r*180/Math.PI));
+  this.lon=wrapLongitudeDeg(this.lon+east/(r*Math.max(1e-5,Math.cos(this.lat*Math.PI/180)))*180/Math.PI);
   if(this.keys.has('Space')&&this.height<=2.001)this.vy=5;this.vy-=this.sc.gravity_m_s2*dt;this.height+=this.vy*dt;if(this.height<2){this.height=2;this.vy=0}
   const started=performance.now(),location=this.terrain.locate(this.lat,this.lon);if(location.rebased)this.rebases.push(performance.now()-started);
   const x=location.eastM,y=location.groundY+this.height,z=location.northM;this.player.position.set(x,y+.9,z);this.player.isVisible=!this.first;
   this.camera.position=this.first?new Vector3(x,y+1.65,z):new Vector3(x-Math.sin(yaw)*7,y+4,z-Math.cos(yaw)*7);this.weather.tick(dt,this.player.position);
   this.stars();void this.refresh();get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)+'°　海拔 '+location.elevationM.toFixed(1)+' m　离地 '+this.height.toFixed(2)+' m';get('#name').textContent=this.id;this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';this.map();this.scene.render();this.diagnostics();if(this.frames.length%120===0)this.metrics();
  }
- private map(){const canvas=this.ui.map.querySelector('canvas');if(!(canvas instanceof HTMLCanvasElement))return;const c=canvas.getContext('2d');if(!c)return;if(!this.mapBase){const base=document.createElement('canvas');base.width=150;base.height=80;const b=base.getContext('2d')!,image=b.createImageData(base.width,base.height);for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){const lat=90-(y+.5)/base.height*180,lon=-180+(x+.5)/base.width*360,h=this.terrain.elevation(lat,lon),offset=(y*base.width+x)*4,wet=this.sc.water_surface_visible===true&&h<this.sc.sea_level_m,high=h>this.sc.parameters.relief_m*.45;image.data[offset]=wet?10:high?155:h>0?118:72;image.data[offset+1]=wet?55:high?145:h>0?96:68;image.data[offset+2]=wet?90:high?132:h>0?76:64;image.data[offset+3]=255}b.putImageData(image,0,0);this.mapBase=base}c.imageSmoothingEnabled=true;c.drawImage(this.mapBase,0,0,canvas.width,canvas.height);c.strokeStyle='#ffffff44';for(let row=0;row<=8;row++){c.beginPath();c.moveTo(0,row*canvas.height/8);c.lineTo(canvas.width,row*canvas.height/8);c.stroke()}for(let col=0;col<=12;col++){c.beginPath();c.moveTo(col*canvas.width/12,0);c.lineTo(col*canvas.width/12,canvas.height);c.stroke()}c.fillStyle='#ffd35a';c.beginPath();c.arc((this.lon+180)/360*canvas.width,(90-this.lat)/180*canvas.height,4,0,Math.PI*2);c.fill();c.strokeStyle='#ffd35a';c.strokeRect(canvas.width-72,canvas.height-52,64,44);c.fillStyle='#08131dcc';c.fillRect(canvas.width-71,canvas.height-51,62,42);c.fillStyle='#ffd35a';c.fillText('局部 LOD 12',canvas.width-67,canvas.height-28);c.beginPath();c.arc(canvas.width-40,canvas.height-17,3,0,Math.PI*2);c.fill()}
- private reset(){const started=performance.now();this.lat=0;this.lon=0;this.height=2;this.vy=0;this.terrain.dispose();this.terrain=new TerrainManager(this.scene,this.sc,0,0);this.rebases.push(performance.now()-started);if(this.env)this.terrain.setSurfaceStyle(surfaceStyle(this.env));void this.refresh(true);this.metrics()}
+ private map(){
+  const canvas=get<HTMLCanvasElement>('#map-canvas');
+  const context=canvas.getContext('2d');
+  if(!context)return;
+  if(!this.mapBase){
+   const base=document.createElement('canvas');
+   base.width=150;
+   base.height=80;
+   const baseContext=base.getContext('2d')!;
+   const image=baseContext.createImageData(base.width,base.height);
+   for(let y=0;y<base.height;y++){
+    for(let x=0;x<base.width;x++){
+     const latitude=90-(y+.5)/base.height*180;
+     const longitude=-180+(x+.5)/base.width*360;
+     const elevation=this.terrain.elevation(latitude,longitude);
+     const offset=(y*base.width+x)*4;
+     const wet=this.sc.water_surface_visible===true && elevation<this.sc.sea_level_m;
+     const high=elevation>this.sc.parameters.relief_m*.45;
+     image.data[offset]=wet?10:high?155:elevation>0?118:72;
+     image.data[offset+1]=wet?55:high?145:elevation>0?96:68;
+     image.data[offset+2]=wet?90:high?132:elevation>0?76:64;
+     image.data[offset+3]=255;
+    }
+   }
+   baseContext.putImageData(image,0,0);
+   this.mapBase=base;
+  }
+  const {width,height}=canvas;
+  context.drawImage(this.mapBase,0,0,width,height);
+  context.strokeStyle='#ffffff44';
+  context.beginPath();
+  for(let row=0;row<=8;row++){
+   context.moveTo(0,row*height/8);
+   context.lineTo(width,row*height/8);
+  }
+  for(let column=0;column<=12;column++){
+   context.moveTo(column*width/12,0);
+   context.lineTo(column*width/12,height);
+  }
+  context.stroke();
+  context.fillStyle='#ffd35a';
+  context.beginPath();
+  context.arc((this.lon+180)/360*width,(90-this.lat)/180*height,4,0,Math.PI*2);
+  context.fill();
+ }
+ private reset(){this.relocate(0,0)}
+ private relocate(latitude:number,longitude:number){
+  const started=performance.now();
+  this.lat=latitude;
+  this.lon=longitude;
+  this.height=2;
+  this.vy=0;
+  this.keys.clear();
+  this.terrain.dispose();
+  this.terrain=new TerrainManager(this.scene,this.sc,latitude,longitude);
+  this.rebases.push(performance.now()-started);
+  if(this.env)this.terrain.setSurfaceStyle(surfaceStyle(this.env));
+  void this.refresh(true);
+  this.metrics();
+ }
  private save(){storePlayer({schema:'p1-player-save-v1',runId:this.id,sourceHash:this.hash,latitudeDeg:this.lat,longitudeDeg:this.lon,heightM:this.height,camera:this.first?'first':'third',savedAt:new Date().toISOString()})}
  private diagnostics(){window.__P1_DIAGNOSTICS__={runId:this.id,latitudeDeg:this.lat,longitudeDeg:this.lon,terrainMeshes:this.terrain.meshCount,uniqueTileKeys:new Set(this.terrain.tileKeys).size,environmentHash:this.env?String(this.env.result_sha256??''):null,webGlVersion:this.engine.webGLVersion,firstPerson:this.first}}
  private metrics(){const perf=performance as Performance&{memory?:{usedJSHeapSize:number}};const transfer=performance.getEntriesByType('resource').reduce((sum,entry)=>sum+((entry as PerformanceResourceTiming).transferSize||0),0);window.__P1_METRICS__={firstFrameMs:this.frames[0]??null,frameP50Ms:pct(this.frames.slice(30),.5),frameP95Ms:pct(this.frames.slice(30),.95),rebaseP95Ms:pct(this.rebases,.95),readyMs:this.ready,samples:this.frames.length,heapUsedMiB:perf.memory?perf.memory.usedJSHeapSize/1048576:null,transferMiB:transfer/1048576};this.diagnostics()}

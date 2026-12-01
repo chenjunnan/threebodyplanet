@@ -2,6 +2,8 @@ import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
 
 import type { Scenario } from './api';
@@ -12,9 +14,14 @@ import {
   length,
   normalize,
   terrainHeight,
+  wrapLongitudeDeg,
   type Vec3,
 } from './physics';
-import { surfacePalette, type SurfaceStyle } from './surface-material';
+import {
+  surfacePalette,
+  surfaceTextureTexel,
+  type SurfaceStyle,
+} from './surface-material';
 
 export interface TerrainLocation {
   latitudeDeg: number;
@@ -101,7 +108,7 @@ export class TerrainManager {
     const radius = this.scenario.radius_m;
     const latitudeRad = latitudeDeg * Math.PI / 180;
     const eastM = (
-      (longitudeDeg - this.anchorLongitudeDeg) * Math.PI / 180
+      wrapLongitudeDeg(longitudeDeg - this.anchorLongitudeDeg) * Math.PI / 180
       * radius * Math.max(1e-5, Math.cos(latitudeRad))
     );
     const northM = (
@@ -146,9 +153,9 @@ export class TerrainManager {
   }
 
   dispose(): void {
-    for (const mesh of this.meshes) mesh.dispose(false, true);
+    for (const mesh of this.meshes) mesh.dispose(false, false);
     this.meshes = [];
-    this.surfaceMaterial?.dispose();
+    this.surfaceMaterial?.dispose(true, true);
     this.surfaceMaterial = null;
   }
 
@@ -209,6 +216,7 @@ export class TerrainManager {
     const positions: number[] = [];
     const indices: number[] = [];
     const colors: number[] = [];
+    const uvs: number[] = [];
     const wetMask: boolean[] = [];
     for (let z = 0; z <= resolution; z += 1) {
       for (let x = 0; x <= resolution; x += 1) {
@@ -224,6 +232,7 @@ export class TerrainManager {
             - (eastM * eastM + northM * northM) / (2 * this.scenario.radius_m),
           northM,
         );
+        uvs.push(eastM / 96, northM / 96);
         const wet = this.scenario.water_surface_visible === true
           && elevationM < this.scenario.sea_level_m;
         wetMask.push(wet);
@@ -262,6 +271,7 @@ export class TerrainManager {
               waterNorth,
             );
             colors.push(0.03, 0.24, 0.38, 1);
+            uvs.push(waterEast / 96, waterNorth / 96);
           }
           indices.push(
             waterStart, waterStart + 1, waterStart + 2,
@@ -279,6 +289,7 @@ export class TerrainManager {
     data.indices = indices;
     data.normals = normals;
     data.colors = colors;
+    data.uvs = uvs;
     data.applyToMesh(mesh);
     mesh.metadata = {
       cubeSphereTile: cubeFaceKey(center, level),
@@ -289,7 +300,7 @@ export class TerrainManager {
   }
 
   private applyMaterials(): void {
-    this.surfaceMaterial?.dispose();
+    this.surfaceMaterial?.dispose(true, true);
     const material = new StandardMaterial('surface-state', this.scene);
     // Height vertices use the scientific right-handed east/up/north frame,
     // while Babylon's default scene is left-handed. Render both windings so
@@ -305,6 +316,43 @@ export class TerrainManager {
     material.specularColor = this.style.uncertain
       ? new Color3(0.15, 0.05, 0.15)
       : new Color3(0.04, 0.04, 0.04);
+    const textureSize = 128;
+    const pixels = new Uint8Array(textureSize * textureSize * 3);
+    for (let y = 0; y < textureSize; y += 1) {
+      for (let x = 0; x < textureSize; x += 1) {
+        const rgb = surfaceTextureTexel(
+          this.scenario.parameters.seed,
+          x,
+          y,
+          this.style,
+          this.scenario.environment_material_profile,
+        );
+        const offset = (y * textureSize + x) * 3;
+        // The material carries the physical-state palette; the texture is a
+        // normalized albedo modulation so it cannot overwrite that state.
+        const mean = Math.max(1, (rgb[0] + rgb[1] + rgb[2]) / 3);
+        const paletteMean = Math.max(
+          1,
+          (palette.diffuse[0] + palette.diffuse[1] + palette.diffuse[2]) * 255 / 3,
+        );
+        const modulation = Math.max(45, Math.min(255, 255 * mean / paletteMean));
+        pixels[offset] = modulation;
+        pixels[offset + 1] = modulation;
+        pixels[offset + 2] = modulation;
+      }
+    }
+    const texture = RawTexture.CreateRGBTexture(
+      pixels,
+      textureSize,
+      textureSize,
+      this.scene,
+      true,
+      false,
+      Texture.TRILINEAR_SAMPLINGMODE,
+    );
+    texture.wrapU = Texture.WRAP_ADDRESSMODE;
+    texture.wrapV = Texture.WRAP_ADDRESSMODE;
+    material.diffuseTexture = texture;
     for (const mesh of this.meshes) mesh.material = material;
     this.surfaceMaterial = material;
   }

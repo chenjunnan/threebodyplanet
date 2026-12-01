@@ -916,6 +916,14 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
     scenario_hash = sha256_json({'runtime': runtime, 'model': 'planet-exploration-v9',
                                  'source': source, 'parameters': parameters,
                                  'terrain_model': morphology})
+    terrain_contract_hash = sha256_json({
+        'model': 'shared-scientific-surface-height-contract-v1',
+        'seed': scenario.seed,
+        'terrain_modes': modes,
+        'terrain_model': morphology,
+        'relief_m': scenario.relief_m,
+        'terrain_shape_exponent': scenario.terrain_shape_exponent,
+    })
     contour_levels = np.linspace(
         float(water_heights.min()), float(water_heights.max()),
         scenario.contour_level_count+2
@@ -925,6 +933,10 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
             'source': source, 'parameters': parameters, 'scenario_sha256': scenario_hash,
             'runtime': runtime,
             'terrain_modes': modes, 'terrain_model': morphology,
+            'terrain_contract_sha256': terrain_contract_hash,
+            'terrain_source_semantics': (
+                'SAME_DETERMINISTIC_HEIGHT_CONTRACT_AS_SCIENTIFIC_SURFACE_VIEW'
+            ),
             'observer_ground_level_m': ground_level,
             'water_surface_visible': water_visible, 'has_surface_water': water_volume > 0,
             'observer_location': {'latitude_deg': scenario.latitude_deg,
