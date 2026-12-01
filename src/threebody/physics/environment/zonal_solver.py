@@ -90,8 +90,9 @@ def surface_phase_diagnostic(
         "LIQUID_DOMINANT" if expected_liquid >= 0.95 else "PARTIALLY_LIQUID"
     )
     return SurfacePhaseDiagnostic(
-        expected_liquid_fraction=expected_liquid,
-        expected_magma_fraction=expected_magma,
+        # Normalized material fractions can sum slightly above one in floating point.
+        expected_liquid_fraction=min(expected_liquid, 1.0),
+        expected_magma_fraction=min(expected_magma, 1.0),
         classification=classification,
         components=tuple(components),
         uncertainty_flags=tuple(flags),
@@ -269,6 +270,11 @@ def query_zonal_environment(
 ) -> EnvironmentPointState:
     if result.config_sha256 != config.config_sha256:
         raise ConfigError("environment query config/result hash mismatch")
+    if result.material_profile_sha256 != config.material_profile.profile_sha256:
+        raise ConfigError("environment query material profile hash mismatch")
+    payload = result.model_dump(mode="json", exclude={"result_sha256"})
+    if result.result_sha256 != sha256_json(payload):
+        raise ConfigError("environment query result hash mismatch")
     times = [snapshot.t_s for snapshot in result.snapshots]
     if query.t_s < times[0] or query.t_s > times[-1]:
         raise ConfigError("environment query time outside result coverage")

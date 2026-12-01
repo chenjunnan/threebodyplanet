@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import json
 import math
 
 import numpy as np
 import pytest
 from pydantic import ValidationError
 
+from threebody.common.json import sha256_json
 from threebody.errors import ConfigError
 from threebody.physics.environment import (
     EnvironmentPointQuery,
@@ -82,8 +84,19 @@ def test_equal_area_uniform_equilibrium_and_energy_conservation():
         config, ConstantForcing(absorbed), np.linspace(0.0, 20 * 86400.0, 25)
     )
     assert result.schema_version == "0.9.0"
-    assert len(result.snapshots[-1].bands) == 12
-    assert sum(band.area_fraction for band in result.snapshots[0].bands) == pytest.approx(1.0)
+    bands = result.snapshots[0].bands
+    assert len(bands) == 12
+    assert bands[0].latitude_lower_deg == -90.0
+    assert bands[-1].latitude_upper_deg == 90.0
+    assert sum(band.area_fraction for band in bands) == pytest.approx(1.0)
+    for index, band in enumerate(bands):
+        sine_width = math.sin(math.radians(band.latitude_upper_deg)) - math.sin(
+            math.radians(band.latitude_lower_deg)
+        )
+        assert sine_width / 2 == pytest.approx(1 / len(bands))
+        assert band.area_fraction == pytest.approx(sine_width / 2)
+        if index:
+            assert bands[index - 1].latitude_upper_deg == band.latitude_lower_deg
     assert max(
         abs(band.surface_temperature_k - 285.0)
         for band in result.snapshots[-1].bands
@@ -130,6 +143,9 @@ def test_timestep_convergence_and_invalid_flux_weights():
         )
     )
     assert difference < 2.0e-5
+    for result in (coarse, fine):
+        assert 0.0 < result.diagnostics.minimum_temperature_k
+        assert math.isfinite(result.diagnostics.maximum_temperature_k)
     with pytest.raises(ValidationError, match="average to one"):
         zonal_config(absorbed_flux_weights=(0.5,) * 12)
 
@@ -166,6 +182,15 @@ def test_pressure_adjusted_probabilistic_partial_melting_is_explicit():
     assert "NO_LATENT_HEAT_FEEDBACK" in warm.semantics
 
 
+def test_fully_liquid_material_prior_stays_within_fraction_bounds():
+    config = zonal_config(material_seed=4)
+    phase = surface_phase_diagnostic(config, 2600.0)
+    assert all(component.melt_probability == 1.0 for component in phase.components)
+    assert phase.expected_liquid_fraction == pytest.approx(1.0)
+    assert phase.expected_magma_fraction < phase.expected_liquid_fraction
+    assert "TEMPERATURE_EXCEEDS_SIMPLE_CONDENSED_PHASE_VALIDITY" in phase.uncertainty_flags
+
+
 def test_stable_point_query_marks_uncomputed_weather_as_uncertain():
     config = zonal_config()
     result = solve_zonal_environment(
@@ -182,12 +207,17 @@ def test_stable_point_query_marks_uncomputed_weather_as_uncertain():
         )
     )
     assert exact.time_sampling == "EXACT"
+    assert exact.result_sha256 == result.result_sha256
+    assert exact.spatial_semantics == "ZONAL_MEAN_LONGITUDE_UNRESOLVED"
     assert interpolated.time_sampling == "LINEAR_STATE_INTERPOLATION"
     assert interpolated.source_bracket_s == (0.0, 86400.0)
     assert exact.surface_pressure_pa == config.reference_surface_pressure_pa
     assert exact.expected_surface_liquid_fraction >= exact.expected_magma_fraction
     assert exact.air_temperature_k is None
     assert exact.relative_humidity is None
+    assert exact.specific_humidity_kg_kg is None
+    assert exact.eastward_wind_m_s is None
+    assert exact.northward_wind_m_s is None
     assert exact.precipitation_rate_kg_m2_s is None
     assert exact.weather_events == ()
     assert any("NOT_COMPUTED" in flag for flag in exact.uncertainty_flags)
@@ -208,6 +238,30 @@ def test_hash_separates_material_seed_and_result_is_finite():
     )
     assert result.material_profile_sha256 == first_config.material_profile.profile_sha256
     assert math.isfinite(result.diagnostics.maximum_temperature_k)
+
+
+def test_query_rejects_inconsistent_provenance_and_tampered_payload():
+    config = zonal_config()
+    result = solve_zonal_environment(config, ConstantForcing(350.0), [0.0, 3600.0])
+    query = EnvironmentPointQuery(t_s=0.0, latitude_deg=-90.0)
+    restored = type(result).model_validate_json(result.model_dump_json())
+    assert query_zonal_environment(config, restored, query).result_sha256 == result.result_sha256
+
+    other_config = zonal_config(material_seed=1)
+    with pytest.raises(ConfigError, match="config/result hash mismatch"):
+        query_zonal_environment(other_config, restored, query)
+
+    payload = result.model_dump(mode="json")
+    payload["snapshots"][0]["bands"][0]["surface_temperature_k"] += 1.0
+    tampered = type(result).model_validate_json(json.dumps(payload))
+    with pytest.raises(ConfigError, match="result hash mismatch"):
+        query_zonal_environment(config, tampered, query)
+
+    payload = result.model_dump(exclude={"result_sha256"})
+    payload["material_profile_sha256"] = other_config.material_profile.profile_sha256
+    inconsistent = type(result).model_validate({**payload, "result_sha256": sha256_json(payload)})
+    with pytest.raises(ConfigError, match="material profile hash mismatch"):
+        query_zonal_environment(config, inconsistent, query)
 
 
 def test_zero_ocean_zonal_state_and_query_are_explicit():
