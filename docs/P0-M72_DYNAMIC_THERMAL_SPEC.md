@@ -78,6 +78,10 @@ Python DTO `EnvironmentPointQuery` / `EnvironmentPointState` 是后续 HTTP API 
 - M7.2-b 经度没有分辨率，必须返回 `ZONAL_MEAN_LONGITUDE_UNRESOLVED`。
 - 未计算的大气/天气字段必须为 `null`，并包含 `NOT_COMPUTED` 不确定标志，禁止填零。
 - 只允许在结果覆盖内查询；时间线性插值必须显式标识，不能制造新轨道采样。
+- 查询校验结果中的配置与物质先验 SHA-256，并按规范 JSON 对除 `result_sha256` 外的完整结果重算
+  SHA-256。该校验覆盖结果内容及其记录的强迫来源标识。外部轨道归档的真实性由上游强迫读取器校验。
+- 首增量的 Python 点查询逐次读取完整结果进行校验，校验成本随结果大小增长。批量 HTTP 查询的归档
+  校验与复用由后续增量定义。
 
 M7.2-b-02 将在不可变归档和检查点落地后增加：
 
