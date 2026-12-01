@@ -30,6 +30,10 @@ LATENT_FUSION_WATER = 333_550.0
 LATENT_VAPORIZATION_WATER = 2_500_000.0
 WATER_CRITICAL_T_K = 647.096
 WATER_CRITICAL_P_PA = 22.064e6
+FREEZING_T_K = 273.15
+LIQUID_SATURATION_REFERENCE_PA = 611.2
+LIQUID_SATURATION_EXPONENT = 17.67
+LIQUID_SATURATION_OFFSET_K = 29.65
 
 # cp, solidus at 1 atm, liquidus at 1 atm, pressure slope, latent heat
 MATERIAL_PROPERTIES = {
@@ -45,6 +49,22 @@ EVENT_TYPES = (
 EVENT_ENTER_S = np.asarray([10800.0, 10800.0, 43200.0, 43200.0, 3600.0, 7200.0])
 EVENT_EXIT_S = np.asarray([7200.0, 7200.0, 21600.0, 21600.0, 3600.0, 3600.0])
 EVENT_COOLDOWN_S = np.asarray([10800.0, 21600.0, 86400.0, 86400.0, 10800.0, 21600.0])
+
+
+def liquid_water_dew_point_k(vapor_pressure_pa: float) -> float | None:
+    """Invert the model's Bolton liquid-water curve within its fitted range."""
+    if not math.isfinite(vapor_pressure_pa) or vapor_pressure_pa <= 0.0:
+        return None
+    # Comparing in log space avoids overflow/underflow for unsupported pressures.
+    log_ratio = math.log(vapor_pressure_pa) - math.log(LIQUID_SATURATION_REFERENCE_PA)
+    fit_limit_k = 35.0
+    offset_k = FREEZING_T_K - LIQUID_SATURATION_OFFSET_K
+    lower_log_ratio = LIQUID_SATURATION_EXPONENT * -fit_limit_k / (offset_k - fit_limit_k)
+    upper_log_ratio = LIQUID_SATURATION_EXPONENT * fit_limit_k / (offset_k + fit_limit_k)
+    # Allow the rounding from log(exp(x)) at the interval endpoints.
+    if not lower_log_ratio - 1.0e-12 <= log_ratio <= upper_log_ratio + 1.0e-12:
+        return None
+    return FREEZING_T_K + offset_k * log_ratio / (LIQUID_SATURATION_EXPONENT - log_ratio)
 
 
 @dataclass
@@ -290,9 +310,10 @@ class IntegratedEnvironmentEngine:
 
     @staticmethod
     def saturation_pressure_pa(temperature_k: np.ndarray) -> np.ndarray:
-        # Murphy-Koop-like two-branch game reference; bounded before exponentiation.
-        liquid = 611.2 * np.exp(np.clip(
-            17.67 * (temperature_k - 273.15) / (temperature_k - 29.65), -80.0, 80.0
+        # Two empirical branches, bounded before exponentiation.
+        liquid = LIQUID_SATURATION_REFERENCE_PA * np.exp(np.clip(
+            LIQUID_SATURATION_EXPONENT * (temperature_k - FREEZING_T_K)
+            / (temperature_k - LIQUID_SATURATION_OFFSET_K), -80.0, 80.0
         ))
         ice = 611.15 * np.exp(np.clip(
             22.452 * (temperature_k - 273.15) / (temperature_k - 0.55), -80.0, 80.0

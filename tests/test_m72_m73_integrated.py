@@ -22,6 +22,7 @@ from threebody.physics.environment.integrated_models import (
 )
 from threebody.physics.environment.integrated_solver import (
     IntegratedEnvironmentEngine,
+    liquid_water_dew_point_k,
     simulate_integrated_environment,
 )
 from threebody.physics.environment.spatial_forcing import M5ASpatialForcing
@@ -112,6 +113,14 @@ def test_spatial_three_star_forcing_has_real_day_night(integrated_orbit):
     assert flags == ()
 
 
+def test_liquid_dew_point_inverts_bolton_curve_within_fitted_range():
+    for temperature_c in (-35.0, -10.0, 0.0, 20.0, 35.0):
+        vapor_pa = 611.2 * math.exp(17.67 * temperature_c / (243.5 + temperature_c))
+        assert liquid_water_dew_point_k(vapor_pa) == pytest.approx(273.15 + temperature_c)
+    for vapor_pa in (0.0, -1.0, 30.0, 5700.0, math.inf, math.nan):
+        assert liquid_water_dew_point_k(vapor_pa) is None
+
+
 def test_integrated_heat_atmosphere_water_weather_and_budgets(integrated_orbit):
     config = integrated_config()
     forcing = M5ASpatialForcing(integrated_orbit, config)
@@ -135,7 +144,7 @@ def test_integrated_heat_atmosphere_water_weather_and_budgets(integrated_orbit):
     assert all(cell.quality["wind"] in {"PARAMETERIZED", "UNCERTAIN"} for cell in cells)
 
 
-def test_no_atmosphere_no_water_never_creates_weather(integrated_orbit):
+def test_no_atmosphere_no_water_never_creates_weather(integrated_orbit, tmp_path):
     profile = PlanetMaterialProfile(
         seed=1,
         components=(
@@ -165,6 +174,32 @@ def test_no_atmosphere_no_water_never_creates_weather(integrated_orbit):
         assert cell.weather_state == "CLEAR"
         assert cell.quality["humidity"] == "UNAVAILABLE"
     assert result.snapshots[-1].total_water_kg == 0.0
+    archive = tmp_path / "dry"
+    run_integrated_environment_archive(integrated_orbit, archive, config, end_t_s=21600.0)
+    point = query_integrated_environment_point(
+        archive, integrated_orbit, t_s=10800.0, latitude_deg=0.0, longitude_deg=0.0,
+    )
+    assert point["fields"]["dew_point"] == {
+        "value": None, "unit": "K", "quality": "UNAVAILABLE",
+        "method_id": "m73_bolton_liquid_dew_point_v1",
+    }
+
+
+@pytest.mark.parametrize(("surface_k", "air_k"), [(330.0, 330.0), (288.0, 1600.0)])
+def test_dew_point_withholds_out_of_range_or_uncertain_column(
+    integrated_orbit, tmp_path, surface_k, air_k,
+):
+    config = integrated_config(initial_temperature=surface_k).model_copy(update={
+        "initial_air_temperature_k": air_k,
+    })
+    archive = tmp_path / "uncertain"
+    run_integrated_environment_archive(integrated_orbit, archive, config, end_t_s=1.0)
+    point = query_integrated_environment_point(
+        archive, integrated_orbit, t_s=0.0, latitude_deg=0.0, longitude_deg=0.0,
+    )
+    assert point["fields"]["water_vapor"]["value"] > 0.0
+    assert point["fields"]["dew_point"]["value"] is None
+    assert point["fields"]["dew_point"]["quality"] == "UNCERTAIN"
 
 
 @pytest.mark.parametrize("column_mass", [5.0e-4, 2.0e6])
@@ -395,6 +430,13 @@ def test_immutable_archive_resume_query_and_tamper_rejection(
     assert point["interpolation"]["method"] == "LINEAR_STATE"
     assert point["result_sha256"] == completed["result_sha256"]
     assert point["fields"]["surface_pressure"]["unit"] == "Pa"
+    dew = point["fields"]["dew_point"]
+    assert dew["quality"] == "PARAMETERIZED"
+    dew_c = dew["value"] - 273.15
+    expected_vapor_pa = 611.2 * math.exp(17.67 * dew_c / (243.5 + dew_c))
+    assert expected_vapor_pa == pytest.approx(
+        config.surface_gravity_m_s2 * point["fields"]["water_vapor"]["value"]
+    )
     series = query_integrated_environment_series(
         archive, integrated_orbit, latitude_deg=10.0, longitude_deg=20.0,
         max_points=3,
@@ -449,6 +491,13 @@ def test_public_environment_http_apis_share_one_committed_archive(
             point["result_sha256"], series["result_sha256"], tile["result_sha256"]
         } == {manifest["result_sha256"]}
         assert point["fields"]["surface_temperature"]["unit"] == "K"
+        dew = point["fields"]["dew_point"]
+        assert dew["unit"] == "K"
+        assert dew["quality"] == "PARAMETERIZED"
+        assert dew["method_id"] == "m73_bolton_liquid_dew_point_v1"
+        first_dew = series["rows"][0]["fields"]["dew_point"]
+        assert first_dew["method_id"] == dew["method_id"]
+        assert first_dew["value"] == pytest.approx(288.0)
         assert tile["aggregation"] == (
             "EQUAL_AREA_ARITHMETIC_MEAN_NO_PHYSICS_RECOMPUTE"
         )
@@ -464,6 +513,7 @@ def test_public_environment_http_apis_share_one_committed_archive(
         )
         assert status == 422
         assert "duplicate" in invalid["message"]
+    assert manifest_path.read_bytes() == original_manifest
 
 
 def test_environment_long_cli_creates_real_source_verified_archive(
@@ -526,7 +576,9 @@ def test_chromium_reads_archive_tile_point_and_physical_time(
             "() => document.querySelector('#integrated-environment-point')"
             ".textContent.includes('地表')"
         )
-        assert "质量" in page.locator("#integrated-environment-point").inner_text()
+        point_text = page.locator("#integrated-environment-point").inner_text()
+        assert "质量" in point_text
+        assert "露点" in point_text
         page.locator("#environment-next").click()
         page.wait_for_function(
             "() => document.querySelector('#environment-time-label')"
