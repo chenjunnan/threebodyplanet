@@ -638,14 +638,26 @@
     "/api/v1/environment/{run_id}/point": {
       "get": {
         "operationId": "getIntegratedEnvironmentPoint",
-        "description": "Linearly interpolate numeric fields from one verified committed environment archive. Categorical fields use the nearest committed state. fields.dew_point is a nullable liquid-water diagnostic in K with quality and method_id, derived from the interpolated vapor column.",
+        "description": "Interpolate a verified committed environment archive. Categorical fields use the nearest committed state. fields.dew_point is a nullable liquid-water diagnostic in K. Supplying all three observer parameters adds atmospheric_optics_v3 (atmospheric-optics-v3.0.0), including spectral depths, finite-disc transmission, three stellar spectra mapped to sRGB, sky color and source hashes.",
         "parameters": [
           {"name": "run_id", "in": "path", "required": true, "schema": {"type": "string"}},
           {"name": "t_s", "in": "query", "required": true, "schema": {"type": "number"}},
           {"name": "latitude_deg", "in": "query", "required": true, "schema": {"type": "number", "minimum": -90, "maximum": 90}},
-          {"name": "longitude_deg", "in": "query", "required": true, "schema": {"type": "number", "minimum": -180, "maximum": 180}}
+          {"name": "longitude_deg", "in": "query", "required": true, "schema": {"type": "number", "minimum": -180, "maximum": 180}},
+          {"name": "observer_height_m", "in": "query", "description": "Height from the reference planetary radius in m. Required with both view angles when requesting optics.", "schema": {"type": "number", "minimum": -100000, "maximum": 100000}},
+          {"name": "view_elevation_deg", "in": "query", "description": "Optical sky query elevation above the tangent plane.", "schema": {"type": "number", "minimum": -90, "maximum": 90}},
+          {"name": "view_azimuth_deg", "in": "query", "description": "Optical sky query azimuth east of north.", "schema": {"type": "number", "minimum": -180, "maximum": 180}}
         ],
-        "responses": {"200": {"description": "SI point state with field quality and archive hashes"}, "422": {"description": "Invalid query or invalid archive"}}
+        "responses": {
+          "200": {
+            "description": "SI point state with field quality and archive hashes",
+            "content": {"application/json": {"schema": {
+              "type": "object",
+              "properties": {"atmospheric_optics_v3": {"$ref": "#/components/schemas/AtmosphericOpticsV3"}}
+            }}}
+          },
+          "422": {"description": "Invalid query or invalid archive"}
+        }
       }
     },
     "/api/v1/environment/{run_id}/series": {
@@ -678,6 +690,55 @@
   },
   "components": {
     "schemas": {
+      "AtmosphericOpticsV3": {
+        "type": "object",
+        "required": ["model_id", "schema_version", "source", "optics_sha256", "spectral_reference_sha256", "status", "warnings", "wavelength_m", "tau_rayleigh", "tau_absorption", "tau_extinction", "stars", "sky"],
+        "properties": {
+          "model_id": {"const": "atmospheric_optics_v3"},
+          "schema_version": {"const": "atmospheric-optics-v3.0.0"},
+          "source": {"type": "object", "description": "Archive identity and time brackets, plus the observer and view inputs."},
+          "optics_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "spectral_reference_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "status": {"enum": ["PARAMETERIZED", "UNAVAILABLE"]},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "wavelength_m": {"$ref": "#/components/schemas/OpticalBandArrayV3"},
+          "tau_rayleigh": {"$ref": "#/components/schemas/OpticalBandArrayV3"},
+          "tau_absorption": {"$ref": "#/components/schemas/OpticalBandArrayV3"},
+          "tau_extinction": {"$ref": "#/components/schemas/OpticalBandArrayV3"},
+          "stars": {
+            "type": "array", "minItems": 3, "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["id", "effective_temperature_k", "angular_radius_rad", "geometric_visible_disk_fraction", "direct_transmission", "intrinsic", "direct", "display_disk", "composited_display_srgb"],
+              "properties": {
+                "id": {"type": "string"},
+                "effective_temperature_k": {"type": "number", "exclusiveMinimum": 0},
+                "angular_radius_rad": {"type": "number", "minimum": 0},
+                "geometric_visible_disk_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+                "direct_transmission": {"oneOf": [{"$ref": "#/components/schemas/OpticalBandArrayV3"}, {"type": "null"}]},
+                "intrinsic": {"$ref": "#/components/schemas/OpticalColorV3"},
+                "direct": {"$ref": "#/components/schemas/OpticalColorV3"},
+                "display_disk": {"type": "boolean"},
+                "composited_display_srgb": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}}
+              }
+            }
+          },
+          "sky": {"$ref": "#/components/schemas/OpticalColorV3"}
+        }
+      },
+      "OpticalBandArrayV3": {
+        "type": "array", "minItems": 81, "maxItems": 81,
+        "items": {"type": "number", "minimum": 0}
+      },
+      "OpticalColorV3": {
+        "type": "object",
+        "required": ["xyz", "linear_srgb", "display_srgb"],
+        "properties": {
+          "xyz": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+          "linear_srgb": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+          "display_srgb": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}}
+        }
+      },
       "PlanetScenarioV1": {
         "additionalProperties": false,
         "properties": {

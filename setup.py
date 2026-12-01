@@ -11,6 +11,7 @@ setup(
     package_data={
         "threebody": [
             "resources/presets/*.yaml",
+            "resources/atmospheric_optics_v3.csv",
             "web/static/*.html",
             "web/static/*.js",
             "web/static/*.css",

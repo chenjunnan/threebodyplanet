@@ -248,6 +248,14 @@ def test_verified_scenario_water_mass_pressure_sky_and_unknown_hazards(planet_ar
     assert first['atmospheric_optics']['optical_depth_rgb'][2] > (
         first['atmospheric_optics']['optical_depth_rgb'][0]
     )
+    optical = first['atmospheric_optics_v3']
+    assert optical['model_id'] == 'atmospheric_optics_v3'
+    assert optical['source']['sample_sha256'] == first['source']['sample_sha256']
+    assert optical['source']['data_kind'] == 'PARAMETERIZED_SCENARIO'
+    assert len(optical['wavelength_m']) == 81
+    assert [star['id'] for star in optical['stars']] == [star['id'] for star in first['sky']]
+    for new, old in zip(optical['stars'], first['sky'], strict=True):
+        assert new['angular_radius_rad'] == pytest.approx(old['angular_radius_rad'])
     assert all(b['wind_speed_range_mps'] is not None for b in first['bands'])
     assert all(0 <= b['wind_speed_range_mps'][0] <= b['wind_speed_range_mps'][1]
                for b in first['bands'])
@@ -275,6 +283,7 @@ def test_verified_scenario_water_mass_pressure_sky_and_unknown_hazards(planet_ar
     assert all(r['wind_speed_range_mps'] is None for r in vacuum['regions'])
     assert all(r['water_depth_m'] == 0 for r in vacuum['regions'])
     assert vacuum['has_surface_water'] is False
+    assert vacuum['atmospheric_optics_v3']['sky']['display_srgb'] == [0, 0, 0]
     with pytest.raises(ValueError, match='exact committed'):
         build_scenario(planet_archive, params.model_copy(update={'t_s': 61.}))
     with pytest.raises(ValueError, match='rotation'):

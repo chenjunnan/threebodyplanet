@@ -664,7 +664,7 @@ python scripts/m6_five_year_acceptance.py --artifact-root /tmp/m7-new-five-year
 [M7 报告](docs/development/M7_REPORT.md)，本轮实现与实测见
 [M7.1 报告](docs/development/M71_REPORT.md)。
 
-## P1 3D 行星探索（开发分支）
+## P1 3D 行星探索
 
 P1 使用 TypeScript、Vite 与 Babylon.js，构建后由科学服务器在 `/game/` 提供。启动后
 访问 `http://127.0.0.1:8765/game/`。客户端只读取已提交的 M5A 和 M7.2/M7.3 归档；
@@ -677,3 +677,9 @@ threebody web serve --artifact-root <归档目录>
 ```
 
 操作：WASD 移动、Shift 奔跑、Space 跳跃、V 切换第一/第三人称、R 重置。
+
+
+P1.2 的地表观察、整体行星视图和 Babylon.js 探索读取同一版本的 `atmospheric_optics_v3`。
+三星颜色由归档光度与半径推导，预估的分子直射消光和天空 Rayleigh 散射分别计算。
+游戏使用当前归档环境和相机方向查询，HUD 显示模型适用性。云、雾和降水仍视作独立视觉效果。
+[模型规格](docs/P12_ATMOSPHERIC_OPTICS_SPEC.md) · [验收报告与实测截图](docs/development/P12_ATMOSPHERIC_OPTICS_REPORT.md)

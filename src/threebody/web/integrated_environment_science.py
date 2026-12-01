@@ -4,7 +4,15 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from threebody.errors import ConfigError
+from threebody.physics.environment.atmospheric_optics import (
+    OpticalAtmosphere,
+    OpticalStar,
+    atmospheric_optics,
+    stellar_local_frame,
+)
 from threebody.physics.environment.integrated_archive import (
     IntegratedEnvironmentArchiveReader,
 )
@@ -169,6 +177,7 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
 def query_integrated_environment_point(
     environment_dir: str | Path, m5a_run_dir: str | Path, *, t_s: float,
     latitude_deg: float, longitude_deg: float,
+    optics_view: tuple[float, float, float] | None = None,
 ) -> dict[str, Any]:
     reader = IntegratedEnvironmentArchiveReader(environment_dir, m5a_run_dir)
     if reader.manifest["status"] != "COMPLETED":
@@ -188,7 +197,77 @@ def query_integrated_environment_point(
     fraction = 0.0 if before.t_s == after.t_s else (
         (t_s - before.t_s) / (after.t_s - before.t_s)
     )
-    return _point_payload(reader, before, after, fraction, latitude_deg, longitude_deg)
+    result = _point_payload(reader, before, after, fraction, latitude_deg, longitude_deg)
+    if optics_view is not None:
+        result["atmospheric_optics_v3"] = _point_optics(
+            reader, result, t_s, latitude_deg, longitude_deg, optics_view,
+        )
+    return result
+
+
+def _point_optics(
+    reader: IntegratedEnvironmentArchiveReader, point: dict, t_s: float,
+    latitude_deg: float, longitude_deg: float, optics_view: tuple[float, float, float],
+) -> dict:
+    height, elevation_deg, azimuth_deg = optics_view
+    if not (-100_000 <= height <= 100_000 and -90 <= elevation_deg <= 90
+            and -180 <= azimuth_deg <= 180):
+        raise ValueError("optics observer height or view angle outside supported range")
+    if (reader.m5a_run_dir / "initial_state.json").is_symlink():
+        raise ConfigError("optics initial-state symlink forbidden")
+    config = reader.config
+    sample = reader.forcing.sample(t_s)
+    orbit_times = reader.forcing.times_s
+    right = min(len(orbit_times) - 1, int(np.searchsorted(orbit_times, t_s, side="right")))
+    orbit_slice = slice(right - 1, right + 1)
+    frame = stellar_local_frame(
+        config.rotation_axis, math.radians(latitude_deg),
+        math.radians(longitude_deg) + config.longitude_phase_rad + config.rotation_rate_rad_s * t_s,
+    )
+    observer_radius = config.planet_radius_m + height
+    stars = []
+    for i, star_radius_m in enumerate(reader.forcing.star_radii_m):
+        luminosity = float(reader.forcing.luminosities[i])
+        distance = math.sqrt(luminosity / (4.0 * math.pi * float(sample.stellar_flux_w_m2[i])))
+        local_position = frame @ (sample.star_direction_inertial[i] * distance)
+        local_position[1] -= observer_radius
+        stars.append(OpticalStar(f"star-{i + 1}", luminosity, star_radius_m, tuple(local_position)))
+    fields = point["fields"]
+    cloud = fields["cloud_fraction"]
+    elevation, azimuth = map(math.radians, (elevation_deg, azimuth_deg))
+    return atmospheric_optics(
+        OpticalAtmosphere(
+            fields["surface_pressure"]["value"], sum(point["gas_partial_pressures_pa"].values()),
+            fields["air_temperature"]["value"], config.surface_gravity_m_s2,
+            point["gas_mole_fractions"],
+            cloud_fraction=cloud["value"] if cloud["quality"] != "UNAVAILABLE" else None,
+            source_flags=tuple(point["uncertainty_flags"]),
+        ),
+        stars, radius_m=config.planet_radius_m, observer_height_m=height,
+        view_direction=(
+            math.cos(elevation) * math.sin(azimuth), math.sin(elevation),
+            math.cos(elevation) * math.cos(azimuth),
+        ),
+        source={
+            "data_kind": "COMMITTED_M5A_M7_2_M7_3", "t_s": t_s,
+            "latitude_deg": latitude_deg, "longitude_deg": longitude_deg,
+            "initial_state_sha256": reader.forcing.source_contract["initial_state_sha256"],
+            "config_sha256": point["config_sha256"],
+            "forcing_source_sha256": point["forcing_source_sha256"],
+            "result_sha256": point["result_sha256"],
+            "orbit_source_bracket_s": list(sample.source_bracket_s),
+            "environment_source_bracket_s": point["interpolation"]["source_bracket_s"],
+            "display_orbit": {
+                "times_s": orbit_times[orbit_slice].tolist(),
+                "relative_positions_m": (
+                    reader.forcing.relative_positions_m[orbit_slice].tolist()
+                ),
+                "rotation_axis": list(config.rotation_axis),
+                "rotation_rate_rad_s": config.rotation_rate_rad_s,
+                "longitude_phase_rad": config.longitude_phase_rad,
+            },
+        },
+    )
 
 
 def query_integrated_environment_series(

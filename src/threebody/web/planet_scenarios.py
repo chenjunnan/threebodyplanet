@@ -11,6 +11,11 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from threebody import __version__
 from threebody.common.json import sha256_json
+from threebody.physics.environment.atmospheric_optics import (
+    OpticalAtmosphere,
+    OpticalStar,
+    atmospheric_optics,
+)
 from threebody.physics.longrun.reader import SegmentedTrajectoryReader
 from threebody.web.science import query_body_metadata
 
@@ -910,6 +915,27 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
     source = {'initial_state_sha256': metadata['initial_state_sha256'],
               'physics_sha256': reader.manifest.hashes.physics_sha256,
               'sample_sha256': sha256_json(sample), 't_s': sample.t_s}
+    frame = np.stack((east, up, north))
+    optics_v3 = atmospheric_optics(
+        OpticalAtmosphere(
+            pressure, pressure, mean_band_temperature, gravity, composition,
+            effective_molar_mass,
+            source_flags=("SUPERCRITICAL_WATER_UNCERTAIN",)
+            if inventory_state == "SUPERCRITICAL_WATER_ENVELOPE" else (),
+        ),
+        [
+            OpticalStar(
+                star["id"], star["luminosity_w"], star["radius_m"],
+                tuple(frame @ (xyz[star["id"]] - observer)),
+            )
+            for star in metadata["bodies"][:3]
+        ],
+        radius_m=radius, observer_height_m=ground_level + scenario.observer_height_m,
+        source={
+            **source, "data_kind": "PARAMETERIZED_SCENARIO",
+            "latitude_deg": scenario.latitude_deg, "longitude_deg": scenario.longitude_deg,
+        },
+    )
     runtime = {
         'project': __version__, 'python': platform.python_version(), 'numpy': np.__version__
     }
@@ -977,6 +1003,7 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
                 'semantics': 'PARAMETERIZED_GLOBAL_EQUILIBRIUM_NOT_WATER_CYCLE',
             },
             'atmospheric_optics': optics,
+            'atmospheric_optics_v3': optics_v3,
             'sea_level_m': sea_level, 'terrain_grid': [24, 48], 'regions': regions,
             'water_volume_diagnostic': {
                 'method': 'equal_area_192x384_basin_fill',

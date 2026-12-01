@@ -501,6 +501,31 @@ def test_public_environment_http_apis_share_one_committed_archive(
         assert tile["aggregation"] == (
             "EQUAL_AREA_ARITHMETIC_MEAN_NO_PHYSICS_RECOMPUTE"
         )
+        assert "atmospheric_optics_v3" not in point
+        status, _, with_optics = _request(
+            f"{base}/api/v1/environment/{run_id}/point"
+            "?t_s=10800&latitude_deg=10&longitude_deg=20"
+            "&observer_height_m=25&view_elevation_deg=35&view_azimuth_deg=-40"
+        )
+        assert status == 200
+        optical = with_optics["atmospheric_optics_v3"]
+        assert optical["schema_version"] == "atmospheric-optics-v3.0.0"
+        assert optical["cloud_fraction"] == point["fields"]["cloud_fraction"]["value"]
+        assert optical["surface_pressure_pa"] == point["fields"]["surface_pressure"]["value"]
+        assert optical["temperature_k"] == point["fields"]["air_temperature"]["value"]
+        assert optical["gas_pressure_pa"] == pytest.approx(
+            sum(point["gas_partial_pressures_pa"].values())
+        )
+        assert optical["source"]["orbit_source_bracket_s"] == [0.0, 21600.0]
+        assert optical["source"]["result_sha256"] == manifest["result_sha256"]
+        assert optical["observer_height_m"] == 25.0
+        assert optical["view_direction_local"][1] == pytest.approx(math.sin(math.radians(35)))
+        status, _, missing_view = _request(
+            f"{base}/api/v1/environment/{run_id}/point"
+            "?t_s=10800&latitude_deg=10&longitude_deg=20&observer_height_m=25"
+        )
+        assert status == 422
+        assert "view_elevation_deg" in missing_view["message"]
         status, _, invalid = _request(
             f"{base}/api/v1/environment/{run_id}/point"
             "?t_s=nan&latitude_deg=0&longitude_deg=0"
