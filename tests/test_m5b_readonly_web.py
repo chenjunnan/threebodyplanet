@@ -5,12 +5,13 @@ import threading
 import urllib.error
 import urllib.request
 from contextlib import contextmanager
+from unittest.mock import Mock
 
 import pytest
 import yaml
 
 from threebody.common.json import write_json_atomic
-from threebody.web.server import create_console_server
+from threebody.web.server import ConsoleHandler, create_console_server
 
 
 @contextmanager
@@ -39,6 +40,25 @@ def _request(url, *, method="GET", payload=None):
             return response.status, response.headers, json.loads(response.read())
     except urllib.error.HTTPError as exc:
         return exc.code, exc.headers, json.loads(exc.read())
+
+
+@pytest.mark.parametrize("path", ["/api/v1/health", "/styles.css"])
+@pytest.mark.parametrize("disconnect_on", [1, 2], ids=["headers", "body"])
+@pytest.mark.parametrize("error", [BrokenPipeError, ConnectionResetError, ConnectionAbortedError])
+def test_client_disconnect_stops_writing_the_response(path, disconnect_on, error):
+    handler = ConsoleHandler.__new__(ConsoleHandler)
+    handler.path = path
+    handler.requestline = f"GET {path} HTTP/1.1"
+    handler.request_version = "HTTP/1.1"
+    handler.command = "GET"
+    handler.close_connection = False
+    handler.wfile = Mock()
+    handler.wfile.write.side_effect = [None] * (disconnect_on - 1) + [error()]
+
+    handler.do_GET()
+
+    assert handler.close_connection
+    assert handler.wfile.write.call_count == disconnect_on
 
 
 def test_read_only_api_lists_committed_manifests_and_authoritative_time(tmp_path):

@@ -196,17 +196,24 @@ class ConsoleHandler(BaseHTTPRequestHandler):
         )
         self.end_headers()
 
+    def _respond(
+        self, status: HTTPStatus, content_type: str, body: bytes, *, game: bool = False,
+    ) -> None:
+        try:
+            self._headers(status, content_type, len(body), game=game)
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True
+
     def _json(self, status: HTTPStatus, value: Any) -> None:
         body = json.dumps(
             value, ensure_ascii=False, sort_keys=True, allow_nan=False
         ).encode("utf-8")
-        self._headers(status, "application/json; charset=utf-8", len(body))
-        self.wfile.write(body)
+        self._respond(status, "application/json; charset=utf-8", body)
 
     def _static(self, name: str, content_type: str, *, game: bool = False) -> None:
         body = files("threebody.web.static").joinpath(name).read_bytes()
-        self._headers(HTTPStatus.OK, content_type, len(body), game=game)
-        self.wfile.write(body)
+        self._respond(HTTPStatus.OK, content_type, body, game=game)
 
     def _game_static(self, name: str) -> None:
         if not re.fullmatch(r"[A-Za-z0-9._/-]+", name) or ".." in name.split("/"):
