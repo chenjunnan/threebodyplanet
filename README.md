@@ -704,3 +704,11 @@ P1.2 的地表观察、整体行星视图和 Babylon.js 探索读取同一版本
 `←` / `→` 也可以转动镜头。`M` 显隐地图，`J` 打开任务和探索日志，`Esc` 关闭面板或中断扫描。地图按钮及滚轮可切换全局、任务区域和附近视图。点选标记导航，`Shift`＋点击地图传送。`H` 显隐 HUD。日志支持导入、导出及确认后重新开始，进度自动保存在浏览器内。
 
 [章节规格](docs/P23_GAMEPLAY_IMPLEMENTATION_SPEC.md) · [实测报告与截图](docs/development/P23_GAMEPLAY_REPORT.md)
+
+### P2.3.1 地表美术与装备
+
+在 `/game/` 中继续原有探索章节和存档。画质选项控制近地岩石、PBR 细节、GLB LOD 与阴影。按 `E` 扫描会取出手持扫描仪并带动目标设备。右上角的手持外观可以选择扫描仪、便携照明或空手。
+
+打开 `/game/?mode=art-preview` 查看岩石、地表材质、工业装备、观察站和设施。支持鼠标旋转、滚轮缩放、画质切换、光照及供电/磨损等状态预览。发布包包含生产资产，运行游戏无需 Blender。开发者可按资产管线重新生成单个资产。
+
+[美术与资产实现规格](docs/P231_ART_IMPLEMENTATION_SPEC.md) · [资产构建](docs/art/ASSET_PIPELINE.md) · [实测报告和截图](docs/development/P231_ART_REPORT.md)

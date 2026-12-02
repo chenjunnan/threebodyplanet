@@ -59,6 +59,7 @@ export class ExpeditionUi {
     host.append(this.HUD,this.panel);
   }
   get opened(){return this.view!==null}
+  get scannerOpen(){return this.view==='scanner'}
   show(visible:boolean){this.HUD.hidden=!visible;if(!visible)this.hide()}
   hide(){this.view=null;this.confirmingRestart=false;this.panel.hidden=true;this.actions.holdInput()}
   toggle(panel:'scanner'|'journal'){

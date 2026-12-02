@@ -13,6 +13,8 @@ import { decodeSave, encodeSave, makeSave, migratePose, readSave, writeSave,
   type GameSave, type SavedPose, type SaveIdentity } from './persistence';
 import type { ArchivedReadings } from './records';
 import { QUESTS } from './chapter-one';
+import type { AssetManager } from '../art/asset-manager';
+import type { SurfaceStyle } from '../surface-material';
 import { QuestManager } from './quests';
 
 interface Hooks {
@@ -38,7 +40,7 @@ export class ExpeditionGame {
   private readonly readArchive;
   private feet:Vector3|null=null;
   private mapVisible=true;
-  constructor(scene:Scene,terrain:TerrainManager,scenario:Scenario,identity:SaveIdentity,legacy:PlayerSave|null,
+  constructor(scene:Scene,assets:AssetManager,terrain:TerrainManager,scenario:Scenario,identity:SaveIdentity,legacy:PlayerSave|null,
     canvas:HTMLCanvasElement,prompt:HTMLElement,host:HTMLElement,life:AbortSignal,hooks:Hooks){
     this.terrain=terrain;this.identity=identity;this.hooks=hooks;this.life=life;this.prompt=prompt;
     this.mapHost=canvas.parentElement!;
@@ -49,7 +51,7 @@ export class ExpeditionGame {
     this.restored=save;this.pose=save?.player??migratePose(legacy);
     if(save)this.campaign.restore(save.campaign);
     if(present&&!save)this.campaign.message='探索存档无法读取 · 已恢复为新章节';
-    this.renderer=new PoiRenderer(scene);
+    this.renderer=new PoiRenderer(scene,assets);
     this.ui=new ExpeditionUi(this.campaign,{holdInput:hooks.holdInput,exportSave:()=>this.export(),
       importSave:file=>void this.import(file),restart:()=>this.restart()},host);
     this.map=new ExpeditionMap(canvas,this.campaign,scenario,height,hooks.site,hooks.teleport,life);
@@ -72,14 +74,14 @@ export class ExpeditionGame {
   place(site:Site,heading:number){this.campaign.place(site,heading)}
   blocked(site:Site,clearance:number){return this.campaign.blocked(site,clearance)}
   blocksCamera(x:number,z:number){return this.renderer.blocksCamera(x,z)}
-  tick(feet:Vector3,nowMs:number,yaw:number){
+  tick(feet:Vector3,nowMs:number,yaw:number,quality:number){
     this.feet=feet;
     const site=this.hooks.site(),c=this.campaign;
     c.tick(site,this.distance,nowMs,this.hooks.archiveTime(),this.readArchive);
     const active=c.scanner.activeId;
     this.renderer.update(c.visible,c.focus?.access==='BASE_RELAY'?c.base.id:c.focus?.id??null,c.scanned,
       this.project,active&&c.byId(active)?.access==='BASE_RELAY'?c.base.id:active,c.scanner.progress,
-      `${this.terrain.projectionVersion}/${c.version}`);
+      `${this.terrain.projectionVersion}/${c.version}`,quality);
     const prompt=c.prompt;
     if(this.prompt.textContent!==prompt)this.prompt.textContent=prompt;
     this.ui.update(site,yaw);
@@ -122,6 +124,11 @@ export class ExpeditionGame {
     if(!writeSave(localStorage,save)){this.campaign.setMessage('浏览器拒绝写入存档');return}
     this.campaign.restore(state);this.hooks.apply(save);this.campaign.setMessage('已重新开始第一章');this.ui.hide();
   }
+  surface(style:SurfaceStyle){this.renderer.surface(style)}
+  get activeScan(){return this.campaign.scanner.activeId!==null}
+  get scannerOpen(){return this.ui.scannerOpen}
+  get artDiagnostics(){return this.renderer.diagnostics}
+  get shadowCasters(){return this.renderer.meshes}
   get scanCount(){return this.campaign.scanned.size}
   get markerCount(){return this.campaign.markersCount}
   diagnostics(){

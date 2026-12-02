@@ -10,6 +10,8 @@ import type { Scene } from '@babylonjs/core/scene';
 import { blendPose, poseTarget, REST_POSE, type SuitPose } from './player-pose';
 import type { PlayerMotion } from './player-motion';
 import type { Vec3 } from './physics';
+import { EquipmentVisual } from './art/equipment';
+import type { AssetManager } from './art/asset-manager';
 
 type Group='shell'|'joint'|'trim'|'visor';
 
@@ -19,8 +21,10 @@ export class Astronaut {
   private readonly angles=Vector3.Zero();
   private pose:SuitPose=[...REST_POSE];
   private cycle=0;
+  readonly equipment:EquipmentVisual;
+  private interaction=0;
 
-  constructor(scene:Scene){
+  constructor(scene:Scene,assets:AssetManager){
     this.root=new TransformNode('expedition-astronaut',scene);
     const skeleton=new Skeleton('explorer-rig','explorer-rig',scene);
     const pivots=new Map<Bone,Vec3>();
@@ -59,8 +63,7 @@ export class Astronaut {
     add('torso-shell',chest,'shell',[0,.14,0],[.62,.61,.39]);
     add('chest-plate',chest,'trim',[0,.20,.193],[.39,.19,.04],true);
     add('chest-instrument',chest,'joint',[.09,.21,.219],[.15,.09,.034],true);
-    add('life-support',chest,'joint',[0,.16,-.26],[.47,.52,.23],true);
-    add('pack-accent',chest,'trim',[0,.27,-.39],[.32,.12,.035],true);
+    add('pack-mount',chest,'joint',[0,.16,-.22],[.34,.41,.06],true);
     add('neck-ring',head,'joint',[0,-.12,0],[.32,.15,.30]);
     add('helmet-shell',head,'shell',[0,.035,0],[.42,.42,.42]);
     add('visor',head,'visor',[0,.04,.135],[.35,.257,.228]);
@@ -82,18 +85,30 @@ export class Astronaut {
       add('forearm-gauntlet',forearm,'shell',[sign*.011,-.105,0],[.165,.264,.19]);
       add('glove',forearm,'joint',[sign*.024,-.253,.01],[.144,.153,.154]);
     }
+    let rig:Mesh|null=null;
     for(const group of Object.keys(groups) as Group[]){
       const mesh=Mesh.MergeMeshes(groups[group],true,true);
       if(!mesh)throw Error('astronaut geometry generation failed');
       mesh.material=surfaces[group];mesh.skeleton=skeleton;
       mesh.numBoneInfluencers=1;mesh.parent=this.root;mesh.isPickable=false;
       // The authored bind-pose bounds leave enough room for all blended motions.
-      mesh.alwaysSelectAsActiveMesh=true;
+      mesh.alwaysSelectAsActiveMesh=true;rig??=mesh;
     }
     this.animated=[...thighs,...calves,...arms,...forearms,chest];
+    this.equipment=new EquipmentVisual(scene,assets,rig!,{
+      HEAD:{name:'socket_head',bone:head,position:[.09,.17,.13],orientation:[-.35,0,0]},
+      CHEST:{name:'socket_chest',bone:chest,position:[0,.16,.22]},
+      BACK:{name:'socket_back',bone:chest,position:[0,-.095,-.32],orientation:[0,Math.PI,0]},
+      LEFT_HAND:{name:'socket_hand_l',bone:forearms[0]!,position:[-.025,-.253,.035]},
+      RIGHT_HAND:{name:'socket_hand_r',bone:forearms[1]!,position:[.034,-.277,.045],orientation:[Math.PI*.63,0,Math.PI]},
+      WRIST:{name:'socket_wrist',bone:forearms[0]!,position:[-.031,-.23,.07],orientation:[0,Math.PI*.5,0]},
+      BELT:{name:'socket_belt',bone:pelvis,position:[.24,-.10,-.018],orientation:[.14,Math.PI*.46,0]},
+      LEGS:{name:'socket_legs',bone:thighs[1]!,position:[.11,-.16,0]},
+      FEET:{name:'socket_feet',bone:calves[1]!,position:[0,-.34,.09]},
+    });
   }
 
-  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean){
+  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning=false,terminal=false){
     this.root.setEnabled(!firstPerson);
     this.root.position.copyFrom(feet);
     this.root.rotation.y=motion.heading;
@@ -102,7 +117,12 @@ export class Astronaut {
     const stride=motion.state==='Run'?1.8:1.24;
     const cycles=moving?Math.min(3.5,motion.speed/stride):motion.state==='Turn'?1.8:.42;
     this.cycle=(this.cycle+dt*cycles*Math.PI*2)%(Math.PI*2);
-    this.pose=blendPose(this.pose,poseTarget(motion.state,this.cycle),dt);
+    const target=poseTarget(motion.state,this.cycle);
+    this.interaction+=(Number(scanning||terminal)-this.interaction)*-Math.expm1(-dt*9);
+    const arm=scanning?5:4,elbow=scanning?7:6;
+    target[arm]=target[arm]!*(1-this.interaction)-.58*this.interaction;
+    target[elbow]=target[elbow]!*(1-this.interaction)-.95*this.interaction;
+    this.pose=blendPose(this.pose,target,dt);
     for(let index=0;index<this.animated.length;index++){
       this.angles.set(this.pose[index]!,0,0);
       this.animated[index]!.setRotation(this.angles);

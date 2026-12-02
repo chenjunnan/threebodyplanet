@@ -15,11 +15,11 @@ from threebody.physics.environment.integrated_archive import (
 )
 
 
-def wait_game(page, condition: str, arg=None) -> None:
+def wait_game(page, condition: str, arg=None, *, timeout: float = 20000) -> None:
     page.wait_for_function(
         "arg => {const game=window.__P1_DIAGNOSTICS__;return !!game && (" + condition + ")}",
         arg=arg,
-        timeout=20000,
+        timeout=timeout,
     )
 
 
@@ -175,7 +175,8 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
         )
         metrics = page.evaluate("window.__P1_METRICS__")
         assert 0 < metrics["mainP50Ms"] <= metrics["mainP95Ms"]
-        assert metrics["materials"] < 30
+        # Includes nearby GLBs and independently animated equipment materials.
+        assert metrics["materials"] < 72
         assert metrics["terrainCache"] <= 270
         assert metrics["activeTriangles"] > 0
         if not captures:

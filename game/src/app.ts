@@ -18,6 +18,10 @@ import {ExpeditionGame} from './expedition/gameplay';
 import type {GameSave, SavedPose} from './expedition/persistence';
 import {ShadowProxies} from './shadow-proxies';
 import {PerformanceMonitor} from './performance-monitor';
+import {AssetManager} from './art/asset-manager';
+import {LandscapeDetails} from './art/landscape-details';
+import {CloseLighting} from './art/close-lighting';
+import type { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline';
 
 interface Ui{canvas:HTMLCanvasElement;chooser:HTMLElement;runs:HTMLSelectElement;state:HTMLElement;hud:HTMLElement;map:HTMLElement;crosshair:HTMLElement;time:HTMLInputElement;timeText:HTMLElement;play:HTMLButtonElement;speed:HTMLSelectElement;movementSpeed:HTMLSelectElement;quality:HTMLSelectElement}
 type Metrics=ReturnType<PerformanceMonitor['snapshot']>;
@@ -32,6 +36,8 @@ declare global {
    movement:string;feetM:number;speedMps:number;cameraDistance:number;
    scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;
    expedition:ReturnType<ExpeditionGame['diagnostics']>;
+   art:{assets:ReturnType<AssetManager['stats']>;surface:TerrainManager['surfaceStats'];
+    landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;reference:boolean;haze:number};
   };
  }
 }
@@ -53,6 +59,8 @@ function makeUi(root:HTMLElement):Ui{
   '<div>点标记导航 · 全局空白处传送 · Shift＋点击始终传送</div></aside>',
   '<aside id="settings" hidden><label>画质 <select id="graphics-quality"><option value="1">高</option>',
   '<option value="1.5" selected>中</option><option value="2">低</option></select></label> ',
+  '<label>手持外观 <select id="hand-art"><option value="scanner">扫描仪</option>',
+  '<option value="lamp">照明设备</option><option value="none">空手</option></select></label>',
   '<label>移动速度 <select id="movement-speed"><option value="1" selected>1×</option>',
   '<option value="10">10×</option><option value="100">100×</option>',
   '<option value="1000">勘察 1000×</option></select></label></aside>',
@@ -64,7 +72,14 @@ function makeUi(root:HTMLElement):Ui{
 class Game{
  private engine:Engine;private scene:Scene;private camera:FreeCamera;
  private astronaut:Astronaut;private cameraArm:ThirdPersonCamera;private readonly motion=new PlayerMotion();
- private lamp:SpotLight;
+ private lamp:SpotLight;private assets:AssetManager;
+ private details!:LandscapeDetails;
+ private readonly lighting=new CloseLighting();
+ private readonly artOptions=new URLSearchParams(location.search);
+ private readonly reference=this.artOptions.get('mode')==='optics-reference';
+ private post:DefaultRenderingPipeline|null=null;
+ private artDiagnostic:NonNullable<Window['__P1_DIAGNOSTICS__']>['art']|null=null;
+ private lastArtDiagnostic=-Infinity;
  private shadows:ShadowProxies;private exploration!:ExpeditionGame;private monitor:PerformanceMonitor;
  private readonly feet=Vector3.Zero();private jumpQueued=false;private quality=1.5;
  private envAbort:AbortController|null=null;private saveTimer:number|null=null;
@@ -81,29 +96,36 @@ class Game{
  constructor(private id:string,private ui:Ui){
   this.engine=new Engine(ui.canvas,true,{preserveDrawingBuffer:false,stencil:false});
   this.scene=new Scene(this.engine);this.scene.clearColor.set(0,0,0,1);
+  this.assets=new AssetManager(this.scene);
   this.camera=new FreeCamera('camera',new Vector3(0,4,-8),this.scene);this.camera.minZ=.05;this.camera.maxZ=500000;this.camera.fov=1.05;
   this.lamp=new SpotLight('suit-lamp',Vector3.Zero(),Vector3.Forward(),1.05,2,this.scene);
   this.lamp.diffuse.set(.70,.85,1);this.lamp.range=30;this.lamp.intensity=1.4;
   this.lamp.setEnabled(false);
-  this.astronaut=new Astronaut(this.scene);
+  this.astronaut=new Astronaut(this.scene,this.assets);
   this.cameraArm=new ThirdPersonCamera(this.camera);
   this.shadows=new ShadowProxies(this.scene);
   this.monitor=new PerformanceMonitor(this.scene);
-  this.optics=new OpticalSkyVisual(this.scene);this.controls();
+  this.optics=new OpticalSkyVisual(this.scene,this.reference);this.controls();
  }
  async init(){
   const[meta,track]=await Promise.all([bodies(this.id),trajectory(this.id)]);
   if(!track.samples.length)throw Error('M5A 没有已提交轨道');
   this.hash=meta.initial_state_sha256;this.startT=track.range_start_s;this.endT=track.range_end_s;this.t=this.startT;
   this.sc=await scenario(this.id,this.t);this.startT=Math.max(this.startT,this.sc.integrated_environment_coverage_s[0]);this.endT=Math.min(this.endT,this.sc.integrated_environment_coverage_s[1]);this.t=this.startT;if(this.startT>this.endT)throw Error('M5A 与环境归档没有共同时间覆盖');const saved=loadPlayer(this.id,this.hash);
-  this.terrain=new TerrainManager(this.scene,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0);
-  this.weather=new WeatherVisual(this.scene);
-  this.exploration=new ExpeditionGame(this.scene,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
+  this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0);
+  this.weather=new WeatherVisual(this.scene,this.reference);
+  this.exploration=new ExpeditionGame(this.scene,this.assets,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
    sourceHash:this.hash,environmentHash:this.sc.integrated_environment_result_sha256,seed:this.sc.parameters.seed,
    archiveRange:[this.startT,this.endT]},saved,get('#map-canvas'),get('#interaction'),get('#app'),this.lifetime.signal,{
     site:()=>this.motion.site,pose:()=>this.pose(),archiveTime:()=>this.t,apply:save=>this.imported(save),
     teleport:site=>{this.relocate(site.latitude,site.longitude);this.save()},holdInput:()=>this.holdInput(),
    });
+  const regions=this.exploration.campaign.fixed.map(p=>p.site);
+  this.details=new LandscapeDetails(this.scene,this.assets,this.terrain,this.sc,
+   [{latitude:0,longitude:0},...regions.slice(0,-1),regions[0]!,regions.at(-1)!,regions[0]!]);
+  if(!this.reference&&this.artOptions.get('post')==='1'){
+   const {cinematicPass}=await import('./art/post');this.post=cinematicPass(this.scene,this.camera);
+  }
   const pose=this.exploration.pose;
   this.lat=pose.latitudeDeg;this.lon=pose.longitudeDeg;this.applyPose(pose);
   if(this.exploration.restored){this.t=this.exploration.restored.archiveT;this.playing=false;this.ui.play.textContent='播放'}
@@ -151,6 +173,8 @@ class Game{
   addEventListener('resize',()=>this.engine.resize(),life);this.ui.play.onclick=()=>{this.playing=!this.playing;this.ui.play.textContent=this.playing?'暂停':'播放'};
   this.ui.time.oninput=()=>{this.t=Number(this.ui.time.value);this.playing=false;this.ui.play.textContent='播放';this.optics.setFrame(null);void this.refresh(true)};
   this.ui.quality.onchange=()=>this.setQuality();
+  const hand=get<HTMLSelectElement>('#hand-art');
+  hand.onchange=()=>this.astronaut.equipment.select(hand.value);
  }
  private setQuality(){
   this.quality=Number(this.ui.quality.value);
@@ -206,6 +230,7 @@ class Game{
    get('#optics-status').textContent=optics.model_id+' · '+optics.status
     +' · t='+optics.source.t_s.toFixed(0)+' s'
     +(optics.warnings.length?' · '+optics.warnings.join(' / '):'');const style=surfaceStyle(e);this.terrain.setSurfaceStyle(style);this.weather.update(e,this.feet);
+   this.terrain.setHaze(this.weather.heightHaze);this.details.style(style);this.exploration.surface(style);
    const temp=environmentField(e,'surface_temperature'),air=environmentField(e,'air_temperature'),pressure=environmentField(e,'surface_pressure'),humidity=environmentField(e,'relative_humidity'),east=environmentField(e,'eastward_wind'),north=environmentField(e,'northward_wind'),cloud=environmentField(e,'cloud_fraction'),rain=environmentField(e,'precipitation_rate'),w=weatherState(e);
    get('#environment').textContent='地表 '+formatField(temp)+'　空气 '+formatField(air)+'　气压 '+formatField(pressure,0)+'　湿度 '+(humidity.value===null?'不可用 ['+humidity.quality+']':(humidity.value*100).toFixed(1)+'% ['+humidity.quality+']');
    get('#weather').textContent='天气 '+w.state+'　相态 '+w.phase+'　风 '+(east.value===null||north.value===null?'不可用':Math.hypot(east.value,north.value).toFixed(1)+' m/s')+'　云 '+(cloud.value===null?'不可用':(cloud.value*100).toFixed(0)+'%')+'　降水 '+formatField(rain,6)+(w.events.length?'　事件 '+w.events.join(', '):'');
@@ -229,9 +254,10 @@ class Game{
   this.worldElevation=location.elevationM;this.groundReference=location.groundY;
   const ground=this.terrain.support(this.lat,this.lon);
   this.feet.set(location.eastM,location.groundY+ground-location.elevationM+this.motion.feetM,location.northM);
-  this.astronaut.update(dt,this.motion,this.feet,this.first);
+  this.astronaut.update(dt,this.motion,this.feet,this.first,this.exploration.activeScan,this.exploration.scannerOpen);
+  this.astronaut.equipment.update(this.quality,this.exploration.activeScan,this.first,this.lamp.isEnabled(),this.exploration.scannerOpen);
   this.cameraArm.update(dt,this.feet,this.first,(x,z)=>this.terrain.groundAt(x,z),
-    (x,z)=>this.exploration.blocksCamera(x,z));
+    (x,z)=>this.exploration.blocksCamera(x,z)||this.details.blocksCamera(x,z));
   if(this.lamp.isEnabled()){
    this.lamp.position.set(this.feet.x,this.feet.y+1.65,this.feet.z);
    this.lamp.direction.copyFrom(this.camera.getDirection(Vector3.Forward()));
@@ -256,7 +282,7 @@ class Game{
   },dt,{
    radiusM:this.sc.radius_m,gravityMps2:this.sc.gravity_m_s2,
    support:site=>this.terrain.support(site.latitude,site.longitude),
-   blocked:(site,radius)=>this.exploration.blocked(site,radius),
+   blocked:(site,radius)=>this.exploration.blocked(site,radius)||this.details.blocked(site,radius),
   });
   this.jumpQueued=false;
   this.updatePosition(dt);
@@ -266,7 +292,10 @@ class Game{
   this.terrain.tickMaterials(dt,this.optics.displaySky);
   this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
-  this.exploration.tick(this.feet,started,this.camera.rotation.y);
+  this.exploration.tick(this.feet,started,this.camera.rotation.y,this.quality);
+  this.details.tick(this.motion.site,this.quality);
+  this.lighting.update(this.quality,this.optics.starLights,this.feet,
+   ()=>[...this.astronaut.root.getChildMeshes(),...this.exploration.shadowCasters]);
   void this.refresh(false,eyeHeight);
   if(this.monitor.publish){
    get('#stars').textContent=stars.join('　');
@@ -313,6 +342,13 @@ class Game{
    latitudeDeg,longitudeDeg,heightM,camera,cameraDistanceM,savedAt:new Date().toISOString()})}catch{/* Storage may be disabled. */}
  }
  private diagnostics(){
+  const now=performance.now();
+  if(this.artDiagnostic===null||now-this.lastArtDiagnostic>=150){
+   this.artDiagnostic={assets:this.assets.stats(),surface:this.terrain.surfaceStats,landscape:this.details.stats(),
+    devices:this.exploration.artDiagnostics,equipment:this.astronaut.equipment.diagnostics(),
+    reference:this.reference,haze:this.weather.heightHaze};
+   this.lastArtDiagnostic=now;
+  }
   window.__P1_DIAGNOSTICS__={
    runId:this.id,latitudeDeg:this.lat,longitudeDeg:this.lon,terrainMeshes:this.terrain.meshCount,
    uniqueTileKeys:this.terrain.meshCount,environmentHash:this.env?String(this.env.result_sha256??''):null,
@@ -320,6 +356,7 @@ class Game{
    movement:this.motion.state,feetM:this.motion.feetM,speedMps:this.motion.speed,
    cameraDistance:this.cameraArm.resolvedDistance,scans:this.exploration.scanCount,
    markers:this.exploration.markerCount,pendingTiles:this.terrain.pendingCount,quality:this.quality,
+   art:this.artDiagnostic,
    lamp:this.lamp.isEnabled(),viewYaw:this.camera.rotation.y,expedition:this.exploration.diagnostics(),
   };
  }
@@ -327,6 +364,8 @@ class Game{
   this.lifetime.abort();this.envAbort?.abort();
   if(this.saveTimer!==null)window.clearInterval(this.saveTimer);
   this.engine.stopRenderLoop();
+  this.post?.dispose();this.lighting.dispose();this.astronaut.equipment.dispose();this.details?.dispose();this.exploration?.dispose();
+  this.terrain?.dispose();this.assets.dispose();
   this.scene.dispose();this.engine.dispose();
  }
  private metrics(){window.__P1_METRICS__=this.monitor.snapshot(this.terrain);this.diagnostics()}

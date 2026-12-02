@@ -49,9 +49,10 @@ def walk_to_objective(page, target_key: str, radius_m: float) -> float:
         print(f"P23_TRAVEL {target_key} {travel}x from {distance:.1f} m", flush=True)
         page.keyboard.down("KeyW")
         try:
+            # Travel runs on game time, which advances more slowly on software WebGL2.
             wait_game(page, """Math.hypot((game.latitudeDeg-arg[0].latitude)*Math.PI/180,
               (game.longitudeDeg-arg[0].longitude)*Math.PI/180)*arg[1] < arg[2]""",
-                      [target, radius_m, range_m])
+                      [target, radius_m, range_m], timeout=42000)
         except Exception:
             print(f"P23_TRAVEL_STATE {position()}", flush=True)
             raise
