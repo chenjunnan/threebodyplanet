@@ -642,6 +642,8 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         page.locator("#runs option").wait_for(state="attached")
         assert page.locator("#runs").input_value() == run_id
         page.locator("#enter").click()
+        if os.environ.get("THREEBODY_GAME_FULL_RESOLUTION") == "1":
+            page.get_by_label("画质").select_option("1")
         page.wait_for_timeout(5000)
         assert page.evaluate("() => window.__P1_GAME_READY__ === true"), (
             page.locator("#state").inner_text(), errors
@@ -654,13 +656,14 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
             ".includes('integrated_environment_v1')"
         )
         diagnostics = page.evaluate("window.__P1_DIAGNOSTICS__")
-        assert diagnostics["terrainMeshes"] == 81
+        assert 50 <= diagnostics["terrainMeshes"] <= 220
+        assert diagnostics["pendingTiles"] == 0
         assert diagnostics["uniqueTileKeys"] > 25
         assert "NaN" not in page.locator("#position").inner_text()
         assert diagnostics["environmentHash"] == manifest["result_sha256"]
         assert diagnostics["webGlVersion"] == 2
         movement_speed = page.get_by_label("移动速度")
-        assert movement_speed.input_value() == "1000"
+        assert movement_speed.input_value() == "1"
         movement_speed.select_option("1")
         assert page.locator("#speed").input_value() == "60"
         movement_speed.select_option("1000")
@@ -701,10 +704,11 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         page.wait_for_function(
             "() => document.querySelector('#position').textContent.includes('45.000000°')"
         )
+        page.wait_for_function("() => window.__P1_DIAGNOSTICS__.pendingTiles === 0")
         destination = page.evaluate("window.__P1_DIAGNOSTICS__")
         assert destination["latitudeDeg"] == pytest.approx(45)
         assert destination["longitudeDeg"] == pytest.approx(90)
-        assert destination["terrainMeshes"] == 81
+        assert 50 <= destination["terrainMeshes"] <= 220
         assert page.locator("#map-canvas").evaluate(
             "canvas => Array.from(canvas.getContext('2d').getImageData(225,40,1,1).data)"
         ) == [255, 211, 90, 255]

@@ -111,3 +111,30 @@ test('crossing the antimeridian uses a nearby terrain offset in both directions'
   assert.equal(floatingOriginRequired(eastM, 0), false);
   assert.equal(wrapLongitudeDeg(-1261), 179);
 });
+
+test('cube tiles retain shared edges across face and tessellation boundaries', async () => {
+  const {tileSurfacePoint, tileCover, playerTileCover, cubeTileAt, tileKey, tileResolution} =
+    await import('../src/physics.ts');
+  const a = {face:0,level:4,column:0,row:6};
+  const b = {face:4,level:4,column:15,row:6};
+  const point = n => n.map(value => value * (6.4e6 + 1700 * Math.sin(n[1] * 24)));
+  for(let i=0;i<=32;i++){
+    const fine = tileSurfacePoint(a,0,i,32,point);
+    const coarseStart = tileSurfacePoint(b,4,Math.floor(i/8),4,point);
+    const coarseEnd = tileSurfacePoint(b,4,Math.min(4,Math.ceil(i/8)),4,point);
+    const t = (i%8)/8;
+    const expected = coarseStart.map((p,k) => p+(coarseEnd[k]-p)*t);
+    assert.ok(Math.hypot(...fine.map((x,k)=>x-expected[k]))<1e-8);
+  }
+  const tiles = tileCover([1,0,0],12);
+  assert.equal(tiles.length,new Set(tiles.map(tileKey)).size);
+  assert.ok(tiles.some(tile=>tile.level<12));
+  for(const direction of [[1,0,0],[-1,1,1],[1,-1,1]]){
+    const refined=playerTileCover(direction,12).map(tileKey);
+    assert.equal(refined.length,new Set(refined).size);
+    assert.ok(!refined.includes(tileKey(cubeTileAt(direction,12))));
+    assert.ok(refined.includes(tileKey(cubeTileAt(direction,15))));
+  }
+  assert.ok(tileResolution(100,3000,1)>tileResolution(14000,3000,1));
+  assert.ok(tileResolution(100,3000,2)<tileResolution(100,3000,1));
+});

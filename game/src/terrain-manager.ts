@@ -1,359 +1,316 @@
-import { Color3 } from '@babylonjs/core/Maths/math.color';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
-import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
-import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
 
 import type { Scenario } from './api';
 import {
-  cross,
-  floatingOriginRequired,
-  geodeticUnit,
-  length,
-  normalize,
-  terrainHeight,
-  wrapLongitudeDeg,
-  type Vec3,
+  cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
+  localToEcef, normalize, playerTileCover, terrainHeight, tileKey, tileNormal, tileResolution,
+  tileSurfacePoint, type CubeTile,
+  type LocalFrame, type Vec3,
 } from './physics';
-import {
-  surfacePalette,
-  surfaceTextureTexel,
-  type SurfaceStyle,
-} from './surface-material';
+import type { SurfaceStyle } from './surface-material';
+import { coastPolygon, TerrainAppearance } from './terrain-appearance';
 
-export interface TerrainLocation {
-  latitudeDeg: number;
-  longitudeDeg: number;
-  elevationM: number;
+export interface RenderLocation {
+  latitudeDeg:number; longitudeDeg:number; elevationM:number;
+  eastM:number; northM:number; groundY:number; rebased:boolean;
 }
+interface Chunk {
+  mesh: Mesh; water: Mesh|null; origin: Vec3; resolution: number; used: number;
+}
+interface Selection { tile: CubeTile; key:string; resolution:number; distance:number }
 
-export interface RenderLocation extends TerrainLocation {
-  eastM: number;
-  northM: number;
-  groundY: number;
-  rebased: boolean;
-}
-
-function cubeFaceKey(normal: Vec3, level: number): string {
-  const [x, y, z] = normal;
-  const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z);
-  let face: string;
-  let u: number;
-  let v: number;
-  if (ax >= ay && ax >= az) {
-    face = x >= 0 ? 'px' : 'nx';
-    u = (x >= 0 ? -z : z) / ax;
-    v = y / ax;
-  } else if (ay >= az) {
-    face = y >= 0 ? 'py' : 'ny';
-    u = x / ay;
-    v = (y >= 0 ? -z : z) / ay;
-  } else {
-    face = z >= 0 ? 'pz' : 'nz';
-    u = (z >= 0 ? x : -x) / az;
-    v = y / az;
-  }
-  const cells = 2 ** level;
-  const column = Math.min(cells - 1, Math.max(0, Math.floor((u + 1) * 0.5 * cells)));
-  const row = Math.min(cells - 1, Math.max(0, Math.floor((v + 1) * 0.5 * cells)));
-  return face + '/' + level + '/' + column + '/' + row;
-}
+const EMPTY_STYLE:SurfaceStyle = {
+  liquidWater:0,ice:0,magma:0,temperatureK:null,temperatureQuality:'UNAVAILABLE',uncertain:true,
+};
 
 export class TerrainManager {
-  private meshes: Mesh[] = [];
-  private anchorLatitudeDeg: number;
-  private anchorLongitudeDeg: number;
-  private anchorElevationM: number;
-  private anchorNormal: Vec3;
-  private anchorEast: Vec3;
-  private anchorNorth: Vec3;
-  private style: SurfaceStyle = {
-    liquidWater: 0,
-    ice: 0,
-    magma: 0,
-    temperatureK: null,
-    temperatureQuality: 'UNAVAILABLE',
-    uncertain: true,
-  };
-  private surfaceMaterial: StandardMaterial | null = null;
+  private readonly appearance: TerrainAppearance;
+  private retiring=false;
+  private activeCount=0;
+  private waterActive=false;
+  private readonly chunks = new Map<string,Chunk>();
+  private readonly rotation = new Quaternion();
+  private frame: LocalFrame;
+  private quality=1.5;
+  private readonly level:number;
+  private readonly width:number;
+  private selection:Selection[]=[];
+  private pending:Selection[]=[];
+  private lastCenter='';
+  private generation=0;
+  private readonly builds:number[]=[];
+  private cachedElevation: {latitude:number;longitude:number; value:number}|null=null;
 
-  constructor(
-    private readonly scene: Scene,
-    private readonly scenario: Scenario,
-    latitudeDeg: number,
-    longitudeDeg: number,
-  ) {
-    this.anchorLatitudeDeg = latitudeDeg;
-    this.anchorLongitudeDeg = longitudeDeg;
-    this.anchorElevationM = this.elevation(latitudeDeg, longitudeDeg);
-    this.anchorNormal = geodeticUnit(latitudeDeg, longitudeDeg);
-    this.anchorEast = this.makeEast(this.anchorNormal);
-    this.anchorNorth = normalize(cross(this.anchorNormal, this.anchorEast));
-    this.rebuild();
+  constructor(private readonly scene:Scene,private readonly scenario:Scenario,lat:number,lon:number) {
+    this.waterActive=scenario.water_surface_visible===true;
+    this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
+    this.width=2*scenario.radius_m/2**this.level;
+    this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
+    this.appearance=new TerrainAppearance(scene,scenario.parameters.seed,scenario.environment_material_profile);
+    this.setSurfaceStyle(EMPTY_STYLE);
+    this.setOrigin(lat,lon);
   }
 
-  elevation(latitudeDeg: number, longitudeDeg: number): number {
-    return terrainHeight(
-      geodeticUnit(latitudeDeg, longitudeDeg),
-      this.scenario.terrain_modes,
-      this.scenario.terrain_model,
-      this.scenario.parameters.relief_m,
-      this.scenario.parameters.terrain_shape_exponent,
-    );
+  private height(normal:Vec3):number {
+    return terrainHeight(normal,this.scenario.terrain_modes,this.scenario.terrain_model,
+      this.scenario.parameters.relief_m,this.scenario.parameters.terrain_shape_exponent);
   }
 
-  locate(latitudeDeg: number, longitudeDeg: number): RenderLocation {
-    const radius = this.scenario.radius_m;
-    const latitudeRad = latitudeDeg * Math.PI / 180;
-    const eastM = (
-      wrapLongitudeDeg(longitudeDeg - this.anchorLongitudeDeg) * Math.PI / 180
-      * radius * Math.max(1e-5, Math.cos(latitudeRad))
-    );
-    const northM = (
-      (latitudeDeg - this.anchorLatitudeDeg) * Math.PI / 180 * radius
-    );
-    const elevationM = this.elevation(latitudeDeg, longitudeDeg);
-    if (floatingOriginRequired(eastM, northM)) {
-      this.anchorLatitudeDeg = latitudeDeg;
-      this.anchorLongitudeDeg = longitudeDeg;
-      this.anchorElevationM = elevationM;
-      this.anchorNormal = geodeticUnit(latitudeDeg, longitudeDeg);
-      this.anchorEast = this.makeEast(this.anchorNormal);
-      this.anchorNorth = normalize(cross(this.anchorNormal, this.anchorEast));
-      this.rebuild();
-      return {
-        latitudeDeg,
-        longitudeDeg,
-        elevationM,
-        eastM: 0,
-        northM: 0,
-        groundY: 0,
-        rebased: true,
-      };
+  elevation(latitude:number,longitude:number):number {
+    const previous=this.cachedElevation;
+    if(previous?.latitude===latitude&&previous.longitude===longitude)return previous.value;
+    const value=this.height(geodeticUnit(latitude,longitude));
+    this.cachedElevation={latitude,longitude,value};
+    return value;
+  }
+
+  groundAt(eastM:number,northM:number):number {
+    const {up,east,north}=this.frame, r=this.scenario.radius_m;
+    const raw=up.map((v,i)=>v+(east[i]!*eastM+north[i]!*northM)/r) as Vec3;
+    const length=Math.hypot(...raw), normal=scale(raw,1/length);
+    const ground=this.height(normal);
+    const support=this.waterActive?Math.max(ground,this.scenario.sea_level_m-.28):ground;
+    return ecefToLocal(this.frame,scale(normal,r+support))[1];
+  }
+
+  support(latitude:number,longitude:number):number{
+    const ground=this.elevation(latitude,longitude);
+    return this.waterActive ? Math.max(ground,this.scenario.sea_level_m-.28):ground;
+  }
+
+  project(latitude:number,longitude:number):Vec3{
+    const radius=this.scenario.radius_m+this.support(latitude,longitude);
+    return ecefToLocal(this.frame,scale(geodeticUnit(latitude,longitude),radius));
+  }
+
+  locate(latitudeDeg:number,longitudeDeg:number):RenderLocation {
+    const elevationM=this.elevation(latitudeDeg,longitudeDeg);
+    const point=scale(geodeticUnit(latitudeDeg,longitudeDeg),this.scenario.radius_m+elevationM);
+    let [eastM,groundY,northM]=ecefToLocal(this.frame,point);
+    const rebased=floatingOriginRequired(eastM,northM);
+    if(rebased){
+      this.setOrigin(latitudeDeg,longitudeDeg);
+      [eastM,groundY,northM]=[0,0,0];
     }
-    return {
-      latitudeDeg,
-      longitudeDeg,
-      elevationM,
-      eastM,
-      northM,
-      groundY: (
-        elevationM - this.anchorElevationM
-        - (eastM * eastM + northM * northM) / (2 * radius)
-      ),
-      rebased: false,
+    return {latitudeDeg,longitudeDeg,elevationM,eastM,northM,groundY,rebased};
+  }
+
+  setOrigin(latitude:number,longitude:number) {
+    this.frame=localFrame(latitude,longitude,this.scenario.radius_m,this.elevation(latitude,longitude));
+    const {east,up,north}=this.frame;
+    const axis=(i:number)=>new Vector3(east[i],up[i],north[i]);
+    const matrix=Matrix.Identity();
+    Matrix.FromXYZAxesToRef(axis(0),axis(2),axis(1),matrix);
+    Quaternion.FromRotationMatrixToRef(matrix,this.rotation);
+    for(const chunk of this.chunks.values())this.position(chunk);
+    this.lastCenter='';
+    this.update(latitude,longitude);
+  }
+
+  setQuality(quality:number) {
+    if(quality===this.quality)return;
+    this.quality=quality;
+    this.appearance.setQuality(quality);
+    this.lastCenter='';
+  }
+
+  update(latitude:number,longitude:number,camera?:Vec3) {
+    const direction=geodeticUnit(latitude,longitude);
+    const view=camera?normalize(localToEcef(this.frame,...camera)):direction;
+    // Sub-cell hysteresis keeps geometry stable while the camera walks or orbits.
+    const center=tileKey(cubeTileAt(direction,this.level+2));
+    if(center!==this.lastCenter){
+      this.generation++;
+      this.retiring=true;
+      this.lastCenter=center;
+      this.selection=playerTileCover(direction,this.level).map(tile=>{
+        const key=tileKey(tile);
+        const distance=Math.hypot(...sub(view,tileNormal(tile,.5,.5)))*this.scenario.radius_m;
+        const width=this.width*2**(this.level-tile.level);
+        const resolution=tile.level<this.level?4:tileResolution(distance,width,this.quality);
+        const cached=this.chunks.get(key);
+        if(cached){cached.used=this.generation;this.enable(cached,true)}
+        return {tile,key,resolution,distance};
+      }).sort((a,b)=>a.distance-b.distance);
+      this.pending=this.selection.filter(tile=>this.chunks.get(tile.key)?.resolution!==tile.resolution);
+    }
+    const started=performance.now();
+    let count=0;
+    while(this.pending.length&&count<5&&(count===0||performance.now()-started<3)){
+      const target=this.pending.shift()!;
+      const old=this.chunks.get(target.key);
+      const chunk=this.build(target);
+      this.chunks.set(target.key,chunk);
+      if(old)this.release(old);
+      count++;
+    }
+    if(count){
+      this.builds.push(performance.now()-started);
+      if(this.builds.length>240)this.builds.shift();
+    }
+    if(!this.pending.length&&this.retiring){
+      this.retiring=false;
+      for(const item of this.chunks.values())if(item.used!==this.generation)this.enable(item,false);
+      const max=this.selection.length+48;
+      const spare=[...this.chunks].filter(([,item])=>!item.mesh.isEnabled()).sort((a,b)=>a[1].used-b[1].used);
+      for(const [key,item] of spare){
+        if(this.chunks.size<=max)break;
+        this.release(item);
+        this.chunks.delete(key);
+      }
+    }
+    if(count||center!==this.lastCountedCenter){
+      this.lastCountedCenter=center;
+      this.activeCount=[...this.chunks.values()].filter(x=>x.mesh.isEnabled()).length;
+    }
+  }
+
+  async prepare(latitude:number,longitude:number){
+    while(this.pending.length){
+      await new Promise<void>(resolve=>setTimeout(resolve,0));
+      this.update(latitude,longitude);
+    }
+  }
+
+  private lastCountedCenter='';
+  setSurfaceStyle(style:SurfaceStyle) {
+    this.appearance.update(style);
+    if(style.uncertain)return;
+    const hasSurface=this.scenario.has_surface_water||this.scenario.water_surface_visible;
+    const enabled=!!hasSurface&&style.liquidWater+style.ice>.05;
+    if(enabled===this.waterActive)return;
+    this.waterActive=enabled;
+    for(const chunk of this.chunks.values())chunk.water?.setEnabled(enabled&&chunk.mesh.isEnabled());
+  }
+  tickMaterials(dt:number,sky:readonly number[]){this.appearance.tick(dt,sky)}
+  private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
+  private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
+
+  get meshCount(){return this.activeCount}
+  get tileKeys(){return [...this.chunks].filter(([,x])=>x.mesh.isEnabled()).map(([key])=>key)}
+  get pendingCount(){return this.pending.length}
+  get cacheSize(){return this.chunks.size}
+  get buildTimings(){return this.builds}
+  get triangleCount(){
+    let count=0;
+    for(const item of this.chunks.values())if(item.mesh.isEnabled())count+=(item.mesh.getTotalIndices()+(item.water?.getTotalIndices()??0))/3;
+    return count;
+  }
+
+  dispose(){
+    for(const chunk of this.chunks.values())this.release(chunk);
+    this.chunks.clear();
+    this.pending=[];
+    this.appearance.dispose();
+  }
+
+  private position(chunk:Chunk){
+    chunk.mesh.position.set(...ecefToLocal(this.frame,chunk.origin));
+    chunk.mesh.rotationQuaternion!.copyFrom(this.rotation);
+    if(chunk.water){
+      chunk.water.position.copyFrom(chunk.mesh.position);
+      chunk.water.rotationQuaternion!.copyFrom(this.rotation);
+    }
+  }
+
+  private build({tile,key,resolution}:Selection):Chunk {
+    const positions:number[]=[], colors:number[]=[], uv:number[]=[], indices:number[]=[];
+    const elevations:number[]=[];
+    const r=this.scenario.radius_m, origin=scale(tileNormal(tile,.5,.5),r);
+    const point=(normal:Vec3)=>scale(normal,r+this.height(normal));
+    const stride=resolution+1;
+    const tileWidth=2*r/2**tile.level;
+    const push=(ecef:Vec3,u:number,v:number)=>{
+      const [x,y,z]=sub(ecef,origin);
+      positions.push(x,z,y);
+      elevations.push(Math.hypot(...ecef)-r);
+      uv.push((tile.column+u)*tileWidth/90,(tile.row+v)*tileWidth/90);
     };
-  }
-
-  setSurfaceStyle(style: SurfaceStyle): void {
-    this.style = style;
-    this.applyMaterials();
-  }
-
-  dispose(): void {
-    for (const mesh of this.meshes) mesh.dispose(false, false);
-    this.meshes = [];
-    this.surfaceMaterial?.dispose(true, true);
-    this.surfaceMaterial = null;
-  }
-
-  get meshCount(): number {
-    return this.meshes.length;
-  }
-
-  get tileKeys(): string[] {
-    return this.meshes.map((mesh) => String(mesh.metadata?.cubeSphereTile ?? ''));
-  }
-
-  private makeEast(up: Vec3): Vec3 {
-    let east = cross([0, 0, 1], up);
-    if (length(east) < 1e-9) east = [0, 1, 0];
-    return normalize(east);
-  }
-
-  private rebuild(): void {
-    this.dispose();
-    // Level 12 is the playable 20x20 km center. A lower-resolution outer ring
-    // supplies visible continuity while the floating origin follows the player.
-    for (let row = -2; row <= 2; row += 1) {
-      for (let column = -2; column <= 2; column += 1) {
-        this.meshes.push(this.createTile(column, row, 4000, 24, 12));
-      }
+    for(let y=0;y<=resolution;y++)for(let x=0;x<=resolution;x++){
+      push(tileSurfacePoint(tile,x,y,resolution,point),x/resolution,y/resolution);
     }
-    for (let row = -4; row <= 4; row += 1) {
-      for (let column = -4; column <= 4; column += 1) {
-        if (Math.abs(row) <= 2 && Math.abs(column) <= 2) continue;
-        this.meshes.push(this.createTile(column, row, 4000, 8, 11));
-      }
+    for(let y=0;y<resolution;y++)for(let x=0;x<resolution;x++){
+      const a=y*stride+x;
+      indices.push(a,a+stride,a+1,a+1,a+stride,a+stride+1);
     }
-    this.applyMaterials();
-  }
-
-  private normalAt(eastM: number, northM: number): Vec3 {
-    const inverseRadius = 1 / this.scenario.radius_m;
-    return normalize([
-      this.anchorNormal[0]
-        + this.anchorEast[0] * eastM * inverseRadius
-        + this.anchorNorth[0] * northM * inverseRadius,
-      this.anchorNormal[1]
-        + this.anchorEast[1] * eastM * inverseRadius
-        + this.anchorNorth[1] * northM * inverseRadius,
-      this.anchorNormal[2]
-        + this.anchorEast[2] * eastM * inverseRadius
-        + this.anchorNorth[2] * northM * inverseRadius,
-    ]);
-  }
-
-  private createTile(
-    column: number,
-    row: number,
-    sizeM: number,
-    resolution: number,
-    level: number,
-  ): Mesh {
-    const positions: number[] = [];
-    const indices: number[] = [];
-    const colors: number[] = [];
-    const uvs: number[] = [];
-    const wetMask: boolean[] = [];
-    for (let z = 0; z <= resolution; z += 1) {
-      for (let x = 0; x <= resolution; x += 1) {
-        const eastM = (column + x / resolution) * sizeM;
-        const northM = (row + z / resolution) * sizeM;
-        const normal = this.normalAt(eastM, northM);
-        const latitudeDeg = Math.asin(normal[2]) * 180 / Math.PI;
-        const longitudeDeg = Math.atan2(normal[1], normal[0]) * 180 / Math.PI;
-        const elevationM = this.elevation(latitudeDeg, longitudeDeg);
-        positions.push(
-          eastM,
-          elevationM - this.anchorElevationM
-            - (eastM * eastM + northM * northM) / (2 * this.scenario.radius_m),
-          northM,
-        );
-        uvs.push(eastM / 96, northM / 96);
-        const wet = this.scenario.water_surface_visible === true
-          && elevationM < this.scenario.sea_level_m;
-        wetMask.push(wet);
-        colors.push(...(wet
-          ? [0.2, 0.45, 0.65, 1]
-          : elevationM > this.scenario.parameters.relief_m * 0.45
-            ? [1.0, 0.94, 0.86, 1]
-            : elevationM > 0
-              ? [0.92, 0.84, 0.74, 1]
-              : [0.72, 0.7, 0.68, 1]));
-      }
+    const normals:number[]=[];
+    VertexData.ComputeNormals(positions,indices,normals);
+    const normal=tileNormal(tile,.5,.5);
+    const swapped:Vec3=[normal[0],normal[2],normal[1]];
+    if(dot(swapped,[normals[0]!,normals[1]!,normals[2]!])<0){
+      for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2]!,indices[i+1]!];
+      for(let i=0;i<normals.length;i++)normals[i]=-normals[i]!;
     }
-    for (let z = 0; z < resolution; z += 1) {
-      for (let x = 0; x < resolution; x += 1) {
-        const a = z * (resolution + 1) + x;
-        indices.push(a, a + resolution + 1, a + 1);
-        indices.push(a + 1, a + resolution + 1, a + resolution + 2);
-        if (
-          wetMask[a]
-          && wetMask[a + 1]
-          && wetMask[a + resolution + 1]
-          && wetMask[a + resolution + 2]
-        ) {
-          const waterStart = positions.length / 3;
-          for (const [waterX, waterZ] of [
-            [x, z], [x, z + 1], [x + 1, z], [x + 1, z + 1],
-          ] as const) {
-            const waterEast = (column + waterX / resolution) * sizeM;
-            const waterNorth = (row + waterZ / resolution) * sizeM;
-            positions.push(
-              waterEast,
-              this.scenario.sea_level_m - this.anchorElevationM
-                - (waterEast * waterEast + waterNorth * waterNorth)
-                  / (2 * this.scenario.radius_m)
-                + 0.2,
-              waterNorth,
-            );
-            colors.push(0.03, 0.24, 0.38, 1);
-            uvs.push(waterEast / 96, waterNorth / 96);
-          }
-          indices.push(
-            waterStart, waterStart + 1, waterStart + 2,
-            waterStart + 2, waterStart + 1, waterStart + 3,
-          );
-        }
-      }
+    for(let i=0;i<elevations.length;i++){
+      const h=elevations[i]!, steep=1-Math.abs(dot(swapped,[normals[3*i]!,normals[3*i+1]!,normals[3*i+2]!]));
+      const sand=Math.max(0,Math.min(1,(.14-steep)*8))*Math.max(0,1-Math.abs(h)/4000);
+      const mountain=Math.max(0,Math.min(1,h/this.scenario.parameters.relief_m));
+      colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,.77-sand*.12+mountain*.15,1);
     }
-    const center = this.normalAt((column + 0.5) * sizeM, (row + 0.5) * sizeM);
-    const mesh = new Mesh('terrain-' + cubeFaceKey(center, level), this.scene);
-    const normals: number[] = [];
-    VertexData.ComputeNormals(positions, indices, normals);
-    const data = new VertexData();
-    data.positions = positions;
-    data.indices = indices;
-    data.normals = normals;
-    data.colors = colors;
-    data.uvs = uvs;
+    const water=this.buildWater(key,origin,positions,elevations,indices);
+    // Skirts only cover mixed-footprint boundaries in the distant rings.
+    const edges=[
+      Array.from({length:stride},(_,i)=>i),
+      Array.from({length:stride},(_,i)=>i*stride+resolution),
+      Array.from({length:stride},(_,i)=>resolution*stride+resolution-i),
+      Array.from({length:stride},(_,i)=>(resolution-i)*stride),
+    ];
+    const depth=tileWidth*.11;
+    for(const edge of edges){
+      const first=positions.length/3;
+      edge.forEach((i,n)=>{
+        for(let j=0;j<3;j++)positions.push(positions[3*i+j]!-swapped[j]!*depth);
+        normals.push(...normals.slice(3*i,3*i+3));
+        colors.push(...colors.slice(4*i,4*i+4));
+        uv.push(...uv.slice(2*i,2*i+2));
+        if(n){const a=edge[n-1]!,b=first+n-1;indices.push(a,b,i,i,b,b+1)}
+      });
+    }
+    const mesh=new Mesh('terrain-'+key,this.scene);
+    const data=new VertexData();
+    data.positions=positions;data.indices=indices;data.normals=normals;data.colors=colors;data.uvs=uv;
     data.applyToMesh(mesh);
-    mesh.metadata = {
-      cubeSphereTile: cubeFaceKey(center, level),
-      lodLevel: level,
-      parameterizedTerrain: true,
-    };
+    mesh.material=this.appearance.ground;
+    mesh.rotationQuaternion=new Quaternion();
+    mesh.metadata={cubeSphereTile:key,lodLevel:tile.level,parameterizedTerrain:true};
+    mesh.isPickable=false;
+    const chunk={mesh,water,origin,resolution,used:this.generation};
+    this.position(chunk);
+    return chunk;
+  }
+
+  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[]):Mesh|null{
+    const sea=this.scenario.sea_level_m;
+    if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return null;
+    const positions:number[]=[],indices:number[]=[],uv:number[]=[];
+    const marks=heights.map((height,i)=>{
+      const earth:Vec3=[ground[i*3]!+origin[0],ground[i*3+2]!+origin[1],ground[i*3+1]!+origin[2]];
+      const level=scale(earth,(this.scenario.radius_m+sea+.025)/Math.hypot(...earth));
+      const [x,y,z]=sub(level,origin);
+      return {xyz:[x,z,y] as Vec3,depth:sea-height};
+    });
+    for(let i=0;i<triangles.length;i+=3){
+      const bounds=[marks[triangles[i]!]!,marks[triangles[i+1]!]!,marks[triangles[i+2]!]!];
+      const polygon=coastPolygon(bounds);
+      const start=positions.length/3;
+      for(const p of polygon){
+        positions.push(...p); uv.push((p[0]+p[2])/100,p[1]/100);
+      }
+      for(let j=1;j<polygon.length-1;j++)indices.push(start,start+j,start+j+1);
+    }
+    if(!indices.length)return null;
+    const mesh=new Mesh('sea-'+key,this.scene);
+    const normals:number[]=[];
+    VertexData.ComputeNormals(positions,indices,normals);
+    const data=new VertexData();
+    data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=uv;
+    data.applyToMesh(mesh);
+    mesh.material=this.appearance.water;mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
+    mesh.setEnabled(this.waterActive);
     return mesh;
   }
 
-  private applyMaterials(): void {
-    this.surfaceMaterial?.dispose(true, true);
-    const material = new StandardMaterial('surface-state', this.scene);
-    // Height vertices use the scientific right-handed east/up/north frame,
-    // while Babylon's default scene is left-handed. Render both windings so
-    // the physically shared height field remains visible from its upper side.
-    material.backFaceCulling = false;
-    material.twoSidedLighting = true;
-    const palette = surfacePalette(
-      this.style,
-      this.scenario.environment_material_profile,
-    );
-    material.diffuseColor = Color3.FromArray(palette.diffuse);
-    material.emissiveColor = Color3.FromArray(palette.emissive);
-    material.specularColor = this.style.uncertain
-      ? new Color3(0.15, 0.05, 0.15)
-      : new Color3(0.04, 0.04, 0.04);
-    const textureSize = 128;
-    const pixels = new Uint8Array(textureSize * textureSize * 3);
-    for (let y = 0; y < textureSize; y += 1) {
-      for (let x = 0; x < textureSize; x += 1) {
-        const rgb = surfaceTextureTexel(
-          this.scenario.parameters.seed,
-          x,
-          y,
-          this.style,
-          this.scenario.environment_material_profile,
-        );
-        const offset = (y * textureSize + x) * 3;
-        // The material carries the physical-state palette; the texture is a
-        // normalized albedo modulation so it cannot overwrite that state.
-        const mean = Math.max(1, (rgb[0] + rgb[1] + rgb[2]) / 3);
-        const paletteMean = Math.max(
-          1,
-          (palette.diffuse[0] + palette.diffuse[1] + palette.diffuse[2]) * 255 / 3,
-        );
-        const modulation = Math.max(45, Math.min(255, 255 * mean / paletteMean));
-        pixels[offset] = modulation;
-        pixels[offset + 1] = modulation;
-        pixels[offset + 2] = modulation;
-      }
-    }
-    const texture = RawTexture.CreateRGBTexture(
-      pixels,
-      textureSize,
-      textureSize,
-      this.scene,
-      true,
-      false,
-      Texture.TRILINEAR_SAMPLINGMODE,
-    );
-    texture.wrapU = Texture.WRAP_ADDRESSMODE;
-    texture.wrapV = Texture.WRAP_ADDRESSMODE;
-    material.diffuseTexture = texture;
-    for (const mesh of this.meshes) mesh.material = material;
-    this.surfaceMaterial = material;
-  }
 }

@@ -77,3 +77,10 @@ P1 已合并。P1.2 在现有 M5A、M7.2/M7.3 归档之外提供只读多波段�
 科学观察器和 P1 共享模型。验收包括归档来源、吸收和散射分离、有限星盘裁切及真实 WebGL
 色彩一致性。多次散射、完整光谱和气溶胶耦合仍需后续独立验证。
 [规格](P12_ATMOSPHERIC_OPTICS_SPEC.md) · [报告](development/P12_ATMOSPHERIC_OPTICS_REPORT.md)
+
+## P2 地表探索（2026-12）
+
+P2.1 实施地形流式更新、浮动原点复用、三档材质与三恒星视觉。P2.2 实施骨骼宇航员、
+地形感知移动、镜头和基础扫描。沿用 M5A、M7.2/M7.3 和 P1.2 的科学归档与接口。
+P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
+[实现规格](P2_GAMEPLAY_IMPLEMENTATION_SPEC.md) · [集成报告](development/P21_P22_REPORT.md)
