@@ -13,6 +13,7 @@ on:
       - 'tests/test_p1_game_contract.py'
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_p2_gameplay.py'
+      - 'tests/test_p23_expedition.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
@@ -27,6 +28,7 @@ on:
       - 'tests/test_p1_game_contract.py'
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_p2_gameplay.py'
+      - 'tests/test_p23_expedition.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
@@ -83,3 +85,4 @@ jobs:
           pytest -q tests/test_m72_m73_integrated.py::test_p1_chromium_enters_archived_world_moves_and_restores
           tests/test_p12_atmospheric_rendering.py
           tests/test_p2_gameplay.py
+          tests/test_p23_expedition.py

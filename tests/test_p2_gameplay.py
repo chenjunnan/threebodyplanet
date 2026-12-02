@@ -42,10 +42,12 @@ def teleport(page, latitude: float, longitude: float) -> None:
     canvas = page.locator("#map-canvas")
     rectangle = canvas.bounding_box()
     assert rectangle is not None
+    page.keyboard.down("Shift")
     page.mouse.click(
         rectangle["x"]+(longitude+180)*rectangle["width"]/360,
         rectangle["y"]+(90-latitude)*rectangle["height"]/180,
     )
+    page.keyboard.up("Shift")
     wait_game(
         page,
         "Math.abs(game.latitudeDeg-arg[0]) < 1.5 && Math.abs(game.longitudeDeg-arg[1]) < 2"

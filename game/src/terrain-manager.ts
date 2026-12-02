@@ -31,6 +31,7 @@ export class TerrainManager {
   private retiring=false;
   private activeCount=0;
   private waterActive=false;
+  private projectionRevision=0;
   private readonly chunks = new Map<string,Chunk>();
   private readonly rotation = new Quaternion();
   private frame: LocalFrame;
@@ -99,6 +100,7 @@ export class TerrainManager {
   }
 
   setOrigin(latitude:number,longitude:number) {
+    this.projectionRevision++;
     this.frame=localFrame(latitude,longitude,this.scenario.radius_m,this.elevation(latitude,longitude));
     const {east,up,north}=this.frame;
     const axis=(i:number)=>new Vector3(east[i],up[i],north[i]);
@@ -183,6 +185,7 @@ export class TerrainManager {
     const enabled=!!hasSurface&&style.liquidWater+style.ice>.05;
     if(enabled===this.waterActive)return;
     this.waterActive=enabled;
+    this.projectionRevision++;
     for(const chunk of this.chunks.values())chunk.water?.setEnabled(enabled&&chunk.mesh.isEnabled());
   }
   tickMaterials(dt:number,sky:readonly number[]){this.appearance.tick(dt,sky)}
@@ -190,6 +193,7 @@ export class TerrainManager {
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 
   get meshCount(){return this.activeCount}
+  get projectionVersion(){return this.projectionRevision}
   get tileKeys(){return [...this.chunks].filter(([,x])=>x.mesh.isEnabled()).map(([key])=>key)}
   get pendingCount(){return this.pending.length}
   get cacheSize(){return this.chunks.size}
