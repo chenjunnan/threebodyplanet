@@ -25,6 +25,8 @@ export class Campaign {
   private lastSite:Site|null=null;
   private cachedNear:Poi[]=[];
   private revision=0;
+  private totalRevision=-1;
+  private cachedTotal={exp:0,data:0,level:1};
   private generation=0;
   private savingScan=false;
   private beginMs=performance.now();
@@ -48,7 +50,13 @@ export class Campaign {
   byId(id:string){return this.all.get(id)}
   byKey(key:string){return this.fixed.find(p=>p.key===key)}
   get version(){return this.revision}
-  get total(){return progression(this.quests.reward,this.records,this.all)}
+  get total(){
+    if(this.totalRevision!==this.revision){
+      this.cachedTotal=progression(this.quests.reward,this.records,this.all);
+      this.totalRevision=this.revision;
+    }
+    return this.cachedTotal;
+  }
   get base(){return this.fixed[0]!}
   get markersCount(){return this.markers.length+1}
   get elapsedS(){return this.oldElapsed+(performance.now()-this.beginMs)/1000}
@@ -59,6 +67,7 @@ export class Campaign {
     return this.quests.states.some(state=>state.id===poi.quest&&state.status!=='LOCKED');
   }
   private notify(persist=true){this.revision++;if(persist)this.changed()}
+  setMessage(message:string){this.message=message;this.notify(false)}
   private changeQuest(event:QuestEvent){
     const was=this.quests.completed.length;
     const ok=this.quests.dispatch(event);

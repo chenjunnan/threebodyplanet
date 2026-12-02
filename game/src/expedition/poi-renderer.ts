@@ -15,6 +15,7 @@ export class PoiRenderer {
   private readonly assets=new Map<string,{mesh:Mesh;material:StandardMaterial}>();
   private ring:Mesh|null=null;
   private ringMaterial:StandardMaterial|null=null;
+  private geometryKey='';
   private readonly scene:Scene;
   constructor(scene:Scene){this.scene=scene}
 
@@ -61,19 +62,23 @@ export class PoiRenderer {
   }
 
   update(near:readonly Poi[],focus:string|null,scanned:ReadonlySet<string>,project:(site:Site)=>Vec3,
-    active:string|null,progress:number){
-    const ids=new Set(near.map(p=>p.id));
-    for(const [id,asset] of this.assets)if(!ids.has(id)){
-      asset.mesh.dispose();asset.material.dispose();this.assets.delete(id);
-    }
-    for(const poi of near){
-      const asset=this.assets.get(poi.id)??this.create(poi);
-      this.assets.set(poi.id,asset);
-      asset.mesh.position.set(...project(poi.site));
-      const tint=variants[poi.appearance]??palette[poi.kind];
-      asset.material.diffuseColor.set(...tint);
-      const glow=poi.id===focus?.76:scanned.has(poi.id)?.28:.18;
-      asset.material.emissiveColor.set(tint[0]*glow,tint[1]*glow,tint[2]*glow);
+    active:string|null,progress:number,version:string){
+    const key=version+':'+focus+':'+near.map(p=>p.id).join(',');
+    if(this.geometryKey!==key){
+      this.geometryKey=key;
+      const ids=new Set(near.map(p=>p.id));
+      for(const [id,asset] of this.assets)if(!ids.has(id)){
+        asset.mesh.dispose();asset.material.dispose();this.assets.delete(id);
+      }
+      for(const poi of near){
+        const asset=this.assets.get(poi.id)??this.create(poi);
+        this.assets.set(poi.id,asset);
+        asset.mesh.position.set(...project(poi.site));
+        const tint=variants[poi.appearance]??palette[poi.kind];
+        asset.material.diffuseColor.set(...tint);
+        const glow=poi.id===focus ? .76 : scanned.has(poi.id) ? .28 : .18;
+        asset.material.emissiveColor.set(tint[0]*glow,tint[1]*glow,tint[2]*glow);
+      }
     }
     if(active){
       if(!this.ring){
@@ -98,5 +103,5 @@ export class PoiRenderer {
     return false;
   }
   get count(){return this.assets.size}
-  dispose(){this.update([],null,new Set(),()=>[0,0,0],null,0)}
+  dispose(){this.update([],null,new Set(),()=>[0,0,0],null,0,'disposed')}
 }
