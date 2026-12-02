@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'game/**'
+      - 'assets/**'
+      - 'tools/art/**'
       - 'src/threebody/web/**'
       - 'src/threebody/physics/environment/atmospheric_optics.py'
       - 'src/threebody/resources/atmospheric_optics_v3.csv'
@@ -14,12 +16,15 @@ on:
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_p2_gameplay.py'
       - 'tests/test_p23_expedition.py'
+      - 'tests/test_p231_art.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
   pull_request:
     paths:
       - 'game/**'
+      - 'assets/**'
+      - 'tools/art/**'
       - 'src/threebody/web/**'
       - 'src/threebody/physics/environment/atmospheric_optics.py'
       - 'src/threebody/resources/atmospheric_optics_v3.csv'
@@ -29,6 +34,7 @@ on:
       - 'tests/test_p1_game_worlds.py'
       - 'tests/test_p2_gameplay.py'
       - 'tests/test_p23_expedition.py'
+      - 'tests/test_p231_art.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
@@ -63,6 +69,8 @@ jobs:
           python -m pip install -e '.[dev,physics,viz]'
           python -m pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps chromium
+      - name: Validate authored runtime assets
+        run: python tools/art/validate_assets.py
       - name: Verify packaged game and authority contracts
         run: |
           python -m pip wheel --no-deps --no-build-isolation -w /tmp/p1-wheel .
@@ -76,6 +84,10 @@ jobs:
               names = archive.namelist()
               assert 'threebody/web/static/game/index.html' in names
               assert 'threebody/resources/atmospheric_optics_v3.csv' in names
+              assert 'threebody/web/static/game/art/manifest.json' in names
+              assert 'threebody/web/static/game/art/scanner-medium.glb' in names
+              assert 'threebody/web/static/game/art/surface-medium-color.ktx2' in names
+              assert any(name.endswith('.wasm') and '/game/assets/' in name for name in names)
               assert any(name.endswith('.js') and '/game/assets/' in name for name in names)
               assert any(name.endswith('.css') and '/game/assets/' in name for name in names)
           PY
@@ -86,3 +98,4 @@ jobs:
           tests/test_p12_atmospheric_rendering.py
           tests/test_p2_gameplay.py
           tests/test_p23_expedition.py
+          tests/test_p231_art.py

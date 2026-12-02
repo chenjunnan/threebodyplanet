@@ -1,0 +1,4 @@
+# Python 3.11, offline production tools only.
+bpy==4.5.17
+numpy==1.26.4
+Pillow==12.1.1

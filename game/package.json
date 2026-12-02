@@ -15,8 +15,10 @@
     "three": "latest"
   },
   "devDependencies": {
+    "@babylonjs/ktx2decoder": "9.37.1",
     "@types/node": "^26.6.6",
     "@types/three": "latest",
+    "gltf-validator": "2.0.0-dev.3.10",
     "typescript": "latest",
     "vite": "latest"
   }

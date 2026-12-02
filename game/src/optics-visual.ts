@@ -30,13 +30,16 @@ const fragmentSource = `
   uniform vec3 eye;
   uniform vec3 starDirection;
   uniform vec3 displayColor;
+  uniform vec3 skyColor;
   uniform float horizonSin;
   uniform float radiusCos;
   void main() {
     vec3 ray = normalize(worldPosition - eye);
     // Both edges are angular masks on a camera-facing quad.
-    if (ray.y < horizonSin || dot(ray, starDirection) < radiusCos) discard;
-    gl_FragColor = vec4(displayColor, 1.0);
+    float separation=dot(ray,starDirection)-radiusCos;
+    if (ray.y < horizonSin || separation < 0.0) discard;
+    float edge=smoothstep(0.0,max(fwidth(separation)*.68,1e-10),separation);
+    gl_FragColor = vec4(mix(skyColor,displayColor,edge), 1.0);
   }
 `;
 
@@ -80,8 +83,8 @@ export class OpticalSkyVisual {
   private target: OpticalFrame | null = null;
   private skyColor: Vec3 = [...BLACK];
 
-  constructor(private readonly scene: Scene) {
-    this.presentation=new SkyPresentation(scene);
+  constructor(private readonly scene: Scene,reference=false) {
+    this.presentation=new SkyPresentation(scene,reference);
     this.ambient = new HemisphericLight('molecular-sky', Vector3.Up(), scene);
     this.ambient.intensity = 0;
     this.lights = Array.from({length: 3}, (_, index) => {
@@ -96,7 +99,7 @@ export class OpticalSkyVisual {
       }, {
         attributes: ['position'],
         uniforms: [
-          'world', 'worldViewProjection', 'eye', 'starDirection', 'displayColor', 'horizonSin',
+          'world', 'worldViewProjection', 'eye', 'starDirection', 'displayColor', 'skyColor', 'horizonSin',
           'radiusCos',
         ],
       });
@@ -166,6 +169,7 @@ export class OpticalSkyVisual {
         disk.material.setVector3('eye', eye);
         disk.material.setVector3('starDirection', direction);
         disk.material.setColor3('displayColor', new Color3(...disk.color));
+        disk.material.setColor3('skyColor',new Color3(...this.skyColor));
         disk.material.setFloat('horizonSin', Math.sin(horizon));
         disk.material.setFloat('radiusCos', Math.cos(geometry.angle));
       }

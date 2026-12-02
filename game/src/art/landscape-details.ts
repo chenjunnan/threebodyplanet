@@ -1,0 +1,145 @@
+import '@babylonjs/core/Meshes/thinInstanceMesh';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import type { Scene } from '@babylonjs/core/scene';
+import type { Scenario } from '../api';
+import { cubeTileAt, geodeticUnit, tileKey, type Vec3 } from '../physics';
+import type { Site } from '../player-motion';
+import type { SurfaceStyle } from '../surface-material';
+import type { TerrainManager } from '../terrain-manager';
+import { qualityName, type ArtLease, type AssetManager } from './asset-manager';
+import { detailBlocks, dressing, dressingLevel, type Detail } from './detail-positions';
+import { geodesic } from '../expedition/poi';
+
+interface Bucket { lease:ArtLease;meshes:Mesh[] }
+
+export class LandscapeDetails {
+  private readonly root:TransformNode;
+  private readonly shadow:Mesh;
+  private readonly shadowMaterial:StandardMaterial;
+  private readonly opacity:RawTexture;
+  private readonly buckets=new Map<string,Promise<Bucket|null>>();
+  private readonly active=new Map<string,Bucket>();
+  private clip:Detail[]=[];
+  private collision:{point:Detail;local:Vec3}[]=[];
+  private key='';
+  private revision=0;
+  private instances=0;
+  private loadedTriangles=0;
+  private ice=false;
+  private melt=false;
+  private readonly matrix=Matrix.Identity();
+  private readonly position=new Vector3();
+  private readonly scaling=new Vector3();
+  private readonly rotate=Quaternion.Identity();
+  constructor(scene:Scene,private readonly manager:AssetManager,private readonly terrain:TerrainManager,
+    private readonly scenario:Scenario,private readonly route:readonly Site[]){
+    this.root=new TransformNode('regolith-decoration',scene);
+    this.shadow=MeshBuilder.CreateGround('dressing-contact',{width:2,height:2},scene);
+    this.shadow.isPickable=false;this.shadow.setEnabled(false);
+    this.shadowMaterial=new StandardMaterial('dressing-contact',scene);
+    this.shadowMaterial.disableLighting=true;this.shadowMaterial.diffuseColor.set(0,0,0);
+    this.shadowMaterial.emissiveColor.set(0,0,0); this.shadowMaterial.backFaceCulling=false;this.shadowMaterial.zOffset=-1;
+    const pixels=new Uint8Array(32*32*4);
+    for(let i=0;i<32*32;i++){
+      const dist=Math.hypot((i%32+ .5)/16-1,(Math.floor(i/32)+ .5)/16-1);
+      pixels[i*4+3]=Math.round(166*Math.max(0,1-dist)**1.85);
+    }
+    this.opacity=RawTexture.CreateRGBATexture(pixels,32,32,scene,false,false);
+    this.opacity.hasAlpha=true;this.shadowMaterial.opacityTexture=this.opacity;
+    this.shadow.material=this.shadowMaterial;
+  }
+  style(style:SurfaceStyle){this.ice=style.ice>.21;this.melt=style.magma>.21}
+  tick(site:Site,scaling:number){
+    const quality=qualityName(scaling),r=this.scenario.radius_m;
+    const n=geodeticUnit(site.latitude,site.longitude);
+    const key=[tileKey(cubeTileAt(n,dressingLevel(r))),quality,this.ice,this.melt,this.terrain.projectionVersion].join('/');
+    if(key===this.key)return;
+    this.key=key;const rev=++this.revision;
+    this.clip=dressing({world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
+      ice:this.ice,melted:this.melt,protectedRoute:this.route,waterLevelM:this.terrain.flooded?this.scenario.sea_level_m:null,
+      elevation:point=>this.terrain.elevation(point.latitude,point.longitude)});
+    const groups=new Map<string,Detail[]>();
+    for(const p of this.clip){
+      const lod=quality==='high'&&geodesic(site,p.site,r).distanceM<27?'high':
+        quality==='low'||geodesic(site,p.site,r).distanceM>59?'low':'medium';
+      const id=p.asset+'/'+lod,entries=groups.get(id)??[];
+      entries.push(p);groups.set(id,entries);
+    }
+    for(const [id,bucket] of this.active)if(!groups.has(id)){
+      for(const mesh of bucket.meshes)mesh.dispose();bucket.lease.release();
+      this.active.delete(id);this.buckets.delete(id);
+    }
+    this.collision=[];
+    void Promise.all([...groups].map(async ([id,points])=>{
+      let request=this.buckets.get(id);
+      if(!request){
+        request=this.load(id);this.buckets.set(id,request);
+      }
+      const bucket=await request;
+      if(!bucket)return null;
+      if(rev!==this.revision){
+        if(this.root.isDisposed())return null;
+        return null;
+      }
+      this.active.set(id,bucket);
+      const matrices=new Float32Array(points.length*16);
+      for(const [i,p] of points.entries()){
+        matrices.set(this.transform(p,false).m,i*16);
+        if(p.collisionM)this.collision.push({point:p,local:this.project(p)});
+      }
+      for(const mesh of bucket.meshes){mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true)}
+      return {count:points.length,faces:points.length*bucket.lease.lod.triangle_count};
+    })).then(results=>{
+      if(rev!==this.revision)return;
+      for(const [id,pending] of this.buckets)if(!groups.has(id)){
+        this.buckets.delete(id);void pending.then(bucket=>{
+          if(!bucket)return;
+          for(const mesh of bucket.meshes)mesh.dispose();bucket.lease.release();
+        });
+      }
+      this.instances=results.reduce((sum,result)=>sum+(result?.count??0),0);
+      this.loadedTriangles=results.reduce((sum,result)=>sum+(result?.faces??0),0);
+      if(quality!=='low'&&this.instances){
+        const matrices=new Float32Array(this.clip.length*16);
+        for(const [i,p] of this.clip.entries())matrices.set(this.transform(p,true).m,i*16);
+        this.shadow.thinInstanceSetBuffer('matrix',matrices,16,true);this.shadow.setEnabled(true);
+      }else this.shadow.setEnabled(false);
+    });
+  }
+  private project(p:Detail){return this.terrain.project(p.site.latitude,p.site.longitude)}
+  private transform(point:Detail,shadow:boolean){
+    this.position.set(...this.project(point));this.position.y+=shadow?.038:-.035;
+    this.scaling.set(point.scale,point.scale,point.scale);
+    if(shadow)this.scaling.set(point.scale*.77,1,point.scale*.66);
+    Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
+    Matrix.ComposeToRef(this.scaling,this.rotate,this.position,this.matrix);
+    return this.matrix;
+  }
+  private async load(key:string){
+    const [id,lod]=key.split('/') as [string,ReturnType<typeof qualityName>];
+    const lease=await this.manager.instantiate(id,lod,this.root,false);
+    if(!lease||this.root.isDisposed()){lease?.release();return null}
+    const meshes:Mesh[]=[];
+    for(const node of lease.entries.rootNodes)for(const child of (node as TransformNode).getChildMeshes()){
+      if(!(child instanceof Mesh)||!child.getTotalVertices())continue;
+      child.computeWorldMatrix(true);child.makeGeometryUnique();child.bakeTransformIntoVertices(child.getWorldMatrix());
+      child.parent=this.root;child.rotationQuaternion=null;child.rotation.setAll(0);
+      child.position.setAll(0);child.scaling.setAll(1);child.setEnabled(false);meshes.push(child);
+    }
+    return {lease,meshes};
+  }
+  blocked(site:Site,radius:number){return this.collision.some(({point})=>
+    geodesic(site,point.site,this.scenario.radius_m).distanceM<radius+point.collisionM)}
+  blocksCamera(x:number,z:number){return this.collision.some(({point,local})=>detailBlocks([x,0,z],local,point.collisionM+.21))}
+  stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length}}
+  dispose(){
+    this.revision++;this.root.dispose();this.shadow.dispose();this.shadowMaterial.dispose();this.opacity.dispose();
+    for(const request of this.buckets.values())void request.then(bucket=>bucket?.lease.release());
+    this.buckets.clear();this.active.clear();
+  }
+}

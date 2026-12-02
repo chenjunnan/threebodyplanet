@@ -49,6 +49,7 @@ export class PerformanceMonitor {
     const warm=this.total>30&&this.frameTimes.length<360?this.frameTimes.slice(30):this.frameTimes;
     return {
       firstFrameMs:this.firstFrame,frameP50Ms:percentile(warm,.5),frameP95Ms:percentile(warm,.95),
+      frameP99Ms:percentile(warm,.99),
       mainP50Ms:percentile(this.mainTimes,.5),mainP95Ms:percentile(this.mainTimes,.95),
       gpuMs:this.engineCounter.captureGPUFrameTime&&this.engineCounter.gpuFrameTimeCounter.current>0?
         this.engineCounter.gpuFrameTimeCounter.current/1e6:null,

@@ -21,11 +21,12 @@ const fragmentSource=`
   uniform vec3 halo2;
   float bloom(vec3 h){
     vec2 d=(screen-h.xy)*vec2(1.5,1.0);
-    return exp(-dot(d,d)*34.0)*h.z;
+    float radius=dot(d,d);
+    return (exp(-radius*64.0)*.73+exp(-radius*14.0)*.27)*h.z;
   }
   void main(){
     float horizon=(1.0-smoothstep(0.04,0.84,abs(screen.y)))*0.16;
-    float halo=min(0.3,bloom(halo0)+bloom(halo1)+bloom(halo2));
+    float halo=min(0.29,bloom(halo0)+bloom(halo1)+bloom(halo2))*(1.0-smoothstep(.73,.87,abs(screen.y)));
     gl_FragColor=vec4(clamp(sky*(1.0+horizon+halo),0.0,1.0),1.0);
   }
 `;
@@ -34,7 +35,7 @@ export class SkyPresentation {
   private readonly material;
   private readonly mesh;
   private quality=1.5;
-  constructor(private readonly scene:Scene){
+  constructor(private readonly scene:Scene, private readonly reference=false){
     this.mesh=MeshBuilder.CreatePlane('sky-visual-gradient',{size:1},scene);
     this.mesh.alwaysSelectAsActiveMesh=true;this.mesh.isPickable=false;
     this.material=new ShaderMaterial('sky-visual-gradient',scene,{vertexSource,fragmentSource},{
@@ -42,12 +43,13 @@ export class SkyPresentation {
     });
     this.material.backFaceCulling=false;this.material.disableDepthWrite=true;
     this.mesh.material=this.material;
+    this.mesh.setEnabled(!this.reference);
   }
 
-  setQuality(quality:number){this.quality=quality;this.mesh.setEnabled(quality!==2)}
+  setQuality(quality:number){this.quality=quality;this.mesh.setEnabled(quality!==2&&!this.reference)}
 
   update(sky:Vec3,eye:Vector3,lights:readonly DirectionalLight[]){
-    if(this.quality===2)return;
+    if(this.quality===2||this.reference)return;
     this.material.setColor3('sky',new Color3(...sky));
     const matrix=this.scene.getTransformMatrix();
     for(const [i,light] of lights.entries()){

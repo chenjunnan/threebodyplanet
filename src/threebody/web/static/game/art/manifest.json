@@ -1,0 +1,5917 @@
+{
+  "schema": 1,
+  "version": "p231-art-v1",
+  "profile": "production",
+  "blender": "4.5.17",
+  "assets": [
+    {
+      "asset_id": "battery",
+      "asset_type": "equipment",
+      "label": "电池模块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "8da7c45ec0b953061147f4b7af1b938aa2db34a894d852b644a6b692d98c75c3",
+      "runtime_path": "battery-high.glb",
+      "sha256": "c1a7981d13cb4cf536f70f1bae52385f41abbfcad12779ab4e2cee272b848186",
+      "file_size_bytes": 116940,
+      "triangle_count": 1596,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.072,
+          0.0,
+          -0.0582
+        ],
+        [
+          0.072,
+          0.196,
+          0.06264
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "battery-high.glb",
+          "sha256": "c1a7981d13cb4cf536f70f1bae52385f41abbfcad12779ab4e2cee272b848186",
+          "file_size_bytes": 116940,
+          "triangle_count": 1596,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0582
+            ],
+            [
+              0.072,
+              0.196,
+              0.06264
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "battery-medium.glb",
+          "sha256": "c932183596993cf202990082d7beab508caa524942644aecd682ac4740372122",
+          "file_size_bytes": 59724,
+          "triangle_count": 708,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0582
+            ],
+            [
+              0.072,
+              0.196,
+              0.06264
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "battery-low.glb",
+          "sha256": "0d8f8b1095207dbbc6c54998cebcd89c276fedd18c41d6c00284a9b02d6dd853",
+          "file_size_bytes": 17968,
+          "triangle_count": 128,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0582
+            ],
+            [
+              0.072,
+              0.196,
+              0.06264
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "boulder-iron",
+      "asset_type": "rocks",
+      "label": "铁色巨砾",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "074c20000ae20dea4f25d7c6ead4ac0172ab49af3455b443dc1d9934f003178d",
+      "runtime_path": "boulder-iron-high.glb",
+      "sha256": "dd67d29de832552c0825053b3d61de5e422e5677f33006988c498e874d8fce2e",
+      "file_size_bytes": 12008,
+      "triangle_count": 84,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.84074,
+          -0.0128,
+          -0.45172
+        ],
+        [
+          0.77941,
+          0.63756,
+          0.47634
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "boulder-iron-high.glb",
+          "sha256": "dd67d29de832552c0825053b3d61de5e422e5677f33006988c498e874d8fce2e",
+          "file_size_bytes": 12008,
+          "triangle_count": 84,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.84074,
+              -0.0128,
+              -0.45172
+            ],
+            [
+              0.77941,
+              0.63756,
+              0.47634
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "boulder-iron-medium.glb",
+          "sha256": "732697ea10081b93a3fb2f152a4384907baf682c28996f1b03cf3bdfe54c9b86",
+          "file_size_bytes": 7724,
+          "triangle_count": 50,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.81335,
+              -0.0128,
+              -0.47396
+            ],
+            [
+              0.75399,
+              0.63228,
+              0.48982
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "boulder-iron-low.glb",
+          "sha256": "3999facb33b7da07c363e0264ef9abc2ba9f9b2b594b678b88f536677ced394b",
+          "file_size_bytes": 5196,
+          "triangle_count": 30,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.61459,
+              -0.0128,
+              -0.40468
+            ],
+            [
+              0.77444,
+              0.58924,
+              0.33729
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "boulder-rounded",
+      "asset_type": "rocks",
+      "label": "风磨巨岩",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "b40e3df26c1ed79b9da8793c252b9b5dd9711d3b7482fd41b5ca6c85dee90ca4",
+      "runtime_path": "boulder-rounded-high.glb",
+      "sha256": "52508419c11d252be8a0fbaef6793cf02e59af50fe98c8a247ea38746a3a5421",
+      "file_size_bytes": 12764,
+      "triangle_count": 90,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.60506,
+          0.00534,
+          -0.5999
+        ],
+        [
+          0.71293,
+          0.85521,
+          0.54787
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "boulder-rounded-high.glb",
+          "sha256": "52508419c11d252be8a0fbaef6793cf02e59af50fe98c8a247ea38746a3a5421",
+          "file_size_bytes": 12764,
+          "triangle_count": 90,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.60506,
+              0.00534,
+              -0.5999
+            ],
+            [
+              0.71293,
+              0.85521,
+              0.54787
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "boulder-rounded-medium.glb",
+          "sha256": "c052d8e07c7cfbead70be27fb8a6b7a67a8f4b8ef22477819499dd572d2e45ea",
+          "file_size_bytes": 7972,
+          "triangle_count": 52,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.60814,
+              0.01223,
+              -0.60384
+            ],
+            [
+              0.70969,
+              0.88607,
+              0.53523
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "boulder-rounded-low.glb",
+          "sha256": "66a72c4a998c7dff2e5b36ed81cdfd4816622caf9f0b287fc2c6fc8a0ecbd695",
+          "file_size_bytes": 5444,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.55555,
+              0.01223,
+              -0.47886
+            ],
+            [
+              0.61418,
+              0.87819,
+              0.5063
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "boulder-scarp",
+      "asset_type": "rocks",
+      "label": "断壁巨岩",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "1f5f68848c8e43bdb4d04d6dee14be75489cb4e50105094ee04ff751dd048420",
+      "runtime_path": "boulder-scarp-high.glb",
+      "sha256": "62c653a0b870b0d8d63d2b003e95e89516f71e4023db523fd66758e2dbe7d709",
+      "file_size_bytes": 13016,
+      "triangle_count": 92,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.82582,
+          -0.03322,
+          -0.59994
+        ],
+        [
+          0.86573,
+          0.97999,
+          0.66989
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "boulder-scarp-high.glb",
+          "sha256": "62c653a0b870b0d8d63d2b003e95e89516f71e4023db523fd66758e2dbe7d709",
+          "file_size_bytes": 13016,
+          "triangle_count": 92,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.82582,
+              -0.03322,
+              -0.59994
+            ],
+            [
+              0.86573,
+              0.97999,
+              0.66989
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "boulder-scarp-medium.glb",
+          "sha256": "d327500053926e28d678833212de02bfb304c67a718646906e2c3748f81215b4",
+          "file_size_bytes": 8980,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.82301,
+              -0.03322,
+              -0.55178
+            ],
+            [
+              0.69803,
+              0.97449,
+              0.61277
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "boulder-scarp-low.glb",
+          "sha256": "498b14be4c61c8717fad3bcb0daa9d0129de68ebbee4c6559be11f520a144d04",
+          "file_size_bytes": 5192,
+          "triangle_count": 30,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.82492,
+              -0.03322,
+              -0.59335
+            ],
+            [
+              0.67227,
+              0.96081,
+              0.51922
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "boulder-slab",
+      "asset_type": "rocks",
+      "label": "扁平岩台",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "189dcaeda42e84e1245f28271a4c8f8f1a69adac30c000e2b591d78bb7018fe2",
+      "runtime_path": "boulder-slab-high.glb",
+      "sha256": "be73049d949af6a3a2ac807591eda5ee509dcecf66e5ca7dbad4305beac5bb4d",
+      "file_size_bytes": 18976,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -1.01815,
+          -0.01995,
+          -0.38393
+        ],
+        [
+          0.76996,
+          0.58174,
+          0.51808
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "boulder-slab-high.glb",
+          "sha256": "be73049d949af6a3a2ac807591eda5ee509dcecf66e5ca7dbad4305beac5bb4d",
+          "file_size_bytes": 18976,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.01815,
+              -0.01995,
+              -0.38393
+            ],
+            [
+              0.76996,
+              0.58174,
+              0.51808
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "boulder-slab-medium.glb",
+          "sha256": "e67271834f2c16bd8d648e5af17b33ab52aad4d45b70d5c71ed00255028a51f2",
+          "file_size_bytes": 8180,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.00077,
+              -0.01973,
+              -0.45105
+            ],
+            [
+              0.97222,
+              0.58157,
+              0.40508
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "boulder-slab-low.glb",
+          "sha256": "73ed454114ca4fdf19c208c6400cd4b1342e8422ed9dba24bf57f3db8fba2a04",
+          "file_size_bytes": 4968,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.88835,
+              -0.01153,
+              -0.38547
+            ],
+            [
+              0.94508,
+              0.57401,
+              0.37358
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "crystal-ember",
+      "asset_type": "rocks",
+      "label": "琥珀结晶簇",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "84af257431ea0c6864efdbb3802f6b11917971cdb5f2619db741810a8f12d332",
+      "runtime_path": "crystal-ember-high.glb",
+      "sha256": "6def0e41d056ba6c4fa3306b805082d06d5c7eff2f80cc325d57e0b19f210a00",
+      "file_size_bytes": 21332,
+      "triangle_count": 158,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.12956,
+          -0.01676,
+          -0.25428
+        ],
+        [
+          0.20971,
+          0.73965,
+          0.15001
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "crystal-ember-high.glb",
+          "sha256": "6def0e41d056ba6c4fa3306b805082d06d5c7eff2f80cc325d57e0b19f210a00",
+          "file_size_bytes": 21332,
+          "triangle_count": 158,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.12956,
+              -0.01676,
+              -0.25428
+            ],
+            [
+              0.20971,
+              0.73965,
+              0.15001
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "crystal-ember-medium.glb",
+          "sha256": "3e9b534c114716e334c13e8fd4d13b774434582536851c61c8226f4105c48dfe",
+          "file_size_bytes": 11508,
+          "triangle_count": 80,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.15835,
+              -0.01985,
+              -0.23356
+            ],
+            [
+              0.15219,
+              0.73594,
+              -0.00082
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "crystal-ember-low.glb",
+          "sha256": "ee98346ed9069b37fd445d1a8c7e505156c0e86ff0eb192a1c4d04f175869a4f",
+          "file_size_bytes": 7216,
+          "triangle_count": 46,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.19822,
+              -0.01676,
+              -0.2347
+            ],
+            [
+              0.11085,
+              0.69444,
+              0.25117
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "crystal-metal",
+      "asset_type": "rocks",
+      "label": "金属结晶簇",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "694b4e95c9abf6376144e8b7a2772ca2bba1354adce2fe46592cd3361871645a",
+      "runtime_path": "crystal-metal-high.glb",
+      "sha256": "d86c89b234ca36a609a10116e4796e0a6350c3a0f74a9cdcb0a84eab370a8ff0",
+      "file_size_bytes": 21332,
+      "triangle_count": 158,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.15124,
+          -0.01383,
+          -0.21886
+        ],
+        [
+          0.26446,
+          0.41786,
+          0.2272
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "crystal-metal-high.glb",
+          "sha256": "d86c89b234ca36a609a10116e4796e0a6350c3a0f74a9cdcb0a84eab370a8ff0",
+          "file_size_bytes": 21332,
+          "triangle_count": 158,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.15124,
+              -0.01383,
+              -0.21886
+            ],
+            [
+              0.26446,
+              0.41786,
+              0.2272
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "crystal-metal-medium.glb",
+          "sha256": "ff4989144e8a191c2666e3b7d80da28d26a705700621a3d5051d6892f8046bb2",
+          "file_size_bytes": 11756,
+          "triangle_count": 82,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.28572,
+              -0.01162,
+              -0.22183
+            ],
+            [
+              0.27745,
+              0.42664,
+              0.20255
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "crystal-metal-low.glb",
+          "sha256": "72c358578371863af1307c6d76cb9bc0345b2630a7989f57b321e6037ef6783d",
+          "file_size_bytes": 6968,
+          "triangle_count": 44,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.15624,
+              -0.01162,
+              -0.19825
+            ],
+            [
+              0.21879,
+              0.47368,
+              0.01856
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "crystal-violet",
+      "asset_type": "rocks",
+      "label": "紫色结晶簇",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "08326921c620cdc2ed9835341b64a25937b6676de1be98b5e4c86ad1b79275dc",
+      "runtime_path": "crystal-violet-high.glb",
+      "sha256": "f6d2a532670d68a194e187e428c4a980f8aa1c42e9b82dd0755e5971ec932793",
+      "file_size_bytes": 20580,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.23061,
+          -0.01246,
+          -0.19773
+        ],
+        [
+          0.27211,
+          0.41532,
+          0.09726
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "crystal-violet-high.glb",
+          "sha256": "f6d2a532670d68a194e187e428c4a980f8aa1c42e9b82dd0755e5971ec932793",
+          "file_size_bytes": 20580,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.23061,
+              -0.01246,
+              -0.19773
+            ],
+            [
+              0.27211,
+              0.41532,
+              0.09726
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "crystal-violet-medium.glb",
+          "sha256": "0a0f8037086f6e85d76fa3b5e833e502eae587282af3be31a6c6b98acc8f24d0",
+          "file_size_bytes": 12012,
+          "triangle_count": 84,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.29897,
+              -0.01246,
+              -0.19315
+            ],
+            [
+              -0.02101,
+              0.48401,
+              0.15279
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "crystal-violet-low.glb",
+          "sha256": "acbb8a507d3489177c7d261e152475aeff67260de5e8dcb5fdcf9e60a0cd61ba",
+          "file_size_bytes": 7220,
+          "triangle_count": 46,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.19197,
+              -0.01246,
+              -0.18555
+            ],
+            [
+              0.04184,
+              0.37936,
+              0.07009
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "energy-station",
+      "asset_type": "structures",
+      "label": "能源补给站",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "15670ae3be7fba1e2658c9e23b568aafbfcef5dbeefa45811e14d46d64ee6cac",
+      "runtime_path": "energy-station-high.glb",
+      "sha256": "cef74a36ee4118b0d12f7d612bb5867f4acaed8fa7139cd74ea07481587b70f9",
+      "file_size_bytes": 180096,
+      "triangle_count": 2868,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -0.84,
+          0.0,
+          -0.61595
+        ],
+        [
+          0.84,
+          1.5582,
+          0.70435
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "energy-station-high.glb",
+          "sha256": "cef74a36ee4118b0d12f7d612bb5867f4acaed8fa7139cd74ea07481587b70f9",
+          "file_size_bytes": 180096,
+          "triangle_count": 2868,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.84,
+              0.0,
+              -0.61595
+            ],
+            [
+              0.84,
+              1.5582,
+              0.70435
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "energy-station-medium.glb",
+          "sha256": "32398661139b4467952dc8ac7c3fce53e20dd57081588e684a2fdccfdb341f31",
+          "file_size_bytes": 109428,
+          "triangle_count": 1788,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.84,
+              0.0,
+              -0.61595
+            ],
+            [
+              0.84,
+              1.5582,
+              0.70435
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "energy-station-low.glb",
+          "sha256": "7527fbfb6a4cd0fbd2f217645a1666c487d7aee6b3ca65e070d16803a0fdabfb",
+          "file_size_bytes": 17904,
+          "triangle_count": 128,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.84,
+              0.0,
+              -0.61595
+            ],
+            [
+              0.84,
+              1.5582,
+              0.66294
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "external-power",
+      "asset_type": "structures",
+      "label": "外部能源模块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "75461598af60e879655352d501979058cfc5ddbdd352ac6e9efcb7ff40da3b5f",
+      "runtime_path": "external-power-high.glb",
+      "sha256": "74c4d6ef42098e97d84439a4dcb638de01e44e33f844bb3f95075e72f9fcfd01",
+      "file_size_bytes": 139604,
+      "triangle_count": 2340,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -1.0956,
+          0.0,
+          -0.7614
+        ],
+        [
+          1.0956,
+          1.78566,
+          0.89937
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "external-power-high.glb",
+          "sha256": "74c4d6ef42098e97d84439a4dcb638de01e44e33f844bb3f95075e72f9fcfd01",
+          "file_size_bytes": 139604,
+          "triangle_count": 2340,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -1.0956,
+              0.0,
+              -0.7614
+            ],
+            [
+              1.0956,
+              1.78566,
+              0.89937
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "external-power-medium.glb",
+          "sha256": "20b8f748d0dfd9ee152ae4dd0a59305fdb2a482d4cc958a1b684d9f370d03940",
+          "file_size_bytes": 82752,
+          "triangle_count": 1444,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -1.08289,
+              0.0,
+              -0.7614
+            ],
+            [
+              1.08289,
+              1.78566,
+              0.89937
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "external-power-low.glb",
+          "sha256": "0311bd3a63cbf72e848c6f8c77cf193c9eff0a681716123dd3555f54ad507104",
+          "file_size_bytes": 13940,
+          "triangle_count": 140,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -1.06082,
+              0.0,
+              -0.7614
+            ],
+            [
+              1.06082,
+              1.6008,
+              0.7695
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "geology",
+      "asset_type": "stations",
+      "label": "地质探测站",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "2af889cd224899efb0e63a454532a87adf4b3ebd4702fef8ca12fbb427132754",
+      "runtime_path": "geology-high.glb",
+      "sha256": "b04ca768017adc68c4c0ca1b2cf46b33d2a6467b13c5d70f5e633cc82ff93daf",
+      "file_size_bytes": 148824,
+      "triangle_count": 2492,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.73,
+          0.0,
+          -0.5828
+        ],
+        [
+          0.73,
+          1.7114,
+          0.68041
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "geology-high.glb",
+          "sha256": "b04ca768017adc68c4c0ca1b2cf46b33d2a6467b13c5d70f5e633cc82ff93daf",
+          "file_size_bytes": 148824,
+          "triangle_count": 2492,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.73,
+              1.7114,
+              0.68041
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "geology-medium.glb",
+          "sha256": "46a0fccabafa0febf0e873d5b9bbbaa7181c7dd36f24d5a4446a55122e3f4bf7",
+          "file_size_bytes": 97376,
+          "triangle_count": 1684,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.73,
+              1.7114,
+              0.68041
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "geology-low.glb",
+          "sha256": "ee0c0cc83d5ed8a62c487e6aac0db385d56860d1a4e5914d894576182397aecd",
+          "file_size_bytes": 18532,
+          "triangle_count": 144,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.73,
+              1.7114,
+              0.5828
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "gravel-coarse",
+      "asset_type": "rocks",
+      "label": "粗砾碎石群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "cd870f3102feebec83aef290bd976aa7ced2a8b439c3686c894e95b240641ce3",
+      "runtime_path": "gravel-coarse-high.glb",
+      "sha256": "44390c51a79a790e136f5ca00dcbd886d99a885f4a14a3d5a683af4c329f60a1",
+      "file_size_bytes": 64184,
+      "triangle_count": 498,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.44029,
+          -0.00681,
+          -0.40332
+        ],
+        [
+          0.43635,
+          0.2281,
+          0.38969
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-coarse-high.glb",
+          "sha256": "44390c51a79a790e136f5ca00dcbd886d99a885f4a14a3d5a683af4c329f60a1",
+          "file_size_bytes": 64184,
+          "triangle_count": 498,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.44029,
+              -0.00681,
+              -0.40332
+            ],
+            [
+              0.43635,
+              0.2281,
+              0.38969
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-coarse-medium.glb",
+          "sha256": "ef58fc2e4b2a4c6a16349c86d4cb974c1d0afa7196760075d921fb68c3a58d9c",
+          "file_size_bytes": 29152,
+          "triangle_count": 220,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.44845,
+              -0.004,
+              -0.29486
+            ],
+            [
+              0.38009,
+              0.21842,
+              0.23368
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-coarse-low.glb",
+          "sha256": "a3cdb7e0a49dcac7cd54506e11c2ea6e8f6c64b14bdbcde29fce70afd4d2c9ab",
+          "file_size_bytes": 14528,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.32849,
+              -0.004,
+              -0.26265
+            ],
+            [
+              0.39722,
+              0.22102,
+              0.29845
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "gravel-drift",
+      "asset_type": "rocks",
+      "label": "坡面碎石群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "53b90a4d7b7a04e2cc681dbd5f172b2a5b47ba2405a050625d7a4d8e49b7ee3b",
+      "runtime_path": "gravel-drift-high.glb",
+      "sha256": "79c8da1ae8bc3c968f427aebc81327680074594c8d10aa1c8b7af04495094191",
+      "file_size_bytes": 65448,
+      "triangle_count": 508,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.38857,
+          -0.00661,
+          -0.4409
+        ],
+        [
+          0.4163,
+          0.22155,
+          0.29787
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-drift-high.glb",
+          "sha256": "79c8da1ae8bc3c968f427aebc81327680074594c8d10aa1c8b7af04495094191",
+          "file_size_bytes": 65448,
+          "triangle_count": 508,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.38857,
+              -0.00661,
+              -0.4409
+            ],
+            [
+              0.4163,
+              0.22155,
+              0.29787
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-drift-medium.glb",
+          "sha256": "4cb3a4849071bd12b5c6d5c5f858f080c4d30e219509790ba709942aaceb87d8",
+          "file_size_bytes": 29652,
+          "triangle_count": 224,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.40977,
+              -0.00371,
+              -0.4309
+            ],
+            [
+              0.37323,
+              0.19846,
+              0.38752
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-drift-low.glb",
+          "sha256": "275be94ad5358fe2c3044f363e1b94c3dcb6269d61fe7230c0bec7f3cabd2abd",
+          "file_size_bytes": 14532,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.38999,
+              -0.00521,
+              -0.45402
+            ],
+            [
+              0.33107,
+              0.19915,
+              0.15451
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "gravel-fine",
+      "asset_type": "rocks",
+      "label": "细碎石群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "f203dce6dfb33818e35756bcc5b6ee29a5bed61f9388594ad82a74b1b1160a81",
+      "runtime_path": "gravel-fine-high.glb",
+      "sha256": "d39e418164c09cf5a4099123b73cc93ca4c0a1181c524a43b27f5389ae6e6c31",
+      "file_size_bytes": 64188,
+      "triangle_count": 498,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.21205,
+          -0.00283,
+          -0.29256
+        ],
+        [
+          0.31793,
+          0.11141,
+          0.30895
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-fine-high.glb",
+          "sha256": "d39e418164c09cf5a4099123b73cc93ca4c0a1181c524a43b27f5389ae6e6c31",
+          "file_size_bytes": 64188,
+          "triangle_count": 498,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.21205,
+              -0.00283,
+              -0.29256
+            ],
+            [
+              0.31793,
+              0.11141,
+              0.30895
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-fine-medium.glb",
+          "sha256": "4321546ce646f6c9c6b11ba08350b59a21a8b9796318eb55a949f4d31a74d62a",
+          "file_size_bytes": 28896,
+          "triangle_count": 218,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.31439,
+              -0.00366,
+              -0.25868
+            ],
+            [
+              0.19897,
+              0.11165,
+              0.29139
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-fine-low.glb",
+          "sha256": "f759e326ccc2e9a9a57eaf7a0bf54ae25bd9bbbf77e9ed587c44ea7ef78ed3e2",
+          "file_size_bytes": 14532,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.23097,
+              -0.00306,
+              -0.33521
+            ],
+            [
+              0.20027,
+              0.11062,
+              0.28864
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "gravel-flat",
+      "asset_type": "rocks",
+      "label": "片状碎石群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "292b8be0fe535e03ad031b5aaa0d406755f2dc62ea24754a41f17dd1fcc68712",
+      "runtime_path": "gravel-flat-high.glb",
+      "sha256": "b2342535cb41ab7eb17cd9115c8c14c20bf0c335a927678b07771e19e653f3d0",
+      "file_size_bytes": 65952,
+      "triangle_count": 512,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.46775,
+          -0.00497,
+          -0.26417
+        ],
+        [
+          0.40068,
+          0.16097,
+          0.34572
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-flat-high.glb",
+          "sha256": "b2342535cb41ab7eb17cd9115c8c14c20bf0c335a927678b07771e19e653f3d0",
+          "file_size_bytes": 65952,
+          "triangle_count": 512,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.46775,
+              -0.00497,
+              -0.26417
+            ],
+            [
+              0.40068,
+              0.16097,
+              0.34572
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-flat-medium.glb",
+          "sha256": "6a674923e293646ca1f0155b2d042709c9511ea7f982f80bcec1cdd0c7c41562",
+          "file_size_bytes": 29152,
+          "triangle_count": 220,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.33,
+              -0.0032,
+              -0.29305
+            ],
+            [
+              0.23476,
+              0.15636,
+              0.22422
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-flat-low.glb",
+          "sha256": "a8988f9cc5304ee31bc9ee0863910814aea7873da50591fbd7ed14870b0ec167",
+          "file_size_bytes": 14532,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.21054,
+              -0.00229,
+              -0.29595
+            ],
+            [
+              0.38829,
+              0.15837,
+              0.29234
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "gravel-mixed",
+      "asset_type": "rocks",
+      "label": "混合角砾群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "2c75bfbc906edd91ed6b2747cfc754e79cea2ff11695e16a2449c2b3ad708bf6",
+      "runtime_path": "gravel-mixed-high.glb",
+      "sha256": "89bc3d5ecb020139a52bb2bc1aa81277b885be8255e33f63216da294c5019736",
+      "file_size_bytes": 66708,
+      "triangle_count": 518,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.43931,
+          -0.0062,
+          -0.43213
+        ],
+        [
+          0.30917,
+          0.21195,
+          0.40095
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-mixed-high.glb",
+          "sha256": "89bc3d5ecb020139a52bb2bc1aa81277b885be8255e33f63216da294c5019736",
+          "file_size_bytes": 66708,
+          "triangle_count": 518,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.43931,
+              -0.0062,
+              -0.43213
+            ],
+            [
+              0.30917,
+              0.21195,
+              0.40095
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-mixed-medium.glb",
+          "sha256": "43cab735757443f94d7d27c139bf974649eba65e137b038887ecaa36d5d7b94a",
+          "file_size_bytes": 29400,
+          "triangle_count": 222,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.43314,
+              -0.00364,
+              -0.2741
+            ],
+            [
+              0.35889,
+              0.23098,
+              0.36862
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-mixed-low.glb",
+          "sha256": "69eeb62a9875e56fd5a38670edf4481ff6d53e355d00f6f14b16f2c882d43646",
+          "file_size_bytes": 14532,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.27621,
+              -0.00339,
+              -0.26468
+            ],
+            [
+              0.35713,
+              0.22494,
+              0.31512
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "gravel-sharp",
+      "asset_type": "rocks",
+      "label": "尖角碎石群",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "d5d6ad7219f27ad661aa63ebd2e437a137edce31383bcb6746c86a068cf86690",
+      "runtime_path": "gravel-sharp-high.glb",
+      "sha256": "5491f8b65c4fdc23e10c9d5e2613c977d268e3f6df1fc5d89518f84caf4cd67e",
+      "file_size_bytes": 62928,
+      "triangle_count": 488,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.39925,
+          -0.0044,
+          -0.28356
+        ],
+        [
+          0.46004,
+          0.1757,
+          0.29111
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "gravel-sharp-high.glb",
+          "sha256": "5491f8b65c4fdc23e10c9d5e2613c977d268e3f6df1fc5d89518f84caf4cd67e",
+          "file_size_bytes": 62928,
+          "triangle_count": 488,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.39925,
+              -0.0044,
+              -0.28356
+            ],
+            [
+              0.46004,
+              0.1757,
+              0.29111
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "gravel-sharp-medium.glb",
+          "sha256": "d394dde32a2fe128bfc9f3ae7d7cb65c8ca50365e274522156857efb5282d33f",
+          "file_size_bytes": 29148,
+          "triangle_count": 220,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.36174,
+              -0.00457,
+              -0.28419
+            ],
+            [
+              0.34803,
+              0.17181,
+              0.2764
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "gravel-sharp-low.glb",
+          "sha256": "17e06b6eca98f2e3a8c2acd46694f4e33396796ccc4633db9ee5acd26a99503f",
+          "file_size_bytes": 14532,
+          "triangle_count": 104,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.41257,
+              -0.00299,
+              -0.2088
+            ],
+            [
+              0.37233,
+              0.11186,
+              0.2143
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "hazard-sign",
+      "asset_type": "stations",
+      "label": "勘察区警示标识",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "791db0823d4baf5fa61a9d56959ce45435987462fcce16637a982c37fb4965a6",
+      "runtime_path": "hazard-sign-high.glb",
+      "sha256": "de482f8f745af99a85c6366f5fe2ee90e5a4b7e17b795cefafb0326bc45cebd7",
+      "file_size_bytes": 137608,
+      "triangle_count": 2156,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.4128,
+          0.0,
+          -0.19
+        ],
+        [
+          0.4128,
+          1.25355,
+          0.2046
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "hazard-sign-high.glb",
+          "sha256": "de482f8f745af99a85c6366f5fe2ee90e5a4b7e17b795cefafb0326bc45cebd7",
+          "file_size_bytes": 137608,
+          "triangle_count": 2156,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.19
+            ],
+            [
+              0.4128,
+              1.25355,
+              0.2046
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "hazard-sign-medium.glb",
+          "sha256": "1705799a5462e9aa7e22bc004ce466fb65a96cf92ef80ba3928d044ff9ea3857",
+          "file_size_bytes": 79128,
+          "triangle_count": 1244,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.19
+            ],
+            [
+              0.4128,
+              1.25355,
+              0.2046
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "hazard-sign-low.glb",
+          "sha256": "dcd173cbca69474d1d9321b08cd0350834dd7f83bd9700cbf75b191b2dffe9b8",
+          "file_size_bytes": 13884,
+          "triangle_count": 124,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.19
+            ],
+            [
+              0.4128,
+              1.25355,
+              0.19
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "ice-ridge",
+      "asset_type": "rocks",
+      "label": "覆霜冰脊",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "aac479ed3ba4213469781d4a05f5cd7bff7ad41c5c386879d08ebcf49171fe13",
+      "runtime_path": "ice-ridge-high.glb",
+      "sha256": "a896064cd50012df13a5fe1746ec4f418cea76307051e351059dd9502d446ece",
+      "file_size_bytes": 6712,
+      "triangle_count": 42,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.5467,
+          -0.02044,
+          -0.4695
+        ],
+        [
+          0.50627,
+          0.64719,
+          0.49545
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "ice-ridge-high.glb",
+          "sha256": "a896064cd50012df13a5fe1746ec4f418cea76307051e351059dd9502d446ece",
+          "file_size_bytes": 6712,
+          "triangle_count": 42,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.5467,
+              -0.02044,
+              -0.4695
+            ],
+            [
+              0.50627,
+              0.64719,
+              0.49545
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "ice-ridge-medium.glb",
+          "sha256": "b4c13554b8a8e68f9e23e31ef268fe842aa242ff691979bf4b7c32f216a34e91",
+          "file_size_bytes": 4688,
+          "triangle_count": 26,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.54217,
+              -0.02044,
+              -0.46212
+            ],
+            [
+              0.55419,
+              0.65608,
+              0.5126
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "ice-ridge-low.glb",
+          "sha256": "bdfbd2eb5f4aa86782241b49c7d1017a5883b2ec5a96fb56d82140524dfaa23e",
+          "file_size_bytes": 4436,
+          "triangle_count": 24,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.51981,
+              -0.02044,
+              -0.38514
+            ],
+            [
+              0.43831,
+              0.64684,
+              0.54749
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "ice-shard",
+      "asset_type": "rocks",
+      "label": "断裂冰片",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "cb268361bd6aeb070ea2497f8ad5338af4e2e2bd3892705e0618373301094fdb",
+      "runtime_path": "ice-shard-high.glb",
+      "sha256": "e0cd79f56f5bcc30143eea25c7b29d14e0ef1ee5132a9489e1c31b1b633233a4",
+      "file_size_bytes": 6968,
+      "triangle_count": 44,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.33398,
+          -0.00717,
+          -0.17644
+        ],
+        [
+          0.31055,
+          0.59405,
+          0.22416
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "ice-shard-high.glb",
+          "sha256": "e0cd79f56f5bcc30143eea25c7b29d14e0ef1ee5132a9489e1c31b1b633233a4",
+          "file_size_bytes": 6968,
+          "triangle_count": 44,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.33398,
+              -0.00717,
+              -0.17644
+            ],
+            [
+              0.31055,
+              0.59405,
+              0.22416
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "ice-shard-medium.glb",
+          "sha256": "e962eb45e8cd0984362d06641e5f3e7865ca79e32974454bf6399daf4c9bb328",
+          "file_size_bytes": 4944,
+          "triangle_count": 28,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.3189,
+              -0.00717,
+              -0.19122
+            ],
+            [
+              0.27814,
+              0.61127,
+              0.21112
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "ice-shard-low.glb",
+          "sha256": "4b78659dc7c2f1b74e2e6a7bdb0be4f80ddfcbba31278dc142b38534950a44ba",
+          "file_size_bytes": 4184,
+          "triangle_count": 22,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.29076,
+              -0.00717,
+              -0.22209
+            ],
+            [
+              0.30231,
+              0.5965,
+              0.20099
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "ice-slab",
+      "asset_type": "rocks",
+      "label": "带气泡冰板",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "5d5ece87c4a56b4eab2b169a4e33d38642c53155f4abcb83b738833f9df7bfa5",
+      "runtime_path": "ice-slab-high.glb",
+      "sha256": "5817db47e667b91f93cda6cbc10990adca54a83c9b613aebf0eb8effb8ac1ea9",
+      "file_size_bytes": 6460,
+      "triangle_count": 40,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.48609,
+          -0.01209,
+          -0.30199
+        ],
+        [
+          0.32437,
+          0.43713,
+          0.36156
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "ice-slab-high.glb",
+          "sha256": "5817db47e667b91f93cda6cbc10990adca54a83c9b613aebf0eb8effb8ac1ea9",
+          "file_size_bytes": 6460,
+          "triangle_count": 40,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.48609,
+              -0.01209,
+              -0.30199
+            ],
+            [
+              0.32437,
+              0.43713,
+              0.36156
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "ice-slab-medium.glb",
+          "sha256": "2ca75e60518f3b35c8535066dbc14611938974543af1f318a0dbdee66e122cfd",
+          "file_size_bytes": 4688,
+          "triangle_count": 26,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.50955,
+              -0.01209,
+              -0.29256
+            ],
+            [
+              0.45944,
+              0.44215,
+              0.32176
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "ice-slab-low.glb",
+          "sha256": "293c0ff3d3be2f8adb93b074c75d331d7601f32b597b998ff264b50a901115f0",
+          "file_size_bytes": 4688,
+          "triangle_count": 26,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.49596,
+              -0.01209,
+              -0.26885
+            ],
+            [
+              0.33748,
+              0.3901,
+              0.35647
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "lamp",
+      "asset_type": "equipment",
+      "label": "便携式照明设备",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "0f671b0f5f9fbab78ed900d6e5dee01239684845d3cdb12d7009e56f50323c86",
+      "runtime_path": "lamp-high.glb",
+      "sha256": "4d4541b00695fa03dfbdf7155f3f459cb534e089a1b35cf4bdeb71742736f90b",
+      "file_size_bytes": 235084,
+      "triangle_count": 3276,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.08128,
+          0.0,
+          -0.0564
+        ],
+        [
+          0.08128,
+          0.1755,
+          0.06132
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_grip",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "lamp-high.glb",
+          "sha256": "4d4541b00695fa03dfbdf7155f3f459cb534e089a1b35cf4bdeb71742736f90b",
+          "file_size_bytes": 235084,
+          "triangle_count": 3276,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.08128,
+              0.0,
+              -0.0564
+            ],
+            [
+              0.08128,
+              0.1755,
+              0.06132
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "lamp-medium.glb",
+          "sha256": "922c3c71a583fb7e9ed77a04941aa095b33735e32b3f32bfeb22065a853eaf97",
+          "file_size_bytes": 99616,
+          "triangle_count": 1228,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.08128,
+              0.0,
+              -0.0564
+            ],
+            [
+              0.08128,
+              0.1755,
+              0.06132
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "lamp-low.glb",
+          "sha256": "02845615d03bc282dab5070c51df6c429396c2e8f349f5149459db944a53ac8e",
+          "file_size_bytes": 24332,
+          "triangle_count": 208,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.08128,
+              0.0,
+              -0.0564
+            ],
+            [
+              0.08128,
+              0.1755,
+              0.05664
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "landing-beacon",
+      "asset_type": "stations",
+      "label": "着陆通讯信标",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "fb416a3d46b8ee9f9f5acb1b5f3a3b8532245895dda30ddbb59e6bfbe1a5fdb5",
+      "runtime_path": "landing-beacon-high.glb",
+      "sha256": "7a8ee9dadb849c9004609295ea60aabe76fd0c7bd2a19ca7bb4f29c81d4bd7e5",
+      "file_size_bytes": 128608,
+      "triangle_count": 2044,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.4128,
+          0.0,
+          -0.399
+        ],
+        [
+          0.4128,
+          1.65,
+          0.4547
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "landing-beacon-high.glb",
+          "sha256": "7a8ee9dadb849c9004609295ea60aabe76fd0c7bd2a19ca7bb4f29c81d4bd7e5",
+          "file_size_bytes": 128608,
+          "triangle_count": 2044,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.399
+            ],
+            [
+              0.4128,
+              1.65,
+              0.4547
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "landing-beacon-medium.glb",
+          "sha256": "4e680409096ecffb475349e99b9bcd3370c0b4f1580a8436a28b79608b0cf838",
+          "file_size_bytes": 82268,
+          "triangle_count": 1300,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.399
+            ],
+            [
+              0.4128,
+              1.65,
+              0.4547
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "landing-beacon-low.glb",
+          "sha256": "1d6715300b8ea8289093bb960008f1e7ac122d1f306c143c0a2799be278404aa",
+          "file_size_bytes": 17424,
+          "triangle_count": 132,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.4128,
+              0.0,
+              -0.399
+            ],
+            [
+              0.4128,
+              1.65,
+              0.399
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "landing-pad",
+      "asset_type": "structures",
+      "label": "临时登陆平台",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "bae8c1cdf670458171f145a780c062b00ca85a08680a0390483738b87b667e62",
+      "runtime_path": "landing-pad-high.glb",
+      "sha256": "9f70bb3de64da2753e4cd5a382051d31f32eb6c11fe31f1bf17a172d1e8f8c9a",
+      "file_size_bytes": 48924,
+      "triangle_count": 648,
+      "material_count": 3,
+      "bounding_box": [
+        [
+          -2.75,
+          0.0,
+          -2.45
+        ],
+        [
+          2.75,
+          0.3145,
+          2.45
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "landing-pad-high.glb",
+          "sha256": "9f70bb3de64da2753e4cd5a382051d31f32eb6c11fe31f1bf17a172d1e8f8c9a",
+          "file_size_bytes": 48924,
+          "triangle_count": 648,
+          "material_count": 3,
+          "bounding_box": [
+            [
+              -2.75,
+              0.0,
+              -2.45
+            ],
+            [
+              2.75,
+              0.3145,
+              2.45
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "landing-pad-medium.glb",
+          "sha256": "806932364c53abd2fcd85ec5e088ce175399a4c587c18470026b42897d29611f",
+          "file_size_bytes": 23168,
+          "triangle_count": 264,
+          "material_count": 3,
+          "bounding_box": [
+            [
+              -2.75,
+              0.0,
+              -2.45
+            ],
+            [
+              2.75,
+              0.3145,
+              2.45
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "landing-pad-low.glb",
+          "sha256": "1e5f94d5ec19c2e15e44af3f6a3262707af79f877ef8b840af50c314b1deaac5",
+          "file_size_bytes": 8364,
+          "triangle_count": 72,
+          "material_count": 3,
+          "bounding_box": [
+            [
+              -2.75,
+              0.0,
+              -2.45
+            ],
+            [
+              2.75,
+              0.3145,
+              2.45
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "life-support",
+      "asset_type": "equipment",
+      "label": "生命维持背包",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "0a3d093cb88c14e8ce69d21d09005cbd2225d7090e4484e44a28f5e383b243da",
+      "runtime_path": "life-support-high.glb",
+      "sha256": "ef36bd16978b740417a12af4795801ee82ab8ae73010edba920b63d005199baa",
+      "file_size_bytes": 100232,
+      "triangle_count": 1632,
+      "material_count": 4,
+      "bounding_box": [
+        [
+          -0.20916,
+          0.0,
+          -0.1034
+        ],
+        [
+          0.20916,
+          0.52566,
+          0.11242
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "life-support-high.glb",
+          "sha256": "ef36bd16978b740417a12af4795801ee82ab8ae73010edba920b63d005199baa",
+          "file_size_bytes": 100232,
+          "triangle_count": 1632,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.20916,
+              0.0,
+              -0.1034
+            ],
+            [
+              0.20916,
+              0.52566,
+              0.11242
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "life-support-medium.glb",
+          "sha256": "1a3d794a86546ee2759a52423879ee1b3d9bcb422f87f1901dce9dac02e1ed00",
+          "file_size_bytes": 56064,
+          "triangle_count": 928,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.20673,
+              0.0,
+              -0.1034
+            ],
+            [
+              0.20673,
+              0.52566,
+              0.11242
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "life-support-low.glb",
+          "sha256": "eda55265aeb8e26ec02734e1115652f6f8fd91809331ec3a15d661f00a53d2e5",
+          "file_size_bytes": 13980,
+          "triangle_count": 140,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.20252,
+              0.0,
+              -0.1034
+            ],
+            [
+              0.20252,
+              0.4784,
+              0.1045
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "locker",
+      "asset_type": "structures",
+      "label": "储物柜",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "5e5e5215482e9f35706ddcc3412d3e62b8250066bc0b7c0bff728188cc34625d",
+      "runtime_path": "locker-high.glb",
+      "sha256": "0fa229ac4caf556a7ac5758e0aa08a18884bb6dd608c9a51255857ef5effc97a",
+      "file_size_bytes": 136428,
+      "triangle_count": 2208,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.5952,
+          0.0,
+          -0.3087
+        ],
+        [
+          0.5952,
+          1.8326,
+          0.36047
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "locker-high.glb",
+          "sha256": "0fa229ac4caf556a7ac5758e0aa08a18884bb6dd608c9a51255857ef5effc97a",
+          "file_size_bytes": 136428,
+          "triangle_count": 2208,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.3087
+            ],
+            [
+              0.5952,
+              1.8326,
+              0.36047
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "locker-medium.glb",
+          "sha256": "67b59f730081ad5b0a4d8bee61eee7ad184c373efef3720f2c654d781b002794",
+          "file_size_bytes": 80916,
+          "triangle_count": 1344,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.3087
+            ],
+            [
+              0.5952,
+              1.8326,
+              0.36047
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "locker-low.glb",
+          "sha256": "87627a8d77f46c4bb67a183b5f00d285677afb056227d0c258e85e576d60ada7",
+          "file_size_bytes": 11944,
+          "triangle_count": 108,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.3087
+            ],
+            [
+              0.5952,
+              1.8326,
+              0.34493
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "marker",
+      "asset_type": "equipment",
+      "label": "便携式信标",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "6716ffd4c3aa73ff7a7b7ab673fedda655f0c4fd5ed7b375af6288f562e6d718",
+      "runtime_path": "marker-high.glb",
+      "sha256": "0493b22de15607b104130db63b796258eee323d542b4e52cedd4525b1b3b4d2f",
+      "file_size_bytes": 137020,
+      "triangle_count": 2284,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.1536,
+          0.0,
+          -0.152
+        ],
+        [
+          0.1536,
+          0.65,
+          0.1737
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "marker-high.glb",
+          "sha256": "0493b22de15607b104130db63b796258eee323d542b4e52cedd4525b1b3b4d2f",
+          "file_size_bytes": 137020,
+          "triangle_count": 2284,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.1536,
+              0.0,
+              -0.152
+            ],
+            [
+              0.1536,
+              0.65,
+              0.1737
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "marker-medium.glb",
+          "sha256": "ff3efe0df700cb6003f54aea6442d1c4040f736a7a2cc65ac50010204a706c3c",
+          "file_size_bytes": 90676,
+          "triangle_count": 1540,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.1536,
+              0.0,
+              -0.152
+            ],
+            [
+              0.1536,
+              0.65,
+              0.1737
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "marker-low.glb",
+          "sha256": "ebb8d9b24cdd7812dee781f3e292aa85ee76286cc357b08192e6f6d5543bfb05",
+          "file_size_bytes": 17452,
+          "triangle_count": 132,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.1536,
+              0.0,
+              -0.152
+            ],
+            [
+              0.1536,
+              0.65,
+              0.152
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "mineral-sampler",
+      "asset_type": "stations",
+      "label": "矿物采样设备",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "ac44bed7acd9bef2d18864778a8e3abfca12b3115c4faac3fd4b6b793b23dbf3",
+      "runtime_path": "mineral-sampler-high.glb",
+      "sha256": "4deef5c4ca4b568edaab6277b700b61a8d52037fab5000edfea5a7990380adea",
+      "file_size_bytes": 154080,
+      "triangle_count": 2624,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.55,
+          0.0,
+          -0.3431
+        ],
+        [
+          0.55,
+          0.6567,
+          0.40855
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "mineral-sampler-high.glb",
+          "sha256": "4deef5c4ca4b568edaab6277b700b61a8d52037fab5000edfea5a7990380adea",
+          "file_size_bytes": 154080,
+          "triangle_count": 2624,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.55,
+              0.0,
+              -0.3431
+            ],
+            [
+              0.55,
+              0.6567,
+              0.40855
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "mineral-sampler-medium.glb",
+          "sha256": "6003ea217905ab1b358f67fb221f3aa23b3de659b34eb81c411f2596e4e88298",
+          "file_size_bytes": 103412,
+          "triangle_count": 1816,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.55,
+              0.0,
+              -0.3431
+            ],
+            [
+              0.55,
+              0.6567,
+              0.40855
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "mineral-sampler-low.glb",
+          "sha256": "a3e0a839f15a15bd365a0cd07e375fb27462819a555dac7b2826633e9a9005f2",
+          "file_size_bytes": 18552,
+          "triangle_count": 144,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.55,
+              0.0,
+              -0.3431
+            ],
+            [
+              0.55,
+              0.6567,
+              0.3431
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "modular-case",
+      "asset_type": "structures",
+      "label": "模块化设备箱",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "95afc05e65f41b51bd5656c3a338874c7b640f74414a40de0cbab6d5b2733c63",
+      "runtime_path": "modular-case-high.glb",
+      "sha256": "fe4b53ca8f2f0fa1b5cbab2e836b37a4a490a39241e710ff64ea4ddd0dcab338",
+      "file_size_bytes": 136264,
+      "triangle_count": 2228,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -0.5952,
+          0.0,
+          -0.4089
+        ],
+        [
+          0.5952,
+          0.9016,
+          0.48454
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "modular-case-high.glb",
+          "sha256": "fe4b53ca8f2f0fa1b5cbab2e836b37a4a490a39241e710ff64ea4ddd0dcab338",
+          "file_size_bytes": 136264,
+          "triangle_count": 2228,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.4089
+            ],
+            [
+              0.5952,
+              0.9016,
+              0.48454
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "modular-case-medium.glb",
+          "sha256": "7be82a3c28fe61dae0d4e53ee865f3ea6c137174e9a5b2c436666424ae599620",
+          "file_size_bytes": 87884,
+          "triangle_count": 1468,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.4089
+            ],
+            [
+              0.5952,
+              0.9016,
+              0.48454
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "modular-case-low.glb",
+          "sha256": "1e7064c6f2df3777c3661490637ab586206e3eb0b5fdde4e23c8ac4083bc2787",
+          "file_size_bytes": 16032,
+          "triangle_count": 104,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.5952,
+              0.0,
+              -0.4089
+            ],
+            [
+              0.5952,
+              0.9016,
+              0.45414
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "observatory",
+      "asset_type": "stations",
+      "label": "三恒星观测设备",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "316e72cb527f4c2d0b68f5dace1b4ba54a7c3f5952e8a4c00bc630d00638ef50",
+      "runtime_path": "observatory-high.glb",
+      "sha256": "b12dde260624e78060ca3ecda6d99ec8d0b632880b11d641f386254077a0ec17",
+      "file_size_bytes": 134780,
+      "triangle_count": 2152,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.744,
+          0.0,
+          -0.64125
+        ],
+        [
+          0.744,
+          2.19187,
+          0.73956
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "observatory-high.glb",
+          "sha256": "b12dde260624e78060ca3ecda6d99ec8d0b632880b11d641f386254077a0ec17",
+          "file_size_bytes": 134780,
+          "triangle_count": 2152,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.744,
+              0.0,
+              -0.64125
+            ],
+            [
+              0.744,
+              2.19187,
+              0.73956
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "observatory-medium.glb",
+          "sha256": "d0e5278ae9de63b5d87ea8d045dce0ecb5f3f6a319f29a0edd15e330f47017eb",
+          "file_size_bytes": 85860,
+          "triangle_count": 1384,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.744,
+              0.0,
+              -0.64125
+            ],
+            [
+              0.744,
+              2.19187,
+              0.73956
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "observatory-low.glb",
+          "sha256": "68a534652fe438c407cc9638d62b75378f1f5106bbc2ec61b6fabbbb79ee056d",
+          "file_size_bytes": 18592,
+          "triangle_count": 152,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.744,
+              0.0,
+              -0.64125
+            ],
+            [
+              0.744,
+              2.19187,
+              0.64125
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "oxygen",
+      "asset_type": "equipment",
+      "label": "氧气储存模块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "476be7df3e7f30f6f4a33f85d26c69408f4a5a8c4db1be07e875600e66efdf63",
+      "runtime_path": "oxygen-high.glb",
+      "sha256": "2d5af0f208d7a0feec83cbe8528f460f0ecb5fa3fa69db647c291cbf1a8a7d11",
+      "file_size_bytes": 39644,
+      "triangle_count": 588,
+      "material_count": 4,
+      "bounding_box": [
+        [
+          -0.07105,
+          0.0,
+          -0.07105
+        ],
+        [
+          0.07105,
+          0.3618,
+          0.07154
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "oxygen-high.glb",
+          "sha256": "2d5af0f208d7a0feec83cbe8528f460f0ecb5fa3fa69db647c291cbf1a8a7d11",
+          "file_size_bytes": 39644,
+          "triangle_count": 588,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.07105,
+              0.0,
+              -0.07105
+            ],
+            [
+              0.07105,
+              0.3618,
+              0.07154
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "oxygen-medium.glb",
+          "sha256": "64d2fdc23398bdd009fa32b8e0e8fc1d5146cc53f34f778cbe60024d27078f57",
+          "file_size_bytes": 25044,
+          "triangle_count": 332,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.0696,
+              0.0,
+              -0.07105
+            ],
+            [
+              0.0696,
+              0.3618,
+              0.07154
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "oxygen-low.glb",
+          "sha256": "88acd658708c9928ccd073e05fdcdeab9c706fb68e816a0630d184c99ad3abca",
+          "file_size_bytes": 10268,
+          "triangle_count": 92,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.0696,
+              0.0,
+              -0.07105
+            ],
+            [
+              0.0696,
+              0.3618,
+              0.07105
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "oxygen-station",
+      "asset_type": "structures",
+      "label": "氧气补给站",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "c35eb0646abc604cca0380e9156b983166c27a947cdc01f30284f2aef2b8d2f0",
+      "runtime_path": "oxygen-station-high.glb",
+      "sha256": "bdb58e5eb659ea171664d0c5a02db54f2b9e15838ad39014b449ed0da5978538",
+      "file_size_bytes": 152580,
+      "triangle_count": 2672,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.9462,
+          0.0,
+          -0.5828
+        ],
+        [
+          0.9462,
+          2.19176,
+          0.69504
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "oxygen-station-high.glb",
+          "sha256": "bdb58e5eb659ea171664d0c5a02db54f2b9e15838ad39014b449ed0da5978538",
+          "file_size_bytes": 152580,
+          "triangle_count": 2672,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.9462,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.9462,
+              2.19176,
+              0.69504
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "oxygen-station-medium.glb",
+          "sha256": "8e2e4de28193146a38cee39b269e44db38da415d96a618d58ba98a751616282b",
+          "file_size_bytes": 95732,
+          "triangle_count": 1776,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.93523,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.93523,
+              2.19176,
+              0.69504
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "oxygen-station-low.glb",
+          "sha256": "db3552430d6f113c1c096e39f7044bcc67228d4b5c93cad4782d30fbddb5b992",
+          "file_size_bytes": 13948,
+          "triangle_count": 140,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.91616,
+              0.0,
+              -0.5828
+            ],
+            [
+              0.91616,
+              1.9872,
+              0.589
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "portable-energy",
+      "asset_type": "stations",
+      "label": "便携式能源设备",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "4dd2ed50b28180b2eeaae60ceeaabb0924ed8a80190713d26813aaa7ff197d64",
+      "runtime_path": "portable-energy-high.glb",
+      "sha256": "e782ce898b091743cec882802c0c86994d51a6c4b59d765ea649343892f16e35",
+      "file_size_bytes": 188044,
+      "triangle_count": 3092,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -0.4608,
+          0.0,
+          -0.3201
+        ],
+        [
+          0.4608,
+          0.7742,
+          0.36817
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "portable-energy-high.glb",
+          "sha256": "e782ce898b091743cec882802c0c86994d51a6c4b59d765ea649343892f16e35",
+          "file_size_bytes": 188044,
+          "triangle_count": 3092,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.4608,
+              0.0,
+              -0.3201
+            ],
+            [
+              0.4608,
+              0.7742,
+              0.36817
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "portable-energy-medium.glb",
+          "sha256": "cb09ccf1c867c36a959d1b2ebb5bde8d8705e1593d10a0d747d9dccb22d6c130",
+          "file_size_bytes": 118160,
+          "triangle_count": 2012,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.4608,
+              0.0,
+              -0.3201
+            ],
+            [
+              0.4608,
+              0.7742,
+              0.36817
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "portable-energy-low.glb",
+          "sha256": "a6c3f236426140133447abc35c2a7727a40065a482d40438da4fe9381ac6c880",
+          "file_size_bytes": 17924,
+          "triangle_count": 128,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.4608,
+              0.0,
+              -0.3201
+            ],
+            [
+              0.4608,
+              0.7742,
+              0.34452
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "probe",
+      "asset_type": "stations",
+      "label": "废弃探测器",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "b5b68c1e5fd6f23ffcf3fe0f1021742c53b8590b7b8842bbf5c2bd1be8e25624",
+      "runtime_path": "probe-high.glb",
+      "sha256": "4e699221fba2d4cc216a9543666a32b2c9e11d1e116c9298f580744878eb849a",
+      "file_size_bytes": 148856,
+      "triangle_count": 2436,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.73,
+          0.0,
+          -0.7426
+        ],
+        [
+          0.7408,
+          1.1144,
+          0.85311
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "probe-high.glb",
+          "sha256": "4e699221fba2d4cc216a9543666a32b2c9e11d1e116c9298f580744878eb849a",
+          "file_size_bytes": 148856,
+          "triangle_count": 2436,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.7426
+            ],
+            [
+              0.7408,
+              1.1144,
+              0.85311
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "probe-medium.glb",
+          "sha256": "e4979e51320b465a1a875f24eb14166198f685cda5defcbd7cc691d765a17121",
+          "file_size_bytes": 95092,
+          "triangle_count": 1612,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.7426
+            ],
+            [
+              0.7408,
+              1.1144,
+              0.85311
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "probe-low.glb",
+          "sha256": "b929c219174cedf40a74ac1546124ab790cc10753981758284a380be82bd32f7",
+          "file_size_bytes": 16092,
+          "triangle_count": 116,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.73,
+              0.0,
+              -0.7426
+            ],
+            [
+              0.7408,
+              1.1144,
+              0.7426
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "radio",
+      "asset_type": "equipment",
+      "label": "便携通讯设备",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "6a278bb9983a3def99e3d6e35c55653d501244a33cf9d82cce7a369067451fdb",
+      "runtime_path": "radio-high.glb",
+      "sha256": "853ba4bfcbe0558609a8472e2f3ce1cd30e52f2a32f9e42af5d61b7e28b3fe73",
+      "file_size_bytes": 77164,
+      "triangle_count": 1068,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.072,
+          0.0,
+          -0.0665
+        ],
+        [
+          0.072,
+          0.27,
+          0.07154
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "radio-high.glb",
+          "sha256": "853ba4bfcbe0558609a8472e2f3ce1cd30e52f2a32f9e42af5d61b7e28b3fe73",
+          "file_size_bytes": 77164,
+          "triangle_count": 1068,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0665
+            ],
+            [
+              0.072,
+              0.27,
+              0.07154
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "radio-medium.glb",
+          "sha256": "661386329459cbe3ade8b929064468e4774829aed4ea0ade15720a9fed2a5f5d",
+          "file_size_bytes": 43496,
+          "triangle_count": 516,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0665
+            ],
+            [
+              0.072,
+              0.27,
+              0.07154
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "radio-low.glb",
+          "sha256": "1826518330e7489e0f358fe14537c8e51c896c4a238894e534e1baf2477935c0",
+          "file_size_bytes": 17468,
+          "triangle_count": 132,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.072,
+              0.0,
+              -0.0665
+            ],
+            [
+              0.072,
+              0.27,
+              0.0665
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "relay",
+      "asset_type": "stations",
+      "label": "中继通讯塔",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "d932d019e44091f67170f3184918049b53f5b123ea7feb6c692fec3facb38bef",
+      "runtime_path": "relay-high.glb",
+      "sha256": "fb4289704b57e1a0a833f04249a85987d96bbd2c544f9b219a31150d5d1d3613",
+      "file_size_bytes": 129116,
+      "triangle_count": 2064,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.6096,
+          0.0,
+          -0.589
+        ],
+        [
+          0.6096,
+          2.673,
+          0.6745
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "relay-high.glb",
+          "sha256": "fb4289704b57e1a0a833f04249a85987d96bbd2c544f9b219a31150d5d1d3613",
+          "file_size_bytes": 129116,
+          "triangle_count": 2064,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.6096,
+              0.0,
+              -0.589
+            ],
+            [
+              0.6096,
+              2.673,
+              0.6745
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "relay-medium.glb",
+          "sha256": "150d58ae310ec1afb36873d24ff042822e795794c34df9aba903f384d6a6c4c7",
+          "file_size_bytes": 83240,
+          "triangle_count": 1336,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.6096,
+              0.0,
+              -0.589
+            ],
+            [
+              0.6096,
+              2.673,
+              0.6745
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "relay-low.glb",
+          "sha256": "47473042809557cf0d9d264ccebdca84fb9190d804fd566ce1d2efdad9a2d51b",
+          "file_size_bytes": 18932,
+          "triangle_count": 160,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.6096,
+              0.0,
+              -0.589
+            ],
+            [
+              0.6096,
+              2.673,
+              0.589
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "sampler",
+      "asset_type": "equipment",
+      "label": "地质采样器",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "f874f4df4f324cb124836ca69f4ee1de819511f9b9c147b87416bf4c8d673a07",
+      "runtime_path": "sampler-high.glb",
+      "sha256": "6bbf94be0b0fbf2625ec4dedb62c7d5f3a2c9422a52e45f10ed8e1166040eba6",
+      "file_size_bytes": 84852,
+      "triangle_count": 1176,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.09,
+          0.0,
+          -0.141
+        ],
+        [
+          0.09,
+          0.2985,
+          0.1533
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "sampler-high.glb",
+          "sha256": "6bbf94be0b0fbf2625ec4dedb62c7d5f3a2c9422a52e45f10ed8e1166040eba6",
+          "file_size_bytes": 84852,
+          "triangle_count": 1176,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.09,
+              0.0,
+              -0.141
+            ],
+            [
+              0.09,
+              0.2985,
+              0.1533
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "sampler-medium.glb",
+          "sha256": "83cf6a0ef2e98ffd62664d4a28b6fb2a3bec60f5f82250c48b5f64e5d1716cac",
+          "file_size_bytes": 46864,
+          "triangle_count": 560,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.09,
+              0.0,
+              -0.141
+            ],
+            [
+              0.09,
+              0.2985,
+              0.1533
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "sampler-low.glb",
+          "sha256": "c001d8a9cc13616e9cc2a4437f2ac743134ee29d14f63a8e87dd399e9c9f568f",
+          "file_size_bytes": 18592,
+          "triangle_count": 144,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.09,
+              0.0,
+              -0.141
+            ],
+            [
+              0.09,
+              0.2985,
+              0.141
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "scanner",
+      "asset_type": "equipment",
+      "label": "手持扫描仪",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "ce701b8f330f759bbf800e176637d4ba5a469a17d2c532d9540a6a4592bed793",
+      "runtime_path": "scanner-high.glb",
+      "sha256": "d4ad660c7018eee50aa34220f4a803f93d60f1b85c6d982c67b4c7c3c0d093e8",
+      "file_size_bytes": 261152,
+      "triangle_count": 3756,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -0.09144,
+          0.0,
+          -0.1845
+        ],
+        [
+          0.09144,
+          0.1296,
+          0.1533
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_grip",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "scanner-high.glb",
+          "sha256": "d4ad660c7018eee50aa34220f4a803f93d60f1b85c6d982c67b4c7c3c0d093e8",
+          "file_size_bytes": 261152,
+          "triangle_count": 3756,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.09144,
+              0.0,
+              -0.1845
+            ],
+            [
+              0.09144,
+              0.1296,
+              0.1533
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "scanner-medium.glb",
+          "sha256": "f3ac1605a5d02f3a585735d2e7f2bafbfcf448e7b1980141022e6c39e0c7be82",
+          "file_size_bytes": 115432,
+          "triangle_count": 1532,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.09144,
+              0.0,
+              -0.1845
+            ],
+            [
+              0.09144,
+              0.1296,
+              0.1533
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "scanner-low.glb",
+          "sha256": "f4228a193380541439b233abff5043b42fb0211ad789755c978de2ed9c062242",
+          "file_size_bytes": 29652,
+          "triangle_count": 272,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.09144,
+              0.0,
+              -0.1845
+            ],
+            [
+              0.09144,
+              0.1296,
+              0.1416
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "shelter",
+      "asset_type": "structures",
+      "label": "小型临时避难所",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "812f610ff62ca2932700355d6b314091e975e15a7391dd38b77cc075f237c2a3",
+      "runtime_path": "shelter-high.glb",
+      "sha256": "d1d9e4f34329a9028d6f478bcab62a032360e4616fdab3d80746b1859f6b1ee7",
+      "file_size_bytes": 143096,
+      "triangle_count": 2128,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -2.232,
+          0.0,
+          -1.568
+        ],
+        [
+          2.232,
+          2.646,
+          1.7728
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "shelter-high.glb",
+          "sha256": "d1d9e4f34329a9028d6f478bcab62a032360e4616fdab3d80746b1859f6b1ee7",
+          "file_size_bytes": 143096,
+          "triangle_count": 2128,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -2.232,
+              0.0,
+              -1.568
+            ],
+            [
+              2.232,
+              2.646,
+              1.7728
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "shelter-medium.glb",
+          "sha256": "8cd8ac7c3d254974edc2f95146e136b17490c9cdd8108608e00d5dbe2f58a766",
+          "file_size_bytes": 77696,
+          "triangle_count": 1136,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -2.232,
+              0.0,
+              -1.568
+            ],
+            [
+              2.232,
+              2.646,
+              1.7728
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "shelter-low.glb",
+          "sha256": "0eaa32d0adac94e58811e567fbd321bf2dd8720f191ac2f88764d0c4c5b78e9f",
+          "file_size_bytes": 15524,
+          "triangle_count": 132,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -2.232,
+              0.0,
+              -1.568
+            ],
+            [
+              2.232,
+              2.646,
+              1.7728
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "spire-broken",
+      "asset_type": "rocks",
+      "label": "断顶岩柱",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "287b454066eca0adec2230a8c64da2592728f282c2b6aa17688f04600c050256",
+      "runtime_path": "spire-broken-high.glb",
+      "sha256": "32e0110603ac5e34c00400286c10bbc5051793f906446b670deef939dd7dd786",
+      "file_size_bytes": 5956,
+      "triangle_count": 36,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.59528,
+          -0.0568,
+          -0.42994
+        ],
+        [
+          0.51018,
+          2.14854,
+          0.49521
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "spire-broken-high.glb",
+          "sha256": "32e0110603ac5e34c00400286c10bbc5051793f906446b670deef939dd7dd786",
+          "file_size_bytes": 5956,
+          "triangle_count": 36,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.59528,
+              -0.0568,
+              -0.42994
+            ],
+            [
+              0.51018,
+              2.14854,
+              0.49521
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "spire-broken-medium.glb",
+          "sha256": "c9c8cc65b2668dadedd5a7f6a7b12658499662b3c5df085e09d6786c8231849d",
+          "file_size_bytes": 4436,
+          "triangle_count": 24,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.56852,
+              0.07925,
+              -0.43231
+            ],
+            [
+              0.41136,
+              2.19145,
+              0.51227
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "spire-broken-low.glb",
+          "sha256": "8c52b134be6e7c4044aef2f3360386542848e0b01628530498bc0e345c924a8e",
+          "file_size_bytes": 3928,
+          "triangle_count": 20,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.56852,
+              0.07925,
+              -0.35035
+            ],
+            [
+              0.47271,
+              2.18762,
+              0.46641
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "spire-needle",
+      "asset_type": "rocks",
+      "label": "楔形岩柱",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "c3cb3ecce9551ea83625dc154b3c0a7d8927407e1ab5f9c61e2c19b39f96d1ec",
+      "runtime_path": "spire-needle-high.glb",
+      "sha256": "5dec4311f2369cfbd1d0aed8301a03caaba2d9a25603509cdabf9aec833df449",
+      "file_size_bytes": 6208,
+      "triangle_count": 38,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.40593,
+          -0.05179,
+          -0.43311
+        ],
+        [
+          0.3696,
+          2.59083,
+          0.4229
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "spire-needle-high.glb",
+          "sha256": "5dec4311f2369cfbd1d0aed8301a03caaba2d9a25603509cdabf9aec833df449",
+          "file_size_bytes": 6208,
+          "triangle_count": 38,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.40593,
+              -0.05179,
+              -0.43311
+            ],
+            [
+              0.3696,
+              2.59083,
+              0.4229
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "spire-needle-medium.glb",
+          "sha256": "e9fdc8b29ab56901382434fdd546a888b1d746500d003c61cda91bad598598d8",
+          "file_size_bytes": 4688,
+          "triangle_count": 26,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.37449,
+              -0.05179,
+              -0.38506
+            ],
+            [
+              0.34214,
+              2.6547,
+              0.37871
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "spire-needle-low.glb",
+          "sha256": "4dfb26472559359772f636b7a6e1629446f80100ee95c6af2e2c775e73d69abd",
+          "file_size_bytes": 4184,
+          "triangle_count": 22,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.42356,
+              -0.05179,
+              -0.35803
+            ],
+            [
+              0.26327,
+              2.44667,
+              0.39571
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "spire-square",
+      "asset_type": "rocks",
+      "label": "方截面岩柱",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "22b287dfa274c86c6a5f6f7cfea57d458a289e1a4b2e2544e0043c22d800355b",
+      "runtime_path": "spire-square-high.glb",
+      "sha256": "a71ac553d9feb9ed09abe921a82031025fc6c4d19ec7750759a98a984c6852a3",
+      "file_size_bytes": 5196,
+      "triangle_count": 30,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.62207,
+          -0.05642,
+          -0.30078
+        ],
+        [
+          0.40445,
+          1.76704,
+          0.36474
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "spire-square-high.glb",
+          "sha256": "a71ac553d9feb9ed09abe921a82031025fc6c4d19ec7750759a98a984c6852a3",
+          "file_size_bytes": 5196,
+          "triangle_count": 30,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.62207,
+              -0.05642,
+              -0.30078
+            ],
+            [
+              0.40445,
+              1.76704,
+              0.36474
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "spire-square-medium.glb",
+          "sha256": "51e70bcc322c50e4ae8e29df1c6b1a58812ff07bb2aa615f7648cfe2c57d01b1",
+          "file_size_bytes": 4688,
+          "triangle_count": 26,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.51429,
+              -0.05642,
+              -0.38723
+            ],
+            [
+              0.46324,
+              1.67445,
+              0.3804
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "spire-square-low.glb",
+          "sha256": "ba194a7f399c6554692e2a6fe845e8418fbcc20068e689ada1f2681aa0761fbf",
+          "file_size_bytes": 4184,
+          "triangle_count": 22,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.51429,
+              -0.05642,
+              -0.32008
+            ],
+            [
+              0.48725,
+              1.70249,
+              0.3895
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-basalt",
+      "asset_type": "rocks",
+      "label": "深色火成岩块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "e75c67d8295b770e80bf45624b07dafed6cfcad89927d0773f76648bb770b3e5",
+      "runtime_path": "stone-basalt-high.glb",
+      "sha256": "fe84adb204dd8819169e0d56e5816bd1d130eca99672bcf8a58001b92f30c96b",
+      "file_size_bytes": 11504,
+      "triangle_count": 80,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.30959,
+          -0.01277,
+          -0.43846
+        ],
+        [
+          0.31086,
+          0.60981,
+          0.43074
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-basalt-high.glb",
+          "sha256": "fe84adb204dd8819169e0d56e5816bd1d130eca99672bcf8a58001b92f30c96b",
+          "file_size_bytes": 11504,
+          "triangle_count": 80,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.30959,
+              -0.01277,
+              -0.43846
+            ],
+            [
+              0.31086,
+              0.60981,
+              0.43074
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-basalt-medium.glb",
+          "sha256": "45ea62eab8e9e2e5052f1e4d8f83ec2966283e3d45a3a721a475cd17a1906037",
+          "file_size_bytes": 7472,
+          "triangle_count": 48,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.2781,
+              -0.00522,
+              -0.41839
+            ],
+            [
+              0.29508,
+              0.57571,
+              0.3762
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-basalt-low.glb",
+          "sha256": "bfa4de8201748122638e02c4d0f4058dc8f3a0c14246bd71121dbc7abb36a386",
+          "file_size_bytes": 5448,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.27793,
+              -0.00522,
+              -0.35412
+            ],
+            [
+              0.22425,
+              0.60093,
+              0.42713
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-breccia",
+      "asset_type": "rocks",
+      "label": "角砾石块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "69d07ebc548ef4431a31ff59ec0d97c71fcbb0f511bdec19ec11dd75403567ce",
+      "runtime_path": "stone-breccia-high.glb",
+      "sha256": "34275efff3cf6bfa9aacb0d75b7500b1b5562c1829b3f1339dd14ce4ae9cb04f",
+      "file_size_bytes": 10496,
+      "triangle_count": 72,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.43215,
+          -0.01089,
+          -0.30225
+        ],
+        [
+          0.39483,
+          0.38563,
+          0.29064
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-breccia-high.glb",
+          "sha256": "34275efff3cf6bfa9aacb0d75b7500b1b5562c1829b3f1339dd14ce4ae9cb04f",
+          "file_size_bytes": 10496,
+          "triangle_count": 72,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.43215,
+              -0.01089,
+              -0.30225
+            ],
+            [
+              0.39483,
+              0.38563,
+              0.29064
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-breccia-medium.glb",
+          "sha256": "63aaa2ddf4f2a04d11a4a7847dd3f3f5069df094cfc491d6d8bcd770ea536f7c",
+          "file_size_bytes": 7976,
+          "triangle_count": 52,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.32957,
+              -0.01089,
+              -0.26431
+            ],
+            [
+              0.36995,
+              0.38886,
+              0.26522
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-breccia-low.glb",
+          "sha256": "c5cd867540ff0aae4ada7efb23a0b36aab2d8fd48a0b1fed2ee31ec371054624",
+          "file_size_bytes": 5196,
+          "triangle_count": 30,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.3589,
+              -0.01089,
+              -0.23569
+            ],
+            [
+              0.29451,
+              0.39876,
+              0.21816
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-flake",
+      "asset_type": "rocks",
+      "label": "风化碎片",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "8584557d24946975caa85748f39699887fc9191d03519eebdb7f588f5f8e2064",
+      "runtime_path": "stone-flake-high.glb",
+      "sha256": "ee887e5153f21b326841d12af789f10f4aabcd3ad43916aa039371797031da5a",
+      "file_size_bytes": 18980,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.31848,
+          -0.00947,
+          -0.20038
+        ],
+        [
+          0.35338,
+          0.32366,
+          0.18098
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-flake-high.glb",
+          "sha256": "ee887e5153f21b326841d12af789f10f4aabcd3ad43916aa039371797031da5a",
+          "file_size_bytes": 18980,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.31848,
+              -0.00947,
+              -0.20038
+            ],
+            [
+              0.35338,
+              0.32366,
+              0.18098
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-flake-medium.glb",
+          "sha256": "04dca0941d0734b5ab72568f82d3150a3aab5a5fb0a37b049311fb2c5e88bb6f",
+          "file_size_bytes": 8184,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.33293,
+              -0.00947,
+              -0.19556
+            ],
+            [
+              0.27447,
+              0.31391,
+              0.16612
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-flake-low.glb",
+          "sha256": "eca252e6235962a2906e20315b70f78cf0b3977157d1f1a9d38443d7aef4ec4b",
+          "file_size_bytes": 4968,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.36019,
+              -0.00947,
+              -0.15066
+            ],
+            [
+              0.27014,
+              0.31016,
+              0.16279
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-ledge",
+      "asset_type": "rocks",
+      "label": "裂缘岩块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "18be385e71d99921a55cdab64fe6f014f14d99d8389763dd095e3dd414ae71a2",
+      "runtime_path": "stone-ledge-high.glb",
+      "sha256": "3d82c0d22a6802d2e5f133f350b35e7e5008b3e2d52aab2a5eed2625bc9a70c3",
+      "file_size_bytes": 12008,
+      "triangle_count": 84,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.52456,
+          -0.01791,
+          -0.37998
+        ],
+        [
+          0.55247,
+          0.5471,
+          0.35275
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-ledge-high.glb",
+          "sha256": "3d82c0d22a6802d2e5f133f350b35e7e5008b3e2d52aab2a5eed2625bc9a70c3",
+          "file_size_bytes": 12008,
+          "triangle_count": 84,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.52456,
+              -0.01791,
+              -0.37998
+            ],
+            [
+              0.55247,
+              0.5471,
+              0.35275
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-ledge-medium.glb",
+          "sha256": "48d8743f652fd12027714a4dfb80c072520dd7ba8ffd44da81dfc9b784d37dce",
+          "file_size_bytes": 8480,
+          "triangle_count": 56,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.40979,
+              -0.01686,
+              -0.32143
+            ],
+            [
+              0.37244,
+              0.58003,
+              0.39399
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-ledge-low.glb",
+          "sha256": "285cce763c1a93e3c0686826ffe61e2c0ff509e117c1f4d64ad75630bcf25737",
+          "file_size_bytes": 5448,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.37594,
+              -0.01686,
+              -0.33686
+            ],
+            [
+              0.41059,
+              0.57537,
+              0.29786
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-spall",
+      "asset_type": "rocks",
+      "label": "薄片碎岩",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "f74817707a64116fffb75c7107b6225e115696b235e89a6c5ef001c09c4c6dcf",
+      "runtime_path": "stone-spall-high.glb",
+      "sha256": "a1047e050bd1272634297c8a437567ba361fa7881c2d4628b81a597cc5f00000",
+      "file_size_bytes": 18976,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.30549,
+          -0.00689,
+          -0.18246
+        ],
+        [
+          0.3155,
+          0.22743,
+          0.19546
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-spall-high.glb",
+          "sha256": "a1047e050bd1272634297c8a437567ba361fa7881c2d4628b81a597cc5f00000",
+          "file_size_bytes": 18976,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.30549,
+              -0.00689,
+              -0.18246
+            ],
+            [
+              0.3155,
+              0.22743,
+              0.19546
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-spall-medium.glb",
+          "sha256": "ea08c975a47453c7b6438aea043c57c790dd5a483adabf4a1a2cda6231a2ac3a",
+          "file_size_bytes": 8184,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.33561,
+              -0.00689,
+              -0.14671
+            ],
+            [
+              0.2955,
+              0.21796,
+              0.17659
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-spall-low.glb",
+          "sha256": "388ca319f8936c29a34e32ec7b17b1c6875354b6516953e20cdab08f8e294290",
+          "file_size_bytes": 4968,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.30768,
+              -0.00689,
+              -0.16037
+            ],
+            [
+              0.28168,
+              0.21761,
+              0.14284
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "stone-verge",
+      "asset_type": "rocks",
+      "label": "坡脚岩块",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "fec270cab6541a45a7306c8dcb7d6d11fc3701cb95710d487cf485d295d99aa8",
+      "runtime_path": "stone-verge-high.glb",
+      "sha256": "39bf05a0c28479b9694afe7fa261d25892c56def0d2b46513f8a3cd5d100eb1e",
+      "file_size_bytes": 12260,
+      "triangle_count": 86,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -0.32495,
+          -0.01187,
+          -0.28241
+        ],
+        [
+          0.34266,
+          0.40933,
+          0.26551
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "stone-verge-high.glb",
+          "sha256": "39bf05a0c28479b9694afe7fa261d25892c56def0d2b46513f8a3cd5d100eb1e",
+          "file_size_bytes": 12260,
+          "triangle_count": 86,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.32495,
+              -0.01187,
+              -0.28241
+            ],
+            [
+              0.34266,
+              0.40933,
+              0.26551
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "stone-verge-medium.glb",
+          "sha256": "53bdb9dc6fb1d47d31d7ebdaef7cd3b359a0f165571d2008304f94eb9e5ff33c",
+          "file_size_bytes": 7472,
+          "triangle_count": 48,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.32412,
+              -0.00553,
+              -0.27641
+            ],
+            [
+              0.34599,
+              0.39272,
+              0.20476
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "stone-verge-low.glb",
+          "sha256": "a3a7f58daddf8e2c8d1f19f14aca4ea2eeea0cb2453e6f1a39e946757ada2133",
+          "file_size_bytes": 5452,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.37482,
+              -0.00553,
+              -0.21853
+            ],
+            [
+              0.26664,
+              0.42173,
+              0.24056
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "storage",
+      "asset_type": "stations",
+      "label": "资源储存箱",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "a000e5635d59fdff60b20df1ac986835138680d2aad3c1bf3d90932c2b671af3",
+      "runtime_path": "storage-high.glb",
+      "sha256": "1b60d1822162e70e33e833f5fd1de315fd197119b257087c2c8d188182dd6203",
+      "file_size_bytes": 158000,
+      "triangle_count": 2792,
+      "material_count": 7,
+      "bounding_box": [
+        [
+          -0.48,
+          0.0,
+          -0.3196
+        ],
+        [
+          0.48,
+          0.6272,
+          0.37978
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "storage-high.glb",
+          "sha256": "1b60d1822162e70e33e833f5fd1de315fd197119b257087c2c8d188182dd6203",
+          "file_size_bytes": 158000,
+          "triangle_count": 2792,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.48,
+              0.0,
+              -0.3196
+            ],
+            [
+              0.48,
+              0.6272,
+              0.37978
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "storage-medium.glb",
+          "sha256": "d52042b7ec35dae1cfd2869137ccabf0d41fb18c5b090b8c91606f151d16da9c",
+          "file_size_bytes": 109620,
+          "triangle_count": 2032,
+          "material_count": 7,
+          "bounding_box": [
+            [
+              -0.48,
+              0.0,
+              -0.3196
+            ],
+            [
+              0.48,
+              0.6272,
+              0.37978
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "storage-low.glb",
+          "sha256": "d68848bed3ef43e90a9f52e7b7b41c28b67393263fa2c4c4a3cc3b149270d634",
+          "file_size_bytes": 16048,
+          "triangle_count": 104,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.48,
+              0.0,
+              -0.3196
+            ],
+            [
+              0.48,
+              0.6272,
+              0.35496
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "strata-fold",
+      "asset_type": "rocks",
+      "label": "倾斜叠层岩",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "e6bcafdd1aca1c302a5dccbfd54c94bf5ce73e93490085f089eb528cf1733bf5",
+      "runtime_path": "strata-fold-high.glb",
+      "sha256": "e4401c5509195bc21217e55bd0937ee7b46306518c3f2d36b7afe9364ffda580",
+      "file_size_bytes": 18972,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -1.25452,
+          -0.00882,
+          -0.5367
+        ],
+        [
+          0.92402,
+          1.32806,
+          0.59603
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "strata-fold-high.glb",
+          "sha256": "e4401c5509195bc21217e55bd0937ee7b46306518c3f2d36b7afe9364ffda580",
+          "file_size_bytes": 18972,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.25452,
+              -0.00882,
+              -0.5367
+            ],
+            [
+              0.92402,
+              1.32806,
+              0.59603
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "strata-fold-medium.glb",
+          "sha256": "ba07447de5af8b4714517dcc642ef2719c08650fe4c308649723c3796ae9e519",
+          "file_size_bytes": 8180,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.0591,
+              -0.00882,
+              -0.45796
+            ],
+            [
+              0.83377,
+              1.31957,
+              0.60402
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "strata-fold-low.glb",
+          "sha256": "18503431ef76a5109488676fff0042a9ae7532fa10b7db6e2d2675052692ddf6",
+          "file_size_bytes": 4964,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.10834,
+              0.0371,
+              -0.46347
+            ],
+            [
+              0.77308,
+              1.31684,
+              0.51563
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "strata-grey",
+      "asset_type": "rocks",
+      "label": "灰色沉积岩层",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "0e3a084fbf3965683d4c59f8e1e322155d21db0aaad9ab6c83af96c88e25a57d",
+      "runtime_path": "strata-grey-high.glb",
+      "sha256": "cc78fece681d6ba20770f280bed645e3b13845163f226906b0a1477d7e73ec00",
+      "file_size_bytes": 18980,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -1.13251,
+          -0.00755,
+          -0.43192
+        ],
+        [
+          0.80483,
+          1.07177,
+          0.6238
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "strata-grey-high.glb",
+          "sha256": "cc78fece681d6ba20770f280bed645e3b13845163f226906b0a1477d7e73ec00",
+          "file_size_bytes": 18980,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.13251,
+              -0.00755,
+              -0.43192
+            ],
+            [
+              0.80483,
+              1.07177,
+              0.6238
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "strata-grey-medium.glb",
+          "sha256": "c64ed45206b9e4844b2da7414da4988202e433c3b8b7c7e79fd88d0dd621e30a",
+          "file_size_bytes": 8180,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.09521,
+              0.00048,
+              -0.45823
+            ],
+            [
+              0.77948,
+              1.0229,
+              0.45581
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "strata-grey-low.glb",
+          "sha256": "dc81512a0bb1b4d554559ce418b7e91f3239069932258b3c1e0a56b931f39cff",
+          "file_size_bytes": 4968,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.97976,
+              0.00048,
+              -0.36626
+            ],
+            [
+              0.65844,
+              1.06462,
+              0.58706
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "strata-rust",
+      "asset_type": "rocks",
+      "label": "铁锈色叠层岩",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "00db7ff5729eb4a371f15a58d0fdf3ce6c32592261c79f3a01bd94f4f1adfe46",
+      "runtime_path": "strata-rust-high.glb",
+      "sha256": "a5048bce9cd72c59ac43873be9c08fbc3f7cd741b9fd55c5504dcadd35bca448",
+      "file_size_bytes": 18976,
+      "triangle_count": 152,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -1.33,
+          -0.02855,
+          -0.44923
+        ],
+        [
+          0.94623,
+          1.1507,
+          0.52227
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "strata-rust-high.glb",
+          "sha256": "a5048bce9cd72c59ac43873be9c08fbc3f7cd741b9fd55c5504dcadd35bca448",
+          "file_size_bytes": 18976,
+          "triangle_count": 152,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.33,
+              -0.02855,
+              -0.44923
+            ],
+            [
+              0.94623,
+              1.1507,
+              0.52227
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "strata-rust-medium.glb",
+          "sha256": "592ae44c36987d3c8169adadf085481464262b5e20f4e17854e0bbd8faa46ef0",
+          "file_size_bytes": 8184,
+          "triangle_count": 60,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.32874,
+              -0.02855,
+              -0.39973
+            ],
+            [
+              0.93702,
+              1.19036,
+              0.54188
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "strata-rust-low.glb",
+          "sha256": "b093515c37971e4ad46e5d77acd0c6ad4847ab800bcdc2114a06615796b35189",
+          "file_size_bytes": 4964,
+          "triangle_count": 32,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.22571,
+              -0.02855,
+              -0.31241
+            ],
+            [
+              0.85873,
+              1.1797,
+              0.52477
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "surface-atlas",
+      "asset_type": "materials",
+      "asset_version": 1,
+      "label": "行星 PBR 地面图集",
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "7d5e24d2b998cc47fcdb002a7a29353c6e03cc68df48810df42df4631927a5a7",
+      "runtime_path": "surface-high-color.ktx2",
+      "sha256": "538e8192c5430921c09f8bcb249f8ce547f33dd8844ef263292510cce27be390",
+      "file_size_bytes": 2916059,
+      "triangle_count": 0,
+      "material_count": 10,
+      "lod_levels": {
+        "high": {
+          "size": 2048,
+          "maps": {
+            "color": {
+              "ktx2": {
+                "runtime_path": "surface-high-color.ktx2",
+                "sha256": "538e8192c5430921c09f8bcb249f8ce547f33dd8844ef263292510cce27be390",
+                "file_size_bytes": 2916059
+              }
+            },
+            "normal": {
+              "ktx2": {
+                "runtime_path": "surface-high-normal.ktx2",
+                "sha256": "a7d3ae1d587ff00b3b160ff2534a7d9d6e668a6e3c973c6e03d2e0ed4acb6903",
+                "file_size_bytes": 3325589
+              }
+            },
+            "orm": {
+              "ktx2": {
+                "runtime_path": "surface-high-orm.ktx2",
+                "sha256": "c88cb2a2b7e90334d8bebff319863fb15347dfe439e2f99ba7137f4857cf3465",
+                "file_size_bytes": 2874240
+              }
+            }
+          }
+        },
+        "medium": {
+          "size": 1024,
+          "maps": {
+            "color": {
+              "ktx2": {
+                "runtime_path": "surface-medium-color.ktx2",
+                "sha256": "239e0fab754c17048c4db2353353ea7fad40ba82ed3e6eb79c1d102c631a095e",
+                "file_size_bytes": 751793
+              }
+            },
+            "normal": {
+              "ktx2": {
+                "runtime_path": "surface-medium-normal.ktx2",
+                "sha256": "c111e284a2921f090e2001dbb4683f4f89062d807f2868adc3b6d2c3dd4affd3",
+                "file_size_bytes": 838057
+              }
+            },
+            "orm": {
+              "ktx2": {
+                "runtime_path": "surface-medium-orm.ktx2",
+                "sha256": "d437ace60a47fd87000ccf932368fa8540a70c862cad902530eccb8dad623d7d",
+                "file_size_bytes": 721958
+              }
+            }
+          }
+        },
+        "low": {
+          "size": 512,
+          "maps": {
+            "color": {
+              "ktx2": {
+                "runtime_path": "surface-low-color.ktx2",
+                "sha256": "ff55fa06914eaa827fa70fa115fd5936f690e34b2c8f63df5db0e0ff7d13049a",
+                "file_size_bytes": 200339
+              },
+              "png": {
+                "runtime_path": "surface-low-color.png",
+                "sha256": "6dbe47c36589e7939affef9a153e3c983fcf0e5a7c76a3801c3851380d6d227a",
+                "file_size_bytes": 300130
+              }
+            },
+            "normal": {
+              "ktx2": {
+                "runtime_path": "surface-low-normal.ktx2",
+                "sha256": "3cd7c46f624dced6dd24ab7b93b20045f42b6513ea2acdf3fa7e1cf0f7b188c6",
+                "file_size_bytes": 211517
+              },
+              "png": {
+                "runtime_path": "surface-low-normal.png",
+                "sha256": "0176658ae4e9b745bd1ac37832fa62532956031e28703d66f4949a06dfb4dcf4",
+                "file_size_bytes": 450235
+              }
+            },
+            "orm": {
+              "ktx2": {
+                "runtime_path": "surface-low-orm.ktx2",
+                "sha256": "87d0d4705833b8677f9527d0cc93383edb339b27ebd9a699ca97b20410d29682",
+                "file_size_bytes": 189058
+              },
+              "png": {
+                "runtime_path": "surface-low-orm.png",
+                "sha256": "70910d0583e27363d069b230a4e1d64e5fee4e69fe4ca45d9e2bfb7b2ab044e1",
+                "file_size_bytes": 282048
+              }
+            }
+          }
+        }
+      },
+      "texture_dependencies": [
+        "color",
+        "normal",
+        "orm"
+      ],
+      "bounding_box": null,
+      "interaction_sockets": [],
+      "collision_profile": "none",
+      "materials": [
+        {
+          "id": "rock",
+          "label": "普通岩石",
+          "slot": 0
+        },
+        {
+          "id": "basalt",
+          "label": "深色火成岩",
+          "slot": 1
+        },
+        {
+          "id": "iron",
+          "label": "红褐岩石",
+          "slot": 2
+        },
+        {
+          "id": "sand",
+          "label": "沙质荒原",
+          "slot": 3
+        },
+        {
+          "id": "scree",
+          "label": "粗砂与角砾",
+          "slot": 4
+        },
+        {
+          "id": "strata",
+          "label": "层状岩壁",
+          "slot": 5
+        },
+        {
+          "id": "fracture",
+          "label": "断裂岩石",
+          "slot": 6
+        },
+        {
+          "id": "ice",
+          "label": "冰雪覆盖",
+          "slot": 7
+        },
+        {
+          "id": "permafrost",
+          "label": "冻土",
+          "slot": 8
+        },
+        {
+          "id": "melt",
+          "label": "熔融地表",
+          "slot": 9
+        }
+      ]
+    },
+    {
+      "asset_id": "toolkit",
+      "asset_type": "equipment",
+      "label": "维修工具包",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "00bb77893f812fa67f52fb5543cb9a0cf8941d27a0b0ad8436224880077cf234",
+      "runtime_path": "toolkit-high.glb",
+      "sha256": "fb394c4a129a4a2ed7bb22224c700046bc7d87e629590c88c44ebc1df5515781",
+      "file_size_bytes": 78328,
+      "triangle_count": 1056,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.1152,
+          0.0,
+          -0.094
+        ],
+        [
+          0.1152,
+          0.1764,
+          0.1044
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "toolkit-high.glb",
+          "sha256": "fb394c4a129a4a2ed7bb22224c700046bc7d87e629590c88c44ebc1df5515781",
+          "file_size_bytes": 78328,
+          "triangle_count": 1056,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.1152,
+              0.0,
+              -0.094
+            ],
+            [
+              0.1152,
+              0.1764,
+              0.1044
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "toolkit-medium.glb",
+          "sha256": "671ba8df69d1b4ab4877d45e0eba412e8fd3fc0235b3b4ab230fac9b1df59074",
+          "file_size_bytes": 42628,
+          "triangle_count": 488,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.1152,
+              0.0,
+              -0.094
+            ],
+            [
+              0.1152,
+              0.1764,
+              0.1044
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "toolkit-low.glb",
+          "sha256": "cbb2a417b6868bf266d03fc3165bfd193901ac612e5d8ca1b58db2da143b75a4",
+          "file_size_bytes": 16076,
+          "triangle_count": 104,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.1152,
+              0.0,
+              -0.094
+            ],
+            [
+              0.1152,
+              0.1764,
+              0.1044
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "weather",
+      "asset_type": "stations",
+      "label": "气象监测站",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "52625c7abb807fab8bce76fd530b050d19c5faec67e15e0d1c9e13040b225cee",
+      "runtime_path": "weather-high.glb",
+      "sha256": "1e5d6f61def4fe5c15837e944f316b8cccdc9303193fd088f67bcfe05b4f3707",
+      "file_size_bytes": 152340,
+      "triangle_count": 2628,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.5184,
+          0.0,
+          -0.4465
+        ],
+        [
+          0.5184,
+          2.2968,
+          0.51429
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount",
+        "socket_moving_head"
+      ],
+      "animation_count": 1,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "weather-high.glb",
+          "sha256": "1e5d6f61def4fe5c15837e944f316b8cccdc9303193fd088f67bcfe05b4f3707",
+          "file_size_bytes": 152340,
+          "triangle_count": 2628,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.5184,
+              0.0,
+              -0.4465
+            ],
+            [
+              0.5184,
+              2.2968,
+              0.51429
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "medium": {
+          "runtime_path": "weather-medium.glb",
+          "sha256": "40a1e4021d547c42f410b4c6b9f708a7ceca075bf887788ec3564c58e512726e",
+          "file_size_bytes": 107244,
+          "triangle_count": 1900,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.5184,
+              0.0,
+              -0.4465
+            ],
+            [
+              0.5184,
+              2.2968,
+              0.51429
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        },
+        "low": {
+          "runtime_path": "weather-low.glb",
+          "sha256": "aad7708348c7bf4e029fcf67937e4ac8ac601728c2283bf57b45c1d2b4af0f8d",
+          "file_size_bytes": 18944,
+          "triangle_count": 160,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.5184,
+              0.0,
+              -0.4465
+            ],
+            [
+              0.5184,
+              2.2968,
+              0.4465
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount",
+            "socket_moving_head"
+          ],
+          "animation_count": 1
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "workbench",
+      "asset_type": "structures",
+      "label": "维修工作台",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "20c75ec9cf4d1946502850b0863fcd41661ceb5a27594812c8b7f12f57ad84e1",
+      "runtime_path": "workbench-high.glb",
+      "sha256": "d824c0e89ee99fc56d784c5bfa9f4b8fb957e891e5ffea3cbbc595131a1bcf25",
+      "file_size_bytes": 112536,
+      "triangle_count": 1744,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.9424,
+          0.0,
+          -0.4998
+        ],
+        [
+          0.9424,
+          1.323,
+          0.58306
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "workbench-high.glb",
+          "sha256": "d824c0e89ee99fc56d784c5bfa9f4b8fb957e891e5ffea3cbbc595131a1bcf25",
+          "file_size_bytes": 112536,
+          "triangle_count": 1744,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.9424,
+              0.0,
+              -0.4998
+            ],
+            [
+              0.9424,
+              1.323,
+              0.58306
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "workbench-medium.glb",
+          "sha256": "3dd3fefc9f0cdc696a29649ce02d2bbc80ad8bbdc6d83e730bd4f79fce0b8756",
+          "file_size_bytes": 64432,
+          "triangle_count": 1008,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.9424,
+              0.0,
+              -0.4998
+            ],
+            [
+              0.9424,
+              1.323,
+              0.58306
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "workbench-low.glb",
+          "sha256": "78cf125cdf95f43c9d91f514b210d2ee2c0246999acccaf9320e3115e05ab895",
+          "file_size_bytes": 9924,
+          "triangle_count": 84,
+          "material_count": 4,
+          "bounding_box": [
+            [
+              -0.9424,
+              0.0,
+              -0.4998
+            ],
+            [
+              0.9424,
+              1.323,
+              0.5355
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    },
+    {
+      "asset_id": "wrist",
+      "asset_type": "equipment",
+      "label": "腕部终端",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "87aacf277641d73dc76c4e56f241c51bc72579135c2a56b4824285ca7cd975a2",
+      "runtime_path": "wrist-high.glb",
+      "sha256": "448fd9f8fded67a944bb13e28a50a61762d36d5a0b57d17e2eab880bccba88b4",
+      "file_size_bytes": 210668,
+      "triangle_count": 2916,
+      "material_count": 6,
+      "bounding_box": [
+        [
+          -0.05842,
+          0.0,
+          -0.0752
+        ],
+        [
+          0.05842,
+          0.06337,
+          0.07552
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_grip",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "wrist-high.glb",
+          "sha256": "448fd9f8fded67a944bb13e28a50a61762d36d5a0b57d17e2eab880bccba88b4",
+          "file_size_bytes": 210668,
+          "triangle_count": 2916,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.05842,
+              0.0,
+              -0.0752
+            ],
+            [
+              0.05842,
+              0.06337,
+              0.07552
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "wrist-medium.glb",
+          "sha256": "e77066d90f9c2f03af9d9fbc4dc5b0a9cbba2290fc1caba98e36e697d373f0e9",
+          "file_size_bytes": 83628,
+          "triangle_count": 1012,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.05842,
+              0.0,
+              -0.0752
+            ],
+            [
+              0.05842,
+              0.06337,
+              0.07552
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "wrist-low.glb",
+          "sha256": "a5367ab5da6b62965066824bf53007d01e25104a002d922ead83d02e9d743688",
+          "file_size_bytes": 18524,
+          "triangle_count": 168,
+          "material_count": 6,
+          "bounding_box": [
+            [
+              -0.05842,
+              0.0,
+              -0.0752
+            ],
+            [
+              0.05842,
+              0.06337,
+              0.07552
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_grip",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
+    }
+  ]
+}

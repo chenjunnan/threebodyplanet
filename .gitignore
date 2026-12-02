@@ -11,3 +11,6 @@ game/node_modules/
 game/.vite/
 game/test-results/
 *:Zone.Identifier
+
+# P2.3.1 cache and local development exports
+/assets/generated/

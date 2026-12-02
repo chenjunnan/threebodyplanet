@@ -12,6 +12,7 @@ import {
 } from './physics';
 import type { SurfaceStyle } from './surface-material';
 import { coastPolygon, TerrainAppearance } from './terrain-appearance';
+import type { AssetManager } from './art/asset-manager';
 
 export interface RenderLocation {
   latitudeDeg:number; longitudeDeg:number; elevationM:number;
@@ -45,12 +46,12 @@ export class TerrainManager {
   private readonly builds:number[]=[];
   private cachedElevation: {latitude:number;longitude:number; value:number}|null=null;
 
-  constructor(private readonly scene:Scene,private readonly scenario:Scenario,lat:number,lon:number) {
+  constructor(private readonly scene:Scene,assets:AssetManager,private readonly scenario:Scenario,lat:number,lon:number) {
     this.waterActive=scenario.water_surface_visible===true;
     this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
     this.width=2*scenario.radius_m/2**this.level;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
-    this.appearance=new TerrainAppearance(scene,scenario.parameters.seed,scenario.environment_material_profile);
+    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
   }
@@ -102,6 +103,7 @@ export class TerrainManager {
   setOrigin(latitude:number,longitude:number) {
     this.projectionRevision++;
     this.frame=localFrame(latitude,longitude,this.scenario.radius_m,this.elevation(latitude,longitude));
+    this.appearance.frame(this.frame,this.elevation(latitude,longitude));
     const {east,up,north}=this.frame;
     const axis=(i:number)=>new Vector3(east[i],up[i],north[i]);
     const matrix=Matrix.Identity();
@@ -116,6 +118,7 @@ export class TerrainManager {
     if(quality===this.quality)return;
     this.quality=quality;
     this.appearance.setQuality(quality);
+    for(const item of this.chunks.values())item.mesh.material=this.appearance.ground;
     this.lastCenter='';
   }
 
@@ -194,6 +197,9 @@ export class TerrainManager {
 
   get meshCount(){return this.activeCount}
   get projectionVersion(){return this.projectionRevision}
+  get surfaceStats(){return this.appearance.surface.stats()}
+  get flooded(){return this.waterActive}
+  setHaze(density:number){this.appearance.surface.atmosphere(density)}
   get tileKeys(){return [...this.chunks].filter(([,x])=>x.mesh.isEnabled()).map(([key])=>key)}
   get pendingCount(){return this.pending.length}
   get cacheSize(){return this.chunks.size}
@@ -277,7 +283,7 @@ export class TerrainManager {
     const data=new VertexData();
     data.positions=positions;data.indices=indices;data.normals=normals;data.colors=colors;data.uvs=uv;
     data.applyToMesh(mesh);
-    mesh.material=this.appearance.ground;
+    mesh.material=this.appearance.ground;mesh.receiveShadows=true;
     mesh.rotationQuaternion=new Quaternion();
     mesh.metadata={cubeSphereTile:key,lodLevel:tile.level,parameterizedTerrain:true};
     mesh.isPickable=false;

@@ -179,7 +179,9 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             raise ValueError('request must be a JSON object')
         return raw
 
-    def _headers(self, status: HTTPStatus, content_type: str, length: int) -> None:
+    def _headers(
+        self, status: HTTPStatus, content_type: str, length: int, *, game: bool = False,
+    ) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(length))
@@ -188,22 +190,30 @@ class ConsoleHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; "
+            "default-src 'self'; script-src 'self'"
+            + (" 'wasm-unsafe-eval'" if game else "") + "; style-src 'self'; "
             "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'",
         )
         self.end_headers()
+
+    def _respond(
+        self, status: HTTPStatus, content_type: str, body: bytes, *, game: bool = False,
+    ) -> None:
+        try:
+            self._headers(status, content_type, len(body), game=game)
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True
 
     def _json(self, status: HTTPStatus, value: Any) -> None:
         body = json.dumps(
             value, ensure_ascii=False, sort_keys=True, allow_nan=False
         ).encode("utf-8")
-        self._headers(status, "application/json; charset=utf-8", len(body))
-        self.wfile.write(body)
+        self._respond(status, "application/json; charset=utf-8", body)
 
-    def _static(self, name: str, content_type: str) -> None:
+    def _static(self, name: str, content_type: str, *, game: bool = False) -> None:
         body = files("threebody.web.static").joinpath(name).read_bytes()
-        self._headers(HTTPStatus.OK, content_type, len(body))
-        self.wfile.write(body)
+        self._respond(HTTPStatus.OK, content_type, body, game=game)
 
     def _game_static(self, name: str) -> None:
         if not re.fullmatch(r"[A-Za-z0-9._/-]+", name) or ".." in name.split("/"):
@@ -211,7 +221,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
         content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
         if content_type in {"text/html", "text/css", "text/javascript", "application/javascript"}:
             content_type += "; charset=utf-8"
-        self._static("game/" + name, content_type)
+        self._static("game/" + name, content_type, game=name.endswith(".html"))
 
     def do_GET(self) -> None:  # noqa: N802
         parts = urlsplit(self.path)

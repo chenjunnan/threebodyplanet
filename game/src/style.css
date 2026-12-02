@@ -18,3 +18,5 @@
 @media(max-width:720px){#hud{max-width:calc(100vw - 32px);top:auto;bottom:12px;max-height:185px;overflow:auto}#hud .timeline input{width:90px}#settings{top:8px;right:8px}#expedition-hud{top:67px;right:8px;width:min(280px,calc(100vw - 16px))}#map{bottom:210px;right:8px}#map canvas{width:165px}}
 .quest-arrow{display:inline-block;margin-right:7px;color:#92f2df;font-size:18px;line-height:1}.quest-arrow[hidden]{display:none}
 #science-hud summary{width:max-content;pointer-events:auto;cursor:pointer;color:#9fdbde}#science-hud>div{max-width:760px;overflow-wrap:anywhere}
+#art-controls{position:absolute;left:18px;top:18px;width:min(300px,calc(100vw - 36px));display:grid;gap:9px;padding:17px 18px;background:#0d1b25eb;border:1px solid #405969;border-radius:9px;max-height:calc(100vh - 36px);overflow:auto}
+#art-controls h1{margin:0;font-size:20px;letter-spacing:.04em}#art-controls a{color:#a8d8e9}#art-controls label{display:flex;gap:10px;align-items:center;justify-content:space-between}#art-controls label:has(input[type=checkbox]){justify-content:flex-start}#art-controls select{max-width:180px}#art-result{color:#94e0cd;font-variant-numeric:tabular-nums}
