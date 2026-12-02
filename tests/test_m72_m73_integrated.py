@@ -682,6 +682,7 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         )
         assert page.evaluate("window.__P1_DIAGNOSTICS__.latitudeDeg") == latitude_after_blur
         page.keyboard.up("KeyW")
+        page.locator("#science-hud summary").click()
         assert "透过率" in page.locator("#stars").inner_text()
         assert "地表材质" in page.locator("#material").inner_text()
         assert "UNAVAILABLE" not in page.locator("#weather").inner_text()

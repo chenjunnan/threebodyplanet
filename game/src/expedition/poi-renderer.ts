@@ -82,7 +82,14 @@ export class PoiRenderer {
     }
     if(active){
       if(!this.ring){
-        this.ring=MeshBuilder.CreateTorus('scan-wave',{diameter:1,thickness:.033,tessellation:24},this.scene);
+        const wave=MeshBuilder.CreateTorus('scan-wave',{diameter:1,thickness:.033,tessellation:24},this.scene);
+        const motes=Array.from({length:7},(_,i)=>{
+          const angle=i*2*Math.PI/7;
+          const mote=MeshBuilder.CreateBox('scan-mote',{size:.045+(i%3)*.013},this.scene);
+          mote.position.set(.53*Math.sin(angle),.055+(i%3)*.045,.53*Math.cos(angle));
+          mote.rotation.set(.6,angle,.45);return mote;
+        });
+        this.ring=Mesh.MergeMeshes([wave,...motes],true,true)!;
         this.ringMaterial=new StandardMaterial('scan-wave',this.scene);
         this.ringMaterial.disableLighting=true;this.ringMaterial.emissiveColor.set(.18,.94,1);
         this.ring.material=this.ringMaterial;this.ring.isPickable=false;
@@ -91,6 +98,7 @@ export class PoiRenderer {
       this.ring.setEnabled(!!target);
       if(target){
         this.ring.position.copyFrom(target.position);this.ring.position.y+=.22+progress*1.38;
+        this.ring.rotation.y=progress*1.8;
         this.ring.scaling.setAll(.85+progress*2.25);
         this.ringMaterial!.alpha=.85-.55*progress;
       }

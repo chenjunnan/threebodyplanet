@@ -25,6 +25,7 @@ test('content is deterministic, source-scoped and reachable without changing ter
 test('deep water uses a floating relay route and impassable slopes have a bounded fallback',()=>{
   assert.ok(generatePois(source,{...flat,waterLevelM:90}).every(p=>p.access==='FLOATING_STATION'));
   const cliff=generatePois(source,{...flat,height:p=>(p.latitude+p.longitude)*1e9});
+  assert.equal(cliff[0].access,'BASE_RELAY');
   assert.ok(cliff.slice(1).some(p=>p.access==='BASE_RELAY'));
 });
 

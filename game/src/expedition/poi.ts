@@ -72,10 +72,16 @@ export function generatePois(source:ContentSource,terrain:TerrainQuery):Poi[]{
       return (float||depth(near)<=.3)&&Math.abs(alt(near,float)-previous)<.72;
     });
   };
-  const first=moveOnSurface(origin,2.1,3.2,r);
+  const landingCandidates=[moveOnSurface(origin,2.1,3.2,r),...Array.from({length:8},(_,i)=>
+    offset(origin,3,i*Math.PI/4))];
+  const dryLanding=landingCandidates.find(point=>route(origin,point,false));
+  const waterLanding=terrain.waterLevelM===null||dryLanding?undefined:
+    landingCandidates.find(point=>route(origin,point,true));
+  const first=dryLanding??waterLanding??origin;
   const base:Poi={id:`${region}:${BASE}`,key:BASE,kind:'BASE',site:first,elevationM:terrain.height(first),
     appearance:'beacon',scanId:'landing-uplink',quest:'landing',title:'着陆信标',description:'登陆舱的短距离通信与勘察报告提交点。',
-    rarity:'常见',map:'ALWAYS',rangeM:5,durationS:1.05,access:depth(first)>.3?'FLOATING_STATION':'GROUND'};
+    rarity:'常见',map:'ALWAYS',rangeM:5,durationS:1.05,
+    access:dryLanding?'GROUND':waterLanding?'FLOATING_STATION':'BASE_RELAY'};
   const result:Poi[]=[base];
   const direction=random()*Math.PI*2;
   let previous=first;

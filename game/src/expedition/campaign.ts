@@ -60,8 +60,11 @@ export class Campaign {
   get base(){return this.fixed[0]!}
   get markersCount(){return this.markers.length+1}
   get elapsedS(){return this.oldElapsed+(performance.now()-this.beginMs)/1000}
-  get visible(){return this.cachedNear.filter(p=>this.unlocked(p)&&p.access!=='BASE_RELAY').slice(0,8)}
-  get target(){return (this.navigation&&this.byId(this.navigation))||this.byKey(this.quests.target?.target??'')||null}
+  get visible(){return this.cachedNear.filter(p=>this.unlocked(p)&&(p.kind==='BASE'||p.access!=='BASE_RELAY')).slice(0,8)}
+  get target(){
+    return (this.navigation&&this.byId(this.navigation))||this.byKey(this.quests.target?.target??'')||
+      (this.quests.states[0]?.status==='AVAILABLE'?this.base:null);
+  }
   unlocked(poi:Poi){
     if(!poi.quest||poi.kind==='BASE')return true;
     return this.quests.states.some(state=>state.id===poi.quest&&state.status!=='LOCKED');
@@ -148,7 +151,7 @@ export class Campaign {
     const objective=this.quests.target;
     const prioritized=objective?this.byKey(objective.target):undefined;
     for(const p of this.cachedNear){
-      if(!this.unlocked(p)||p.access==='BASE_RELAY'&&p.id!==prioritized?.id)continue;
+      if(!this.unlocked(p)||p.access==='BASE_RELAY'&&p.kind!=='BASE'&&p.id!==prioritized?.id)continue;
       const distance=geodesic(site,p.site,this.radiusM).distanceM;
       if(distance<=18&&!this.discovered.has(p.id)){
         this.discovered.add(p.id);this.changeQuest({kind:'DISCOVER_POI',target:p.key});
