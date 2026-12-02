@@ -5,6 +5,8 @@ import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import type { Scene } from '@babylonjs/core/scene';
 
+import {SkyPresentation} from './sky-presentation';
+
 import type { OpticalFrame, OpticalOrbitBracket, OpticalStar } from './api';
 import { dot, normalize, planetSurfaceBasis, stellarAngularRadius, type Vec3 } from './physics';
 
@@ -74,10 +76,12 @@ export class OpticalSkyVisual {
   private readonly lights;
   private readonly discs;
   private readonly ambient;
+  private readonly presentation:SkyPresentation;
   private target: OpticalFrame | null = null;
   private skyColor: Vec3 = [...BLACK];
 
   constructor(private readonly scene: Scene) {
+    this.presentation=new SkyPresentation(scene);
     this.ambient = new HemisphericLight('molecular-sky', Vector3.Up(), scene);
     this.ambient.intensity = 0;
     this.lights = Array.from({length: 3}, (_, index) => {
@@ -171,8 +175,13 @@ export class OpticalSkyVisual {
         + ' 直径 ' + (2 * geometry.angle * degrees).toFixed(3) + '°'
         + ' 透过率 ' + (star.disk_averaged_transmission?.toFixed(3) ?? '不可用'));
     }
+    this.presentation.update(this.skyColor,eye,this.lights);
     return text;
   }
+
+  setQuality(quality:number){this.presentation.setQuality(quality)}
+  get starLights(){return this.lights}
+  get displaySky(){return this.skyColor}
 
   diagnostics() {
     return {

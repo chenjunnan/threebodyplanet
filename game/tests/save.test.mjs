@@ -21,4 +21,13 @@ test('player save is rejected when the scientific source hash changes', () => {
   });
   assert.equal(loadPlayer('run-1', 'source-b'), null);
   assert.equal(loadPlayer('run-1', 'source-a').latitudeDeg, 12);
+  assert.equal(loadPlayer('run-1', 'source-a').cameraDistanceM, undefined);
+});
+
+test('camera distance extends the legacy save without changing the source binding', () => {
+  const saved = {...loadPlayer('run-1', 'source-a'), cameraDistanceM: 8};
+  storePlayer(saved);
+  assert.deepEqual(loadPlayer('run-1', 'source-a'), saved);
+  storePlayer({...saved, cameraDistanceM: 0});
+  assert.equal(loadPlayer('run-1', 'source-a').cameraDistanceM, undefined);
 });

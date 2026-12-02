@@ -79,3 +79,90 @@ export function planetSurfaceBasis(axis0:Vec3,latDeg:number,lonDeg:number,angle:
 export function floatingOriginRequired(eastM:number,northM:number,thresholdM=1500):boolean{
  return Math.hypot(eastM,northM)>thresholdM;
 }
+
+export interface CubeTile { face: number; level: number; column: number; row: number }
+export const tileKey = (tile: CubeTile) => [tile.face, tile.level, tile.column, tile.row].join('/');
+export function cubeNormal(face: number, u: number, v: number): Vec3 {
+ const directions: Vec3[] = [[1,v,-u],[-1,v,u],[u,1,-v],[u,-1,v],[u,v,1],[-u,v,-1]];
+ return normalize(directions[face]!);
+}
+export function cubeTileAt(normal: Vec3, level: number): CubeTile {
+ const [x,y,z]=normal, ax=Math.abs(x), ay=Math.abs(y), az=Math.abs(z);
+ let face:number,u:number,v:number;
+ if(ax>=ay&&ax>=az){face=x>=0?0:1;u=(x>=0?-z:z)/ax;v=y/ax}
+ else if(ay>=az){face=y>=0?2:3;u=x/ay;v=(y>=0?-z:z)/ay}
+ else{face=z>=0?4:5;u=(z>=0?x:-x)/az;v=y/az}
+ const n=2**level, cell=(q:number)=>Math.max(0,Math.min(n-1,Math.floor((q+1)*n/2)));
+ return {face, level, column:cell(u), row:cell(v)};
+}
+export function tileNormal(tile: CubeTile, x: number, y: number): Vec3 {
+ const n=2**tile.level;
+ return cubeNormal(tile.face,2*(tile.column+x)/n-1,2*(tile.row+y)/n-1);
+}
+export function tileRing(center: CubeTile, radius: number): CubeTile[] {
+ const result=new Map<string,CubeTile>();
+ for(let y=-radius;y<=radius;y++)for(let x=-radius;x<=radius;x++){
+  const tile=cubeTileAt(tileNormal(center,x+.5,y+.5),center.level);
+  result.set(tileKey(tile),tile);
+ }
+ return [...result.values()];
+}
+export function tileCover(direction: Vec3, level: number): CubeTile[] {
+ const near=tileRing(cubeTileAt(direction,level),4);
+ const selected=new Set(near.map(tileKey));
+ const ancestors=new Set<string>();
+ for(const tile of near)for(let parent=level-1;parent>=level-3;parent--){
+  const factor=2**(level-parent);
+  ancestors.add(tileKey({
+   face:tile.face,level:parent,column:Math.floor(tile.column/factor),row:Math.floor(tile.row/factor),
+  }));
+ }
+ const result=[...near];
+ function cover(tile: CubeTile) {
+  const key=tileKey(tile);
+  if(selected.has(key))return;
+  if(!ancestors.has(key)){result.push(tile);return}
+  for(let y=0;y<2;y++)for(let x=0;x<2;x++)cover({
+   face:tile.face,level:tile.level+1,column:tile.column*2+x,row:tile.row*2+y,
+  });
+ }
+ for(const tile of tileRing(cubeTileAt(direction,level-3),1))cover(tile);
+ return result;
+}
+/** Subdivide the player's tile near the surface and retain its siblings. */
+export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
+ const focus=cubeTileAt(direction,level),focusKey=tileKey(focus);
+ const cover=tileCover(direction,level).filter(tile=>tileKey(tile)!==focusKey);
+ let parent=focus;
+ for(let depth=1;depth<=3;depth++){
+  const next=cubeTileAt(direction,level+depth),nextKey=tileKey(next);
+  for(let row=0;row<2;row++)for(let column=0;column<2;column++){
+   const child={face:parent.face,level:parent.level+1,
+    column:parent.column*2+column,row:parent.row*2+row};
+   if(depth===3||tileKey(child)!==nextKey)cover.push(child);
+  }
+  parent=next;
+ }
+ return cover;
+}
+export function tileResolution(distanceM: number, widthM: number, quality: number): number {
+ const distance=distanceM/widthM;
+ if(distance<.95) return quality===2?16:quality===1?32:24;
+ if(distance<2.2) return quality===1?16:8;
+ return distance<4.2&&quality!==2?8:4;
+}
+/** Pin LOD edges to the chords shared by all 4-multiple tessellations. */
+export function tileSurfacePoint(
+ tile:CubeTile,x:number,y:number,resolution:number,sample:(n:Vec3)=>Vec3,
+):Vec3 {
+ const vertical=x===0||x===resolution;
+ const horizontal=y===0||y===resolution;
+ const at=(u:number,v:number)=>sample(tileNormal(tile,u,v));
+ const u=x/resolution,v=y/resolution;
+ if(vertical===horizontal)return at(u,v);
+ const offset=(vertical?v:u)*4, edge=Math.min(3,Math.floor(offset)), t=offset-edge;
+ const a=vertical?at(u,edge/4):at(edge/4,v);
+ if(t===0)return a;
+ const b=vertical?at(u,(edge+1)/4):at((edge+1)/4,v);
+ return add(scale(a,1-t),scale(b,t));
+}

@@ -1,6 +1,7 @@
 import { Color4, Vector3 } from '@babylonjs/core/Maths/math';
 import { ParticleSystem } from '@babylonjs/core/Particles/particleSystem';
-import type { Scene } from '@babylonjs/core/scene';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { Scene } from '@babylonjs/core/scene';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
@@ -24,8 +25,13 @@ export class WeatherVisual {
   private windEastMps = 0;
   private windNorthMps = 0;
   private cloudFraction = 0;
+  private weatherRate=0;
+  private quality=1.5;
+  private cloudShiftX=0;
+  private cloudShiftZ=0;
+  private readonly cloudMaterial:StandardMaterial;
 
-  constructor(scene: Scene) {
+  constructor(private readonly scene: Scene) {
     this.precipitation = new ParticleSystem('archived-precipitation', 1600, scene);
     this.precipitation.particleTexture = new Texture(
       PARTICLE_TEXTURE,
@@ -34,8 +40,9 @@ export class WeatherVisual {
       false,
     );
     this.precipitation.emitter = new Vector3(0, 20, 0);
-    this.precipitation.minEmitBox = new Vector3(-18, 0, -18);
-    this.precipitation.maxEmitBox = new Vector3(18, 4, 18);
+    this.precipitation.minEmitBox = new Vector3(-12, 0, -12);
+    this.precipitation.maxEmitBox = new Vector3(12, 5, 12);
+    this.precipitation.blendMode=ParticleSystem.BLENDMODE_STANDARD;
     this.precipitation.minLifeTime = 0.5;
     this.precipitation.maxLifeTime = 2;
     this.precipitation.minSize = 0.03;
@@ -43,15 +50,28 @@ export class WeatherVisual {
     this.precipitation.gravity = new Vector3(0, -18, 0);
     this.precipitation.emitRate = 0;
     this.precipitation.start();
-    const cloudMaterial = new StandardMaterial('cloud-layer-material', scene);
+    const cloudMaterial = this.cloudMaterial = new StandardMaterial('cloud-layer-material', scene);
     cloudMaterial.diffuseColor = new Color3(0.85, 0.88, 0.92);
-    cloudMaterial.emissiveColor = new Color3(0.08, 0.08, 0.09);
+    const size=64,pixels=new Uint8Array(size*size*4);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const u=(x+.5)/size*2-1,v=(y+.5)/size*2-1;
+      const edge=1-Math.hypot(u,v);
+      const noise=.5+.24*Math.sin(x*.42+Math.cos(y*.33))+.22*Math.cos(y*.38-x*.24);
+      const i=(y*size+x)*4;
+      pixels[i]=220+noise*23;pixels[i+1]=227+noise*20;pixels[i+2]=244+noise*10;
+      pixels[i+3]=Math.max(0,Math.min(1,edge*5))*noise*210;
+    }
+    const texture=RawTexture.CreateRGBATexture(pixels,size,size,scene,true,false);
+    texture.hasAlpha=true;
+    cloudMaterial.diffuseTexture=texture;
+    cloudMaterial.useAlphaFromDiffuseTexture=true;
+    cloudMaterial.specularColor.set(0,0,0);
     cloudMaterial.backFaceCulling = false;
-    cloudMaterial.alpha = 0.45;
+    cloudMaterial.alpha = 0.64;
     for (let index = 0; index < 8; index += 1) {
       const cloud = MeshBuilder.CreateDisc(
         'parameterized-cloud-' + index,
-        { radius: 18 + index % 3 * 7, tessellation: 32 },
+        { radius: 92 + index % 3 * 24, tessellation: 20 },
         scene,
       );
       cloud.rotation.x = Math.PI / 2;
@@ -75,17 +95,25 @@ export class WeatherVisual {
       playerPosition.y + 20,
       playerPosition.z,
     );
+    const fog=weather.events.includes('FOG');
+    const extinction=weather.quality==='UNAVAILABLE'?0:(fog ? .011 : 0)+
+      Math.min(.006,(precipitation??0)*3)+Math.max(0,cloud-.45)*.00022;
+    this.scene.fogMode=extinction>0?Scene.FOGMODE_EXP2:Scene.FOGMODE_NONE;
+    this.scene.fogDensity=extinction;
     if (precipitation === null || precipitation <= 0 || weather.quality === 'UNAVAILABLE') {
-      this.precipitation.emitRate = 0;
+      this.weatherRate=0;
+      this.setQuality(this.quality);
       return;
     }
     // Visual particle count is an exposure mapping only. The archived SI rate,
     // phase, and region remain authoritative.
-    this.precipitation.emitRate = Math.min(
+    this.weatherRate = Math.min(
       1400,
       Math.max(20, precipitation * 1.5e6 * (0.4 + cloud)),
     );
+    this.setQuality(this.quality);
     const snow = weather.phase === 'SNOW';
+    this.precipitation.minScaleY=snow ? .8 : 3;this.precipitation.maxScaleY=snow ? 1.3 : 7;
     this.precipitation.color1 = snow
       ? new Color4(0.9, 0.95, 1, 0.9)
       : new Color4(0.55, 0.72, 1, 0.75);
@@ -101,26 +129,28 @@ export class WeatherVisual {
     );
   }
 
-  tick(dt: number, playerPosition: Vector3): void {
-    for (let index = 0; index < this.clouds.length; index += 1) {
-      const cloud = this.clouds[index]!;
-      cloud.isVisible = index / this.clouds.length < this.cloudFraction;
-      if (!cloud.isVisible) continue;
-      if (cloud.position.lengthSquared() === 0) {
-        cloud.position.set(
-          playerPosition.x + (index % 4 - 1.5) * 28,
-          playerPosition.y + 55 + index % 3 * 8,
-          playerPosition.z + (Math.floor(index / 4) - 0.5) * 38,
-        );
-      }
-      cloud.position.x += this.windEastMps * dt * 0.08;
-      cloud.position.z += this.windNorthMps * dt * 0.08;
-      if (Math.abs(cloud.position.x - playerPosition.x) > 100) {
-        cloud.position.x = playerPosition.x - Math.sign(this.windEastMps || 1) * 90;
-      }
-      if (Math.abs(cloud.position.z - playerPosition.z) > 100) {
-        cloud.position.z = playerPosition.z - Math.sign(this.windNorthMps || 1) * 90;
-      }
+  setQuality(quality:number){
+    this.quality=quality;
+    this.precipitation.emitRate=this.weatherRate*(quality===2 ? .33 : quality===1 ? 1 : .65);
+  }
+
+  tick(dt:number,playerPosition:Vector3,sky:readonly number[]){
+    const emitter=this.precipitation.emitter as Vector3;
+    emitter.set(playerPosition.x,playerPosition.y+6,playerPosition.z);
+    this.cloudShiftX+=this.windEastMps*dt*.12;
+    this.cloudShiftZ+=this.windNorthMps*dt*.12;
+    this.cloudMaterial.emissiveColor.set((sky[0]??0)*.28,(sky[1]??0)*.28,(sky[2]??0)*.28);
+    for(const [index,cloud] of this.clouds.entries()){
+      const capacity=this.quality===2?3:this.quality===1?8:6;
+      cloud.isVisible=index<capacity&&index/capacity<this.cloudFraction;
+      if(!cloud.isVisible)continue;
+      const angle=index*2*Math.PI/8;
+      const wrap=(value:number)=>((value+320)%640+640)%640-320;
+      cloud.position.set(
+        playerPosition.x+wrap(222*Math.sin(angle)+this.cloudShiftX),
+        playerPosition.y+57+(index%3)*17,
+        playerPosition.z+wrap(222*Math.cos(angle)+this.cloudShiftZ),
+      );
     }
   }
 
