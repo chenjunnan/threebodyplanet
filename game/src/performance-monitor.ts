@@ -1,3 +1,5 @@
+import '@babylonjs/core/Engines/AbstractEngine/abstractEngine.timeQuery';
+import '@babylonjs/core/Engines/Extensions/engine.query';
 import { EngineInstrumentation } from '@babylonjs/core/Instrumentation/engineInstrumentation';
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
 import type { Scene } from '@babylonjs/core/scene';
@@ -25,7 +27,10 @@ export class PerformanceMonitor {
     const engine=scene.getEngine();
     this.sceneCounter=new SceneInstrumentation(scene);
     this.engineCounter=new EngineInstrumentation(engine);
-    this.engineCounter.captureGPUFrameTime=!!engine.getCaps().timerQuery;
+    if(engine.getCaps().timerQuery&&typeof engine.captureGPUFrameTime==='function'&&
+      typeof engine.getGPUFrameTimeCounter==='function'){
+      this.engineCounter.captureGPUFrameTime=true;
+    }
     engine.onBeforeShaderCompilationObservable.add(()=>this.shaderCompiles++);
   }
   markReady(){this.ready=performance.now()}

@@ -78,6 +78,32 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
         )
         context = browser.new_context(viewport={"width":1280,"height":800})
         page = context.new_page()
+        # Exercise Babylon's timer-query path even on CI software renderers.
+        # WebGL2 still renders the scene. Only the GPU timer values are simulated.
+        if not captures:
+            page.add_init_script("""(() => {
+                const gl = WebGL2RenderingContext.prototype;
+                const getExtension = gl.getExtension, getQuery = gl.getQuery;
+                const getParameter = gl.getParameter;
+                const timer = {
+                    TIME_ELAPSED_EXT: 0x88bf, TIMESTAMP_EXT: 0x8e28,
+                    QUERY_COUNTER_BITS_EXT: 0x8864, GPU_DISJOINT_EXT: 0x8fbb,
+                    QUERY_RESULT_AVAILABLE_EXT: 0x8867, QUERY_RESULT_EXT: 0x8866,
+                    createQueryEXT: () => ({}), deleteQueryEXT: () => {},
+                    beginQueryEXT: () => {}, endQueryEXT: () => {},
+                    getQueryObjectEXT: (_, key) => key === 0x8867 ? true : 2e6,
+                };
+                gl.getExtension = function(name) {
+                    return name === 'EXT_disjoint_timer_query_webgl2'
+                        ? timer : getExtension.call(this, name);
+                };
+                gl.getQuery = function(target, key) {
+                    return target === timer.TIMESTAMP_EXT ? 0 : getQuery.call(this, target, key);
+                };
+                gl.getParameter = function(key) {
+                    return key === timer.GPU_DISJOINT_EXT ? false : getParameter.call(this, key);
+                };
+            })()""")
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda message: errors.append(message.text)
@@ -97,7 +123,13 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
         page.goto(base + "/game/", wait_until="domcontentloaded")
         page.locator("#runs option").wait_for(state="attached")
         page.locator("#enter").click()
-        page.wait_for_function("() => window.__P1_GAME_READY__ === true", timeout=30000)
+        page.wait_for_function(
+            "() => window.__P1_GAME_READY__ === true || "
+            "document.querySelector('#state').textContent.startsWith('进入失败')",
+            timeout=30000,
+        )
+        ready = page.evaluate("window.__P1_GAME_READY__ === true")
+        assert ready, page.locator("#state").inner_text()
         wait_game(page, "game.pendingTiles === 0 && game.webGlVersion === 2")
         day = seek(page, 0)
         assert day["result_sha256"] == manifest["result_sha256"]
@@ -144,6 +176,8 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
         assert metrics["materials"] < 30
         assert metrics["terrainCache"] <= 270
         assert metrics["activeTriangles"] > 0
+        if not captures:
+            assert metrics["gpuMs"] == pytest.approx(2)
 
         night = seek(page, 43200)
         assert not any(star["display_disk"] for star in night["atmospheric_optics_v3"]["stars"])
