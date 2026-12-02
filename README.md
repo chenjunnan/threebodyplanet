@@ -712,3 +712,11 @@ P1.2 的地表观察、整体行星视图和 Babylon.js 探索读取同一版本
 打开 `/game/?mode=art-preview` 查看岩石、地表材质、工业装备、观察站和设施。支持鼠标旋转、滚轮缩放、画质切换、光照及供电/磨损等状态预览。发布包包含生产资产，运行游戏无需 Blender。开发者可按资产管线重新生成单个资产。
 
 [美术与资产实现规格](docs/P231_ART_IMPLEMENTATION_SPEC.md) · [资产构建](docs/art/ASSET_PIPELINE.md) · [实测报告和截图](docs/development/P231_ART_REPORT.md)
+
+### P2.3.2 / P2.3.3 正式世界与游戏
+
+三体星由科学世界推演引擎和游戏世界运行引擎组成。启动原有 Web 服务后，在「世界管理」展开「创建正式世界」，生成或编辑冻结参数。后台完成真实轨道和集成环境后，正式目录会开放游戏。已有运行也列出就绪情况和恢复入口。
+
+「行星地表」默认显示正式归档，参数实验仍可独立打开。在正式观察页选择归档秒数、经纬度和视线，点击「在游戏中观察」可在同一上下文进入。游戏通过「分析当前环境」返回科学观察，正常玩家进度单独保存。
+
+[性能规格](docs/P232_PERFORMANCE_SPEC.md) · [统一世界规格](docs/P233_SCIENCE_GAME_INTEGRATION_SPEC.md) · [验收报告](docs/development/P232_P233_ACCEPTANCE_REPORT.md)

@@ -428,6 +428,17 @@ def test_immutable_archive_resume_query_and_tamper_rejection(
         latitude_deg=10.0, longitude_deg=20.0,
     )
     assert point["interpolation"]["method"] == "LINEAR_STATE"
+    boundary = (snapshots[1].t_s + snapshots[2].t_s) / 2
+    for t_s, expected in [
+        (boundary, [snapshots[1].t_s, snapshots[2].t_s]),
+        (snapshots[-1].t_s, [snapshots[-1].t_s] * 2),
+    ]:
+        indexed = query_integrated_environment_point(
+            archive, integrated_orbit, t_s=t_s, latitude_deg=10., longitude_deg=20.,
+            verified_reader=reader,
+        )
+        assert indexed["interpolation"]["source_bracket_s"] == expected
+
     assert point["result_sha256"] == completed["result_sha256"]
     assert point["fields"]["surface_pressure"]["unit"] == "Pa"
     dew = point["fields"]["dew_point"]

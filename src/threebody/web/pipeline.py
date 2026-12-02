@@ -32,6 +32,7 @@ from threebody.physics.longrun.archive import load_run_manifest
 from threebody.physics.longrun.reader import SegmentedTrajectoryReader
 from threebody.web.outcome_science import read_long_outcome
 from threebody.web.thermal_science import read_long_environment
+from threebody.web.world_definition import load_definition
 from threebody.world.models import WorldInitialState
 
 G = 6.67430e-11
@@ -50,6 +51,12 @@ def integrated_environment_config_from_run(
         raise ConfigError(f"cannot resolve integrated environment initial state: {exc}") from exc
     if sha256_json(state) != initial_state_sha256:
         raise ConfigError("M5A initial-state hash mismatch")
+    return integrated_environment_config_from_state(state)
+
+
+def integrated_environment_config_from_state(
+    state: WorldInitialState,
+) -> IntegratedEnvironmentConfig | None:
     planet = next((body for body in state.bodies if body.id == "planet-1"), None)
     if planet is None:
         raise ConfigError("integrated environment requires planet-1")
@@ -228,6 +235,9 @@ def derive_run_science(root: Path, run_id: str) -> dict[str, str]:
     run = root / run_id
     manifest = load_run_manifest(run)
     source_contract = _source_contract(SegmentedTrajectoryReader(run))
+    definition = load_definition(root, run_id)
+    if definition and definition.initial_state_sha256 != manifest.initial_state_sha256:
+        raise ConfigError("world revision initial state differs from its orbit")
     status = manifest.task.status
     if status not in {"COMPLETED", "COLLISION"}:
         raise ConfigError("science derivation requires a physical terminal archive")
@@ -291,8 +301,10 @@ def derive_run_science(root: Path, run_id: str) -> dict[str, str]:
                         )
                         result["integrated_environment"] = "COMPLETED"
                 else:
-                    integrated_config = integrated_environment_config_from_run(
-                        run, manifest.initial_state_sha256,
+                    integrated_config = definition.environment if definition else (
+                        integrated_environment_config_from_run(
+                            run, manifest.initial_state_sha256,
+                        )
                     )
                     if integrated_config is None:
                         result["integrated_environment"] = (

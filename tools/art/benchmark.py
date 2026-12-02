@@ -16,7 +16,9 @@ from test_p12_atmospheric_rendering import _three_star_trajectory
 from threebody.physics.environment.integrated_archive import run_integrated_environment_archive
 
 
-def benchmark(root: Path, samples: int, screenshot: str | None):
+def benchmark(
+    root: Path, samples: int, screenshot: str | None, query: str, quality: str, frames: int,
+):
     source = _three_star_trajectory(root)
     run_integrated_environment_archive(
         source, root / "integrated_environments" / source.name, integrated_config(), end_t_s=43200.0
@@ -27,10 +29,12 @@ def benchmark(root: Path, samples: int, screenshot: str | None):
         )
         for i in range(samples):
             page = browser.new_page(viewport={"width": 1280, "height": 720})
-            page.goto(base + "/game/")
+            page.goto(base + "/game/" + (f"?{query}" if query else ""))
             page.locator("#runs option").wait_for(state="attached")
             page.locator("#enter").click()
             wait_game(page, "game.pendingTiles === 0 && game.webGlVersion === 2")
+            page.locator("#graphics-quality").select_option(quality)
+            page.locator("#graphics-quality").evaluate("node => node.blur()")
             seek(page, 0)
             if screenshot and i == 0:
                 page.keyboard.press("KeyH")
@@ -38,9 +42,11 @@ def benchmark(root: Path, samples: int, screenshot: str | None):
                 page.screenshot(path=screenshot)
                 page.keyboard.press("KeyH")
             page.keyboard.down("KeyW")
-            wait_game(page, "game.latitudeDeg >= .000037")
+            wait_game(page, "game.latitudeDeg >= .000037", timeout=45000)
             page.keyboard.up("KeyW")
-            page.wait_for_function("() => window.__P1_METRICS__?.samples >= 150", timeout=70000)
+            page.wait_for_function(
+                "target => window.__P1_METRICS__?.samples >= target", arg=frames, timeout=70000,
+            )
             output = page.evaluate("""() => ({...window.__P1_METRICS__,
                 art:window.__P1_DIAGNOSTICS__.art??null})""")
             print("BENCH", json.dumps(output, sort_keys=True), flush=True)
@@ -52,9 +58,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--screenshot")
+    parser.add_argument("--query", default="")
+    parser.add_argument("--quality", choices=("1", "1.5", "2"), default="1.5")
+    parser.add_argument("--frames", type=int, default=150)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="p231-benchmark-") as folder:
-        benchmark(Path(folder), args.runs, args.screenshot)
+        benchmark(Path(folder), args.runs, args.screenshot, args.query, args.quality, args.frames)
 
 
 if __name__ == "__main__":

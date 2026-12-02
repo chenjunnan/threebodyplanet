@@ -14,6 +14,7 @@ from typing import Any
 
 from threebody.common.json import write_json_atomic
 from threebody.errors import ConfigError
+from threebody.physics.environment.integrated_archive import run_integrated_environment_archive
 from threebody.physics.longrun.archive import (
     SingleWriterLock,
     load_run_manifest,
@@ -22,6 +23,7 @@ from threebody.physics.longrun.archive import (
 from threebody.physics.longrun.models import LongRunSettings
 from threebody.physics.longrun.runner import resume_long_run, start_long_run
 from threebody.web.pipeline import derive_run_science
+from threebody.web.world_definition import WorldDefinition, load_definition
 from threebody.world.models import WorldInitialState
 
 
@@ -156,6 +158,11 @@ class LocalRunController:
             raise KeyError(run_id)
         directory = self.root / run_id
         if directory.is_symlink() or not directory.is_dir():
+            definition = load_definition(self.root, run_id)
+            if definition and definition.orbit_source_run_id:
+                job = _Job(run_id, phase="COMPLETED")
+                self._load_analysis(job)
+                return job
             raise KeyError(run_id)
         manifest = load_run_manifest(directory)
         archived = manifest.task.status
@@ -191,6 +198,42 @@ class LocalRunController:
             self._save_analysis(job)
             self._executor.submit(self._postprocess, run_id)
             return self._summary(job)
+
+    def analyze_revision(self, definition: WorldDefinition) -> dict[str, Any]:
+        with self._mutex:
+            if self._closing:
+                raise ConfigError("server is shutting down")
+            run_id = definition.run_id
+            job = self._jobs.setdefault(run_id, _Job(run_id, phase="COMPLETED"))
+            if job.analysis_status in {"QUEUED", "RUNNING"}:
+                return self._summary(job)
+            job.analysis_status, job.analysis_error = "QUEUED", None
+            self._save_analysis(job)
+            self._executor.submit(self._environment_revision, definition)
+            return self._summary(job)
+
+    def _environment_revision(self, definition: WorldDefinition) -> None:
+        run_id = definition.run_id
+        source_id = definition.orbit_source_run_id
+        assert source_id is not None
+        target = self.root / "integrated_environments" / run_id
+        job = self._jobs[run_id]
+        with self._mutex:
+            job.analysis_status = "RUNNING"
+            self._save_analysis(job)
+        try:
+            run_integrated_environment_archive(
+                self.root / source_id, target, definition.environment,
+            )
+            with self._mutex:
+                job.analysis_status = "COMPLETED"
+                job.analysis = {"integrated_environment": "COMPLETED"}
+                self._save_analysis(job)
+        except Exception as exc:
+            with self._mutex:
+                job.analysis_status = "FAILED"
+                job.analysis_error = f"{type(exc).__name__}: {exc}"
+                self._save_analysis(job)
 
     def _register(self, run_id: str) -> None:
         if run_id in self._jobs and self._jobs[run_id].phase in {

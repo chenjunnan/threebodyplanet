@@ -76,6 +76,21 @@ const render=`
   vec3 grainAlbedo=toLinearSpace(albedo) * (1.48+micro*.33);
   surfaceAlbedo*=mix(vec3(.72*big),grainAlbedo,.72+micro*.28)*mix(.82,1.0,p231O.r);
 `;
+const fastRender=`
+  vec3 p = (p231Origin.xyz + vPositionW.x*p231East.xyz +
+    vPositionW.y*p231Up.xyz + vPositionW.z*p231North.xyz) * .23;
+  vec3 weights = abs(p231Up.xyz);
+  vec2 uv = weights.z >= max(weights.x, weights.y) ? p.xy :
+    (weights.x >= weights.y ? p.yz : p.xz);
+  float slot = p231Style.y > .12 ? 8.0 : (p231Style.z > .04 ? 9.0 : p231Style.x);
+  vec2 eye = vEyePosition.xz-vPositionW.xz;
+  float distanceSquared=dot(eye,eye);
+  float lod=1.0+3.0*smoothstep(180.0,9400.0,distanceSquared);
+  vec3 ground=textureLod(p231Color,p231Coord(uv,slot),lod).rgb;
+  float grain=1.0-smoothstep(1800.0,96000.0,distanceSquared);
+  float macro=.91+.09*abs(fract(uv.x*.13+uv.y*.11)*2.0-1.0);
+  baseColor.rgb*=mix(vec3(.78),ground*1.30,grain*.72+.10)*macro;
+`;
 
 class GroundPlugin extends MaterialPluginBase {
   altitude=0;
@@ -113,17 +128,11 @@ class GroundPlugin extends MaterialPluginBase {
        float nearAir=min(.30,p231View.z*6100.0)*coldLayer*smoothstep(500.0,19000.0,length(vPositionW-vEyePosition.xyz));
        ART_FOG_COLOR.rgb=mix(ART_FOG_COLOR.rgb,vFogColor,nearAir);
        #endif`;
-    const standard=render.replace('surfaceAlbedo*=','baseColor.rgb*=').replace('toLinearSpace(albedo) * (1.48+micro*.33)','albedo * (1.18+micro*.16)');
     return {CUSTOM_FRAGMENT_DEFINITIONS:`#ifdef P231_ACTIVE\n${definition}\n#endif`,
-      CUSTOM_FRAGMENT_BEFORE_LIGHTS:`#ifdef P231_ACTIVE\n${this.pbr?render:standard}\n#endif`,
+      CUSTOM_FRAGMENT_BEFORE_LIGHTS:`#ifdef P231_ACTIVE\n${this.pbr?render:fastRender}\n#endif`,
       CUSTOM_FRAGMENT_BEFORE_FRAGCOLOR:fog.replaceAll('ART_FOG_COLOR',this.pbr?'finalColor':'color'),
       ...(this.pbr?{CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS:
-        '#ifdef P231_ACTIVE\nmetallicRoughness=vec2(p231O.b,p231O.g);\n#endif'}:{
-        '!float glossiness=vSpecularColor.a;':`float glossiness=vSpecularColor.a;
-        #ifdef P231_ACTIVE
-          glossiness*=1.18-.8*p231O.g;
-        #endif
-`})};
+        '#ifdef P231_ACTIVE\nmetallicRoughness=vec2(p231O.b,p231O.g);\n#endif'}:{})};
   }
 }
 
@@ -138,7 +147,7 @@ export class SurfaceLibrary {
   private readonly localCache=new Map<ArtQuality,{textures:Partial<Record<MapKind,Texture>>;compressed:boolean;bytes:number}>();
   private pending:Promise<void>=Promise.resolve();
   private marker={quality:'base',format:'fallback',textureBytes:0};
-  constructor(private readonly scene:Scene,private readonly assets:AssetManager,private readonly seed:number,landscape=false){
+  constructor(private readonly scene:Scene,private readonly assets:AssetManager,private readonly seed:number,landscape=false,private readonly textures=true){
     this.material=new PBRMaterial('multi-scale-regolith',scene);
     this.material.roughness=.87;this.material.metallic=0.;this.material.albedoColor.set(.59,.53,.47);
     this.material.backFaceCulling=false;this.material.twoSidedLighting=true;
@@ -157,6 +166,7 @@ export class SurfaceLibrary {
     const q=qualityName(scaling);
     if(this.wanted===q)return this.pending;
     this.wanted=q;
+    if(!this.textures)return this.pending;
     const token=++this.request;
     this.pending=this.load(q).then(data=>{
       if(this.disposed||token!==this.request||!data)return;
@@ -176,7 +186,7 @@ export class SurfaceLibrary {
     const atlas=(await this.assets.catalog).get('surface-atlas');
     if(this.disposed||!atlas||atlas.asset_type!=='materials')return null;
     const result:Partial<Record<MapKind,Texture>>={};let compressed=true, bytes=0;
-    const kinds=q==='low'?maps.slice(0,1):maps;
+    const kinds=q==='low'||(q==='medium'&&this.fast)?maps.slice(0,1):maps;
     try{
       const {registerKtx}=await import('./ktx');registerKtx(this.scene.getEngine());
     }catch{compressed=false}

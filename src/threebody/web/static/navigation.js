@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   const main=document.querySelector('main');
-  const definitions=[['worlds','创建世界'],['tasks','任务与归档'],['orbit','轨道观察'],
+  const definitions=[['worlds','世界管理'],['tasks','任务与归档'],['orbit','轨道观察'],
     ['environment','科学环境'],['surface','行星地表'],['reports','比较报告'],['settings','高级配置']];
   const nav=document.createElement('nav');nav.className='workspace-nav';nav.setAttribute('aria-label','工作区导航');
   main.prepend(nav);
@@ -29,7 +29,7 @@
   nav.after(shared);pages.orbit.append(observer);
   document.querySelector('.grid')?.remove();
   function show(){
-    let id=location.hash.replace(/^#\//,'');if(!pages[id])id='worlds';
+    let id=location.hash.replace(/^#\//,'').split('?')[0];if(!pages[id])id='worlds';
     for(const [key,page] of Object.entries(pages))page.hidden=key!==id;
     for(const link of nav.querySelectorAll('a')){
       if(link.dataset.route===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');

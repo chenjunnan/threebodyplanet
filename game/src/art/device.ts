@@ -16,7 +16,7 @@ export class DeviceVisual {
   private key='';
   private running=false;
   private readonly paint=new Color3();
-  private readonly dust=new Color3(.34,.24,.155);
+  private readonly dust=new Color3(.34,.29,.24);
   private readonly frost=new Color3(.61,.77,.85);
   constructor(readonly lease:ArtLease){
     for(const node of lease.entries.rootNodes)for(const mesh of (node as TransformNode).getChildMeshes()){
@@ -47,6 +47,10 @@ export class DeviceVisual {
       material.albedoColor.scaleInPlace(1-.42*clamp(state.damageRatio));
       material.emissiveColor.copyFrom(base.emission).scaleInPlace(state.powered&&state.operational?
         (.5+(state.active?.7:0))*clamp(state.energyRatio):0);
+      const accent=Math.max(0,base.albedo.r-base.albedo.b);
+      const mean=(material.albedoColor.r+material.albedoColor.g+material.albedoColor.b)/3;
+      Color3.LerpToRef(material.albedoColor,new Color3(mean,mean,mean),
+        .11+.23*accent*clamp(state.dustRatio+.35),material.albedoColor);
       material.roughness=clamp(base.roughness+state.dustRatio*.18+state.damageRatio*.14-state.wetnessRatio*.38);
     }
   }

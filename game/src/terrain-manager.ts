@@ -46,12 +46,12 @@ export class TerrainManager {
   private readonly builds:number[]=[];
   private cachedElevation: {latitude:number;longitude:number; value:number}|null=null;
 
-  constructor(private readonly scene:Scene,assets:AssetManager,private readonly scenario:Scenario,lat:number,lon:number) {
+  constructor(private readonly scene:Scene,assets:AssetManager,private readonly scenario:Scenario,lat:number,lon:number,textures=true) {
     this.waterActive=scenario.water_surface_visible===true;
     this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
     this.width=2*scenario.radius_m/2**this.level;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
-    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile);
+    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
   }
@@ -258,7 +258,12 @@ export class TerrainManager {
       const h=elevations[i]!, steep=1-Math.abs(dot(swapped,[normals[3*i]!,normals[3*i+1]!,normals[3*i+2]!]));
       const sand=Math.max(0,Math.min(1,(.14-steep)*8))*Math.max(0,1-Math.abs(h)/4000);
       const mountain=Math.max(0,Math.min(1,h/this.scenario.parameters.relief_m));
-      colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,.77-sand*.12+mountain*.15,1);
+      // Broad tilted strata live in vertex color so medium retains a single texture lookup.
+      const x=origin[0]+positions[3*i]!,z=origin[2]+positions[3*i+1]!,y=origin[1]+positions[3*i+2]!;
+      const band=.93+.07*Math.sin((h+x*.12+z*.09)*.012+Math.sin((h+y*.31)*.003));
+      const rock=.75+.25*band;
+      colors.push((.72+sand*.21+mountain*.07)*rock,(.73+sand*.13+mountain*.12)*rock,
+        (.77-sand*.12+mountain*.15)*band,1);
     }
     const water=this.buildWater(key,origin,positions,elevations,indices);
     // Skirts only cover mixed-footprint boundaries in the distant rings.

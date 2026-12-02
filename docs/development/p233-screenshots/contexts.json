@@ -1,0 +1,32 @@
+{
+  "reference-warm": {
+    "t_s": 86400,
+    "latitude": 0,
+    "longitude": 0,
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64",
+    "webgl": 2,
+    "view_azimuth_deg": -98,
+    "view_elevation_deg": 10
+  },
+  "reference-strata": {
+    "t_s": 105840,
+    "latitude": 10.979,
+    "longitude": -68.128,
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64",
+    "webgl": 2,
+    "view_azimuth_deg": 58.608,
+    "view_elevation_deg": 5
+  },
+  "reference-third-person": {
+    "t_s": 105840,
+    "latitude": 5.015,
+    "longitude": -69.783,
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64",
+    "webgl": 2,
+    "view_azimuth_deg": 103.33,
+    "view_elevation_deg": 5
+  }
+}

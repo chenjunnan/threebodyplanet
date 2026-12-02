@@ -1,6 +1,6 @@
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Vector2, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import type { Scene } from '@babylonjs/core/scene';
@@ -16,18 +16,25 @@ const fragmentSource=`
   precision highp float;
   varying vec2 screen;
   uniform vec3 sky;
+  uniform vec2 viewVertical;
   uniform vec3 halo0;
   uniform vec3 halo1;
   uniform vec3 halo2;
   float bloom(vec3 h){
     vec2 d=(screen-h.xy)*vec2(1.5,1.0);
     float radius=dot(d,d);
-    return (exp(-radius*64.0)*.73+exp(-radius*14.0)*.27)*h.z;
+    float core=max(0.0,1.0-radius*41.0);
+    float haze=max(0.0,1.0-radius*6.7);
+    return (core*core*.67+haze*haze*haze*.33)*h.z;
   }
   void main(){
-    float horizon=(1.0-smoothstep(0.04,0.84,abs(screen.y)))*0.16;
+    float elevation=viewVertical.x+screen.y*viewVertical.y;
+    float horizon=(1.0-smoothstep(0.025,0.52,abs(elevation)))*0.23;
+    float zenith=smoothstep(.1,.9,elevation)*.26;
     float halo=min(0.29,bloom(halo0)+bloom(halo1)+bloom(halo2))*(1.0-smoothstep(.73,.87,abs(screen.y)));
-    gl_FragColor=vec4(clamp(sky*(1.0+horizon+halo),0.0,1.0),1.0);
+    vec3 base=sky*(1.0-zenith);
+    vec3 airlight=sky*(1.0-base)*(horizon+halo);
+    gl_FragColor=vec4(clamp(base+airlight,0.0,1.0),1.0);
   }
 `;
 
@@ -39,7 +46,7 @@ export class SkyPresentation {
     this.mesh=MeshBuilder.CreatePlane('sky-visual-gradient',{size:1},scene);
     this.mesh.alwaysSelectAsActiveMesh=true;this.mesh.isPickable=false;
     this.material=new ShaderMaterial('sky-visual-gradient',scene,{vertexSource,fragmentSource},{
-      attributes:['position'],uniforms:['sky','halo0','halo1','halo2'],
+      attributes:['position'],uniforms:['sky','viewVertical','halo0','halo1','halo2'],
     });
     this.material.backFaceCulling=false;this.material.disableDepthWrite=true;
     this.mesh.material=this.material;
@@ -51,6 +58,10 @@ export class SkyPresentation {
   update(sky:Vec3,eye:Vector3,lights:readonly DirectionalLight[]){
     if(this.quality===2||this.reference)return;
     this.material.setColor3('sky',new Color3(...sky));
+    const camera=this.scene.activeCamera;
+    const forward=camera?.getDirection(Vector3.Forward()).y??0;
+    const up=camera?.getDirection(Vector3.Up()).y??1;
+    this.material.setVector2('viewVertical',new Vector2(forward,up*Math.tan((camera?.fov??1.05)*.5)));
     const matrix=this.scene.getTransformMatrix();
     for(const [i,light] of lights.entries()){
       const p=Vector3.TransformCoordinates(eye.subtract(light.direction.scale(40000)),matrix);

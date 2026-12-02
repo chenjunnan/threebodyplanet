@@ -261,6 +261,7 @@ def test_real_browser_world_3d_drag_science_and_report():
         assert report["runs"][0]["classification"] is not None
         _navigate(page, "surface")
         assert page.locator('[data-page]:visible').count() == 1
+        page.locator("#surface-experiment").click()
         radius=page.evaluate("linkedBodyMetadata.bodies['planet-1'].radius_m")
         page.locator('[data-planet="mantle_thickness_m"]').fill(str(radius*.45))
         page.locator('#planet-build').click()
@@ -601,6 +602,7 @@ def test_surface_materials_equal_area_temperature_and_missing_data():
         assert canvas.evaluate("node => node.getContext('2d')"
                                ".getImageData(128,64,1,1).data[3]") == 0
         _navigate(page, "surface")
+        page.locator("#surface-experiment").click()
         # All local material previews are actual nonuniform sphere images.
         for name in ("surface-star-1", "surface-star-2", "surface-star-3", "surface-rock"):
             assert page.locator("#"+name).evaluate("node => {"

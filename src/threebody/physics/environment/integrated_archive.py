@@ -328,10 +328,10 @@ class IntegratedEnvironmentArchiveReader:
             if expected != self.manifest.get("result_sha256"):
                 raise ConfigError("integrated environment result hash mismatch")
 
-    def iter_snapshots(self) -> Iterator[IntegratedSnapshot]:
+    def iter_snapshots(self, *, first_segment: int = 0) -> Iterator[IntegratedSnapshot]:
         previous_time = None
         previous_index = None
-        for entry in self.manifest["segments"]:
+        for entry in self.manifest["segments"][first_segment:]:
             path = (
                 self.environment_dir
                 / "segments"
