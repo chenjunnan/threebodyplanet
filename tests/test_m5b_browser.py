@@ -91,6 +91,7 @@ def test_real_browser_world_3d_drag_science_and_report():
             "() => document.querySelector('#world-advanced-config')"
             ".value.includes('stochastic_conics')"
         )
+        _navigate(page, "settings")
         page.locator("#world-seed").fill("20261116")
         page.locator("#world-count").fill("4")
         page.locator("#world-generate").click()

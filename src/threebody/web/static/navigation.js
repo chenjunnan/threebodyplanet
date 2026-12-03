@@ -2,8 +2,8 @@
 (function(){
   'use strict';
   const main=document.querySelector('main');
-  const definitions=[['worlds','世界管理'],['tasks','任务与归档'],['orbit','轨道观察'],
-    ['environment','科学环境'],['surface','行星地表'],['reports','比较报告'],['settings','高级配置']];
+  const definitions=[['worlds','创建世界'],['tasks','任务与归档'],['orbit','轨道观察'],
+    ['environment','科学环境'],['surface','行星地表'],['game-worlds','游戏世界'],['reports','比较报告'],['settings','高级配置']];
   const nav=document.createElement('nav');nav.className='workspace-nav';nav.setAttribute('aria-label','工作区导航');
   main.prepend(nav);
   const pages=Object.create(null);
@@ -15,7 +15,7 @@
     page.append(heading);main.append(page);pages[id]=page;
   }
   const move=(selector,id)=>{const node=document.querySelector(selector);if(node)pages[id].append(node);};
-  move('.hero','worlds');move('.world-builder','worlds');move('.runs','tasks');move('.task','tasks');
+  move('.hero','worlds');move('.world-builder','settings');move('.runs','tasks');move('.task','tasks');
   move('.validator','settings');move('.experiment-comparison','reports');
   move('.thermal-panels','environment');move('.world-outcome-panel','environment');
   move('.integrated-environment-panel','environment');
@@ -30,6 +30,7 @@
   document.querySelector('.grid')?.remove();
   function show(){
     let id=location.hash.replace(/^#\//,'').split('?')[0];if(!pages[id])id='worlds';
+    shared.hidden=!['orbit','environment','surface'].includes(id);
     for(const [key,page] of Object.entries(pages))page.hidden=key!==id;
     for(const link of nav.querySelectorAll('a')){
       if(link.dataset.route===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');

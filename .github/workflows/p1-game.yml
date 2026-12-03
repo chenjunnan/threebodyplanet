@@ -18,6 +18,7 @@ on:
       - 'tests/test_p23_expedition.py'
       - 'tests/test_p231_art.py'
       - 'tests/test_p233_world_integration.py'
+      - 'tests/test_p234_world_management.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
@@ -37,6 +38,7 @@ on:
       - 'tests/test_p23_expedition.py'
       - 'tests/test_p231_art.py'
       - 'tests/test_p233_world_integration.py'
+      - 'tests/test_p234_world_management.py'
       - 'tests/test_m72_m73_integrated.py'
       - 'pyproject.toml'
       - '.github/workflows/p1-game.yml'
@@ -102,3 +104,4 @@ jobs:
           tests/test_p23_expedition.py
           tests/test_p231_art.py
           tests/test_p233_world_integration.py
+          tests/test_p234_world_management.py

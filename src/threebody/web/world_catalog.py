@@ -4,8 +4,8 @@ from __future__ import annotations
 import json
 import math
 import os
-import re
 from bisect import bisect_right
+from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -14,6 +14,7 @@ from threebody.common.json import sha256_json
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import IntegratedEnvironmentArchiveReader
 from threebody.physics.longrun.archive import load_run_manifest, load_run_settings
+from threebody.web.integrated_environment_science import query_integrated_environment_point
 from threebody.web.pipeline import integrated_environment_config_from_run
 from threebody.web.planet_scenarios import PlanetScenario, build_scenario
 from threebody.web.world_definition import (
@@ -21,8 +22,8 @@ from threebody.web.world_definition import (
     WorldDefinition,
     load_definition,
 )
+from threebody.web.world_visibility import RESERVED, RUN_ID, check_run_id, trash_record
 
-RUN_ID = re.compile(r"^[A-Za-z0-9._-]{1,128}$")
 RUN_MARKERS = ("long_run_manifest.json", "initial_state.json", "simulation_manifest.json")
 
 
@@ -31,8 +32,7 @@ class ArchiveChanging(ConfigError):
 
 
 def world_paths(root: Path, run_id: str) -> tuple[Path, Path]:
-    if run_id in {".", ".."} or not RUN_ID.fullmatch(run_id):
-        raise ValueError("invalid run_id")
+    check_run_id(run_id)
     definition = load_definition(root, run_id)
     orbit_id = (definition.orbit_source_run_id if definition else None) or run_id
     source, container = root / orbit_id, root / "integrated_environments"
@@ -128,6 +128,16 @@ def _terrain_contract(reader, parameter_json: str) -> str:
     return build_scenario(reader.m5a_run_dir, params)["terrain_contract_sha256"]
 
 
+@lru_cache(maxsize=16)
+def _optics_available(reader, t_s: float) -> None:
+    sample = query_integrated_environment_point(
+        reader.environment_dir, reader.m5a_run_dir, t_s=t_s, latitude_deg=0.,
+        longitude_deg=0., optics_view=(2., 0., 0.), verified_reader=reader,
+    )
+    if sample.get("atmospheric_optics_v3", {}).get("model_id") != "atmospheric_optics_v3":
+        raise ConfigError("P1.2 optical query cannot initialize")
+
+
 def world_scenario(
     root: Path, run_id: str, t_s: float, latitude_deg: float = 0.,
     longitude_deg: float = 0., observer_height_m: float = 2.,
@@ -170,12 +180,20 @@ def readiness(root: Path, run_id: str, jobs=None) -> dict:
         "issues": [], "next_action": None, "legacy": True, "read_only": True,
     }
     try:
+        if record := trash_record(root, run_id):
+            result.update(state=record["state"], name=record["name"], trashed=True,
+                          issues=["该世界已移入回收站"])
+            return result
         source, derived = world_paths(root, run_id)
         definition = load_definition(root, run_id)
         if definition:
-            result.update(world_id=definition.world_id, revision_id=definition.revision_id,
-                          name=definition.name, legacy=False,
-                          world_config_sha256=definition.config_sha256)
+            registered = root / DEFINITIONS / f"{run_id}.json"
+            created_at = datetime.fromtimestamp(registered.stat().st_mtime, UTC).isoformat()
+            result.update(
+                created_at=created_at, world_id=definition.world_id,
+                revision_id=definition.revision_id, name=definition.name,
+                legacy=False, world_config_sha256=definition.config_sha256,
+            )
         job = None
         if jobs:
             try:
@@ -186,7 +204,10 @@ def readiness(root: Path, run_id: str, jobs=None) -> dict:
             result["job"] = job
         if not (source / "long_run_manifest.json").is_file():
             if not definition and not any((source / f).is_file() for f in RUN_MARKERS):
-                raise FileNotFoundError(run_id)
+                if not any((root / namespace / run_id).is_dir() for namespace in (
+                    "environments", "outcomes", "integrated_environments",
+                )):
+                    raise FileNotFoundError(run_id)
             phase = job and job["phase"]
             if phase in {"QUEUED", "RUNNING", "PAUSE_REQUESTED"}:
                 result["state"] = "ORBIT_QUEUED" if phase == "QUEUED" else "ORBIT_RUNNING"
@@ -264,6 +285,7 @@ def readiness(root: Path, run_id: str, jobs=None) -> dict:
         sample = float(times[bisect_right(times, interval[0]) - 1])
         params = scenario_parameters(reader, definition, sample)
         terrain_hash = _terrain_contract(reader, params.model_dump_json())
+        _optics_available(reader, interval[0])
         result.update(
             state="GAME_READY", can_enter_game=True, coverage_s=list(interval),
             environment_result_sha256=reader.manifest["result_sha256"],
@@ -282,11 +304,32 @@ def readiness(root: Path, run_id: str, jobs=None) -> dict:
 
 def catalog(root: Path, jobs=None) -> list[dict]:
     ids = {p.name for p in root.iterdir() if p.is_dir() and not p.is_symlink()
-           and RUN_ID.fullmatch(p.name) and any((p / f).is_file() for f in RUN_MARKERS)}
+           and RUN_ID.fullmatch(p.name) and not p.name.startswith(".")
+           and any((p / f).is_file() for f in RUN_MARKERS)}
     folder = root / DEFINITIONS
     if folder.is_dir() and not folder.is_symlink():
-        ids.update(p.stem for p in folder.glob("*.json") if RUN_ID.fullmatch(p.stem))
-    return [readiness(root, run_id, jobs) for run_id in sorted(ids)]
+        ids.update(p.stem for p in folder.glob("*.json")
+                   if RUN_ID.fullmatch(p.stem) and not p.stem.startswith("."))
+    for namespace in ("environments", "outcomes", "integrated_environments"):
+        container = root / namespace
+        if container.is_dir() and not container.is_symlink():
+            ids.update(p.name for p in container.iterdir() if p.is_dir() and not p.is_symlink()
+                       and RUN_ID.fullmatch(p.name) and not p.name.startswith("."))
+    results = []
+    for run_id in sorted(ids - RESERVED):
+        try:
+            row = readiness(root, run_id, jobs)
+        except FileNotFoundError:
+            continue
+        if not row.get("trashed"):
+            results.append(row)
+    return results
+
+
+def clear_catalog_caches() -> None:
+    _optics_available.cache_clear()
+    _terrain_contract.cache_clear()
+    _verified_archive.cache_clear()
 
 
 def load_catalog_definition(root: Path, run_id: str) -> WorldDefinition | None:

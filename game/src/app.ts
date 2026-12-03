@@ -3,7 +3,7 @@ import {Engine} from '@babylonjs/core/Engines/engine';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
 import {Vector3} from '@babylonjs/core/Maths/math';
 import {Scene} from '@babylonjs/core/scene';
-import {bodies,environmentPoint,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness} from './api';
+import {bodies,environmentPoint,worldReadiness,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness} from './api';
 import {environmentField,formatField,surfaceStyle,weatherState} from './environment';
 import {OpticalSkyVisual} from './optics-visual';
 import {wrapLongitudeDeg} from './physics';
@@ -48,10 +48,10 @@ function makeUi(root:HTMLElement):Ui{
  root.innerHTML=[
   '<canvas id="world"></canvas><section id="chooser"><h1>三体星 · 行星探索</h1>',
   '<label>世界及运行 <select id="runs"></select></label>',
-  '<button id="refresh-worlds">刷新</button> <a href="/#/worlds">科学世界管理</a>',
+  '<button id="refresh-worlds">刷新</button> <a id="game-world-detail" href="/#/game-worlds">游戏世界管理</a>',
   '<button id="enter">进入世界</button><p id="state"></p></section>',
   '<div id="hud" hidden><b id="name"></b> <span id="quality-state"></span>',
-  '<div id="position"></div><a id="science-link" href="/#/surface">分析当前环境</a> ',
+  '<div id="position"></div><a id="science-link" href="/#/game-worlds">返回游戏世界详情</a> ',
   '<a href="/game/">切换世界</a><details id="science-hud"><summary>归档环境与恒星</summary>',
   '<div id="environment"></div><div id="stars"></div><div id="optics-status"></div>',
   '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
@@ -69,6 +69,7 @@ function makeUi(root:HTMLElement):Ui{
   '<label>移动速度 <select id="movement-speed"><option value="1" selected>1×</option>',
   '<option value="10">10×</option><option value="100">100×</option>',
   '<option value="1000">勘察 1000×</option></select></label></aside>',
+  '<aside id="world-retired" role="status" hidden>当前世界已移出游戏目录。<a href="/#/game-worlds">返回游戏世界管理</a></aside>',
   '<div id="crosshair" hidden>＋</div>',
  ].join('');
  return{canvas:get('#world'),chooser:get('#chooser'),runs:get('#runs'),state:get('#state'),hud:get('#hud'),map:get('#map'),crosshair:get('#crosshair'),time:get('#time'),timeText:get('#time-text'),play:get('#play'),speed:get('#speed'),movementSpeed:get('#movement-speed'),quality:get('#graphics-quality')};
@@ -94,7 +95,8 @@ class Game{
  private readonly feet=Vector3.Zero();private jumpQueued=false;private quality=1.5;
  private readonly adaptive=new AdaptiveResolution();
  private renderScale=1.5;private adaptiveEnabled=false;
- private envAbort:AbortController|null=null;private saveTimer:number|null=null;
+ private envAbort:AbortController|null=null;private saveTimer:number|null=null;private availabilityTimer:number|null=null;
+ private retired=false;private checkingAvailability=false;
  private readonly lifetime=new AbortController();
  private terrain!:TerrainManager;private weather!:WeatherVisual;private sc!:Scenario;
  private optics:OpticalSkyVisual;private hash='';
@@ -173,24 +175,44 @@ class Game{
   this.monitor.markReady();
   this.engine.runRenderLoop(()=>this.frame());
   this.saveTimer=window.setInterval(()=>this.save(),5000);
+  this.availabilityTimer=window.setInterval(()=>void this.checkAvailability(),7000);
+  addEventListener('focus',()=>void this.checkAvailability(),{signal:this.lifetime.signal});
   addEventListener('beforeunload',()=>this.save(),{signal:this.lifetime.signal});
   this.exploration.show(true);
   get<HTMLAnchorElement>('#science-link').onclick=()=>{
    this.save();
    const params=new URLSearchParams({
-    run:this.id,t_s:String(this.t),latitude_deg:String(this.lat),longitude_deg:String(this.lon),
+    run:this.id,world:this.world.world_id??'',revision:this.world.revision_id??'',t_s:String(this.t),latitude_deg:String(this.lat),longitude_deg:String(this.lon),
     observer_height_m:String(this.observerHeight()),
     view_elevation_deg:String(-this.camera.rotation.x*180/Math.PI),
     view_azimuth_deg:String(Math.atan2(Math.sin(this.camera.rotation.y),Math.cos(this.camera.rotation.y))*180/Math.PI),
     terrain:this.sc.terrain_contract_sha256,result:this.sc.integrated_environment_result_sha256,
    });
-   get<HTMLAnchorElement>('#science-link').href='/?'+params+'#/surface';
+   get<HTMLAnchorElement>('#science-link').href='/?'+params+'#/game-worlds';
   };
   window.__P1_GAME_READY__=true;this.metrics();
+ }
+ private async checkAvailability(){
+  if(this.retired||this.checkingAvailability||document.hidden)return;
+  this.checkingAvailability=true;
+  try{
+   const current=await worldReadiness(this.id,this.lifetime.signal);
+   if(!current.trashed)return;
+   this.retired=true;
+   this.holdInput();this.exploration.cancelScan();this.exploration.show(false);
+   this.engine.stopRenderLoop();
+   this.envAbort?.abort();
+   get('#world-retired').hidden=false;
+   const query=new URLSearchParams({run:this.id,list:'trash'});
+   get<HTMLAnchorElement>('#world-retired a').href='/?'+query+'#/game-worlds';
+   if(document.pointerLockElement)document.exitPointerLock();
+  }catch{/* A temporary service failure does not retire the world. */}
+  finally{this.checkingAvailability=false}
  }
  private controls(){
   const life={signal:this.lifetime.signal};
   addEventListener('keydown',e=>{
+   if(this.retired)return;
    if(e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement)return;
    if(this.exploration&&!e.repeat){
     if(e.code==='Tab'){e.preventDefault();this.exploration.toggleScanner();return}
@@ -398,7 +420,7 @@ class Game{
   this.metrics();
  }
  private save(){
-  if(this.observation||this.profile.size)return;
+  if(this.retired||this.observation||this.profile.size)return;
   this.exploration?.save();
   const {latitudeDeg,longitudeDeg,heightM,camera,cameraDistanceM}=this.pose();
   try{storePlayer({schema:'p1-player-save-v1',runId:this.id,sourceHash:this.hash,
@@ -427,6 +449,7 @@ class Game{
  dispose(){
   this.lifetime.abort();this.envAbort?.abort();
   if(this.saveTimer!==null)window.clearInterval(this.saveTimer);
+  if(this.availabilityTimer!==null)window.clearInterval(this.availabilityTimer);
   this.engine.stopRenderLoop();
   this.post?.dispose();this.lighting.dispose();this.astronaut.equipment.dispose();this.details?.dispose();this.exploration?.dispose();
   this.terrain?.dispose();this.assets.dispose();
@@ -448,7 +471,7 @@ function observationFromUrl(url:URLSearchParams,range:[number,number]):Observati
   lat:read('latitude_deg',0,-89.9,89.9),lon:read('longitude_deg',0,-180,180),
   height:url.has('observer_height_m')?read('observer_height_m',0,-100000,100000):null,
   terrain:url.get('terrain'),result:url.get('result'),
-  elevation:read('view_elevation_deg',0,-77,77),azimuth:read('view_azimuth_deg',0,-180,180),
+  elevation:read('view_elevation_deg',0,-77.35,77.35),azimuth:read('view_azimuth_deg',0,-180,180),
  };
 }
 
@@ -460,7 +483,11 @@ export async function start(root:HTMLElement){
  function describe(){
   const world=selected();
   enter.disabled=!world?.can_enter_game||starting;
-  ui.state.textContent=world?[world.state,...world.issues].join(' · '):'目录暂无世界';
+  const requested=url.get('run');
+  ui.state.textContent=world?[world.state,...world.issues].join(' · '):
+   requested?'指定世界不可用或已移出目录':'目录暂无世界';
+  const params=new URLSearchParams({run:world?.run_id??requested??''});
+  get<HTMLAnchorElement>('#game-world-detail').href='/?'+params+'#/game-worlds';
  }
  async function update(){
   if(entered||starting||loading)return;
@@ -470,8 +497,10 @@ export async function start(root:HTMLElement){
    worlds=await listRuns();
    ui.runs.replaceChildren(...worlds.map(world=>
     new Option(world.name+' · '+world.state,world.run_id)));
-   const target=worlds.find(world=>world.run_id===wanted)??worlds.find(w=>w.can_enter_game);
+   const target=worlds.find(world=>world.run_id===wanted)??
+    (!wanted?worlds.find(w=>w.can_enter_game):undefined);
    if(target)ui.runs.value=target.run_id;
+   else if(wanted)ui.runs.selectedIndex=-1;
    describe();
   }catch(error){ui.state.textContent='世界目录读取失败：'+String(error)}
   finally{loading=false}
@@ -491,7 +520,12 @@ export async function start(root:HTMLElement){
   ui.state.textContent='校验归档并加载近地地形…';
   let game:Game|undefined;
   try{
-   const observation=observationFromUrl(url,world.coverage_s);
+   const requested=url.get('run');
+   if(requested===world.run_id&&((url.get('world')&&url.get('world')!==world.world_id)||
+      (url.get('revision')&&url.get('revision')!==world.revision_id)))
+     throw Error('链接中的世界版本已经变化，请返回管理页刷新');
+   const observation=observationFromUrl(requested===world.run_id?url:new URLSearchParams(),
+    world.coverage_s);
    game=new Game(world,ui,observation);await game.init();
    entered=true;window.clearInterval(timer);
    ui.chooser.hidden=true;ui.hud.hidden=false;ui.map.hidden=false;ui.crosshair.hidden=false;
@@ -500,4 +534,5 @@ export async function start(root:HTMLElement){
   finally{starting=false}
  };
  await update();
+ if(url.get('enter')==='1'&&selected()?.run_id===url.get('run'))enter.click();
 }

@@ -8,15 +8,6 @@
   const panel=document.createElement('section');
   panel.className='panel';
   panel.innerHTML=`
-    <h3>正式世界目录</h3>
-    <label>世界及运行 <select id="world-catalog"></select></label>
-    <button id="world-catalog-refresh" type="button">刷新目录</button>
-    <p id="world-readiness" role="status"></p>
-    <div class="actions">
-      <button id="world-recover" type="button" hidden>恢复或补算</button>
-      <a id="catalog-surface" href="#/surface">正式地表观察</a>
-      <a id="catalog-game" href="/game/">进入游戏</a>
-    </div>
     <details id="formal-wizard"><summary>创建正式世界</summary>
       <div class="world-controls">
         <label>世界 ID <input id="formal-id" value="my-formal-world" maxlength="64"></label>
@@ -33,11 +24,17 @@
       <details><summary>高级随机范围</summary>
         <label>生成器配置 JSON <textarea id="formal-generator" spellcheck="false"></textarea></label>
       </details>
+      <p id="formal-import-status" hidden></p>
+      <label id="formal-import-option" hidden><input id="formal-reuse-orbit" type="checkbox">
+        配置兼容时复用已验证的 M5A 轨道</label>
       <button id="formal-draft" type="button">生成可复现参数</button>
       <div id="formal-editors" hidden>
         <label><input type="checkbox" id="formal-lock-orbit"> 重抽时锁定初态</label>
         <label><input type="checkbox" id="formal-lock-env"> 重抽时锁定环境</label>
-        <details><summary>恒星、行星、质量与初始轨道（SI）</summary>
+        <div id="formal-fields"></div>
+        <button id="formal-preview" type="button">预览最终解析值</button>
+        <label><input id="formal-use-advanced" type="checkbox"> 提交高级 JSON 编辑结果</label>
+        <details><summary>高级：恒星、行星与初始轨道（SI）</summary>
           <label>初态 JSON <textarea id="formal-orbit" spellcheck="false"></textarea></label>
         </details>
         <details><summary>物质、大气、水体、自转与热环境（SI）</summary>
@@ -72,8 +69,7 @@
         <label>视线方位（°）<input id="surface-azimuth" type="number" min="-180" max="180" step="any" value="0"></label>
       </div>
       <button type="submit">查询归档</button>
-      <a id="observe-in-game" hidden>在游戏中观察</a>
-      <a id="play-from-surface" hidden>继续正常游戏</a>
+      <a id="surface-world-detail" href="#/game-worlds">返回游戏世界详情</a>
       <canvas id="formal-ground" width="960" height="450" hidden></canvas>
       <p id="formal-observe-status" role="status"></p>
       <dl id="formal-observe-data"></dl>
@@ -81,57 +77,39 @@
   surfacePage.querySelector('.page-title').after(observer);
   const experiment=surfacePage.querySelector('.planet-exploration');
   const gallery=surfacePage.querySelector('.surface-gallery');
-  const revise=document.createElement('button'),reviseStatus=document.createElement('p');
-  revise.type='button';revise.textContent='用实验参数创建新世界版本';
-  reviseStatus.setAttribute('role','status');
-  reviseStatus.textContent='应用范围为地形、反照率、发射率、气体、水库存和自转。观测位置、热平衡代理和显示参数留在实验中。';
-  experiment?.append(revise,reviseStatus);
   const lookup=id=>document.getElementById(id);
   const input=(id)=>lookup(id).value;
   const display=(id,value)=>{lookup(id).textContent=value;};
-  const select=lookup('world-catalog'), surfaceSelect=lookup('surface-run');
+  const surfaceSelect=lookup('surface-run');
   let ground=null, worlds=[], loading=false, draft=null, observing=true, serial=0;
   let picked=initial.get('run')??null;
-  const issueLabels={import_initial:'需要正式初态',import_environment_config:'需要显式集成环境配置',
-    inspect:'检查来源、采样和归档完整性',resume:'恢复轨道',analyze:'补算或恢复环境',start:'启动推演'};
   const contextKeys=['t_s','latitude_deg','longitude_deg','observer_height_m',
     'view_elevation_deg','view_azimuth_deg'];
   const observerFields=['surface-time','surface-lat','surface-lon','surface-height',
     'surface-elevation','surface-azimuth'];
   for(const [i,key] of contextKeys.entries())if(initial.has(key))lookup(observerFields[i]).value=initial.get(key);
   const choice=()=>worlds.find(row=>row.run_id===picked);
-  function gameLink(run,extra={}){
-    return '/game/?'+new URLSearchParams({run,...extra});
-  }
   function pick(run,{reset=false}={}){
     picked=run;
-    if(run){select.value=run;surfaceSelect.value=run;}
-    const entry=choice(), action=entry?.next_action, usable=entry?.can_enter_game===true;
-    display('world-readiness',entry?[entry.state,...entry.issues,issueLabels[action]??''].filter(Boolean).join(' · '):'目录尚无正式世界');
-    const button=lookup('world-recover');
-    button.hidden=!['resume','analyze','start'].includes(action);
-    button.textContent=issueLabels[action]??'恢复或补算';
-    lookup('catalog-game').hidden=!usable;
-    if(usable)lookup('catalog-game').href=gameLink(run);
+    if(run)surfaceSelect.value=run;
+    const entry=choice();
     if(reset||!input('surface-time'))lookup('surface-time').value=entry?.coverage_s?.[0]??'';
     if(entry?.coverage_s){
       lookup('surface-time').min=entry.coverage_s[0];
       lookup('surface-time').max=entry.coverage_s[1];
     }else{lookup('surface-time').removeAttribute('min');lookup('surface-time').removeAttribute('max');}
-    lookup('play-from-surface').hidden=!usable;
-    if(usable)lookup('play-from-surface').href=gameLink(run);
+    const params=new URLSearchParams({run:run??''});
+    for(const [i,key] of contextKeys.entries())if(input(observerFields[i]))params.set(key,input(observerFields[i]));
+    lookup('surface-world-detail').href='/?'+params+'#/game-worlds';
   }
   async function refresh(){
     if(loading)return;
     loading=true;
     try{
-      worlds=(await web.get('/api/v1/worlds/catalog')).worlds;
-      for(const element of [select,surfaceSelect]){
-        element.replaceChildren(...worlds.map(row=>new Option(row.name+' · '+row.state,row.run_id)));
-      }
-      pick(worlds.some(w=>w.run_id===picked)?picked:
-        worlds.find(w=>w.can_enter_game)?.run_id??worlds[0]?.run_id);
-    }catch(e){display('world-readiness',e.message);}
+      worlds=(await web.get('/api/v1/worlds/catalog')).worlds.filter(row=>row.can_enter_game);
+      surfaceSelect.replaceChildren(...worlds.map(row=>new Option(row.name,row.run_id)));
+      pick(worlds.some(w=>w.run_id===picked)?picked:worlds[0]?.run_id);
+    }catch(e){display('formal-observe-status',e.message);}
     finally{loading=false;}
   }
   function mode(formal){
@@ -149,7 +127,7 @@
     ice:'地表冰',water_vapor:'水蒸气柱',supercritical_water:'超临界水柱',magma_fraction:'熔融比例'};
   async function observe(){
     const id=++serial,entry=choice(),data=lookup('formal-observe-data');
-    data.replaceChildren();lookup('observe-in-game').hidden=true;lookup('formal-ground').hidden=true;
+    data.replaceChildren();lookup('formal-ground').hidden=true;
     if(!entry?.can_enter_game){display('formal-observe-status','该运行还没有经过验证的可玩时间范围。');return;}
     const params=new URLSearchParams(contextKeys.map((key,i)=>[key,input(observerFields[i])]));
     display('formal-observe-status','正在查询正式世界…');
@@ -200,44 +178,36 @@
           visualization:{...scenario.visualization,terrain_vertical_exaggeration:1}});
       }catch{canvas.hidden=true;}
       display('formal-observe-status',readiness.name+' · 已验证正式归档');
-      const game=lookup('observe-in-game');
-      game.href=gameLink(entry.run_id,{...Object.fromEntries(params),mode:'observation',
-        terrain:readiness.terrain_contract_sha256,result:readiness.environment_result_sha256});
-      game.hidden=false;
+      pick(entry.run_id);
     }catch(e){if(id===serial)display('formal-observe-status',e.message);}
   }
-  select.onchange=()=>pick(select.value,{reset:true});
   surfaceSelect.onchange=()=>{pick(surfaceSelect.value,{reset:true});void observe();};
-  lookup('world-catalog-refresh').onclick=()=>void refresh();
-  lookup('world-recover').onclick=async()=>{
-    const world=choice();
-    if(!world)return;
-    const button=lookup('world-recover');button.disabled=true;
-    try{
-      const run=encodeURIComponent(world.run_id);
-      await web.post('/api/v1/worlds/'+run+'/recover',{});
-      await refresh();
-    }catch(e){display('world-readiness',e.message);}finally{button.disabled=false;}
-  };
-  revise.onclick=async()=>{
-    const scene=window.currentPlanetExplorationScene;
-    if(!scene){reviseStatus.textContent='请先计算参数实验。';return;}
-    const existing=worlds.find(w=>w.run_id===scene.run_id);
-    if(!existing?.can_enter_game){
-      reviseStatus.textContent='请先为这个轨道补全正式环境归档。';return;
-    }
-    revise.disabled=true;
-    try{
-      const result=await web.post('/api/v1/worlds/'+encodeURIComponent(scene.run_id)+
-        '/revise-surface',scene.parameters);
-      picked=result.run_id;
-      reviseStatus.textContent='新版本 '+picked+' · '+(result.reuses_orbit?'继承原 M5A':'启动新 M5A')+' · '+result.state;
-      await refresh();
-    }catch(e){reviseStatus.textContent=e.message;}finally{revise.disabled=false;}
-  };
   lookup('formal-observer').onsubmit=event=>{event.preventDefault();void observe();};
   lookup('surface-formal').onclick=()=>{mode(true);void observe();};
   lookup('surface-experiment').onclick=()=>mode(false);
+  let importSource=null;
+  if(initial.has('import')){
+    lookup('formal-wizard').open=true;
+    const message=lookup('formal-import-status');
+    message.hidden=false;message.textContent='正在核验历史初态…';
+    web.get('/api/v1/worlds/'+encodeURIComponent(initial.get('import'))+'/import-source')
+      .then(source=>{
+        importSource=source;
+        lookup('formal-seed').value=source.initial_state.seed;
+        lookup('formal-import-option').hidden=!source.orbit_source_run_id;
+        message.textContent='将采用 '+source.run_id+' 的初态。请显式选择并核对新环境预设。';
+      }).catch(e=>{message.textContent='历史初态不可用：'+e.message;});
+  }
+  const worldForm=window.ThreeBodyWorldForm.bind(lookup('formal-fields'),()=>draft,
+    message=>display('formal-create-status',message));
+  lookup('formal-preview').onclick=async()=>{
+    if(!draft)return;
+    try{
+      const resolved=await worldForm.resolve();
+      display('formal-create-status','解析值已更新 · 重力 '+fmt(resolved.environment.surface_gravity_m_s2)+
+        ' m/s² · 推演 '+fmt(resolved.simulation.time.end_time_s)+' s');
+    }catch(e){display('formal-create-status',e.message);}
+  };
   lookup('formal-draft').onclick=async()=>{
     const button=lookup('formal-draft');button.disabled=true;
     try{
@@ -247,12 +217,28 @@
         mode:input('formal-mode'),profile:input('formal-profile')};
       if(input('formal-generator').trim())request.generator_config=JSON.parse(input('formal-generator'));
       draft=await web.post('/api/v1/worlds/draft',request);
+      if(importSource){
+        const original=structuredClone(importSource.initial_state);
+        draft.initial_state=original;
+        const planet=original.bodies[3],env=draft.environment;
+        const oldGravity=env.surface_gravity_m_s2;
+        env.planet_radius_m=planet.radius_m;
+        env.surface_gravity_m_s2=6.67430e-11*planet.mass_kg/(planet.radius_m**2);
+        env.atmosphere.column_mass_kg_m2*=oldGravity/env.surface_gravity_m_s2;
+        env.world_seed=original.seed;
+        env.rotation_axis=planet.properties.rotation_axis_inertial_unit??env.rotation_axis;
+        env.rotation_rate_rad_s=planet.properties.rotation_rate_rad_s??env.rotation_rate_rad_s;
+        draft.generation_provenance={...draft.generation_provenance,imported_from:importSource.run_id};
+        const reuse=lookup('formal-reuse-orbit').checked;
+        if(reuse){
+          draft.simulation=structuredClone(importSource.simulation);
+          draft.orbit_source_run_id=importSource.orbit_source_run_id;
+        }
+        if(request.profile==='random')throw Error('请为历史初态选择明确的环境预设后重新生成');
+      }
       if(!input('formal-generator').trim())
         lookup('formal-generator').value=JSON.stringify(draft.generation_provenance.generator_config,null,2);
-      const locked={orbit:!!previous&&lookup('formal-lock-orbit').checked,
-        env:!!previous&&lookup('formal-lock-env').checked};
-      for(const [id,key] of [['orbit','initial_state'],['env','environment'],['terrain','terrain'],['simulation','simulation']])
-        if(!locked[id])lookup('formal-'+id).value=JSON.stringify(draft[key],null,2);
+      worldForm.hydrate(draft,!!previous);
       lookup('formal-editors').hidden=false;
       display('formal-create-status','可查看并编辑已解析值。');
     }catch(e){display('formal-create-status',e.message);}finally{button.disabled=false;}
@@ -261,13 +247,11 @@
     if(!draft)return;
     const button=lookup('formal-submit');button.disabled=true;
     try{
-      const body={...draft,world_id:input('formal-id'),name:input('formal-name')};
-      for(const [id,key] of [['orbit','initial_state'],['env','environment'],['terrain','terrain'],['simulation','simulation']])
-        body[key]=JSON.parse(input('formal-'+id));
+      const body={...await worldForm.resolve(),world_id:input('formal-id'),name:input('formal-name')};
       const response=await web.post('/api/v1/worlds/definitions',body);
       picked=response.definition.run_id;
       display('formal-create-status','已冻结 '+picked+' · '+response.readiness.state);
-      await refresh();
+      location.hash='/game-worlds?'+new URLSearchParams({run:picked});
     }catch(e){display('formal-create-status',e.message);}finally{button.disabled=false;}
   };
   const orbitLink=document.createElement('a');orbitLink.textContent='正式地表观察';orbitLink.href='#/surface';
@@ -285,10 +269,4 @@
   };
   mode(true);
   web.onRoute('surface',{enter:()=>{if(observing)void refresh().then(observe);}});
-  window.addEventListener('focus',()=>void refresh());
-  window.setInterval(()=>{
-    if(!document.hidden&&worlds.some(w=>w.state==='VALIDATING'||w.state.endsWith('_RUNNING')||w.state.endsWith('_QUEUED')))
-      void refresh();
-  },7000);
-  void refresh();
 })();

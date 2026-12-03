@@ -57,9 +57,9 @@
       events.append(row);
     }
   }
-  async function queryPoint(cell){
+  async function queryPoint(cell,t_s=tile?.t_s){
     const run=byId('environment-run-id').value;
-    const params=new URLSearchParams({t_s:String(tile.t_s),latitude_deg:String(cell.latitude_deg),longitude_deg:String(cell.longitude_deg)});
+    const params=new URLSearchParams({t_s:String(t_s),latitude_deg:String(cell.latitude_deg),longitude_deg:String(cell.longitude_deg)});
     const response=await fetch(`/api/v1/environment/${encodeURIComponent(run)}/point?${params}`);
     const data=await response.json();if(!response.ok)throw Error(data.message||data.error);
     const f=data.fields,w=data.weather;
@@ -91,5 +91,13 @@
   byId('environment-play').addEventListener('click',()=>{if(timer)return;timer=setInterval(()=>{const next=Number(time.value)+1;if(next>Number(time.max)){clearInterval(timer);timer=null;return;}safely(()=>loadTile(next));},600);});
   byId('environment-pause').addEventListener('click',()=>{clearInterval(timer);timer=null;});
   canvas.addEventListener('click',event=>{if(!tile)return;const bounds=canvas.getBoundingClientRect();const column=Math.min(tile.grid[1]-1,Math.floor((event.clientX-bounds.left)/bounds.width*tile.grid[1]));const screenRow=Math.min(tile.grid[0]-1,Math.floor((event.clientY-bounds.top)/bounds.height*tile.grid[0]));const row=tile.grid[0]-1-screenRow;const cell=tile.cells[row*tile.grid[1]+column];safely(()=>queryPoint(cell));});
+  const link=new URLSearchParams(location.search);
+  if(link.has('run')&&link.has('t_s')&&link.has('latitude_deg')&&link.has('longitude_deg'))
+    window.ThreeBodyWeb.onRoute('environment',{enter:()=>safely(async()=>{
+      byId('environment-run-id').value=link.get('run');
+      await queryPoint({latitude_deg:Number(link.get('latitude_deg')),
+        longitude_deg:Number(link.get('longitude_deg'))},Number(link.get('t_s')));
+      point.prepend('t='+link.get('t_s')+' s · ');
+    })});
   window.addEventListener('threebody-route',event=>{if(event.detail!=='environment'){clearInterval(timer);timer=null;}});
 })();

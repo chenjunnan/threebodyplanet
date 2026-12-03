@@ -24,6 +24,7 @@ from threebody.physics.longrun.models import LongRunSettings
 from threebody.physics.longrun.runner import resume_long_run, start_long_run
 from threebody.web.pipeline import derive_run_science
 from threebody.web.world_definition import WorldDefinition, load_definition
+from threebody.web.world_visibility import require_available
 from threebody.world.models import WorldInitialState
 
 
@@ -47,6 +48,9 @@ class LocalRunController:
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="threebody-m5b")
         self._jobs: dict[str, _Job] = {}
         self._closing = False
+
+    def maintenance(self):
+        return self._mutex
 
     def close(self) -> None:
         # Request a safe boundary stop before waiting for any in-flight segment.
@@ -181,6 +185,7 @@ class LocalRunController:
 
     def analyze(self, run_id: str) -> dict[str, Any]:
         with self._mutex:
+            require_available(self.root, run_id)
             if self._closing:
                 raise ConfigError("server is shutting down")
             job = self._jobs.get(run_id)
@@ -204,6 +209,7 @@ class LocalRunController:
             if self._closing:
                 raise ConfigError("server is shutting down")
             run_id = definition.run_id
+            require_available(self.root, run_id)
             job = self._jobs.setdefault(run_id, _Job(run_id, phase="COMPLETED"))
             if job.analysis_status in {"QUEUED", "RUNNING"}:
                 return self._summary(job)
@@ -246,6 +252,7 @@ class LocalRunController:
         self, run_id: str, state: WorldInitialState, settings: LongRunSettings
     ) -> dict[str, Any]:
         with self._mutex:
+            require_available(self.root, run_id)
             if self._closing:
                 raise ConfigError("server is shutting down")
             if (self.root / run_id).exists():
@@ -268,6 +275,7 @@ class LocalRunController:
 
     def resume(self, run_id: str) -> dict[str, Any]:
         with self._mutex:
+            require_available(self.root, run_id)
             directory = self.root / run_id
             if directory.is_symlink() or not directory.is_dir():
                 raise FileNotFoundError(run_id)

@@ -3,6 +3,9 @@ import {start} from './app';
 
 const root=document.querySelector<HTMLElement>('#app');
 if(!root)throw Error('game root missing');
-if(new URLSearchParams(location.search).get('mode')==='art-preview'){
+const params=new URLSearchParams(location.search);
+if(params.get('mode')==='art-preview'){
   void import('./art/preview').then(({startArtPreview})=>startArtPreview(root));
+ }else if(params.get('mode')==='save-management'){
+  void import('./save-management').then(({manageSaves})=>manageSaves(root,params.get('run')??''));
 }else void start(root);
