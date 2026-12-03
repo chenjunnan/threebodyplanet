@@ -8,6 +8,7 @@ from pathlib import Path
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_models import IntegratedEnvironmentConfig
 from threebody.physics.longrun.archive import load_run_manifest, load_run_settings
+from threebody.web.pipeline import integrated_environment_config_from_run
 from threebody.web.world_catalog import readiness, world_paths
 from threebody.web.world_definition import G, load_definition
 from threebody.web.world_visibility import safe_path
@@ -104,9 +105,16 @@ def details(root: Path, run_id: str, jobs) -> dict:
             "PENDING_VALIDATION" if prior else "MISSING"
         ), errors.get("config", "已有配置" if config else "补算时从先验或显式配置生成"))
     cadence = settings.time.output_interval_s if settings else None
-    incompatible = cadence is not None and config and cadence > config.max_orbit_sample_interval_s
+    cadence_config = config
+    if cadence_config is None and prior and orbit:
+        cadence_config = _capture(
+            lambda: integrated_environment_config_from_run(source, orbit.initial_state_sha256),
+            errors, "cadence_prior",
+        )
+    incompatible = (cadence is not None and cadence_config is not None
+                    and cadence > cadence_config.max_orbit_sample_interval_s)
     add("cadence", "轨道采样兼容性", "INCOMPATIBLE" if incompatible
-        else "READY" if ready or cadence is not None and config else status,
+        else "READY" if ready or cadence is not None and cadence_config else status,
         "采样间隔大于环境配置允许的上限" if incompatible else (
             f"轨道输出间隔 {cadence:g} s" if cadence is not None else "等待读取轨道采样方案"
         ), action="inspect" if incompatible else None)

@@ -12,6 +12,7 @@ from threebody.physics.longrun.runner import start_long_run
 from threebody.web import world_deletion
 from threebody.web.world_creation import DraftRequest, draft_world
 from threebody.web.world_definition import freeze_definition, save_definition
+from threebody.web.worldsets import simulation_settings
 
 
 def frozen(root, name):
@@ -146,6 +147,27 @@ def test_legacy_checks_show_multiple_missing_dependencies(tmp_path):
         (staging / "initial_state.json").write_text("{}")
         worlds = _request(base + "/api/v1/worlds/catalog")[2]["worlds"]
         assert [world["run_id"] for world in worlds] == ["old-world"]
+
+
+def test_legacy_orbit_diagnoses_cadence_and_source_before_environment_backfill(tmp_path):
+    legacy = tmp_path / "legacy-cadence"
+    draft = draft_world(DraftRequest.model_validate(DRAFT))
+    start_long_run(draft.initial_state, simulation_settings(86400, 43200), legacy,
+                   run_id=legacy.name)
+    with _server(tmp_path) as base:
+        url = f"{base}/api/v1/worlds/{legacy.name}/management"
+        code, _, row = _request(url)
+        assert code == 200, row
+        checks = {check["code"]: check for check in row["checks"]}
+        assert row["next_action"] == "inspect"
+        assert checks["cadence"]["status"] == "INCOMPATIBLE"
+        assert checks["environment"]["status"] == "MISSING"
+        changed = draft.initial_state.model_copy(update={"seed": draft.initial_state.seed + 1})
+        (legacy / "initial_state.json").write_text(changed.model_dump_json())
+        code, _, row = _request(url)
+        assert code == 200, row
+        assert row["state"] == "INCOMPATIBLE"
+        assert any("hash mismatch" in issue for issue in row["issues"])
 
 
 @pytest.mark.browser
