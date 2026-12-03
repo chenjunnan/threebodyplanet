@@ -24,16 +24,34 @@ def wait_game(page, condition: str, arg=None, *, timeout: float = 20000) -> None
 
 
 def seek(page, seconds: float) -> dict:
-    with page.expect_response(lambda response: "/point?" in response.url) as received:
-        page.locator("#time").evaluate(
-            "(node, t) => {node.value=String(t);"
-            "node.dispatchEvent(new Event('input',{bubbles:true}))}",
-            seconds,
-        )
-    response = received.value
-    assert response.ok, response.text()
-    payload = response.json()
+    # Capture the request issued synchronously by the slider. A previous
+    # automatic refresh can finish while Playwright dispatches the input.
+    payload = page.locator("#time").evaluate(
+        """async (node, t) => {
+          const fetchPoint = window.fetch;
+          let pending;
+          window.fetch = (...args) => {
+            const response = fetchPoint(...args);
+            if (String(args[0]).includes('/point?')) {
+              pending = response.then(point => point.clone());
+            }
+            return response;
+          };
+          try {
+            node.value = String(t);
+            node.dispatchEvent(new Event('input', {bubbles: true}));
+          } finally {
+            window.fetch = fetchPoint;
+          }
+          if (!pending) throw Error('The time slider did not request an environment point');
+          const response = await pending;
+          if (!response.ok) throw Error(await response.text());
+          return response.json();
+        }""",
+        seconds,
+    )
     optics = payload["atmospheric_optics_v3"]
+    assert optics["source"]["t_s"] == seconds
     wait_game(page, "game.optics.opticsHash === arg", optics["optics_sha256"])
     return payload
 
