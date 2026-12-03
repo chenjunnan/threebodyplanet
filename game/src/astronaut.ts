@@ -11,21 +11,28 @@ import { blendPose, poseTarget, REST_POSE, type SuitPose } from './player-pose';
 import type { PlayerMotion } from './player-motion';
 import type { Vec3 } from './physics';
 import { EquipmentVisual } from './art/equipment';
-import type { AssetManager } from './art/asset-manager';
+import { qualityName, type ArtQuality, type AssetManager } from './art/asset-manager';
+import { SuitVisual } from './art/suit-visual';
 
 type Group='shell'|'joint'|'trim'|'visor';
 
 export class Astronaut {
   readonly root:TransformNode;
+  private readonly fallback:TransformNode;
   private readonly animated:Bone[];
+  private suit:SuitVisual|null=null;
+  private requested:ArtQuality|null=null;
+  private displayed:ArtQuality|null=null;
   private readonly angles=Vector3.Zero();
   private pose:SuitPose=[...REST_POSE];
   private cycle=0;
   readonly equipment:EquipmentVisual;
   private interaction=0;
 
-  constructor(scene:Scene,assets:AssetManager){
+  constructor(scene:Scene,private readonly assets:AssetManager){
     this.root=new TransformNode('expedition-astronaut',scene);
+    this.fallback=new TransformNode('fallback-astronaut',scene);
+    this.fallback.parent=this.root;
     const skeleton=new Skeleton('explorer-rig','explorer-rig',scene);
     const pivots=new Map<Bone,Vec3>();
     const bone=(name:string,parent:Bone|null,local:Vec3)=>{
@@ -90,7 +97,7 @@ export class Astronaut {
       const mesh=Mesh.MergeMeshes(groups[group],true,true);
       if(!mesh)throw Error('astronaut geometry generation failed');
       mesh.material=surfaces[group];mesh.skeleton=skeleton;
-      mesh.numBoneInfluencers=1;mesh.parent=this.root;mesh.isPickable=false;
+      mesh.numBoneInfluencers=1;mesh.parent=this.fallback;mesh.isPickable=false;
       // The authored bind-pose bounds leave enough room for all blended motions.
       mesh.alwaysSelectAsActiveMesh=true;rig??=mesh;
     }
@@ -108,10 +115,33 @@ export class Astronaut {
     });
   }
 
-  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning=false,terminal=false){
-    this.root.setEnabled(!firstPerson);
+  setQuality(quality:number){
+    const tier=qualityName(quality);
+    if(tier===this.requested)return;
+    this.requested=tier;
+    if(tier===this.displayed)return;
+    void this.assets.instantiate('astronaut',tier,this.root).then(lease=>{
+      if(!lease)return;
+      if(this.root.isDisposed()||this.requested!==tier||this.displayed===tier){lease.release();return}
+      const suit=new SuitVisual(lease);
+      if(!suit.ready){suit.dispose();return}
+      this.equipment.rebind(suit.sockets);
+      this.suit?.dispose();
+      this.suit=suit;
+      this.displayed=tier;
+      this.fallback.setEnabled(false);
+    });
+  }
+
+  diagnostics(){return {tier:this.displayed??'fallback',...this.suit?.diagnostics()}}
+  dispose(){this.equipment.dispose();this.suit?.dispose()}
+
+  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning=false,terminal=false,viewYaw=motion.heading){
+    this.root.setEnabled(!firstPerson||!!this.suit);
     this.root.position.copyFrom(feet);
-    this.root.rotation.y=motion.heading;
+    this.root.rotation.y=firstPerson?viewYaw:motion.heading;
+    if(this.suit&&!firstPerson&&motion.isGrounded)this.root.position.y-=.045;
+    if(this.suit){this.suit.update(dt,motion,scanning,terminal,firstPerson);return}
     if(firstPerson)return;
     const moving=motion.state==='Walk'||motion.state==='Run';
     const stride=motion.state==='Run'?1.8:1.24;

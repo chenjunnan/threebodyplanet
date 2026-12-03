@@ -5,7 +5,7 @@ import type { Scene } from '@babylonjs/core/scene';
 
 import type { Scenario } from './api';
 import {
-  cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
+  cross, cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
   localToEcef, normalize, playerTileCover, terrainHeight, tileKey, tileNormal, tileResolution,
   tileSurfacePoint, type CubeTile,
   type LocalFrame, type Vec3,
@@ -46,12 +46,12 @@ export class TerrainManager {
   private readonly builds:number[]=[];
   private cachedElevation: {latitude:number;longitude:number; value:number}|null=null;
 
-  constructor(private readonly scene:Scene,assets:AssetManager,private readonly scenario:Scenario,lat:number,lon:number,textures=true) {
+  constructor(private readonly scene:Scene,assets:AssetManager,private readonly scenario:Scenario,lat:number,lon:number,textures=true,normalDetail=true) {
     this.waterActive=scenario.water_surface_visible===true;
     this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
     this.width=2*scenario.radius_m/2**this.level;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
-    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures);
+    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures,normalDetail);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
   }
@@ -197,6 +197,7 @@ export class TerrainManager {
 
   get meshCount(){return this.activeCount}
   get projectionVersion(){return this.projectionRevision}
+  get rockMaterial(){return this.appearance.ground}
   get surfaceStats(){return this.appearance.surface.stats()}
   get flooded(){return this.waterActive}
   setHaze(density:number){this.appearance.surface.atmosphere(density)}
@@ -228,7 +229,7 @@ export class TerrainManager {
 
   private build({tile,key,resolution}:Selection):Chunk {
     const positions:number[]=[], colors:number[]=[], uv:number[]=[], indices:number[]=[];
-    const elevations:number[]=[];
+    const elevations:number[]=[],normals:number[]=[];
     const r=this.scenario.radius_m, origin=scale(tileNormal(tile,.5,.5),r);
     const point=(normal:Vec3)=>scale(normal,r+this.height(normal));
     const stride=resolution+1;
@@ -240,19 +241,31 @@ export class TerrainManager {
       uv.push((tile.column+u)*tileWidth/90,(tile.row+v)*tileWidth/90);
     };
     for(let y=0;y<=resolution;y++)for(let x=0;x<=resolution;x++){
-      push(tileSurfacePoint(tile,x,y,resolution,point),x/resolution,y/resolution);
+      const u=x/resolution,v=y/resolution;
+      push(tileSurfacePoint(tile,x,y,resolution,point),u,v);
+      const radial=tileNormal(tile,u,v);
+      const east=normalize(cross(Math.abs(radial[2])>.98?[1,0,0]:[0,0,1],radial));
+      const north=cross(radial,east);
+      // The slope of the shared height function provides identical normals for shared
+      // vertices across tile faces and resolution changes, including pinned edges.
+      const step=28/r;
+      const offset=(axis:Vec3,multiple:number)=>normalize(radial.map((value,j)=>
+        value+axis[j]!*step*multiple) as Vec3);
+      const dx=(this.height(offset(east,1))-this.height(offset(east,-1)))/56;
+      const dy=(this.height(offset(north,1))-this.height(offset(north,-1)))/56;
+      const [nx,ny,nz]=normalize(radial.map((value,j)=>value-east[j]!*dx-north[j]!*dy) as Vec3);
+      normals.push(nx,nz,ny);
     }
     for(let y=0;y<resolution;y++)for(let x=0;x<resolution;x++){
       const a=y*stride+x;
       indices.push(a,a+stride,a+1,a+1,a+stride,a+stride+1);
     }
-    const normals:number[]=[];
-    VertexData.ComputeNormals(positions,indices,normals);
     const normal=tileNormal(tile,.5,.5);
     const swapped:Vec3=[normal[0],normal[2],normal[1]];
-    if(dot(swapped,[normals[0]!,normals[1]!,normals[2]!])<0){
+    const [a,b,c]=indices as [number,number,number];
+    const vertex=(index:number)=>positions.slice(index*3,index*3+3) as Vec3;
+    if(dot(swapped,cross(sub(vertex(c),vertex(a)),sub(vertex(b),vertex(a))))<0){
       for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2]!,indices[i+1]!];
-      for(let i=0;i<normals.length;i++)normals[i]=-normals[i]!;
     }
     for(let i=0;i<elevations.length;i++){
       const h=elevations[i]!, steep=1-Math.abs(dot(swapped,[normals[3*i]!,normals[3*i+1]!,normals[3*i+2]!]));
@@ -260,7 +273,7 @@ export class TerrainManager {
       const mountain=Math.max(0,Math.min(1,h/this.scenario.parameters.relief_m));
       // Broad tilted strata live in vertex color so medium retains a single texture lookup.
       const x=origin[0]+positions[3*i]!,z=origin[2]+positions[3*i+1]!,y=origin[1]+positions[3*i+2]!;
-      const band=.93+.07*Math.sin((h+x*.12+z*.09)*.012+Math.sin((h+y*.31)*.003));
+      const band=.96+.04*Math.sin((h+x*.12+z*.09)*.004+Math.sin((h+y*.31)*.003));
       const rock=.75+.25*band;
       colors.push((.72+sand*.21+mountain*.07)*rock,(.73+sand*.13+mountain*.12)*rock,
         (.77-sand*.12+mountain*.15)*band,1);

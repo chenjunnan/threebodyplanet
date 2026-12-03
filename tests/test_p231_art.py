@@ -24,14 +24,14 @@ def test_shipping_art_manifest_glbs_and_basis_bytes():
     assert a == b
     manifest = json.loads(a)
     assert manifest["version"] == "p231-art-v1"
-    assert len(manifest["assets"]) == 57
-    assert len({item["asset_id"] for item in manifest["assets"]}) == 57
+    assert len(manifest["assets"]) == 58
+    assert len({item["asset_id"] for item in manifest["assets"]}) == 58
     for asset in manifest["assets"]:
         assert asset["license"] == "CC0-1.0"
         levels = asset["lod_levels"]
         assert set(levels) == {"high", "medium", "low"}
         if asset["asset_type"] == "materials":
-            assert len(asset["materials"]) == 10
+            assert len(asset["materials"]) == 11
             assert [levels[q]["size"] for q in ("high", "medium", "low")] == [2048, 1024, 512]
             entries = [
                 m
@@ -145,6 +145,7 @@ def test_p231_archived_surface_decoration_mounts_and_optional_fallback(tmp_path)
         wait_game(
             page, "game.art.surface.format === 'ktx2-basis' && game.art.landscape.instances > 0"
         )
+        wait_game(page, "game.art.suit.tier === 'medium' && game.art.surface.normalDetail")
         wait_game(page, "game.art.devices.loaded.includes('landing-beacon')")
         wait_game(page, "game.art.equipment.slots.some(x=>x.id==='life-support')")
         assert seek(page, 0)["result_sha256"] == manifest["result_sha256"]
@@ -158,6 +159,7 @@ def test_p231_archived_surface_decoration_mounts_and_optional_fallback(tmp_path)
         wait_game(page, "game.art.devices.animated === 1 && game.art.equipment.scannerOnHand")
         hand = page.evaluate("() => window.__P1_DIAGNOSTICS__.art.equipment")
         assert hand["handErrorM"] < 0.002
+        wait_game(page, "game.art.suit.clip === 'scan'")
         assert {"socket_hand_r", "socket_back", "socket_wrist"}.issubset(hand["sockets"])
         if os.environ.get("THREEBODY_P231_SHOTS"):
             page.wait_for_function(
@@ -174,17 +176,26 @@ def test_p231_archived_surface_decoration_mounts_and_optional_fallback(tmp_path)
         wait_game(page, "game.art.equipment.slots.some(x=>x.id==='scanner')")
         teleport(page, 42, 90)
         wait_game(page, "game.art.devices.loaded.length === 0 && game.scans === 1")
+        for value, tier, detail in [("2", "low", "false"), ("1", "high", "true"),
+                                    ("1.5", "medium", "true")]:
+            page.locator("#graphics-quality").select_option(value)
+            wait_game(page, f"game.art.surface.quality === '{tier}' && "
+                      f"game.art.surface.normalDetail === {detail} && "
+                      f"game.art.suit.tier === '{tier}' && game.pendingTiles === 0",
+                      timeout=45000)
         assert not errors
         page.close()
 
         fallback = browser.new_page(viewport={"width": 1100, "height": 700})
         fallback.route("**/landing-beacon-medium.glb", lambda route: route.abort())
+        fallback.route("**/astronaut-medium.glb", lambda route: route.abort())
         fallback.goto(base + "/game/?mode=optics-reference", wait_until="domcontentloaded")
         fallback.locator("#runs option").wait_for(state="attached")
         fallback.locator("#enter").click()
         wait_game(
             fallback, "game.art.assets.failed > 0 && game.art.reference && game.art.haze === 0"
         )
+        wait_game(fallback, "game.art.suit.tier === 'fallback'")
         fallback.keyboard.press("KeyE")
         wait_game(fallback, "game.scans === 1")
         browser.close()

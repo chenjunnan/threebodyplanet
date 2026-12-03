@@ -1,7 +1,9 @@
-"""Periodic, procedural PBR surface maps with no downloaded imagery."""
+"""Build padded terrain atlases from verified scans and the authored phase materials."""
 
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess
 from pathlib import Path
 
@@ -55,16 +57,57 @@ def tile(size: int, kind: str, color, roughness: float, seed: int):
     return [np.rint(np.clip(x, 0, 255)).astype(np.uint8) for x in [base, normal, orm]]
 
 
-def atlases(directory: Path, materials, qualities, toktx: str) -> dict:
+def scan_tile(source: Path, entry: dict, size: int):
+    maps = []
+    for channel in ("diffuse", "nor_gl", "arm"):
+        descriptor = entry["files"][channel]
+        path = source / entry["id"] / descriptor["name"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != descriptor["sha256"]:
+            raise ValueError(f"source hash mismatch for {path}")
+        with Image.open(path) as image:
+            resized = image.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
+            maps.append(np.array(resized))
+    normal = maps[1].astype(np.float32) / 127.5 - 1
+    normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-6)
+    maps[1] = np.rint((normal + 1) * 127.5).astype(np.uint8)
+    # Silicates, soil and snow are dielectrics. Eliminate JPEG ringing on the zero metallic channel.
+    maps[2][:, :, 2] = 0
+    return maps
+
+
+def ice_rock(size: int, ice, rock):
+    v, u = np.mgrid[:size, :size] * (2 * np.pi / size)
+    patch = (
+        np.sin(3 * u + np.cos(v)) * np.cos(2 * v - u)
+        + .38 * np.sin(7 * u + 4 * v) + .24 * np.cos(13 * u - 9 * v)
+    )
+    blend = np.clip((patch + .59) * 1.6, 0, 1)[..., None]
+    result = [a * blend + b * (1 - blend) for a, b in zip(ice, rock, strict=True)]
+    # Snow roughness stays high while the exposed crust retains specular response.
+    result[2][:, :, 1] *= .91 - .26 * blend[:, :, 0]
+    return [np.rint(x).astype(np.uint8) for x in result]
+
+
+def atlases(directory: Path, materials, qualities, toktx: str, source: Path, scans: Path) -> dict:
     result = {}
+    sources = json.loads(scans.read_text(encoding="utf-8"))["materials"]
     for quality, size in qualities.items():
         cell = size // 4
+        padding = cell // 32
+        resolution = cell - padding * 2
         maps = [Image.new("RGB", (size, size)) for _ in range(3)]
+        sampled = {kind: scan_tile(source, entry, resolution) for kind, entry in sources.items()}
+        sampled["permafrost"] = ice_rock(resolution, sampled["ice"], sampled["basalt"])
         for i, (name, _, color, roughness, seed) in enumerate(materials):
-            for atlas, data in zip(maps, tile(cell, name, color, roughness, seed), strict=True):
-                atlas.paste(Image.fromarray(data), (i % 4 * cell, i // 4 * cell))
+            data = sampled.get(name)
+            if data is None:
+                data = tile(resolution, name, color, roughness, seed)
+            for atlas, channel in zip(maps, data, strict=True):
+                gutter = ((padding, padding), (padding, padding), (0, 0))
+                wrapped = np.pad(channel, gutter, mode="wrap")
+                atlas.paste(Image.fromarray(wrapped), (i % 4 * cell, i // 4 * cell))
         for i, atlas in enumerate(maps):
-            # Fill unused tiles so the mip tail never introduces a black border around the library.
+            # Fill the unused cells so the final mips never pull in an uninitialized region.
             for empty in range(len(materials), 16):
                 atlas.paste(atlas.crop((0, 0, cell, cell)), (empty % 4 * cell, empty // 4 * cell))
             name = ["color", "normal", "orm"][i]
@@ -72,25 +115,13 @@ def atlases(directory: Path, materials, qualities, toktx: str) -> dict:
             atlas.save(out.with_suffix(".png"), compress_level=6)
             subprocess.run(
                 [
-                    toktx,
-                    "--t2",
-                    "--encode",
-                    "uastc",
-                    "--uastc_quality",
-                    "1",
-                    "--zcmp",
-                    "7",
-                    "--threads",
-                    "2",
-                    "--genmipmap",
-                    "--assign_oetf",
-                    "linear",
-                    str(out.with_suffix(".ktx2")),
-                    str(out.with_suffix(".png")),
+                    toktx, "--t2", "--encode", "uastc", "--uastc_quality", "1", "--zcmp", "7",
+                    "--threads", "1", "--genmipmap", "--assign_oetf", "linear",
+                    str(out.with_suffix(".ktx2")), str(out.with_suffix(".png")),
                 ],
                 check=True,
             )
             if quality != "low":
                 out.with_suffix(".png").unlink()
-        result[quality] = {"size": size}
+        result[quality] = {"size": size, "padding_px": padding}
     return result

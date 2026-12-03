@@ -33,13 +33,13 @@ declare global {
   __P1_DIAGNOSTICS__?:{
    runId:string;latitudeDeg:number;longitudeDeg:number;terrainMeshes:number;uniqueTileKeys:number;
    simulationTimeS:number;terrainHash:string;observation:boolean;
-   environmentHash:string|null;webGlVersion:number;firstPerson:boolean;
+   environmentHash:string|null;webGlVersion:number;firstPerson:boolean;elevationM:number;observerHeightM:number;viewPitchDeg:number;fovDeg:number;
    optics:ReturnType<OpticalSkyVisual['diagnostics']>;
    movement:string;feetM:number;speedMps:number;cameraDistance:number;
    scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;
    expedition:ReturnType<ExpeditionGame['diagnostics']>;
    art:{assets:ReturnType<AssetManager['stats']>;surface:TerrainManager['surfaceStats'];
-    landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;reference:boolean;haze:number};
+    landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;suit:ReturnType<Astronaut['diagnostics']>;reference:boolean;haze:number};
   };
  }
 }
@@ -145,7 +145,7 @@ class Game{
   }
   const saved=this.observation?null:loadPlayer(this.id,this.hash);
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
-   !this.profile.has('surface'));
+   !this.profile.has('surface'),!this.profile.has('ground-normal'));
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze'));
   if(this.profile.has('character'))this.astronaut.root.setEnabled(false);
   this.exploration=new ExpeditionGame(this.scene,this.assets,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
@@ -252,6 +252,7 @@ class Game{
  private setQuality(){
   this.quality=Number(this.ui.quality.value);
   this.resetRenderScale();
+  this.astronaut.setQuality(this.quality);
   this.terrain.setQuality(this.quality);this.weather.setQuality(this.quality);this.optics.setQuality(this.quality);
  }
  private resetRenderScale(){
@@ -332,7 +333,7 @@ class Game{
   this.worldElevation=location.elevationM;this.groundReference=location.groundY;
   const ground=this.terrain.support(this.lat,this.lon);
   this.feet.set(location.eastM,location.groundY+ground-location.elevationM+this.motion.feetM,location.northM);
-  this.astronaut.update(dt,this.motion,this.feet,this.first,this.exploration.activeScan,this.exploration.scannerOpen);
+  this.astronaut.update(dt,this.motion,this.feet,this.first,this.exploration.activeScan,this.exploration.scannerOpen,this.camera.rotation.y);
   this.astronaut.equipment.update(this.quality,this.exploration.activeScan,this.first,this.lamp.isEnabled(),this.exploration.scannerOpen);
   this.cameraArm.update(dt,this.feet,this.first,(x,z)=>this.terrain.groundAt(x,z),
     (x,z)=>this.exploration.blocksCamera(x,z)||this.details.blocksCamera(x,z));
@@ -431,14 +432,16 @@ class Game{
   if(this.artDiagnostic===null||now-this.lastArtDiagnostic>=150){
    this.artDiagnostic={assets:this.assets.stats(),surface:this.terrain.surfaceStats,landscape:this.details.stats(),
     devices:this.exploration.artDiagnostics,equipment:this.astronaut.equipment.diagnostics(),
-    reference:this.reference,haze:this.weather.heightHaze};
+    suit:this.astronaut.diagnostics(),reference:this.reference,haze:this.weather.heightHaze};
    this.lastArtDiagnostic=now;
   }
   window.__P1_DIAGNOSTICS__={
    runId:this.id,latitudeDeg:this.lat,longitudeDeg:this.lon,terrainMeshes:this.terrain.meshCount,
    simulationTimeS:this.t,terrainHash:this.sc.terrain_contract_sha256,observation:!!this.observation,
    uniqueTileKeys:this.terrain.meshCount,environmentHash:this.env?String(this.env.result_sha256??''):null,
-   webGlVersion:this.engine.webGLVersion,firstPerson:this.first,optics:this.optics.diagnostics(),
+   webGlVersion:this.engine.webGLVersion,firstPerson:this.first,elevationM:this.worldElevation,
+   observerHeightM:this.observerHeight(),viewPitchDeg:-this.camera.rotation.x*180/Math.PI,
+   fovDeg:this.camera.fov*180/Math.PI,optics:this.optics.diagnostics(),
    movement:this.motion.state,feetM:this.motion.feetM,speedMps:this.motion.speed,
    cameraDistance:this.cameraArm.resolvedDistance,scans:this.exploration.scanCount,
    markers:this.exploration.markerCount,pendingTiles:this.terrain.pendingCount,quality:this.quality,
@@ -451,7 +454,7 @@ class Game{
   if(this.saveTimer!==null)window.clearInterval(this.saveTimer);
   if(this.availabilityTimer!==null)window.clearInterval(this.availabilityTimer);
   this.engine.stopRenderLoop();
-  this.post?.dispose();this.lighting.dispose();this.astronaut.equipment.dispose();this.details?.dispose();this.exploration?.dispose();
+  this.post?.dispose();this.lighting.dispose();this.astronaut.dispose();this.details?.dispose();this.exploration?.dispose();
   this.terrain?.dispose();this.assets.dispose();
   this.scene.dispose();this.engine.dispose();
  }

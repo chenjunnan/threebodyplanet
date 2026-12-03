@@ -92,7 +92,10 @@ export class LandscapeDetails {
         matrices.set(this.transform(p,false).m,i*16);
         if(p.collisionM)this.collision.push({point:p,local:this.project(p)});
       }
-      for(const mesh of bucket.meshes){mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true)}
+      for(const mesh of bucket.meshes){
+        if(!id.startsWith('ice-'))mesh.material=this.terrain.rockMaterial;
+        mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true);
+      }
       return {count:points.length,faces:points.length*bucket.lease.lod.triangle_count};
     })).then(results=>{
       if(rev!==this.revision)return;
@@ -113,10 +116,14 @@ export class LandscapeDetails {
   }
   private project(p:Detail){return this.terrain.project(p.site.latitude,p.site.longitude)}
   private transform(point:Detail,shadow:boolean){
-    this.position.set(...this.project(point));this.position.y+=shadow?.038:-.035;
+    this.position.set(...this.project(point));this.position.y+=shadow?.023:-Math.max(.035,point.scale*.105);
     this.scaling.set(point.scale,point.scale,point.scale);
-    if(shadow)this.scaling.set(point.scale*.77,1,point.scale*.66);
-    Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
+    if(shadow){
+      this.scaling.set(point.scale*.69,1,point.scale*.58);
+      const {x,y,z}=this.position;
+      const dx=this.terrain.groundAt(x+.5,z)-y,dz=this.terrain.groundAt(x,z+.5)-y;
+      Quaternion.RotationYawPitchRollToRef(0,-Math.atan2(dz,.5),Math.atan2(dx,.5),this.rotate);
+    }else Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
     Matrix.ComposeToRef(this.scaling,this.rotate,this.position,this.matrix);
     return this.matrix;
   }

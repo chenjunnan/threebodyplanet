@@ -29,11 +29,11 @@ const fragmentSource=`
   }
   void main(){
     float elevation=viewVertical.x+screen.y*viewVertical.y;
-    float horizon=(1.0-smoothstep(0.025,0.52,abs(elevation)))*0.23;
-    float zenith=smoothstep(.1,.9,elevation)*.26;
+    float horizon=(1.0-smoothstep(0.012,0.43,abs(elevation)))*0.37;
+    float zenith=smoothstep(.02,.75,elevation)*.55;
     float halo=min(0.29,bloom(halo0)+bloom(halo1)+bloom(halo2))*(1.0-smoothstep(.73,.87,abs(screen.y)));
     vec3 base=sky*(1.0-zenith);
-    vec3 airlight=sky*(1.0-base)*(horizon+halo);
+    vec3 airlight=mix(sky,vec3(max(max(sky.r,sky.g),sky.b)),.37)*(1.0-base)*(horizon+halo);
     gl_FragColor=vec4(clamp(base+airlight,0.0,1.0),1.0);
   }
 `;

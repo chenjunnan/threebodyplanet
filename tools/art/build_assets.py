@@ -15,7 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SOURCE = ROOT / "assets/source/catalog.json"
+SCAN_SOURCES = ROOT / "assets/source/p235-sources.json"
 QUALITY = ("high", "medium", "low")
+REPEAT_METRES = (8, 4, 4, 2, 2, 8, 4, 4, 4, 4, 2)
 
 
 def digest(path: Path) -> str:
@@ -88,7 +90,9 @@ def model_entry(asset, category: str, temporary: Path, signature: str) -> dict:
     }
 
 
-def texture_entry(catalog: dict, temporary: Path, profile: str, toktx: str, signature: str) -> dict:
+def texture_entry(
+    catalog: dict, temporary: Path, profile: str, toktx: str, signature: str, scans: Path,
+) -> dict:
     from textures import atlases
 
     sizes = dict(
@@ -96,7 +100,7 @@ def texture_entry(catalog: dict, temporary: Path, profile: str, toktx: str, sign
             QUALITY, (2048, 1024, 512) if profile == "production" else (1024, 512, 256), strict=True
         )
     )
-    details = atlases(temporary, catalog["materials"], sizes, toktx)
+    details = atlases(temporary, catalog["materials"], sizes, toktx, scans, SCAN_SOURCES)
     for quality, info in details.items():
         info["maps"] = {
             kind: {
@@ -112,7 +116,7 @@ def texture_entry(catalog: dict, temporary: Path, profile: str, toktx: str, sign
         "asset_version": 1,
         "label": "行星 PBR 地面图集",
         "license": "CC0-1.0",
-        "attribution": "Three-Body Planet contributors",
+        "attribution": "Poly Haven and Three-Body Planet contributors",
         "signature": signature,
         **primary,
         "triangle_count": 0,
@@ -123,8 +127,43 @@ def texture_entry(catalog: dict, temporary: Path, profile: str, toktx: str, sign
         "interaction_sockets": [],
         "collision_profile": "none",
         "materials": [
-            {"id": p[0], "label": p[1], "slot": i} for i, p in enumerate(catalog["materials"])
+            {"id": p[0], "label": p[1], "slot": i, "repeat_m": REPEAT_METRES[i]}
+            for i, p in enumerate(catalog["materials"])
         ],
+    }
+
+
+def suit_entry(
+    temporary: Path, source: Path, toktx: str, ktx: str, signature: str,
+) -> dict:
+    entries = json.loads(SCAN_SOURCES.read_text(encoding="utf-8"))["astronaut"]
+    details = {}
+    for quality in QUALITY:
+        raw = entries[quality]
+        path = temporary / f"astronaut-{quality}.glb"
+        subprocess.run(
+            ["node", str(HERE / "build_suit.mjs"), str(source / raw["name"]), str(path),
+             raw["sha256"], ktx, toktx],
+            check=True,
+        )
+        doc = gltf(path)
+        bounds = doc["accessors"][doc["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
+        details[quality] = meta(path, {
+            "triangle_count": triangles(doc),
+            "material_count": len(doc["materials"]),
+            "bounding_box": [bounds["min"], bounds["max"]],
+            "interaction_sockets": sorted(
+                node["name"] for node in doc["nodes"] if node.get("name", "").startswith("socket_")
+            ),
+            "animation_count": len(doc["animations"]),
+        })
+    return {
+        "asset_id": "astronaut", "asset_type": "character", "asset_version": 1,
+        "label": "舱外勘察压力服", "license": "CC0-1.0",
+        "attribution": "tevy • Astronaut in Spacesuit v1",
+        "signature": signature, **details["high"], "lod_levels": details,
+        "texture_dependencies": ["color", "normal", "metallic-roughness"],
+        "collision_profile": "appearance-only",
     }
 
 
@@ -158,6 +197,8 @@ def main() -> None:
     )
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--toktx", default=os.environ.get("TOKTX", "toktx"))
+    parser.add_argument("--scan-dir", type=Path, default=ROOT / "assets/generated/p235-sources")
+    parser.add_argument("--ktx", default=os.environ.get("KTX", "ktx"))
     args = parser.parse_args()
     out = ROOT / (
         "game/public/art" if args.profile == "production" else "assets/generated/development/art"
@@ -170,16 +211,23 @@ def main() -> None:
         for asset in catalog[category]
     }
     assets["surface-atlas"] = ("materials", catalog["materials"])
+    assets["astronaut"] = ("character", "tevy-astronaut-v1")
     requested = args.asset or list(assets)
     if unknown := set(requested) - set(assets):
         parser.error(f"unknown asset IDs: {sorted(unknown)}")
     manifest_path = out / "manifest.json"
     old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     entries = {e["asset_id"]: e for e in old.get("assets", []) if e["asset_id"] in assets}
-    version = importlib.metadata.version("bpy")
+    version = (
+        importlib.metadata.version("bpy")
+        if any(assets[asset_id][0] not in {"materials", "character"} for asset_id in requested)
+        else old.get("blender")
+    )
     os.environ.setdefault("BLENDER_USER_CONFIG", str(ROOT / "assets/generated/blender-config"))
+    recipes = {"materials": "textures.py", "character": "build_suit.mjs"}
     source_hashes = {
-        name: digest(HERE / name) for name in ["modeling.py", "textures.py", "build_assets.py"]
+        name: digest(HERE / name)
+        for name in {"modeling.py", "build_assets.py", *recipes.values()}
     }
     with tempfile.TemporaryDirectory(prefix="p231-art-", dir=out) as dirname:
         temporary = Path(dirname)
@@ -187,7 +235,7 @@ def main() -> None:
             category, data = assets[asset_id]
             tool = (
                 subprocess.check_output([args.toktx, "--version"], text=True).strip()
-                if category == "materials"
+                if category in {"materials", "character"}
                 else version
             )
             signature = hashlib.sha256(
@@ -197,7 +245,8 @@ def main() -> None:
                         args.profile,
                         tool,
                         source_hashes["build_assets.py"],
-                        source_hashes["textures.py" if category == "materials" else "modeling.py"],
+                        source_hashes[recipes.get(category, "modeling.py")],
+                        digest(SCAN_SOURCES) if category in {"materials", "character"} else None,
                     ],
                     sort_keys=True,
                 ).encode()
@@ -206,7 +255,11 @@ def main() -> None:
                 print(f"cached {asset_id}", flush=True)
                 continue
             if category == "materials":
-                entry = texture_entry(catalog, temporary, args.profile, args.toktx, signature)
+                entry = texture_entry(
+                    catalog, temporary, args.profile, args.toktx, signature, args.scan_dir,
+                )
+            elif category == "character":
+                entry = suit_entry(temporary, args.scan_dir, args.toktx, args.ktx, signature)
             else:
                 entry = model_entry(data, category, temporary, signature)
             entries[asset_id] = entry
