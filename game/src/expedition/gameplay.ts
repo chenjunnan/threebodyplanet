@@ -41,13 +41,15 @@ export class ExpeditionGame {
   private feet:Vector3|null=null;
   private mapVisible=true;
   constructor(scene:Scene,assets:AssetManager,terrain:TerrainManager,scenario:Scenario,identity:SaveIdentity,legacy:PlayerSave|null,
-    canvas:HTMLCanvasElement,prompt:HTMLElement,host:HTMLElement,life:AbortSignal,hooks:Hooks){
+    canvas:HTMLCanvasElement,prompt:HTMLElement,host:HTMLElement,life:AbortSignal,hooks:Hooks,
+    private readonly observing=false){
     this.terrain=terrain;this.identity=identity;this.hooks=hooks;this.life=life;this.prompt=prompt;
     this.mapHost=canvas.parentElement!;
     const height=(site:Site)=>terrain.elevation(site.latitude,site.longitude);
     this.campaign=new Campaign(identity,{radiusM:scenario.radius_m,height,
       waterLevelM:scenario.has_surface_water||scenario.water_surface_visible?scenario.sea_level_m:null},()=>this.save());
-    const {present,save}=readSave(localStorage,identity,this.campaign.fixed);
+    const {present,save}=observing?{present:false,save:null}:
+      readSave(localStorage,identity,this.campaign.fixed);
     this.restored=save;this.pose=save?.player??migratePose(legacy);
     if(save)this.campaign.restore(save.campaign);
     if(present&&!save)this.campaign.message='探索存档无法读取 · 已恢复为新章节';
@@ -63,21 +65,21 @@ export class ExpeditionGame {
     };
     this.readArchive=(poi:Poi,t:number)=>this.sample(poi,t);
   }
-  show(visible:boolean){this.ui.show(visible);this.mapHost.hidden=!visible||!this.mapVisible}
+  show(visible:boolean){this.ui.show(visible&&!this.observing);this.mapHost.hidden=!visible||!this.mapVisible}
   get opened(){return this.ui.opened}
   close(){this.ui.hide()}
-  toggleScanner(){this.ui.toggle('scanner')}
-  toggleJournal(){this.ui.toggle('journal')}
+  toggleScanner(){if(!this.observing)this.ui.toggle('scanner')}
+  toggleJournal(){if(!this.observing)this.ui.toggle('journal')}
   toggleMap(hudVisible:boolean){this.mapVisible=!this.mapVisible;this.mapHost.hidden=!hudVisible||!this.mapVisible}
   cancelScan(){this.campaign.cancelScan()}
-  interact(){this.campaign.interact(this.hooks.site(),this.distance,performance.now())}
-  place(site:Site,heading:number){this.campaign.place(site,heading)}
+  interact(){if(!this.observing)this.campaign.interact(this.hooks.site(),this.distance,performance.now())}
+  place(site:Site,heading:number){if(!this.observing)this.campaign.place(site,heading)}
   blocked(site:Site,clearance:number){return this.campaign.blocked(site,clearance)}
   blocksCamera(x:number,z:number){return this.renderer.blocksCamera(x,z)}
   tick(feet:Vector3,nowMs:number,yaw:number,quality:number){
     this.feet=feet;
     const site=this.hooks.site(),c=this.campaign;
-    c.tick(site,this.distance,nowMs,this.hooks.archiveTime(),this.readArchive);
+    if(!this.observing)c.tick(site,this.distance,nowMs,this.hooks.archiveTime(),this.readArchive);
     const active=c.scanner.activeId;
     this.renderer.update(c.visible,c.focus?.access==='BASE_RELAY'?c.base.id:c.focus?.id??null,c.scanned,
       this.project,active&&c.byId(active)?.access==='BASE_RELAY'?c.base.id:active,c.scanner.progress,
@@ -104,7 +106,7 @@ export class ExpeditionGame {
   }
   private snapshot(){return makeSave(this.identity,this.hooks.pose(),this.hooks.archiveTime(),
     this.campaign.snapshot(),this.campaign.fixed)}
-  save(){return writeSave(localStorage,this.snapshot())}
+  save(){return !this.observing&&writeSave(localStorage,this.snapshot())}
   private export(){
     const url=URL.createObjectURL(new Blob([encodeSave(this.snapshot())],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download=`${this.identity.runId}-p23.json`;

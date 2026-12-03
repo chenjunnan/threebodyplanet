@@ -15,7 +15,6 @@ from pydantic import ValidationError
 
 from threebody.config.loader import resolve_mapping
 from threebody.errors import ConfigError
-from threebody.physics.environment.integrated_models import IntegratedEnvironmentConfig
 from threebody.physics.longrun.models import LongRunSettings
 from threebody.web.comparison import compare_runs
 from threebody.web.integrated_environment_science import (
@@ -28,6 +27,17 @@ from threebody.web.outcome_science import read_long_outcome
 from threebody.web.planet_scenarios import PlanetScenario, build_scenario
 from threebody.web.science import query_body_metadata, query_events, query_trajectory
 from threebody.web.thermal_science import read_long_environment
+from threebody.web.world_catalog import (
+    catalog,
+    load_catalog_definition,
+    readiness,
+    world_archive,
+    world_paths,
+    world_scenario,
+)
+from threebody.web.world_creation import DraftRequest, draft_world
+from threebody.web.world_definition import WorldInputs, freeze_definition, save_definition
+from threebody.web.world_revision import experiment_revision
 from threebody.web.worldsets import (
     create_worldset,
     list_worldsets,
@@ -255,6 +265,51 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             if path == "/api/v1/runs":
                 self._json(HTTPStatus.OK, {"runs": list_runs(self.artifact_root)})
                 return
+            if path == "/api/v1/worlds/catalog":
+                self._json(HTTPStatus.OK, {"worlds": catalog(self.artifact_root, self.jobs)})
+                return
+            world_route = re.fullmatch(
+                r"/api/v1/worlds/([^/]+)/(readiness|definition|observe)", path
+            )
+            if world_route:
+                run_id, operation = unquote(world_route.group(1)), world_route.group(2)
+                info = readiness(self.artifact_root, run_id, self.jobs)
+                if operation == "readiness":
+                    self._json(HTTPStatus.OK, info)
+                elif operation == "definition":
+                    definition = load_catalog_definition(self.artifact_root, run_id)
+                    self._json(HTTPStatus.OK, {"readiness": info,
+                                               "definition": definition.model_dump(mode="json")
+                                               if definition else None})
+                else:
+                    params = parse_qs(parts.query, keep_blank_values=True, strict_parsing=True)
+                    if not info["can_enter_game"]:
+                        raise ValueError("world has no verified integrated environment")
+                    position = ("t_s", "latitude_deg", "longitude_deg", "observer_height_m")
+                    view = ("view_elevation_deg", "view_azimuth_deg")
+                    required = {*position, *view}
+                    if set(params) - required or any(len(v) != 1 for v in params.values()):
+                        raise ValueError("invalid world observation query")
+                    defaults = [info["coverage_s"][0], 0, 0, 2, 0, 0]
+                    t_s, lat, lon, height, elevation, azimuth = (
+                        float(params.get(key, [default])[0])
+                        for key, default in zip(
+                            (*position, *view),
+                            defaults, strict=True,
+                        )
+                    )
+                    source, derived = world_paths(self.artifact_root, run_id)
+                    scenario = world_scenario(self.artifact_root, run_id, t_s, lat, lon)
+                    point = query_integrated_environment_point(
+                        derived, source, t_s=t_s, latitude_deg=lat, longitude_deg=lon,
+                        optics_view=(height, elevation, azimuth),
+                        verified_reader=world_archive(self.artifact_root, run_id),
+                    )
+                    self._json(HTTPStatus.OK, {
+                        "readiness": info, "scenario": scenario, "environment": point,
+                        "bodies": query_body_metadata(source),
+                    })
+                return
             if path == "/api/v1/game/worlds":
                 self._json(
                     HTTPStatus.OK,
@@ -270,76 +325,16 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 if not math.isfinite(t_s):
                     raise ValueError("game scenario time must be finite")
                 run_id = unquote(game_scenario.group(1))
-                source = _run_directory(self.artifact_root, run_id)
-                derived = _run_directory(
-                    self.artifact_root / "integrated_environments", run_id
-                )
-                manifest = _load_json(
-                    derived / "integrated_environment_manifest.json"
-                )
-                config = IntegratedEnvironmentConfig.model_validate_json(
-                    (derived / "resolved_config.json").read_text(encoding="utf-8"),
-                    strict=True,
-                )
-                if (
-                    manifest.get("status") != "COMPLETED"
-                    or manifest.get("run_id") != run_id
-                    or manifest.get("config_sha256") != config.config_sha256
-                ):
-                    raise ValueError("game scenario environment identity mismatch")
-                area = 4.0 * math.pi * config.planet_radius_m**2
-                composition = config.atmosphere.mole_fractions
-                scenario_parameters = {
-                    "t_s": t_s,
-                    "seed": config.world_seed,
-                    "albedo": config.bond_albedo,
-                    "emissivity": config.emissivity,
-                    "atmosphere_mass_kg": (
-                        config.atmosphere.column_mass_kg_m2 * area
-                    ),
-                    "molar_mass_kg_mol": (
-                        config.atmosphere.mean_molar_mass_kg_mol
-                    ),
-                    "surface_water_kg": (
-                        config.initial_surface_liquid_water_kg_m2
-                        + config.initial_surface_ice_kg_m2
-                    ) * area,
-                    "rotation_rate_rad_s": config.rotation_rate_rad_s,
-                    "rotation_axis": config.rotation_axis,
-                    "longitude_phase_rad": config.longitude_phase_rad,
-                    "oxygen_mole_fraction": composition["oxygen"],
-                    "water_vapor_mole_fraction": composition["water_vapor"],
-                    "carbon_dioxide_mole_fraction": composition["carbon_dioxide"],
-                    "argon_mole_fraction": composition["argon"],
-                    "nitrogen_dioxide_mole_fraction": composition["nitrogen_dioxide"],
-                    "methane_mole_fraction": composition["methane"],
-                    "sulfur_dioxide_mole_fraction": composition["sulfur_dioxide"],
-                    "hydrogen_mole_fraction": composition["hydrogen"],
-                    "helium_mole_fraction": composition["helium"],
-                    "ammonia_mole_fraction": composition["ammonia"],
-                }
-                result = build_scenario(
-                    source, PlanetScenario.model_validate(scenario_parameters)
-                )
-                result["integrated_environment_result_sha256"] = manifest[
-                    "result_sha256"
-                ]
-                result["integrated_environment_coverage_s"] = manifest["coverage_s"]
-                result["environment_material_profile"] = (
-                    config.material_profile.model_dump(mode="json")
-                )
-                self._json(HTTPStatus.OK, result)
+                self._json(HTTPStatus.OK, world_scenario(self.artifact_root, run_id, t_s))
                 return
             environment_match = re.fullmatch(
                 r"/api/v1/environment/([^/]+)/(point|series)", path
             )
             if environment_match:
                 run_id = unquote(environment_match.group(1))
-                source = _run_directory(self.artifact_root, run_id)
-                derived_root = self.artifact_root / "integrated_environments"
-                if derived_root.is_symlink() or not derived_root.is_dir():
+                source, derived = world_paths(self.artifact_root, run_id)
+                if not source.is_dir() or not derived.is_dir():
                     raise FileNotFoundError(run_id)
-                derived = _run_directory(derived_root, run_id)
                 params = parse_qs(
                     parts.query, keep_blank_values=True, strict_parsing=True
                 )
@@ -387,6 +382,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     result = query_integrated_environment_point(
                         derived, source, t_s=t_s, latitude_deg=latitude,
                         longitude_deg=longitude, optics_view=optics_view,
+                        verified_reader=world_archive(self.artifact_root, run_id),
                     )
                 else:
                     if not {"latitude_deg", "longitude_deg"} <= set(params):
@@ -410,11 +406,9 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 if parts.query:
                     raise ValueError("environment tile does not accept query parameters")
                 run_id = unquote(tile_match.group(1))
-                source = _run_directory(self.artifact_root, run_id)
-                derived_root = self.artifact_root / "integrated_environments"
-                if derived_root.is_symlink() or not derived_root.is_dir():
+                source, derived = world_paths(self.artifact_root, run_id)
+                if not source.is_dir() or not derived.is_dir():
                     raise FileNotFoundError(run_id)
-                derived = _run_directory(derived_root, run_id)
                 result = query_integrated_environment_tile(
                     derived, source, time_index=int(tile_match.group(2)),
                     level=int(tile_match.group(3)),
@@ -486,7 +480,9 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 if parts.query:
                     raise ValueError("body metadata does not accept query parameters")
                 run_id = unquote(bodies_match.group(1))
-                directory = _run_directory(self.artifact_root, run_id)
+                directory, _ = world_paths(self.artifact_root, run_id)
+                if not directory.is_dir():
+                    raise FileNotFoundError(run_id)
                 if not (directory / "long_run_manifest.json").is_file():
                     raise ValueError("body metadata requires M5A archive")
                 self._json(HTTPStatus.OK, query_body_metadata(directory))
@@ -494,7 +490,9 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             data_match = re.fullmatch(r"/api/v1/runs/([^/]+)/(trajectory|events)", path)
             if data_match:
                 run_id = unquote(data_match.group(1))
-                directory = _run_directory(self.artifact_root, run_id)
+                directory, _ = world_paths(self.artifact_root, run_id)
+                if not directory.is_dir():
+                    raise FileNotFoundError(run_id)
                 if not (directory / "long_run_manifest.json").is_file():
                     raise ValueError("range science API requires M5A segmented archive")
                 params = parse_qs(parts.query, keep_blank_values=True, strict_parsing=True)
@@ -545,7 +543,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             if path in {
                 "/web-core.js", "/navigation.js", "/planet-explorer.js", "/ground-view.js",
                 "/planet-globe.js",
-                "/integrated-environment.js",
+                "/integrated-environment.js", "/world-integration.js",
             }:
                 self._static(path[1:], "text/javascript; charset=utf-8")
                 return
@@ -576,17 +574,57 @@ class ConsoleHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = urlsplit(self.path).path
         control = re.fullmatch(r"/api/v1/runs/([^/]+)/(pause|resume|cancel|analyze)", path)
+        recover = re.fullmatch(r"/api/v1/worlds/([^/]+)/recover", path)
+        revise = re.fullmatch(r"/api/v1/worlds/([^/]+)/revise-surface", path)
         if (
             path not in {
                 "/api/v1/experiments/validate", "/api/v1/runs",
                 "/api/v1/worldsets", "/api/v1/worlds/run", "/api/v1/planet-scenarios",
+                "/api/v1/worlds/definitions", "/api/v1/worlds/draft",
             }
-            and not control
+            and not control and not recover and not revise
         ):
             self._json(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "unsupported_operation"})
             return
         try:
             raw = self._body()
+            if recover:
+                if raw:
+                    raise ValueError("world recovery requires an empty JSON object")
+                run_id = unquote(recover.group(1))
+                self._json(HTTPStatus.ACCEPTED, self._recover_world(run_id))
+                return
+            if revise:
+                run_id = unquote(revise.group(1))
+                experiment = PlanetScenario.model_validate_json(json.dumps(raw), strict=True)
+                definition = freeze_definition(experiment_revision(
+                    self.artifact_root, run_id, experiment,
+                ))
+                save_definition(self.artifact_root, definition)
+                updated = self._recover_world(definition.run_id)
+                self._json(HTTPStatus.ACCEPTED, {
+                    **updated, "reuses_orbit": definition.orbit_source_run_id is not None,
+                })
+                return
+            if path == "/api/v1/worlds/draft":
+                self._json(HTTPStatus.OK, draft_world(DraftRequest.model_validate(raw)).model_dump(
+                    mode="json"
+                ))
+                return
+            if path == "/api/v1/worlds/definitions":
+                inputs = WorldInputs.model_validate_json(
+                    json.dumps(raw, allow_nan=False), strict=True
+                )
+                definition = freeze_definition(inputs)
+                save_definition(self.artifact_root, definition)
+                info = readiness(self.artifact_root, definition.run_id, self.jobs)
+                if info["next_action"] in {"start", "analyze"}:
+                    info = self._recover_world(definition.run_id)
+                self._json(HTTPStatus.ACCEPTED, {
+                    "definition": definition.model_dump(mode="json"),
+                    "readiness": info,
+                })
+                return
             if path == "/api/v1/planet-scenarios":
                 if set(raw) != {"run_id", "parameters"}:
                     raise ValueError("required fields: run_id, parameters")
@@ -683,6 +721,30 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     HTTPStatus.UNPROCESSABLE_ENTITY,
                     {"error": "invalid_request", "message": str(exc)},
                 )
+
+    def _recover_world(self, run_id: str) -> dict:
+        info = readiness(self.artifact_root, run_id, self.jobs)
+        action = info["next_action"]
+        try:
+            if action == "start":
+                definition = load_catalog_definition(self.artifact_root, run_id)
+                if definition is None:
+                    raise ConfigError("world has no frozen definition")
+                self.jobs.start(run_id, definition.initial_state, definition.simulation)
+            elif action == "resume":
+                self.jobs.resume(run_id)
+            elif action == "analyze":
+                definition = load_catalog_definition(self.artifact_root, run_id)
+                if definition and definition.orbit_source_run_id:
+                    self.jobs.analyze_revision(definition)
+                else:
+                    self.jobs.analyze(run_id)
+        except ConfigError:
+            concurrent = readiness(self.artifact_root, run_id, self.jobs)
+            if concurrent["next_action"] == action:
+                raise
+            return concurrent
+        return readiness(self.artifact_root, run_id, self.jobs)
 
     def log_message(self, format: str, *args: Any) -> None:
         return

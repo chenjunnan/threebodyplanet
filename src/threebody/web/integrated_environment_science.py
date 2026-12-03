@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from bisect import bisect_right
 from pathlib import Path
 from typing import Any
 
@@ -178,15 +179,21 @@ def query_integrated_environment_point(
     environment_dir: str | Path, m5a_run_dir: str | Path, *, t_s: float,
     latitude_deg: float, longitude_deg: float,
     optics_view: tuple[float, float, float] | None = None,
+    verified_reader: IntegratedEnvironmentArchiveReader | None = None,
 ) -> dict[str, Any]:
-    reader = IntegratedEnvironmentArchiveReader(environment_dir, m5a_run_dir)
+    reader = verified_reader or IntegratedEnvironmentArchiveReader(environment_dir, m5a_run_dir)
     if reader.manifest["status"] != "COMPLETED":
         raise ConfigError("environment queries require a COMPLETED archive")
     if not math.isfinite(t_s):
         raise ConfigError("environment query time must be finite")
+    if not reader.manifest["coverage_s"][0] <= t_s <= reader.manifest["coverage_s"][1]:
+        raise ConfigError("environment query time outside archive coverage")
+    segments = reader.manifest["segments"]
+    # Between segments, keep the last snapshot of the preceding segment.
+    first_segment = max(0, bisect_right(segments, t_s, key=lambda e: e["t_start_s"]) - 1)
     before = None
     after = None
-    for snapshot in reader.iter_snapshots():
+    for snapshot in reader.iter_snapshots(first_segment=first_segment):
         if snapshot.t_s <= t_s:
             before = snapshot
         if snapshot.t_s >= t_s:

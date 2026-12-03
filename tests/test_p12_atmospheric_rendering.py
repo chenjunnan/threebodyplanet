@@ -147,7 +147,8 @@ def test_p12_real_chromium_three_stars_atmosphere_and_night(tmp_path):
                 page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                 page.on("console", lambda message, errors=errors: errors.append(message.text)
                         if message.type == "error" else None)
-                page.goto(base + "/game/", wait_until="domcontentloaded")
+                # Compare Python colours in the renderer's calibrated presentation mode.
+                page.goto(base + "/game/?mode=optics-reference", wait_until="domcontentloaded")
                 page.locator("#runs option").wait_for(state="attached")
                 page.locator("#enter").click()
                 page.wait_for_function("() => window.__P1_GAME_READY__ === true")

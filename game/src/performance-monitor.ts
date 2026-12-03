@@ -17,6 +17,7 @@ export class PerformanceMonitor {
   private readonly engineCounter;
   private readonly frameTimes:number[]=[];
   private readonly mainTimes:number[]=[];
+  private readonly submitTimes:number[]=[];
   private readonly rebases:number[]=[];
   private shaderCompiles=0;
   private requests=0;
@@ -34,9 +35,9 @@ export class PerformanceMonitor {
     engine.onBeforeShaderCompilationObservable.add(()=>this.shaderCompiles++);
   }
   markReady(){this.ready=performance.now()}
-  frame(interval:number,main:number){
+  frame(interval:number,main:number,submit:number){
     this.firstFrame??=interval;this.total++;
-    track(this.frameTimes,interval);track(this.mainTimes,main);
+    track(this.frameTimes,interval);track(this.mainTimes,main);track(this.submitTimes,submit);
   }
   rebase(duration:number){track(this.rebases,duration)}
   request(){this.requests++}
@@ -51,6 +52,8 @@ export class PerformanceMonitor {
       firstFrameMs:this.firstFrame,frameP50Ms:percentile(warm,.5),frameP95Ms:percentile(warm,.95),
       frameP99Ms:percentile(warm,.99),
       mainP50Ms:percentile(this.mainTimes,.5),mainP95Ms:percentile(this.mainTimes,.95),
+      renderSubmitP50Ms:percentile(this.submitTimes,.5),renderSubmitP95Ms:percentile(this.submitTimes,.95),
+      hardwareScalingLevel:this.scene.getEngine().getHardwareScalingLevel(),
       gpuMs:this.engineCounter.captureGPUFrameTime&&this.engineCounter.gpuFrameTimeCounter.current>0?
         this.engineCounter.gpuFrameTimeCounter.current/1e6:null,
       drawCalls:this.sceneCounter.drawCallsCounter.current,

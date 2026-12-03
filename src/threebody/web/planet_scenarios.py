@@ -101,7 +101,7 @@ class PlanetScenario(BaseModel):
     rotation_rate_rad_s: Finite | None = Field(default=None, ge=0, le=1)
     rotation_axis: tuple[Finite, Finite, Finite] | None = None
     longitude_phase_rad: Finite = 0.
-    latitude_deg: Finite = Field(default=0., ge=-89, le=89)
+    latitude_deg: Finite = Field(default=0., ge=-89.9, le=89.9)
     longitude_deg: Finite = Field(default=0., ge=-180, le=180)
     observer_height_m: Finite = Field(default=2., ge=1, le=1e5)
     horizon_years: Finite = Field(default=1., gt=0, le=1000)
