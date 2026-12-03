@@ -20,8 +20,6 @@
 .gw-warn { color:#f2bf99; }
 .gw-dialog { width:min(42rem,92vw); max-height:84vh; overflow:auto; color:#edf6ff; background:#132230; border:1px solid var(--gw-line); border-radius:.8rem; padding:1.3rem; }
 .gw-dialog::backdrop { background:#050a12ca; }
-.gw-dialog label { display:block; margin:.6rem 0; }
-.gw-dialog input[type=text] { width:100%; }
 .gw-section { border-top:1px solid var(--gw-line); padding-top:.7rem; }
 @media(max-width:810px) { .gw-layout { grid-template-columns:minmax(0,1fr); } .gw-list { max-height:36vh; } .gw-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 #formal-fields fieldset { border:1px solid #32475c; border-radius:.55rem; padding:.7rem; margin:.7rem 0; }

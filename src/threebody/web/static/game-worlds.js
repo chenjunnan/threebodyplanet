@@ -104,19 +104,18 @@
     d.showModal();
     return d;
   }
-  function confirmation(d,message,execute){
-    const label=text('label',message);
-    const input=document.createElement('input');input.type='text';input.autocomplete='off';
+  function confirmation(d,actions){
     const feedback=text('p','');feedback.setAttribute('role','status');
-    const submit=button('确认操作',async()=>{
-      submit.disabled=true;
-      try{await execute(input.value);d.close();await refresh();}
+    const cancel=button('取消',()=>d.close(),'gw-cancel');
+    const submits=actions.map(({label,id,execute})=>button(label,async()=>{
+      for(const submit of submits)submit.disabled=true;
+      feedback.textContent='';
+      try{await execute();d.close();await refresh();}
       catch(e){feedback.textContent=e.message;}
-      finally{submit.disabled=false;}
-    },'gw-confirm');
-    input.id='gw-confirmation';
-    label.append(input);
-    d.append(label,button('取消',()=>d.close(),'gw-cancel'),submit,feedback);
+      finally{for(const submit of submits)submit.disabled=false;}
+    },id));
+    d.append(cancel,...submits,feedback);
+    cancel.focus();
   }
   async function deletion(row){
     try{
@@ -126,21 +125,20 @@
       for(const item of info.components)ul.append(text('li',item.path+' · '+bytes(item.size_bytes)));
       for(const blocker of info.blockers)ul.append(text('li',blocker,'gw-warn'));
       if(info.dependents.length)ul.append(text('li','依赖世界 '+info.dependents.join('、')));
-      d.append(ul,text('p','浏览器游戏存档将独立处理。'));
-      const selection=document.createElement('select');selection.id='gw-delete-scope';
-      selection.append(new Option('仅移出游戏目录，保留科学归档','hide'),
-        new Option('将世界和列出的科学归档移入回收站','archives'));
-      selection.options[0].disabled=!info.allow_hide;
-      selection.options[1].disabled=!info.allow_archive_delete;
-      d.append(selection);
-      if(info.allow_hide||info.allow_archive_delete){
-        confirmation(d,'输入完整 Run ID '+row.run_id,async confirmation=>{
-          await web.post(operatorRoute(row.run_id)+'/delete',{
-            scope:selection.value,preview_token:info.preview_token,confirmation});
-          by('gw-filter').value='trash';
-          status('已移入回收站 · '+row.run_id);
-        });
-      }else d.append(button('关闭',()=>d.close()));
+      d.append(ul);
+      const move=async scope=>{
+        await web.post(operatorRoute(row.run_id)+'/delete',{
+          scope,preview_token:info.preview_token,confirmation:row.run_id});
+        by('gw-filter').value='trash';
+        status((scope==='hide'?'已移出游戏目录 · ':'已移入回收站 · ')+row.run_id);
+      };
+      const actions=[];
+      if(info.allow_hide)actions.push({
+        label:'仅移出目录（保留归档）',id:'gw-hide',execute:()=>move('hide')});
+      if(info.allow_archive_delete)actions.push({
+        label:'将世界和归档移入回收站',id:'gw-confirm',execute:()=>move('archives')});
+      if(actions.length)confirmation(d,actions);
+      else d.append(button('关闭',()=>d.close()));
     }catch(e){status(e.message);}
   }
   function trashDetail(d,row){
@@ -155,11 +153,12 @@
       }catch(e){status(e.message);}
     },'gw-restore'));
     if(row.scope==='archives')d.append(button('永久删除',()=>{
-      const dialog=beginDialog('永久删除',row.run_id+' · '+bytes(row.size_bytes));
-      confirmation(dialog,'输入「永久删除 '+row.run_id+'」',async confirmation=>{
-        await web.post(operatorRoute(row.run_id)+'/purge',{confirmation});
+      const dialog=beginDialog('永久删除',row.name+' · '+bytes(row.size_bytes));
+      dialog.append(text('p','永久删除后，世界和科学归档无法恢复。'));
+      confirmation(dialog,[{label:'确认永久删除',id:'gw-confirm',execute:async()=>{
+        await web.post(operatorRoute(row.run_id)+'/purge',{confirmation:'永久删除 '+row.run_id});
         status('已永久删除 '+row.run_id);
-      });
+      }}]);
     },'gw-purge'));
     d.append(link('管理此浏览器的游戏存档','/game/?'+new URLSearchParams({
       mode:'save-management',run:row.run_id,

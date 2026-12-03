@@ -252,17 +252,28 @@ def test_browser_manage_restore_return_and_create_without_json(tmp_path):
         page.locator("#gw-cancel").click()
         assert page.locator("#gw-list button").filter(has_text="throwaway").count() == 1
         page.locator("#gw-delete").click()
-        page.locator("#gw-delete-scope").select_option("archives")
-        page.locator("#gw-confirmation").fill(
-            page.locator("#gw-dialog label").inner_text().split()[-1],
-        )
-        page.locator("#gw-confirm").click()
+        dialog = page.locator("#gw-dialog")
+        dialog.get_by_role("button", name="将世界和归档移入回收站").wait_for()
+        assert dialog.locator("input, select").count() == 0
+        dialog.get_by_role("button", name="将世界和归档移入回收站").click()
         page.locator("#gw-restore").wait_for()
         shot("09-trash")
         page.locator("#gw-restore").click()
         page.locator("#gw-list button").filter(has_text="throwaway").wait_for()
         page.reload()
         page.locator("#gw-detail").get_by_role("heading", name="throwaway").wait_for(timeout=10000)
+        page.locator("#gw-delete").click()
+        dialog.get_by_role("button", name="仅移出目录（保留归档）").click()
+        page.locator("#gw-restore").wait_for()
+        assert page.locator("#gw-purge").count() == 0
+        page.locator("#gw-restore").click()
+        page.locator("#gw-delete").click()
+        dialog.get_by_role("button", name="将世界和归档移入回收站").click()
+        page.locator("#gw-purge").click()
+        dialog.get_by_role("button", name="确认永久删除").wait_for()
+        assert dialog.locator("input").count() == 0
+        dialog.get_by_role("button", name="确认永久删除").click()
+        page.locator("#gw-list button").filter(has_text="throwaway").wait_for(state="detached")
         page.locator('[data-route="worlds"]').click()
         page.locator("#formal-wizard > summary").click()
         page.locator("#formal-id").fill("form-world")
