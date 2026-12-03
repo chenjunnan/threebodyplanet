@@ -720,3 +720,11 @@ P1.2 的地表观察、整体行星视图和 Babylon.js 探索读取同一版本
 「行星地表」默认显示正式归档，参数实验仍可独立打开。在正式观察页选择归档秒数、经纬度和视线，点击「在游戏中观察」可在同一上下文进入。游戏通过「分析当前环境」返回科学观察，正常玩家进度单独保存。
 
 [性能规格](docs/P232_PERFORMANCE_SPEC.md) · [统一世界规格](docs/P233_SCIENCE_GAME_INTEGRATION_SPEC.md) · [验收报告](docs/development/P232_P233_ACCEPTANCE_REPORT.md)
+
+### P2.3.4 游戏世界管理
+
+打开 /#/game-worlds 查看可玩和历史世界、缺失数据、补算或恢复入口。选择世界后进入正常游戏或指定观察时间和经纬度。Game 的「返回游戏世界详情」带回当前观察上下文，行星地表继续提供正式科学观察和参数实验。
+
+创建世界页可直接用表单调整恒星、行星、大气、地貌和科学计划。管理页可预检并将关闭的世界移入回收站。游戏存档在此浏览器中另行确认。
+
+[使用和实现](docs/P234_GAME_WORLD_MANAGEMENT_SPEC.md) · [删除策略](docs/integration/WORLD_DELETION_POLICY.md)

@@ -118,23 +118,17 @@ def test_formal_creation_and_observation_round_trip(tmp_path):
         page.locator("#formal-draft").click()
         page.locator("#formal-submit").click()
         page.wait_for_function(
-            "() => document.querySelector('#world-readiness')"
-            ".textContent.includes('GAME_READY')",
+            "() => document.querySelector('#gw-detail')"
+            ".textContent.includes('可进入游戏')",
             timeout=35000,
         )
         if screenshots:
             directory = Path(screenshots)
             directory.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=directory / "formal-ready.png")
-        page.locator("#catalog-surface").click()
-        page.locator("#surface-lat").fill("1.25")
-        page.locator("#surface-lon").fill("2.75")
-        page.locator("#surface-time").fill("20.125")
-        page.locator("#formal-observer button[type=submit]").click()
-        page.wait_for_function(
-            "() => document.querySelector('#formal-observe-data')"
-            ".textContent.includes('1.25°')",
-        )
+        page.locator("#gw-time").fill("20.125")
+        page.locator('[name="latitude_deg"]').fill("1.25")
+        page.locator('[name="longitude_deg"]').fill("2.75")
         page.locator("#observe-in-game").click()
         page.locator("#enter").click()
         page.wait_for_function("() => window.__P1_GAME_READY__", timeout=35000)
@@ -148,6 +142,9 @@ def test_formal_creation_and_observation_round_trip(tmp_path):
         if screenshots:
             page.screenshot(path=directory / "game-observation.png")
         page.locator("#science-link").click()
+        page.wait_for_url("**#/game-worlds")
+        assert page.locator("#gw-time").input_value() == "20.125"
+        page.locator("#catalog-surface").click()
         page.wait_for_function(
             "() => document.querySelector('#formal-observe-data')"
             ".textContent.includes('1.25°')",

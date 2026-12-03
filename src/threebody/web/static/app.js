@@ -1181,3 +1181,27 @@ window.addEventListener('threebody-route',event=>{
   if(event.detail==='environment')renderThermal();
   if(event.detail==='orbit')orbitDraw();
 });
+
+(function bindArchiveDeepLink(){
+  const query=new URLSearchParams(location.search);
+  const run=query.get('run');
+  if(!run||!/^[A-Za-z0-9._-]{1,128}$/.test(run))return;
+  const requested=Number(query.get('t_s'));
+  let loaded=false;
+  async function observeLinked(){
+    document.querySelector('#observe-run-id').value=run;
+    if(loaded)return;
+    loaded=true;
+    await loadOrbit();
+    if(query.has('t_s')&&Number.isFinite(requested)&&orbitSamples.length){
+      const nearest=orbitSamples.reduce((best,sample,index)=>
+        Math.abs(sample.t_s-requested)<Math.abs(orbitSamples[best].t_s-requested)?index:best,0);
+      orbitSetIndex(nearest);
+    }
+  }
+  for(const route of ['orbit','environment'])window.ThreeBodyWeb.onRoute(route,{enter:observeLinked});
+  window.ThreeBodyWeb.onRoute('tasks',{enter:()=>{
+    document.querySelector('#run-id').value=run;
+    beginPoll(run);
+  }});
+})();

@@ -14,8 +14,9 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from pydantic import ValidationError
 
 from threebody.config.loader import resolve_mapping
-from threebody.errors import ConfigError
+from threebody.errors import ConfigError, SerializationError
 from threebody.physics.longrun.models import LongRunSettings
+from threebody.web import world_deletion
 from threebody.web.comparison import compare_runs
 from threebody.web.integrated_environment_science import (
     query_integrated_environment_point,
@@ -37,7 +38,10 @@ from threebody.web.world_catalog import (
 )
 from threebody.web.world_creation import DraftRequest, draft_world
 from threebody.web.world_definition import WorldInputs, freeze_definition, save_definition
+from threebody.web.world_details import details
+from threebody.web.world_import import import_source
 from threebody.web.world_revision import experiment_revision
+from threebody.web.world_visibility import require_available, trash_record
 from threebody.web.worldsets import (
     create_worldset,
     list_worldsets,
@@ -111,6 +115,8 @@ def list_game_worlds(root: Path) -> list[dict[str, Any]]:
     available = []
     for run in list_runs(root):
         run_id = run["run_id"]
+        if trash_record(root, run_id):
+            continue
         source = root / run_id
         derived = integrated_root / run_id
         if (
@@ -268,13 +274,32 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             if path == "/api/v1/worlds/catalog":
                 self._json(HTTPStatus.OK, {"worlds": catalog(self.artifact_root, self.jobs)})
                 return
+            if path == "/api/v1/worlds/trash":
+                with self.jobs.maintenance():
+                    records = world_deletion.list_trash(self.artifact_root)
+                self._json(HTTPStatus.OK, {"worlds": [
+                    entry for entry in records if entry["state"] != "PURGED"
+                ]})
+                return
+            deletion_preview = re.fullmatch(r"/api/v1/worlds/([^/]+)/deletion-preview", path)
+            if deletion_preview:
+                run_id = unquote(deletion_preview.group(1))
+                with self.jobs.maintenance():
+                    data = world_deletion.preview(self.artifact_root, run_id, self.jobs)
+                self._json(HTTPStatus.OK, data)
+                return
             world_route = re.fullmatch(
-                r"/api/v1/worlds/([^/]+)/(readiness|definition|observe)", path
+                r"/api/v1/worlds/([^/]+)/(readiness|definition|observe|management|import-source)",
+                path,
             )
             if world_route:
                 run_id, operation = unquote(world_route.group(1)), world_route.group(2)
                 info = readiness(self.artifact_root, run_id, self.jobs)
-                if operation == "readiness":
+                if operation == "import-source":
+                    self._json(HTTPStatus.OK, import_source(self.artifact_root, run_id))
+                elif operation == "management":
+                    self._json(HTTPStatus.OK, details(self.artifact_root, run_id, self.jobs))
+                elif operation == "readiness":
                     self._json(HTTPStatus.OK, info)
                 elif operation == "definition":
                     definition = load_catalog_definition(self.artifact_root, run_id)
@@ -325,6 +350,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 if not math.isfinite(t_s):
                     raise ValueError("game scenario time must be finite")
                 run_id = unquote(game_scenario.group(1))
+                require_available(self.artifact_root, run_id)
                 self._json(HTTPStatus.OK, world_scenario(self.artifact_root, run_id, t_s))
                 return
             environment_match = re.fullmatch(
@@ -485,7 +511,10 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     raise FileNotFoundError(run_id)
                 if not (directory / "long_run_manifest.json").is_file():
                     raise ValueError("body metadata requires M5A archive")
-                self._json(HTTPStatus.OK, query_body_metadata(directory))
+                value = query_body_metadata(directory)
+                if directory.name != run_id:
+                    value.update(run_id=run_id, orbit_source_run_id=directory.name)
+                self._json(HTTPStatus.OK, value)
                 return
             data_match = re.fullmatch(r"/api/v1/runs/([^/]+)/(trajectory|events)", path)
             if data_match:
@@ -519,6 +548,8 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     )
                 else:
                     data = query_events(directory, start_s=start, end_s=end)
+                if directory.name != run_id:
+                    data.update(run_id=run_id, orbit_source_run_id=directory.name)
                 self._json(HTTPStatus.OK, data)
                 return
             match = re.fullmatch(r"/api/v1/runs/([^/]+)/manifest", path)
@@ -543,7 +574,8 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             if path in {
                 "/web-core.js", "/navigation.js", "/planet-explorer.js", "/ground-view.js",
                 "/planet-globe.js",
-                "/integrated-environment.js", "/world-integration.js",
+                "/integrated-environment.js", "/world-integration.js", "/game-worlds.js",
+                "/world-form.js",
             }:
                 self._static(path[1:], "text/javascript; charset=utf-8")
                 return
@@ -559,8 +591,8 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             if path == "/webgl-observer.js":
                 self._static("webgl-observer.js", "text/javascript; charset=utf-8")
                 return
-            if path == "/styles.css":
-                self._static("styles.css", "text/css; charset=utf-8")
+            if path in {"/styles.css", "/game-worlds.css"}:
+                self._static(path[1:], "text/css; charset=utf-8")
                 return
             self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
         except (FileNotFoundError, KeyError):
@@ -576,141 +608,164 @@ class ConsoleHandler(BaseHTTPRequestHandler):
         control = re.fullmatch(r"/api/v1/runs/([^/]+)/(pause|resume|cancel|analyze)", path)
         recover = re.fullmatch(r"/api/v1/worlds/([^/]+)/recover", path)
         revise = re.fullmatch(r"/api/v1/worlds/([^/]+)/revise-surface", path)
+        maintenance = re.fullmatch(r"/api/v1/worlds/([^/]+)/(delete|restore|purge)", path)
         if (
             path not in {
                 "/api/v1/experiments/validate", "/api/v1/runs",
                 "/api/v1/worldsets", "/api/v1/worlds/run", "/api/v1/planet-scenarios",
-                "/api/v1/worlds/definitions", "/api/v1/worlds/draft",
+                "/api/v1/worlds/definitions", "/api/v1/worlds/draft", "/api/v1/worlds/plan",
             }
-            and not control and not recover and not revise
+            and not control and not recover and not revise and not maintenance
         ):
             self._json(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "unsupported_operation"})
             return
         try:
             raw = self._body()
-            if recover:
-                if raw:
-                    raise ValueError("world recovery requires an empty JSON object")
-                run_id = unquote(recover.group(1))
-                self._json(HTTPStatus.ACCEPTED, self._recover_world(run_id))
-                return
-            if revise:
-                run_id = unquote(revise.group(1))
-                experiment = PlanetScenario.model_validate_json(json.dumps(raw), strict=True)
-                definition = freeze_definition(experiment_revision(
-                    self.artifact_root, run_id, experiment,
-                ))
-                save_definition(self.artifact_root, definition)
-                updated = self._recover_world(definition.run_id)
-                self._json(HTTPStatus.ACCEPTED, {
-                    **updated, "reuses_orbit": definition.orbit_source_run_id is not None,
-                })
-                return
-            if path == "/api/v1/worlds/draft":
-                self._json(HTTPStatus.OK, draft_world(DraftRequest.model_validate(raw)).model_dump(
-                    mode="json"
-                ))
-                return
-            if path == "/api/v1/worlds/definitions":
-                inputs = WorldInputs.model_validate_json(
-                    json.dumps(raw, allow_nan=False), strict=True
-                )
-                definition = freeze_definition(inputs)
-                save_definition(self.artifact_root, definition)
-                info = readiness(self.artifact_root, definition.run_id, self.jobs)
-                if info["next_action"] in {"start", "analyze"}:
-                    info = self._recover_world(definition.run_id)
-                self._json(HTTPStatus.ACCEPTED, {
-                    "definition": definition.model_dump(mode="json"),
-                    "readiness": info,
-                })
-                return
-            if path == "/api/v1/planet-scenarios":
-                if set(raw) != {"run_id", "parameters"}:
-                    raise ValueError("required fields: run_id, parameters")
-                directory = _run_directory(self.artifact_root, raw["run_id"])
-                parameters = PlanetScenario.model_validate_json(
-                    json.dumps(raw["parameters"]), strict=True
-                )
-                self._json(HTTPStatus.OK, build_scenario(directory, parameters))
-                return
-            if path == "/api/v1/experiments/validate":
-                if not isinstance(raw.get("config"), dict):
-                    raise ValueError("request must contain a config object")
-                resolved, digest = resolve_mapping(raw["config"])
-                self._json(HTTPStatus.OK, {
-                    "valid": True, "sha256": digest,
-                    "resolved": resolved.model_dump(mode="json"),
-                })
-                return
-            if path == "/api/v1/worldsets":
-                if set(raw) != {"config", "count"}:
-                    raise ValueError("required fields: config, count")
-                result = create_worldset(
-                    self.artifact_root, raw["config"], raw["count"]
-                )
-                self._json(HTTPStatus.CREATED, result)
-                return
-            if path == "/api/v1/worlds/run":
-                if set(raw) != {
-                    "batch_id", "candidate_index", "run_id",
-                    "duration_s", "output_interval_s",
-                }:
-                    raise ValueError(
-                        "required fields: batch_id, candidate_index, run_id, "
-                        "duration_s, output_interval_s"
+            with self.jobs.maintenance():
+                if maintenance:
+                    run_id, action = unquote(maintenance.group(1)), maintenance.group(2)
+                    if action == "delete":
+                        result = world_deletion.move(self.artifact_root, run_id, self.jobs, raw)
+                    elif action == "purge":
+                        result = world_deletion.purge(self.artifact_root, run_id, raw)
+                    else:
+                        if raw:
+                            raise ValueError("restore requires an empty JSON object")
+                        result = world_deletion.restore(self.artifact_root, run_id)
+                    self._json(HTTPStatus.OK, result)
+                    return
+                if recover:
+                    if raw:
+                        raise ValueError("world recovery requires an empty JSON object")
+                    run_id = unquote(recover.group(1))
+                    self._json(HTTPStatus.ACCEPTED, self._recover_world(run_id))
+                    return
+                if revise:
+                    run_id = unquote(revise.group(1))
+                    experiment = PlanetScenario.model_validate_json(json.dumps(raw), strict=True)
+                    definition = freeze_definition(experiment_revision(
+                        self.artifact_root, run_id, experiment,
+                    ))
+                    require_available(self.artifact_root, definition.run_id)
+                    save_definition(self.artifact_root, definition)
+                    updated = self._recover_world(definition.run_id)
+                    self._json(HTTPStatus.ACCEPTED, {
+                        **updated, "reuses_orbit": definition.orbit_source_run_id is not None,
+                    })
+                    return
+                if path == "/api/v1/worlds/plan":
+                    if set(raw) != {"duration_s", "output_interval_s"}:
+                        raise ValueError("duration_s and output_interval_s are required")
+                    plan = simulation_settings(raw["duration_s"], raw["output_interval_s"])
+                    self._json(HTTPStatus.OK, plan.model_dump(mode="json"))
+                    return
+                if path == "/api/v1/worlds/draft":
+                    draft = draft_world(DraftRequest.model_validate(raw))
+                    self._json(HTTPStatus.OK, draft.model_dump(mode="json"))
+                    return
+                if path == "/api/v1/worlds/definitions":
+                    inputs = WorldInputs.model_validate_json(
+                        json.dumps(raw, allow_nan=False), strict=True
                     )
-                run_id = raw["run_id"]
-                if (
-                    not isinstance(run_id, str)
-                    or run_id in {".", ".."}
-                    or not RUN_ID.fullmatch(run_id)
-                ):
+                    definition = freeze_definition(inputs)
+                    require_available(self.artifact_root, definition.run_id)
+                    save_definition(self.artifact_root, definition)
+                    info = readiness(self.artifact_root, definition.run_id, self.jobs)
+                    if info["next_action"] in {"start", "analyze"}:
+                        info = self._recover_world(definition.run_id)
+                    self._json(HTTPStatus.ACCEPTED, {
+                        "definition": definition.model_dump(mode="json"),
+                        "readiness": info,
+                    })
+                    return
+                if path == "/api/v1/planet-scenarios":
+                    if set(raw) != {"run_id", "parameters"}:
+                        raise ValueError("required fields: run_id, parameters")
+                    directory = _run_directory(self.artifact_root, raw["run_id"])
+                    parameters = PlanetScenario.model_validate_json(
+                        json.dumps(raw["parameters"]), strict=True
+                    )
+                    self._json(HTTPStatus.OK, build_scenario(directory, parameters))
+                    return
+                if path == "/api/v1/experiments/validate":
+                    if not isinstance(raw.get("config"), dict):
+                        raise ValueError("request must contain a config object")
+                    resolved, digest = resolve_mapping(raw["config"])
+                    self._json(HTTPStatus.OK, {
+                        "valid": True, "sha256": digest,
+                        "resolved": resolved.model_dump(mode="json"),
+                    })
+                    return
+                if path == "/api/v1/worldsets":
+                    if set(raw) != {"config", "count"}:
+                        raise ValueError("required fields: config, count")
+                    result = create_worldset(
+                        self.artifact_root, raw["config"], raw["count"]
+                    )
+                    self._json(HTTPStatus.CREATED, result)
+                    return
+                if path == "/api/v1/worlds/run":
+                    if set(raw) != {
+                        "batch_id", "candidate_index", "run_id",
+                        "duration_s", "output_interval_s",
+                    }:
+                        raise ValueError(
+                            "required fields: batch_id, candidate_index, run_id, "
+                            "duration_s, output_interval_s"
+                        )
+                    run_id = raw["run_id"]
+                    if (
+                        not isinstance(run_id, str)
+                        or run_id in {".", ".."}
+                        or not RUN_ID.fullmatch(run_id)
+                    ):
+                        raise ValueError("invalid run_id")
+                    initial = load_candidate(
+                        self.artifact_root, raw["batch_id"], raw["candidate_index"]
+                    )
+                    settings = simulation_settings(
+                        raw["duration_s"], raw["output_interval_s"]
+                    )
+                    self._json(HTTPStatus.ACCEPTED, self.jobs.start(
+                        run_id, initial, settings,
+                    ))
+                    return
+                if path == "/api/v1/runs":
+                    if set(raw) != {"run_id", "initial_state", "settings"}:
+                        raise ValueError("required fields: run_id, initial_state, settings")
+                    run_id = raw["run_id"]
+                    if (
+                        not isinstance(run_id, str)
+                        or run_id in {".", ".."}
+                        or not RUN_ID.fullmatch(run_id)
+                    ):
+                        raise ValueError("invalid run_id")
+                    initial = WorldInitialState.model_validate_json(
+                        json.dumps(raw["initial_state"], allow_nan=False), strict=True
+                    )
+                    settings = LongRunSettings.model_validate_json(
+                        json.dumps(raw["settings"], allow_nan=False), strict=True
+                    )
+                    self._json(HTTPStatus.ACCEPTED, self.jobs.start(run_id, initial, settings))
+                    return
+                assert control is not None
+                run_id, action = unquote(control.group(1)), control.group(2)
+                if run_id in {".", ".."} or not RUN_ID.fullmatch(run_id):
                     raise ValueError("invalid run_id")
-                initial = load_candidate(
-                    self.artifact_root, raw["batch_id"], raw["candidate_index"]
-                )
-                settings = simulation_settings(
-                    raw["duration_s"], raw["output_interval_s"]
-                )
-                self._json(HTTPStatus.ACCEPTED, self.jobs.start(
-                    run_id, initial, settings,
-                ))
-                return
-            if path == "/api/v1/runs":
-                if set(raw) != {"run_id", "initial_state", "settings"}:
-                    raise ValueError("required fields: run_id, initial_state, settings")
-                run_id = raw["run_id"]
-                if (
-                    not isinstance(run_id, str)
-                    or run_id in {".", ".."}
-                    or not RUN_ID.fullmatch(run_id)
-                ):
-                    raise ValueError("invalid run_id")
-                initial = WorldInitialState.model_validate_json(
-                    json.dumps(raw["initial_state"], allow_nan=False), strict=True
-                )
-                settings = LongRunSettings.model_validate_json(
-                    json.dumps(raw["settings"], allow_nan=False), strict=True
-                )
-                self._json(HTTPStatus.ACCEPTED, self.jobs.start(run_id, initial, settings))
-                return
-            assert control is not None
-            run_id, action = unquote(control.group(1)), control.group(2)
-            if run_id in {".", ".."} or not RUN_ID.fullmatch(run_id):
-                raise ValueError("invalid run_id")
-            if raw:
-                raise ValueError("control request must contain an empty JSON object")
-            if action == "resume":
-                result = self.jobs.resume(run_id)
-            elif action == "analyze":
-                result = self.jobs.analyze(run_id)
-            else:
-                result = self.jobs.request(run_id, action)
-            self._json(HTTPStatus.ACCEPTED, result)
+                if raw:
+                    raise ValueError("control request must contain an empty JSON object")
+                if action == "resume":
+                    result = self.jobs.resume(run_id)
+                elif action == "analyze":
+                    result = self.jobs.analyze(run_id)
+                else:
+                    result = self.jobs.request(run_id, action)
+                self._json(HTTPStatus.ACCEPTED, result)
         except (FileNotFoundError, KeyError):
             self._json(HTTPStatus.NOT_FOUND, {"error": "run_not_found"})
-        except (ConfigError, ValidationError, ValueError, TypeError) as exc:
+        except (
+            ConfigError, SerializationError, OSError, ValidationError, ValueError, TypeError,
+        ) as exc:
             if path == "/api/v1/experiments/validate":
                 self._json(
                     HTTPStatus.UNPROCESSABLE_ENTITY,
@@ -723,6 +778,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 )
 
     def _recover_world(self, run_id: str) -> dict:
+        require_available(self.artifact_root, run_id)
         info = readiness(self.artifact_root, run_id, self.jobs)
         action = info["next_action"]
         try:
@@ -763,6 +819,7 @@ def create_console_server(
         raise ValueError("local task control may bind only to a loopback address")
     if not 0 <= port <= 65535:
         raise ValueError("port must be between 0 and 65535")
+    world_deletion.recover_transactions(root)
     server = ScienceConsoleServer((host, port), ConsoleHandler)
     server.artifact_root = root  # type: ignore[attr-defined]
     server.jobs = LocalRunController(root)  # type: ignore[attr-defined]

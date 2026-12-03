@@ -1,0 +1,28 @@
+.game-world-center { --gw-line:#32475c; --gw-mute:#97acbd; --gw-accent:#a3ebdc; }
+.game-world-center a { color:var(--gw-accent); }
+.gw-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.55rem; margin-bottom:1rem; }
+.gw-stats span { border:1px solid var(--gw-line); background:#111e29; padding:.8rem; border-radius:.6rem; }
+.gw-stats strong { display:block; color:var(--gw-accent); font-size:1.45rem; }
+.gw-layout { display:grid; grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr); gap:1rem; align-items:start; }
+.gw-sidebar,.gw-detail { min-width:0; padding:1rem; display:grid; gap:.65rem; }
+.gw-list { display:grid; gap:.35rem; max-height:70vh; overflow:auto; }
+.gw-list button { display:grid; text-align:left; margin:0; border:1px solid var(--gw-line); overflow-wrap:anywhere; }
+.gw-list button[aria-pressed=true] { border-color:var(--gw-accent); background:#19393b; }
+.gw-list small { color:var(--gw-mute); }
+.gw-detail h3,.gw-detail h4 { margin:.35rem 0 .1rem; }
+.gw-detail dl { display:grid; grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr); gap:.35rem .8rem; margin:.35rem 0; }
+.gw-detail dd { margin:0; overflow-wrap:anywhere; }
+.gw-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.gw-checks { list-style:none; padding:0; margin:.3rem 0; }
+.gw-checks li { border-bottom:1px solid var(--gw-line); padding:.45rem 0; overflow-wrap:anywhere; }
+.gw-checks small { display:block; color:var(--gw-mute); }
+.gw-state { color:var(--gw-accent); }
+.gw-warn { color:#f2bf99; }
+.gw-dialog { width:min(42rem,92vw); max-height:84vh; overflow:auto; color:#edf6ff; background:#132230; border:1px solid var(--gw-line); border-radius:.8rem; padding:1.3rem; }
+.gw-dialog::backdrop { background:#050a12ca; }
+.gw-section { border-top:1px solid var(--gw-line); padding-top:.7rem; }
+@media(max-width:810px) { .gw-layout { grid-template-columns:minmax(0,1fr); } .gw-list { max-height:36vh; } .gw-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+#formal-fields fieldset { border:1px solid #32475c; border-radius:.55rem; padding:.7rem; margin:.7rem 0; }
+.world-form-field { min-width:0; }
+.world-form-field details { margin-top:.35rem; color:#a4b6c7; }
+.world-form-field input[type=checkbox] { width:auto; }

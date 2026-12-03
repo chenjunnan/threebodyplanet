@@ -10,6 +10,249 @@
     }
   ],
   "paths": {
+    "/api/v1/worlds/catalog": {
+      "get": {
+        "summary": "List formal and compatible historical worlds",
+        "responses": {
+          "200": {
+            "description": "List formal and compatible historical worlds"
+          },
+          "404": {
+            "description": "Unknown world"
+          },
+          "422": {
+            "description": "Invalid or unsafe archive"
+          }
+        }
+      }
+    },
+    "/api/v1/worlds/trash": {
+      "get": {
+        "summary": "List recoverable world removal transactions",
+        "responses": {
+          "200": {
+            "description": "List recoverable world removal transactions"
+          },
+          "404": {
+            "description": "Unknown world"
+          },
+          "422": {
+            "description": "Invalid or unsafe archive"
+          }
+        }
+      }
+    },
+    "/api/v1/worlds/{run_id}/management": {
+      "get": {
+        "summary": "Read structured Game readiness and scientific sources",
+        "responses": {
+          "200": {
+            "description": "Read structured Game readiness and scientific sources"
+          },
+          "404": {
+            "description": "Unknown world"
+          },
+          "422": {
+            "description": "Invalid or unsafe archive"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/api/v1/worlds/{run_id}/deletion-preview": {
+      "get": {
+        "summary": "Inventory world contents, active jobs, dependencies and deletion token",
+        "responses": {
+          "200": {
+            "description": "Inventory world contents, active jobs, dependencies and deletion token"
+          },
+          "404": {
+            "description": "Unknown world"
+          },
+          "422": {
+            "description": "Invalid or unsafe archive"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/api/v1/worlds/{run_id}/import-source": {
+      "get": {
+        "summary": "Read original initial state and eligible reference orbit",
+        "responses": {
+          "200": {
+            "description": "Read original initial state and eligible reference orbit"
+          },
+          "404": {
+            "description": "Unknown world"
+          },
+          "422": {
+            "description": "Invalid or unsafe archive"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/api/v1/worlds/{run_id}/delete": {
+      "post": {
+        "summary": "Move named world to the recoverable trash",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "hide",
+                      "archives"
+                    ]
+                  },
+                  "preview_token": {
+                    "type": "string"
+                  },
+                  "confirmation": {
+                    "type": "string",
+                    "description": "Exact run ID"
+                  }
+                },
+                "required": [
+                  "scope",
+                  "preview_token",
+                  "confirmation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transaction state"
+          },
+          "422": {
+            "description": "Check or confirmation failed"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/api/v1/worlds/{run_id}/restore": {
+      "post": {
+        "summary": "Restore a world",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transaction state"
+          },
+          "422": {
+            "description": "Check or confirmation failed"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/api/v1/worlds/{run_id}/purge": {
+      "post": {
+        "summary": "Permanently purge a confirmed trash entry",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "confirmation": {
+                    "type": "string",
+                    "description": "Exact phrase 永久删除 plus the run ID"
+                  }
+                },
+                "required": [
+                  "confirmation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transaction state"
+          },
+          "422": {
+            "description": "Check or confirmation failed"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health",

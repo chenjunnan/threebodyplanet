@@ -49,6 +49,8 @@ export interface OpticalView { heightM: number; elevationDeg: number; azimuthDeg
 export interface EnvironmentPoint{atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
 async function request<T>(url:string,init?:RequestInit):Promise<T>{const r=await fetch(url,init);if(!r.ok)throw Error(String(r.status)+' '+await r.text());return r.json()as Promise<T>}
 export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v1/worlds/catalog')).worlds;
+export const worldReadiness=(run:string,signal?:AbortSignal)=>request<WorldReadiness&{trashed?:boolean}>(
+  '/api/v1/worlds/'+encodeURIComponent(run)+'/readiness',{signal});
 export const bodies=(run:string)=>request<{initial_state_sha256:string;bodies:Body[]}>('/api/v1/runs/'+encodeURIComponent(run)+'/bodies');
 export const trajectory=(run:string)=>request<{samples:TrajectoryPoint[];range_start_s:number;range_end_s:number;data_status:string}>('/api/v1/runs/'+encodeURIComponent(run)+'/trajectory?max_points=2');
 export const scenario=(run:string,t:number)=>request<Scenario>('/api/v1/game/worlds/'+encodeURIComponent(run)+'/scenario?t_s='+encodeURIComponent(String(t)));

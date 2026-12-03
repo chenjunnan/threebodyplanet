@@ -22,3 +22,6 @@
 #art-controls h1{margin:0;font-size:20px;letter-spacing:.04em}#art-controls a{color:#a8d8e9}#art-controls label{display:flex;gap:10px;align-items:center;justify-content:space-between}#art-controls label:has(input[type=checkbox]){justify-content:flex-start}#art-controls select{max-width:180px}#art-result{color:#94e0cd;font-variant-numeric:tabular-nums}
 #hud a { pointer-events:auto; color:#a8d8e9; }
 #chooser a { color:#a8d8e9; }
+#world-retired { position:absolute; z-index:9; top:20%; left:50%; transform:translateX(-50%);
+  background:#172635; border:1px solid #8eb6ba; padding:1rem; border-radius:.55rem; }
+#world-retired a { display:block; color:#a8d8e9; margin-top:.5rem; }

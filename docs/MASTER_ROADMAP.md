@@ -100,3 +100,9 @@ P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
 科学世界推演引擎负责科学归档。游戏世界运行引擎使用同一世界的真实轨道、天气、温度和光学结果。此阶段把世界创建、恢复、验证、观察和进入游戏接到同一目录，并继续改进中档地表性能及美术层次。
 
 [性能规格](P232_PERFORMANCE_SPEC.md) · [科学与游戏一体化](P233_SCIENCE_GAME_INTEGRATION_SPEC.md) · [验收](development/P232_P233_ACCEPTANCE_REPORT.md)
+
+### P2.3.4 游戏世界管理
+
+独立管理页面集中展示世界就绪状态、历史归档、补算、回收站及 Game 联动。创建和 Surface 保留各自的科学职责。本阶段继续使用已有模型、归档与美术管线。
+
+[规格](P234_GAME_WORLD_MANAGEMENT_SPEC.md) · [验收报告](development/P234_WORLD_MANAGEMENT_REPORT.md)
