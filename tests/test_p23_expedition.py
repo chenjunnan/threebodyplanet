@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 import pytest
-from test_m5b_browser import _live_server, sync_playwright
+from test_m5b_browser import _live_server, playwright, sync_playwright
 from test_m72_m73_integrated import integrated_config
 from test_p2_gameplay import seek, teleport, wait_game
 from test_p12_atmospheric_rendering import _three_star_trajectory
@@ -46,20 +46,27 @@ def walk_to_objective(page, target_key: str, radius_m: float) -> float:
             finally:
                 page.keyboard.up(key)
         speed.select_option(travel)
+        speed.evaluate("(control) => control.blur()")
         print(f"P23_TRAVEL {target_key} {travel}x from {distance:.1f} m", flush=True)
-        page.keyboard.down("KeyW")
-        try:
-            # Travel runs on game time, which advances more slowly on software WebGL2.
-            wait_game(page, """Math.hypot((game.latitudeDeg-arg[0].latitude)*Math.PI/180,
-              (game.longitudeDeg-arg[0].longitude)*Math.PI/180)*arg[1] < arg[2]""",
-                      [target, radius_m, range_m], timeout=42000)
-        except Exception:
-            print(f"P23_TRAVEL_STATE {position()}", flush=True)
-            raise
-        finally:
-            page.keyboard.up("KeyW")
+        for attempt in range(3):
+            # A window blur releases the Game controls. Press again if the
+            # browser lost a held key, while keeping the same walk time budget.
+            page.keyboard.down("KeyW")
+            try:
+                wait_game(page, """Math.hypot((game.latitudeDeg-arg[0].latitude)*Math.PI/180,
+                  (game.longitudeDeg-arg[0].longitude)*Math.PI/180)*arg[1] < arg[2]""",
+                          [target, radius_m, range_m], timeout=14000)
+            except playwright.TimeoutError:
+                if attempt == 2:
+                    print(f"P23_TRAVEL_STATE {position()}", flush=True)
+                    raise
+            else:
+                break
+            finally:
+                page.keyboard.up("KeyW")
         page.wait_for_timeout(330)
     speed.select_option("1")
+    speed.evaluate("(control) => control.blur()")
     print(f"P23_LEG {target_key} {remaining:.1f} m", flush=True)
     return remaining
 
