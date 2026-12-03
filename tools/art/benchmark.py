@@ -29,6 +29,12 @@ def benchmark(
         )
         for i in range(samples):
             page = browser.new_page(viewport={"width": 1280, "height": 720})
+            errors = []
+            page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
+            page.on(
+                "console",
+                lambda msg, errors=errors: errors.append(msg.text) if msg.type == "error" else None,
+            )
             page.goto(base + "/game/" + (f"?{query}" if query else ""))
             page.locator("#runs option").wait_for(state="attached")
             page.locator("#enter").click()
@@ -47,8 +53,18 @@ def benchmark(
             page.wait_for_function(
                 "target => window.__P1_METRICS__?.samples >= target", arg=frames, timeout=70000,
             )
-            output = page.evaluate("""() => ({...window.__P1_METRICS__,
-                art:window.__P1_DIAGNOSTICS__.art??null})""")
+            if errors:
+                detail = next((e for e in errors if "SHADER ERROR" in e), errors[0])
+                raise RuntimeError(detail[:1200])
+            output = page.evaluate("""() => {
+                const canvas=document.querySelector('#world');
+                const gl=canvas.getContext('webgl2');
+                const info=gl.getExtension('WEBGL_debug_renderer_info');
+                return {...window.__P1_METRICS__, art:window.__P1_DIAGNOSTICS__.art??null,
+                    renderPx:[canvas.width,canvas.height], viewportPx:[innerWidth,innerHeight],
+                    renderer:info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+                    driver:gl.getParameter(gl.VERSION)};
+            }""")
             print("BENCH", json.dumps(output, sort_keys=True), flush=True)
             page.close()
         browser.close()

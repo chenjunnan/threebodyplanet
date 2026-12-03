@@ -74,13 +74,13 @@ export class SurfaceLibrary {
   constructor(private readonly scene:Scene,private readonly assets:AssetManager,private readonly seed:number,landscape=false,private readonly textures=true,private readonly normalDetail=true){
     this.material=new PBRMaterial('multi-scale-regolith',scene);
     this.material.roughness=.87;this.material.metallic=0.;this.material.albedoColor.set(.59,.53,.47);
-    this.material.backFaceCulling=false;this.material.twoSidedLighting=true;
+    this.material.backFaceCulling=false;
     this.material.maxSimultaneousLights=5;this.material.directIntensity=.88;
     this.placeholder=RawTexture.CreateRGBTexture(new Uint8Array([220,220,220]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
     this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene):null;
     if(this.fast){
-      this.fast.backFaceCulling=false;this.fast.twoSidedLighting=true;this.fast.maxSimultaneousLights=5;
+      this.fast.backFaceCulling=false;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;
       this.plugins.push(new GroundPlugin(this.fast,this.placeholder,false));
     }

@@ -1,1 +1,0 @@
-export{n as PBRMaterialLoadingAdapter}from"./glTF-DOCkPS9T.js";

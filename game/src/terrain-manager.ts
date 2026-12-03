@@ -6,7 +6,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import type { Scenario } from './api';
 import {
   cross, cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
-  localToEcef, normalize, playerTileCover, terrainHeight, tileKey, tileNormal, tileResolution,
+  localToEcef, normalize, playerTileCover, stitchTerrainEdge, terrainHeight, tileKey, tileNormal, tileResolution,
   tileSurfacePoint, type CubeTile,
   type LocalFrame, type Vec3,
 } from './physics';
@@ -19,9 +19,12 @@ export interface RenderLocation {
   eastM:number; northM:number; groundY:number; rebased:boolean;
 }
 interface Chunk {
-  mesh: Mesh; water: Mesh|null; origin: Vec3; resolution: number; used: number;
+  mesh: Mesh; water: Mesh|null; origin: Vec3; resolution: number; seam: string; used: number;
 }
-interface Selection { tile: CubeTile; key:string; resolution:number; distance:number }
+interface Selection {
+  tile: CubeTile; key:string; resolution:number; distance:number;
+  borders: (CubeTile|null)[]; seam:string;
+}
 
 const EMPTY_STYLE:SurfaceStyle = {
   liquidWater:0,ice:0,magma:0,temperatureK:null,temperatureQuality:'UNAVAILABLE',uncertain:true,
@@ -131,16 +134,31 @@ export class TerrainManager {
       this.generation++;
       this.retiring=true;
       this.lastCenter=center;
-      this.selection=playerTileCover(direction,this.level).map(tile=>{
+      const cover=playerTileCover(direction,this.level);
+      const byKey=new Map(cover.map(tile=>[tileKey(tile),tile]));
+      const borderProbe=[[-.001,.5],[1.001,.5],[.5,-.001],[.5,1.001]] as const;
+      this.selection=cover.map(tile=>{
         const key=tileKey(tile);
         const distance=Math.hypot(...sub(view,tileNormal(tile,.5,.5)))*this.scenario.radius_m;
         const width=this.width*2**(this.level-tile.level);
         const resolution=tile.level<this.level?4:tileResolution(distance,width,this.quality);
         const cached=this.chunks.get(key);
         if(cached){cached.used=this.generation;this.enable(cached,true)}
-        return {tile,key,resolution,distance};
+        const borders=borderProbe.map(([u,v])=>{
+          const point=tileNormal(tile,u,v);
+          for(let level=tile.level-1;level>=this.level-3;level--){
+            const neighbour=byKey.get(tileKey(cubeTileAt(point,level)));
+            if(neighbour)return neighbour;
+          }
+          return null;
+        });
+        const seam=borders.map(neighbour=>neighbour?tileKey(neighbour):'').join('|');
+        return {tile,key,resolution,distance,borders,seam};
       }).sort((a,b)=>a.distance-b.distance);
-      this.pending=this.selection.filter(tile=>this.chunks.get(tile.key)?.resolution!==tile.resolution);
+      this.pending=this.selection.filter(tile=>{
+        const cached=this.chunks.get(tile.key);
+        return cached?.resolution!==tile.resolution||cached.seam!==tile.seam;
+      });
     }
     const started=performance.now();
     let count=0;
@@ -227,7 +245,7 @@ export class TerrainManager {
     }
   }
 
-  private build({tile,key,resolution}:Selection):Chunk {
+  private build({tile,key,resolution,borders,seam}:Selection):Chunk {
     const positions:number[]=[], colors:number[]=[], uv:number[]=[], indices:number[]=[];
     const elevations:number[]=[],normals:number[]=[];
     const r=this.scenario.radius_m, origin=scale(tileNormal(tile,.5,.5),r);
@@ -242,8 +260,12 @@ export class TerrainManager {
     };
     for(let y=0;y<=resolution;y++)for(let x=0;x<=resolution;x++){
       const u=x/resolution,v=y/resolution;
-      push(tileSurfacePoint(tile,x,y,resolution,point),u,v);
       const radial=tileNormal(tile,u,v);
+      const side=x===0?borders[0]:x===resolution?borders[1]:null;
+      const top=y===0?borders[2]:y===resolution?borders[3]:null;
+      const neighbour=side&&top?(side.level<=top.level?side:top):side??top;
+      push(neighbour?stitchTerrainEdge(radial,neighbour,point):
+        tileSurfacePoint(tile,x,y,resolution,point),u,v);
       const east=normalize(cross(Math.abs(radial[2])>.98?[1,0,0]:[0,0,1],radial));
       const north=cross(radial,east);
       // The slope of the shared height function provides identical normals for shared
@@ -286,7 +308,8 @@ export class TerrainManager {
       Array.from({length:stride},(_,i)=>resolution*stride+resolution-i),
       Array.from({length:stride},(_,i)=>(resolution-i)*stride),
     ];
-    const depth=tileWidth*.11;
+    // Only cover residual corner gaps or transitional frames between streamed LODs.
+    const depth=tileWidth*.014;
     for(const edge of edges){
       const first=positions.length/3;
       edge.forEach((i,n)=>{
@@ -305,7 +328,7 @@ export class TerrainManager {
     mesh.rotationQuaternion=new Quaternion();
     mesh.metadata={cubeSphereTile:key,lodLevel:tile.level,parameterizedTerrain:true};
     mesh.isPickable=false;
-    const chunk={mesh,water,origin,resolution,used:this.generation};
+    const chunk={mesh,water,origin,resolution,seam,used:this.generation};
     this.position(chunk);
     return chunk;
   }

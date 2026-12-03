@@ -166,3 +166,25 @@ export function tileSurfacePoint(
  const b=vertical?at(u,(edge+1)/4):at((edge+1)/4,v);
  return add(scale(a,1-t),scale(b,t));
 }
+
+
+/** Map a descendant edge point to the neighbour's four-segment border. */
+export function stitchTerrainEdge(normal:Vec3,neighbour:CubeTile,sample:(n:Vec3)=>Vec3):Vec3 {
+ const [x,y,z]=normal;
+ const axes:readonly [number,number,number][]=[
+   [-z,y,x],[z,y,-x],[x,-z,y],[x,z,-y],[x,y,z],[-x,y,-z],
+ ];
+ const [s,t,depth]=axes[neighbour.face]!;
+ const size=2**neighbour.level;
+ const u=(1+s/depth)*size/2-neighbour.column;
+ const v=(1+t/depth)*size/2-neighbour.row;
+ const uDistance=Math.min(Math.abs(u),Math.abs(u-1));
+ const vDistance=Math.min(Math.abs(v),Math.abs(v-1));
+ const vertical=uDistance<vDistance;
+ const border=Math.round(vertical?u:v);
+ const offset=Math.max(0,Math.min(4,(vertical?v:u)*4));
+ const start=Math.min(3,Math.floor(offset));
+ const at=(i:number)=>sample(tileNormal(neighbour,vertical?border:i/4,vertical?i/4:border));
+ const weight=offset-start;
+ return add(scale(at(start),1-weight),scale(at(start+1),weight));
+}

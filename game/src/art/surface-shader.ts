@@ -8,6 +8,10 @@ vec3 p235SurfaceOrm = vec3(1.0, .86, 0.0);
 vec3 p235WorldToPlanet(vec3 v) {
   return v.x*p231East.xyz + v.y*p231Up.xyz + v.z*p231North.xyz;
 }
+float p235Wave(float value) {
+  float wave=1.0-abs(fract(value)*2.0-1.0);
+  return wave*wave*(3.0-2.0*wave);
+}
 float p235Height(vec3 point) {
   return p231View.x+point.y+p231View.w*dot(point.xz,point.xz);
 }
@@ -25,13 +29,15 @@ float p235MetresPerRepeat(float cell) {
   return cell==3.0||cell==4.0||cell==10.0 ? 2.0 :
     cell==0.0||cell==5.0 ? 8.0 : 4.0;
 }
-vec3 p235ReadTile(sampler2D atlas, vec2 uv, vec2 dx, vec2 dy, float cell) {
+vec2 p235AtlasCoord(vec2 uv,float cell) {
   vec2 tile=vec2(mod(cell,4.0),floor(cell*.25));
-  vec2 atlasUV=(tile+vec2(.03125)+fract(uv)*.9375)*.25;
+  return (tile+vec2(.03125)+fract(uv)*.9375)*.25;
+}
+vec3 p235ReadTile(sampler2D atlas, vec2 uv, vec2 dx, vec2 dy, float cell) {
   // Keep the filter within the wrapped gutters; the resolved far colour comes from the macro layer.
   float footprint=max(length(dx),length(dy));
   float limit=.234375*min(1.0,.05/max(footprint,1e-5));
-  return textureGrad(atlas,atlasUV,dx*limit,dy*limit).rgb;
+  return textureGrad(atlas,p235AtlasCoord(uv,cell),dx*limit,dy*limit).rgb;
 }
 vec3 p235TileOnAxis(sampler2D atlas, vec3 p, vec3 dx, vec3 dy, float cell, int axis) {
   float scale=1.0/p235MetresPerRepeat(cell);
@@ -66,39 +72,52 @@ const fastSurfaceFragment=`
   float reach=dot(sight,sight);
   vec3 p=p231Origin.xyz+p235WorldToPlanet(vPositionW);
   vec3 phase=p/65536.0;
-  float broad=abs(fract(dot(phase,vec3(53.0,29.0,-43.0)))*2.0-1.0);
-  float patch=abs(fract(dot(phase,vec3(-761.0,643.0,379.0))+.30*broad)*2.0-1.0);
+  float warp=p235Wave(dot(phase,vec3(63.0,-57.0,23.0)));
+  float broad=p235Wave(dot(phase,vec3(53.0,29.0,-43.0))+warp*.67);
+  float drift=p235Wave(dot(phase,vec3(431.0,179.0,-497.0))+broad*.40);
+  float coverage=p235Wave(dot(phase,vec3(-761.0,643.0,379.0))+.46*drift);
   float cliff=smoothstep(.016,.17,1.0-abs(normalW.y));
-  float sand=smoothstep(.56,.83,patch)*(1.0-cliff);
+  float sand=smoothstep(.56,.83,coverage)*(1.0-cliff);
+  float detail=1.0-smoothstep(2100.0,27200.0,reach);
+  float fineCoverage=coverage*detail;
   float rockSlot=p231Style.x;
-  float outcrop=cliff>.30?(patch>.59?6.0:5.0):rockSlot;
-  float slot=sand>.47?(broad>.64?10.0:3.0):outcrop;
-  vec3 tint=mix(p235TileColor(rockSlot),p235TileColor(3.0),sand*.80);
-  tint=mix(tint,p235TileColor(5.0),cliff*.82);
+  float outcrop=cliff>.30?(coverage>.66?6.0:5.0):rockSlot;
+  float slot=sand>.51?(broad>.64?10.0:3.0):outcrop;
+  vec3 tint=mix(p235TileColor(rockSlot),p235TileColor(3.0),sand*.46*detail);
+  tint=mix(tint,p235TileColor(5.0),cliff*.62);
   if(p231Style.y>.12){
     // Ice inclusions and exposed frost share the water inventory's categorical branch.
-    slot=patch<p231Style.y*.78?7.0:8.0;
+    slot=coverage<p231Style.y*.78?7.0:8.0;
     tint=mix(p235TileColor(8.0),p235TileColor(7.0),p231Style.y*.78);
   }
   if(p231Style.z>.04){slot=9.0;tint=p235TileColor(9.0);}
-  float detail=1.0-smoothstep(2100.0,27200.0,reach);
   if(detail>0.0){
-    detail*=mix(.46,1.0,smoothstep(.0,.14,abs(sand-.47)));
-    int axis=p235DominantAxis(cliff>.63?p235WorldToPlanet(normalW):p231Up.xyz);
-    vec2 uv=p235Projection(p+vec3(patch,broad*.22,-patch*.83),axis)/p235MetresPerRepeat(slot);
-    vec2 dx=dFdx(uv),dy=dFdy(uv);
-    tint=mix(tint,p235ReadTile(p231Color,uv,dx,dy,slot),detail);
+    float transition=min(abs(sand-.51),min(abs(cliff-.30),abs(cliff-.81)));
+    transition=min(transition,sand>.51?abs(broad-.64):abs(coverage-.66));
+    if(p231Style.y>.12)transition=abs(coverage-p231Style.y*.78);
+    float tileWeight=smoothstep(.008,.12,transition);
+    detail*=tileWeight;
+    int axis=p235DominantAxis(cliff>.81?p235WorldToPlanet(normalW):p231Up.xyz);
+    vec2 uv=p235Projection(p+vec3(coverage,broad*.22,-coverage*.83),axis);
+    if(slot==5.0)uv.y=p235Height(vPositionW)+coverage*.16;
+    uv/=p235MetresPerRepeat(slot);
+    float mip=.65+3.45*smoothstep(20.0,3800.0,reach);
+    vec2 sampleUV=p235AtlasCoord(uv,slot);
+    vec3 scan=textureLod(p231Color,sampleUV,mip).rgb;
+    // Match the local tint on both sides of a material switch without a second medium fetch.
+    vec3 contrast=clamp(scan/max(p235TileColor(slot),vec3(.21)),vec3(.54),vec3(1.55));
+    tint*=mix(vec3(1.0),contrast,detail);
     #ifdef P235_NEAR_NORMAL
       float micro=1.0-smoothstep(64.0,576.0,reach);
       if(micro>0.0){
         vec3 n=p235WorldToPlanet(normalW);
-        vec3 offset=p235NormalOffset(p235ReadTile(p231Normal,uv,dx,dy,slot),axis,n);
-        normalW=normalize(normalW+micro*.80*p235PlanetToWorld(offset));
+        vec3 offset=p235NormalOffset(textureLod(p231Normal,sampleUV,mip).rgb,axis,n);
+        normalW=normalize(normalW+micro*tileWeight*.80*p235PlanetToWorld(offset));
       }
     #endif
   }
-  float bed=abs(fract(p235Height(vPositionW)*.13+broad*.30)-.5);
-  baseColor.rgb*=tint*(1.33+.23*broad+.13*patch+.18*bed*cliff);
+  float bed=abs(fract(p235Height(vPositionW)*.13+drift*.46)-.5);
+  baseColor.rgb*=tint*(1.38+.16*broad+.10*fineCoverage+.10*bed*cliff*detail);
 `;
 
 export function surfaceFragment(pbr:boolean){
@@ -176,7 +195,7 @@ export function surfaceFragment(pbr:boolean){
       #endif
     #endif
   }
-  float geology=1.0+macro*.15+patches*.08-upland*.04+beds*cliff*.09;
+  float geology=1.0+macro*.15+patches*.08-upland*.04+beds*cliff*.09*detail;
   vec3 ground=mix(tint,texel,detail)*geology;
   surfaceAlbedo*=toLinearSpace(ground)*1.57*mix(.72,1.0,p235SurfaceOrm.r);
 `;

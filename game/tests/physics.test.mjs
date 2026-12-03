@@ -9,6 +9,8 @@ import {
   localToEcef,
   planetSurfaceBasis,
   stellarAngularRadius,
+  stitchTerrainEdge,
+  tileNormal,
   terrainHeight,
   wrapLongitudeDeg,
 } from '../src/physics.ts';
@@ -137,4 +139,15 @@ test('cube tiles retain shared edges across face and tessellation boundaries', a
   }
   assert.ok(tileResolution(100,3000,1)>tileResolution(14000,3000,1));
   assert.ok(tileResolution(100,3000,2)<tileResolution(100,3000,1));
+});
+
+
+test('fine terrain edges land on the shared coarse chord', () => {
+  const coarse={face:0,level:2,column:0,row:1};
+  const fine={face:0,level:4,column:4,row:5};
+  const sample=([x,y,z])=>[x*(10+z*z),y*(10+z*z),z*(10+z*z)];
+  const finePoint=tileNormal(fine,0,.5);
+  const actual=stitchTerrainEdge(finePoint,coarse,sample);
+  const a=sample(tileNormal(coarse,1,.25)),b=sample(tileNormal(coarse,1,.50));
+  assert.ok(Math.hypot(...actual.map((value,i)=>value-(a[i]+b[i])/2))<1e-12);
 });
