@@ -13,10 +13,11 @@ import { artURL, qualityName, type ArtQuality, type AssetManager, type MapKind }
 import { surfaceDefinitions, surfaceFragment } from './surface-shader';
 
 const maps=['color','normal','orm'] as const;
-const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View'] as const;
+const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View','p236Radial'] as const;
 class GroundPlugin extends MaterialPluginBase {
   basis:[Vec3,Vec3,Vec3]=[[1,0,0],[0,1,0],[0,0,1]];
   anchor:Vec3=[0,0,0];
+  radial:Vec3=[0,0,0];
   style:[number,number,number,number]=[0,0,0,0];
   preview=-1;
   haze=0;
@@ -40,6 +41,7 @@ class GroundPlugin extends MaterialPluginBase {
   bindForSubMesh(buffer:UniformBuffer){
     for(const [i,name] of ['p231East','p231Up','p231North'].entries())buffer.updateFloat4(name,...this.basis[i]!,0);
     buffer.updateFloat4('p231Origin',...this.anchor,0);
+    buffer.updateFloat4('p236Radial',...this.radial,0);
     buffer.updateFloat4('p231Style',...this.style);
     buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,0);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
@@ -142,7 +144,7 @@ export class SurfaceLibrary {
   frame(frame:LocalFrame){
     const anchor=frame.originEcef.map(n=>n-Math.round(n/65536)*65536) as Vec3;
     for(const plugin of this.plugins){
-      plugin.basis=[frame.east,frame.up,frame.north];plugin.anchor=anchor;
+      plugin.basis=[frame.east,frame.up,frame.north];plugin.anchor=anchor;plugin.radial=frame.originEcef;
     }
   }
   style(style:SurfaceStyle,profile?:MaterialProfile){

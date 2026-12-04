@@ -27,6 +27,7 @@ export class WeatherVisual {
   private cloudFraction = 0;
   private weatherRate=0;
   private airHaze=0;
+  private clearance=0;
   private archiveFog=0;
   private windDust=false;
   private quality=1.5;
@@ -104,6 +105,7 @@ export class WeatherVisual {
     const extinction=weather.quality==='UNAVAILABLE'?0:(fog ? .011 : 0)+
       Math.min(.006,(precipitation??0)*3)+Math.max(0,cloud-.45)*.00022;
     const pressure=environmentField(environment,'surface_pressure').value??0;
+    if(pressure<=0)this.cloudFraction=0;
     this.airHaze=this.reference||pressure<=0?0:Math.min(.00018,.000033*Math.sqrt(pressure/101325));
     this.archiveFog=extinction;
     this.applyFog();
@@ -147,32 +149,40 @@ export class WeatherVisual {
 
   setQuality(quality:number){
     this.quality=quality;this.applyFog();
-    this.precipitation.emitRate=this.weatherRate*(quality===2 ? .33 : quality===1 ? 1 : .65);
+    this.precipitation.emitRate=this.weatherRate*(quality===2 ? .33 : quality<=1 ? 1 : .65);
   }
 
+  setClearance(clearance:number){
+    if(clearance===this.clearance)return;
+    this.clearance=clearance;
+    this.applyFog();
+  }
   private applyFog(){
-    const density=this.archiveFog+this.airHaze*(this.quality===2?.64:1);
+    // Archived weather is a surface column. Keep its haze close to the ground
+    // instead of filling the entire regional view with surface extinction.
+    const density=this.archiveFog*Math.exp(-this.clearance/65)+this.heightHaze*(this.quality===2?.64:1);
     this.scene.fogMode=density>0?Scene.FOGMODE_EXP2:Scene.FOGMODE_NONE;
     this.scene.fogDensity=density;
   }
-  get heightHaze(){return this.airHaze}
+  get heightHaze(){return this.airHaze*Math.exp(-this.clearance/3200)}
 
-  tick(dt:number,playerPosition:Vector3,sky:readonly number[]){
+  tick(dt:number,playerPosition:Vector3,sky:readonly number[],groundY=playerPosition.y){
     const emitter=this.precipitation.emitter as Vector3;
     emitter.set(playerPosition.x,playerPosition.y+(this.windDust?1.3:6),playerPosition.z);
     this.cloudShiftX+=this.windEastMps*dt*.12;
     this.cloudShiftZ+=this.windNorthMps*dt*.12;
+    this.cloudMaterial.alpha=.64*Math.exp(-Math.max(0,this.clearance-250)/1100);
     this.cloudMaterial.emissiveColor.set((sky[0]??0)*.28,(sky[1]??0)*.28,(sky[2]??0)*.28);
     for(const [index,cloud] of this.clouds.entries()){
-      const capacity=this.quality===2?3:this.quality===1?8:6;
-      cloud.isVisible=index<capacity&&index/capacity<this.cloudFraction;
+      const capacity=this.quality===2?3:this.quality<=1?8:6;
+      cloud.isVisible=this.clearance<6000&&index<capacity&&index/capacity<this.cloudFraction;
       if(!cloud.isVisible)continue;
       const angle=index*2*Math.PI/8;
       const wrap=(value:number)=>((value+320)%640+640)%640-320;
       cloud.scaling.set(1.08+(index%3)*.38,.81+(index%2)*.35,1);
       cloud.position.set(
         playerPosition.x+wrap(256*Math.sin(angle)+this.cloudShiftX),
-        playerPosition.y+57+(index%3)*17,
+        groundY+57+(index%3)*17,
         playerPosition.z+wrap(222*Math.cos(angle)+this.cloudShiftZ),
       );
     }

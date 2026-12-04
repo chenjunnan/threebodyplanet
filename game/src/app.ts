@@ -8,13 +8,14 @@ import {bodies,environmentPoint,worldReadiness,listRuns,scenario,trajectory,type
 import {environmentField,formatField,surfaceStyle,weatherState} from './environment';
 import {OpticalSkyVisual} from './optics-visual';
 import {length, sub, wrapLongitudeDeg} from './physics';
+import {STAR_IDS, STAR_LABELS, wholePlanetAltitude, type ObservationTarget} from './observation';
 import {loadPlayer,storePlayer} from './save';
 import {surfacePalette} from './surface-material';
 import {TerrainManager} from './terrain-manager';
 import {WeatherVisual} from './weather-visual';
 import {Astronaut} from './astronaut';
 import {ThirdPersonCamera} from './third-person-camera';
-import {PlayerMotion, type Site} from './player-motion';
+import {moveOnSurface, PlayerMotion, type Site} from './player-motion';
 import {Flight, FLIGHT_SPEEDS, interpolateSystem, synchronousReference} from './flight';
 import {FlightVisual, JetpackVisual} from './flight-visual';
 import {ExpeditionGame} from './expedition/gameplay';
@@ -41,7 +42,7 @@ declare global {
    movement:string;feetM:number;speedMps:number;cameraDistance:number;
    scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;
    flight?:{mode:string;heightM:number;speedMps:number;clearanceM:number;system:boolean;stars:number};
-   renderCamera?:{frame:string;position:number[];rotation:number[];fovDeg:number};
+   renderCamera?:{frame:string;position:number[];rotation:number[];fovDeg:number;near:number;far:number;planetAngularDiameterDeg:number|null;originFixedM:readonly number[]};
    expedition:ReturnType<ExpeditionGame['diagnostics']>;
    art:{assets:ReturnType<AssetManager['stats']>;surface:TerrainManager['surfaceStats'];
     landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;suit:ReturnType<Astronaut['diagnostics']>;reference:boolean;haze:number};
@@ -66,7 +67,7 @@ function makeUi(root:HTMLElement):Ui{
   '<small>WASD · Shift 奔跑 · Space 跳跃 · 方向键调整视角 · 滚轮调镜头 · V 视角 · E 扫描 · N 放信标 · Tab 扫描器 · M 地图 · J 日志 · F 照明 · B 喷气飞行 · H 显隐 HUD · R 重置 · Esc 释放鼠标</small></div>',
   '<aside id="map" hidden><canvas id="map-canvas" width="300" height="160" aria-label="全球传送地图"></canvas>',
   '<div>点标记导航 · 全局空白处传送 · Shift＋点击始终传送</div></aside>',
-  '<aside id="settings" hidden><label>画质 <select id="graphics-quality"><option value="1">高</option>',
+  '<aside id="settings" hidden><label>画质 <select id="graphics-quality"><option value="0.85">超高</option><option value="1">高</option>',
   '<option value="1.5" selected>中</option><option value="2">低</option></select></label> ',
   '<label><input id="adaptive-resolution" type="checkbox"> 自适应分辨率</label> ',
   '<label>手持外观 <select id="hand-art"><option value="scanner">扫描仪</option>',
@@ -78,7 +79,21 @@ function makeUi(root:HTMLElement):Ui{
     '<option value="'+i+'"'+(i===1?' selected':'')+'>'+v+' m/s'+(i>=6?'（观察辅助）':'')+'</option>'
    ).join('')+'</select></label></aside>',
   '<aside id="world-retired" role="status" hidden>当前世界已移出游戏目录。<a href="/#/game-worlds">返回游戏世界管理</a></aside>',
-  '<div id="crosshair" hidden>＋</div>',
+  '<aside id="orbit" hidden><details id="orbit-panel"><summary>轨道观察</summary>',
+  '<div class="orbit-actions"><button id="orbit-low">低轨参考</button><button id="orbit-sync">二体同步参考</button>',
+  '<button id="orbit-whole">行星全貌</button><button id="orbit-system">系统总览</button></div>',
+  '<label>目标 <select id="orbit-target"><option value="">自由观察</option><option value="planet-1">行星</option>',
+  ...STAR_IDS.map((id,i)=>'<option value="'+id+'">'+STAR_LABELS[i]+'</option>'),
+  '</select></label><label>缩放 <input id="orbit-zoom" type="range" min=".55" max="3" step=".01" value="1"></label>',
+  '<label>倾角 <input id="orbit-tilt" type="range" min="0" max="70" value="0"></label>',
+  '<label><input id="orbit-auto" type="checkbox"> 环绕</label><label>环绕速度 <input id="orbit-rate" type="range" min=".5" max="12" step=".5" value="3"></label>',
+  '<label><input id="orbit-names" type="checkbox" checked> 恒星标记</label>',
+  '<label><input id="orbit-scale" type="checkbox"> 放大导航标记</label>',
+  '<div class="orbit-actions"><button id="orbit-return">返回起飞点</button><button id="orbit-land">就地降落</button></div>',
+  '<div id="orbit-star-data" hidden></div></details></aside>',
+  '<div id="orbit-markers" hidden>',
+  ...STAR_IDS.map((id,i)=>'<button id="marker-'+id+'" hidden>'+STAR_LABELS[i]+'</button>'),
+  '</div><div id="crosshair" hidden>＋</div>',
  ].join('');
  return{canvas:get('#world'),chooser:get('#chooser'),runs:get('#runs'),state:get('#state'),hud:get('#hud'),map:get('#map'),crosshair:get('#crosshair'),time:get('#time'),timeText:get('#time-text'),play:get('#play'),speed:get('#speed'),movementSpeed:get('#movement-speed'),quality:get('#graphics-quality')};
 }
@@ -98,6 +113,14 @@ class Game{
  private starBodies:Body[]=[];
  private tracking=false;
  private systemView=false;
+ private orbitTarget:ObservationTarget|null=null;
+ private orbitZoom=1;
+ private orbitTilt=0;
+ private orbitRate=3;
+ private orbitAuto=false;
+ private navigationScale=false;
+ private navigationNames=true;
+ private lastNavigation=0;
  private flightNotice='';
  private flightClearance=0;
  private flightGlobal=false;
@@ -248,8 +271,9 @@ class Game{
    }
    if(this.flight.active&&!e.repeat){
     if(e.code==='KeyO'){this.orbitAssist();return}
-    if(e.code==='KeyU'&&this.flightGlobal){
-     this.systemView=!this.systemView;this.flightUsedAssist=true;return
+    if(e.code==='KeyU'){this.toggleSystem();return}
+    if(/^Digit[1-4]$/.test(e.code)&&this.flightGlobal){
+     this.selectOrbitTarget(e.code==='Digit1'?'planet-1':STAR_IDS[Number(e.code.at(-1))-2]!);return;
     }
     if(e.code==='KeyL'||e.code==='KeyR'){this.returnFromFlight();return}
     if(e.code==='BracketRight'||e.code==='BracketLeft'){
@@ -272,7 +296,7 @@ class Game{
    if(!e.repeat&&e.code==='KeyH'){
     this.hudVisible=!this.hudVisible;
     this.ui.hud.hidden=get('#settings').hidden=!this.hudVisible;
-    this.exploration?.show(this.hudVisible);
+    this.exploration?.show(this.hudVisible&&!this.flight.active);
    }
    if(e.code==='Space'){e.preventDefault();if(!e.repeat)this.jumpQueued=true}
    if(!e.repeat&&e.code==='KeyE')this.exploration?.interact();
@@ -282,7 +306,11 @@ class Game{
   addEventListener('blur',()=>{this.holdInput();this.exploration?.cancelScan()},life);
   addEventListener('keyup',e=>this.keys.delete(e.code),life);this.ui.canvas.onclick=()=>{if(!this.exploration?.opened)void this.ui.canvas.requestPointerLock()};
   addEventListener('mousemove',e=>{if(document.pointerLockElement!==this.ui.canvas)return;this.camera.rotation.y+=e.movementX*.002;this.camera.rotation.x=Math.max(-1.35,Math.min(1.35,this.camera.rotation.x+e.movementY*.002))},life);
-  this.ui.canvas.addEventListener('wheel',event=>{event.preventDefault();this.cameraArm.zoom(event.deltaY)},{...life,passive:false});
+  this.ui.canvas.addEventListener('wheel',event=>{
+   event.preventDefault();
+   if(this.flightGlobal)this.setOrbitZoom(this.orbitZoom*Math.exp(-event.deltaY*.0015));
+   else this.cameraArm.zoom(event.deltaY);
+  },{...life,passive:false});
   addEventListener('resize',()=>this.engine.resize(),life);
   document.addEventListener('visibilitychange',()=>{this.lastFrame=performance.now()},life);
   this.ui.play.onclick=()=>{this.playing=!this.playing;this.ui.play.textContent=this.playing?'暂停':'播放'};
@@ -294,14 +322,36 @@ class Game{
   hand.onchange=()=>this.astronaut.equipment.select(hand.value);
   const flightSpeed=get<HTMLSelectElement>('#flight-speed');
   flightSpeed.onchange=()=>{this.flight.speedIndex=Number(flightSpeed.value)};
+  get('#orbit-low').onclick=()=>this.manualOrbit(false);
+  get('#orbit-sync').onclick=()=>this.orbitAssist();
+  get('#orbit-whole').onclick=()=>this.manualOrbit(true);
+  get('#orbit-system').onclick=()=>this.toggleSystem();
+  get('#orbit-return').onclick=()=>this.returnFromFlight(true);
+  get('#orbit-land').onclick=()=>this.returnFromFlight(false);
+  const target=get<HTMLSelectElement>('#orbit-target');
+  target.onchange=()=>this.selectOrbitTarget((target.value||null) as ObservationTarget|null);
+  for(const id of STAR_IDS)get('#marker-'+id).onclick=()=>this.selectOrbitTarget(id);
+  const zoom=get<HTMLInputElement>('#orbit-zoom'),tilt=get<HTMLInputElement>('#orbit-tilt');
+  zoom.oninput=()=>this.setOrbitZoom(Number(zoom.value));
+  tilt.oninput=()=>{this.orbitTilt=Number(tilt.value)*Math.PI/180};
+  const rate=get<HTMLInputElement>('#orbit-rate'),auto=get<HTMLInputElement>('#orbit-auto');
+  rate.oninput=()=>{this.orbitRate=Number(rate.value)};
+  auto.onchange=()=>{this.orbitAuto=auto.checked;if(this.orbitAuto)this.selectOrbitTarget('planet-1')};
+  const scale=get<HTMLInputElement>('#orbit-scale'),names=get<HTMLInputElement>('#orbit-names');
+  scale.onchange=()=>{this.navigationScale=scale.checked};
+  names.onchange=()=>{this.navigationNames=names.checked};
  }
  private launchFlight(){
-  this.exploration.cancelScan();
+  this.exploration.cancelScan();this.exploration.show(false);
+  get('#app').classList.add('in-flight');
   this.flightNotice='';this.jumpQueued=false;
   const site=this.motion.site;
   this.flightLaunchSite=site;this.flightUsedAssist=false;
   this.flight.begin(site,this.flightSurface(site)+Math.max(.25,this.motion.feetM));
-  this.jetpack??=new JetpackVisual(this.scene,this.astronaut.root);
+  this.jetpack??=new JetpackVisual(this.scene,this.astronaut.root,this.assets);
+  this.jetpack.setQuality(this.quality);
+  this.flightVisual??=new FlightVisual(this.scene,this.camera,this.sc,this.starBodies);
+  this.flightVisual.prepare(this.quality);
   this.cameraArm.reset();
   if(!this.tracking&&!this.track.length){
    this.tracking=true;
@@ -309,9 +359,36 @@ class Game{
     .catch(()=>{this.flightNotice='系统轨迹不可用'}).finally(()=>{this.tracking=false});
   }
  }
- private returnFromFlight(){
-  this.systemView=false;
-  this.flight.land(this.flightUsedAssist?this.flightLaunchSite:null);
+ private returnFromFlight(previous=this.flightUsedAssist){
+  this.systemView=false;this.selectOrbitTarget(null);this.stopAutoOrbit();this.setOrbitZoom(1);
+  this.flight.land(previous?this.flightLaunchSite:null);
+ }
+ private setOrbitZoom(factor:number){
+  this.orbitZoom=Math.min(3,Math.max(.55,factor));
+  get<HTMLInputElement>('#orbit-zoom').value=String(this.orbitZoom);
+ }
+ private selectOrbitTarget(target:ObservationTarget|null){
+  this.orbitTarget=target;get<HTMLSelectElement>('#orbit-target').value=target??'';
+ }
+ private stopAutoOrbit(){
+  this.orbitAuto=false;get<HTMLInputElement>('#orbit-auto').checked=false;
+ }
+ private toggleSystem(){
+  if(!this.flightGlobal||!this.track.length){
+   this.flightNotice='进入高空并载入归档后可查看系统';return;
+  }
+  this.systemView=!this.systemView;this.flightUsedAssist=true;
+  this.selectOrbitTarget(null);this.setOrbitZoom(1);this.stopAutoOrbit();
+ }
+ private manualOrbit(whole:boolean){
+  if(this.flight.mode==='Landing')return;
+  const r=this.sc.radius_m,bound=this.sc.parameters.relief_m*1.25,thisAspect=this.engine.getAspectRatio(this.camera);
+  const desired=whole?wholePlanetAltitude(r,bound,1.05,thisAspect):Math.max(r*.035,this.atmosphereHeight(),bound)+500;
+  this.enterOrbit(Math.min(desired,this.flightCeiling()*.95),whole?'人工行星全貌观察':'人工低轨高度观察');
+ }
+ private enterOrbit(height:number,text:string){
+  this.flightUsedAssist=true;this.flightNotice=text;this.systemView=false;
+  this.selectOrbitTarget('planet-1');this.setOrbitZoom(1);this.flight.orbit(height);
  }
  private flightSurface(site:Site){
   const h=this.terrain.support(site.latitude,site.longitude);
@@ -330,19 +407,24 @@ class Game{
   const atmosphere=this.atmosphereHeight();
   const result=synchronousReference(r,g,parameters.rotation_rate_rad_s??0,
    Math.max(parameters.relief_m,atmosphere),terrain_model.geology_profile?.tide.eta_max??null);
-  const safe=Math.max(r*.65,this.flight.height+2000);
+  const positions=interpolateSystem(this.track,this.t),planet=positions?.['planet-1'];
+  const planetMass=this.starBodies.find(x=>x.id==='planet-1')?.mass_kg;
+  const external=this.starBodies.filter(star=>star.kind==='STAR').map(star=>
+   planet&&positions?.[star.id]?star.mass_kg/length(sub(positions[star.id]!,planet))**3:null);
+  const hill=planetMass&&external.length===3&&external.every(value=>value!==null&&value>0)?
+   Math.cbrt(planetMass/(3*external.reduce<number>((sum,value)=>sum+(value??0),0))):null;
+  const safe=wholePlanetAltitude(r,parameters.relief_m*1.25,1.05,this.engine.getAspectRatio(this.camera));
   const accepted=result.radius!==null&&result.ratio!==null&&result.ratio<=.01
     &&result.radius>r+Math.max(atmosphere,parameters.relief_m)&&result.radius-r<this.flightCeiling()*.95
-    &&!!this.track.length;
-  this.flightNotice=accepted?result.status+' · 参考速率 '+Math.round(result.speed!)+' m/s':
-   result.status+' · 使用安全高度观察辅助';
-  this.flightUsedAssist=true;
-  this.flight.orbit(accepted?result.radius!-r:Math.min(this.flightCeiling()*.95,safe));
+    &&hill!==null&&result.radius<hill*.5;
+  const notice=accepted?result.status+' · 参考速率 '+Math.round(result.speed!)+' m/s':
+   (result.radius!==null&&result.ratio!==null&&result.ratio<=.01&&hill!==null&&result.radius>=hill*.5?
+    '超出局部引力筛查范围':result.status)+' · 人工高空观察辅助';
+  this.enterOrbit(accepted?result.radius!-r:Math.min(this.flightCeiling()*.95,safe),notice);
  }
  private atmosphereHeight(){
-  const p=this.sc.pressure_pa;
-  return p>0?Math.min(this.sc.radius_m*.1,Math.max(this.sc.radius_m*.003,
-   14000*Math.log1p(p/100))):0;
+  const scaleHeight=this.sc.atmospheric_optics?.scale_height_m;
+  return this.sc.pressure_pa>0&&scaleHeight?Math.min(this.sc.radius_m*.1,scaleHeight*Math.log(1000)):0;
  }
  private updateFlight(dt:number,axis:(a:string,b:string)=>number){
   const yaw=this.camera.rotation.y,f=axis('KeyW','KeyS'),s=axis('KeyD','KeyA');
@@ -354,39 +436,89 @@ class Game{
    boost:this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),brake:this.keys.has('KeyX'),
   },dt,{radius:this.sc.radius_m,surface:site=>this.flightSurface(site),ready:this.terrain.pendingCount===0,ceiling:this.flightCeiling()},
   this.atmosphereHeight(),this.sc.parameters.relief_m,this.sc.sea_level_m);
+  if(this.orbitAuto&&this.flight.mode==='OrbitAssist'){
+   const radius=this.sc.radius_m+this.flight.height;
+   const lat=this.flight.site.latitude*Math.PI/180;
+   this.flight.site=moveOnSurface(this.flight.site,radius*Math.max(.1,Math.cos(lat))*this.orbitRate*Math.PI/180*dt,0,radius);
+  }
   this.motion.site=this.flight.site;
   this.flightClearance=Math.max(0,this.flight.height-this.flightSurface(this.flight.site));
   const threshold=Math.max(this.sc.radius_m*.013,this.sc.parameters.relief_m*.9);
-  this.flightGlobal=this.flight.active&&this.flightClearance>threshold*(previous ? .78 : 1);
-  if(previous&&!this.flightGlobal){this.flightVisual?.local();this.systemView=false;this.cameraArm.reset()}
-  if(!this.flight.active)this.motion.reset(this.flight.site);
+  this.flightGlobal=!!this.flightVisual?.ready&&this.flight.active&&this.flightClearance>threshold*(previous ? .78 : 1);
+  if(previous&&!this.flightGlobal){this.flightVisual?.local();this.systemView=false;this.cameraArm.reset();this.ui.crosshair.hidden=!this.hudVisible}
+  if(!this.flight.active){
+   this.motion.reset(this.flight.site);this.stopAutoOrbit();
+   get('#app').classList.remove('in-flight');this.exploration.show(this.hudVisible);
+  }
+  get('#orbit').hidden=!this.hudVisible||!this.flight.active;
   const status=get('#flight-status');
   status.hidden=!this.flight.active;
   if(this.flight.active){
-   const layer=this.systemView?'系统观察 · 标记放大':this.flightGlobal?'行星固定 · 无大气观察近似':'行星固定';
+   const layer=this.systemView?(this.navigationScale?'系统观察 · 标记放大':'系统观察 · 真实相对尺度'):this.flightGlobal?'行星固定 · 大气显示近似':'行星固定';
    status.textContent=this.flight.mode+' · 海拔 '+Math.round(this.flight.height)+' m · 净空 '
     +Math.round(this.flightClearance)+' m · 速度 '+Math.round(this.flight.speed)+' m/s · '
     +layer+' · 档位 '+FLIGHT_SPEEDS[this.flight.speedIndex]+' m/s'
     +(this.flight.assisted||this.flight.mode==='Landing'?' · 开发观察辅助':'')+' · '+this.flightNotice
     +' · Space/Ctrl 升降 · [ / ] 调速 · X 制动 · O 参考 · U 系统 · L 返回';
   }
-  this.jetpack?.update(this.flight.active,this.flight.active&&this.flight.speed>.4,this.sc.pressure_pa===0);
+  this.jetpack?.update(this.flight.active,this.flight.active&&this.flight.speed>.4,this.flightClearance>this.atmosphereHeight(),this.flight.speed);
   if(this.flightGlobal){
-   this.flightVisual??=new FlightVisual(this.scene,this.camera,this.sc,this.starBodies);
    const p=this.sc.parameters;
-   this.flightVisual.render(this.flight.site,this.flight.height,this.t,this.track,this.systemView,
+   this.flightVisual!.render(this.flight.site,this.flight.height,this.t,this.track,
+    {system:this.systemView,navigationScale:this.navigationScale,target:this.orbitTarget,
+     zoom:this.orbitZoom,tilt:this.orbitTilt,dt},
     p.rotation_axis??[0,0,1],p.rotation_rate_rad_s??0,p.longitude_phase_rad);
    this.lat=this.flight.site.latitude;this.lon=this.flight.site.longitude;
    this.worldElevation=this.flight.height;
+  }
+  this.updateStarNavigation();
+ }
+ private updateStarNavigation(){
+  const markers=get('#orbit-markers');
+  markers.hidden=!this.hudVisible||!this.flightGlobal||!this.navigationNames;
+  const details=get('#orbit-star-data');
+  const stars=this.flightGlobal?this.flightVisual!.navigation:[];
+  const selected=stars.find(star=>star.body.id===this.orbitTarget);
+  details.hidden=!selected;
+  const dominant=stars.filter(star=>!star.blocked).reduce((most,star)=>Math.max(most,star.flux),0);
+  const now=performance.now(),refresh=now-this.lastNavigation>=160;
+  if(refresh)this.lastNavigation=now;
+  STAR_IDS.forEach((id,index)=>{
+   const marker=get<HTMLButtonElement>('#marker-'+id),star=stars.find(entry=>entry.body.id===id);
+   marker.hidden=!star;
+   if(!star)return;
+   marker.style.left=(50+star.screen.x*50)+'%';
+   marker.style.top=(50-star.screen.y*50-(star.screen.outside?0:4))+'%';
+   if(refresh){
+    const state=star.blocked?' · 行星遮挡':star===selected?' · 锁定':star.flux===dominant?' · 主导照明':'';
+    const arrows=['→','↘','↓','↙','←','↖','↑','↗'];
+    const direction=(Math.round(Math.atan2(-star.screen.y,star.screen.x)/(Math.PI/4))+8)%8;
+    marker.textContent=(star.screen.outside?arrows[direction]+' ':'')+STAR_LABELS[index]+state;
+    marker.title='距离 '+star.distance.toExponential(3)+' m · 方位 '+star.azimuth.toFixed(1)+'° · 仰角 '+star.elevation.toFixed(1)+'°';
+    marker.setAttribute('aria-pressed',String(star===selected));
+   }
+  });
+  if(selected&&refresh){
+   const body=selected.body,lum=body.luminosity_w;
+   const temperature=lum&&body.radius_m>0?(lum/(4*Math.PI*body.radius_m**2*5.670374419e-8))**.25:null;
+   details.textContent=STAR_LABELS[STAR_IDS.findIndex(id=>id===body.id)]+' · '+body.id
+    +' · 质量 '+body.mass_kg.toExponential(3)+' kg · 半径 '+body.radius_m.toExponential(3)+' m'
+    +' · 光度 '+(lum===null?'不可用':lum.toExponential(3)+' W')
+    +' · 有效温度 '+(temperature===null?'不可用':Math.round(temperature)+' K（推导）')
+    +' · 距行星 '+selected.planetDistance.toExponential(3)+' m · 距观察者 '+selected.distance.toExponential(3)+' m'
+    +' · 相对行星速度 '+(selected.relativeSpeed===null?'不可用':selected.relativeSpeed.toFixed(1)+' m/s（归档插值）')
+    +' · 视线辐照 '+(selected.blocked?'遮挡':selected.flux.toPrecision(3)+' W/m²')
+    +' · GM/d³ '+(6.67430e-11*body.mass_kg/selected.planetDistance**3).toExponential(3)+' s⁻²';
   }
  }
  private setQuality(){
   this.quality=Number(this.ui.quality.value);
   this.resetRenderScale();
-  this.lamp.intensity=this.quality===1?3.2:1.4;
-  this.lamp.range=this.quality===1?38:30;
+  this.lamp.intensity=this.quality<=1?3.2:1.4;
+  this.lamp.range=this.quality<=1?38:30;
   this.astronaut.setQuality(this.quality);
   this.terrain.setQuality(this.quality);this.weather.setQuality(this.quality);this.optics.setQuality(this.quality);
+  this.flightVisual?.prepare(this.quality);this.jetpack?.setQuality(this.quality);
  }
  private resetRenderScale(){
   this.adaptive.reset();this.renderScale=this.quality;
@@ -461,7 +593,10 @@ class Game{
  }
  private updatePosition(dt:number){
   this.lat=this.motion.site.latitude;this.lon=this.motion.site.longitude;
-  this.terrain.update(this.lat,this.lon,[this.camera.position.x,this.camera.position.y,this.camera.position.z]);
+  const clearance=this.flight.active?this.flightClearance:0;
+  this.camera.minZ=.05+1.55*(-Math.expm1(-clearance/2000));
+  this.camera.maxZ=Math.max(500000,1.4*Math.sqrt(clearance*(2*this.sc.radius_m+clearance)));
+  this.terrain.update(this.lat,this.lon,[this.camera.position.x,this.camera.position.y,this.camera.position.z],clearance);
   const started=performance.now();
   const location=this.terrain.locate(this.lat,this.lon);
   if(location.rebased){this.cameraArm.reset();this.monitor.rebase(performance.now()-started)}
@@ -506,6 +641,7 @@ class Game{
   });
   this.jumpQueued=false;
   if(this.flightGlobal){
+   this.ui.crosshair.hidden=true;
    const submit=performance.now();
    this.scene.render();this.monitor.frame(interval,submit-started,performance.now()-submit);
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
@@ -515,7 +651,9 @@ class Game{
   this.updatePosition(dt);
   const eyeHeight=this.observerHeight();
   const stars=this.optics.render(dt,this.t,this.lat,this.lon,eyeHeight,this.camera.position);
-  this.weather.tick(dt,this.feet,this.optics.displaySky);
+  this.weather.setClearance(this.flight.active?this.flightClearance:0);
+  this.terrain.setHaze(this.weather.heightHaze);
+  this.weather.tick(dt,this.feet,this.optics.displaySky,this.groundReference);
   this.terrain.tickMaterials(dt,this.optics.displaySky);
   if(!this.profile.has('shadows'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
@@ -596,7 +734,9 @@ class Game{
    art:this.artDiagnostic,
    lamp:this.lamp.isEnabled(),viewYaw:this.camera.rotation.y,
    renderCamera:{frame:this.systemView?'system-render':this.flightGlobal?'planet-render':'local-ENU-metres',
-    position:viewer.position.asArray(),rotation:viewer.rotation.asArray(),fovDeg:viewer.fov*180/Math.PI},
+    position:viewer.position.asArray(),rotation:viewer.rotation.asArray(),fovDeg:viewer.fov*180/Math.PI,
+    near:viewer.minZ,far:viewer.maxZ,planetAngularDiameterDeg:this.flightGlobal?this.flightVisual!.angularDiameterDeg:null,
+    originFixedM:this.flightGlobal?[0,0,0]:this.terrain.renderOrigin},
    flight:{mode:this.flight.mode,heightM:this.flight.height,clearanceM:this.flightClearance,
     speedMps:this.flight.speed,system:this.systemView,stars:this.flightVisual?.observedStars??0},
    expedition:this.exploration.diagnostics(),
@@ -608,7 +748,7 @@ class Game{
   if(this.availabilityTimer!==null)window.clearInterval(this.availabilityTimer);
   this.engine.stopRenderLoop();
   this.post?.dispose();this.lighting.dispose();this.astronaut.dispose();this.details?.dispose();this.exploration?.dispose();
-  this.terrain?.dispose();this.assets.dispose();
+  this.flightVisual?.dispose();this.jetpack?.dispose();this.terrain?.dispose();this.assets.dispose();
   this.scene.dispose();this.engine.dispose();
  }
  private metrics(){window.__P1_METRICS__=this.monitor.snapshot(this.terrain);this.diagnostics()}

@@ -22,7 +22,7 @@ DEFINITIONS = "world_definitions"
 
 class TerrainDefinition(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
-    model: Literal["legacy", "planetary_terrain_v3"] = "legacy"
+    model: Literal["legacy", "planetary_terrain_v3", "planetary_terrain_v4"] = "legacy"
     relief_m: float = Field(default=18000, gt=0, le=100000)
     terrain_shape_exponent: float = Field(default=.72, ge=.5, le=1.5)
 

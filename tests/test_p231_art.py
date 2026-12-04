@@ -24,8 +24,13 @@ def test_shipping_art_manifest_glbs_and_basis_bytes():
     assert a == b
     manifest = json.loads(a)
     assert manifest["version"] == "p231-art-v1"
-    assert len(manifest["assets"]) == 58
-    assert len({item["asset_id"] for item in manifest["assets"]}) == 58
+    catalog = json.loads((ROOT / "assets/source/catalog.json").read_text())
+    expected = {"astronaut", "surface-atlas"} | {
+        row[0] for group in ("equipment", "stations", "structures", "rocks")
+        for row in catalog[group]
+    }
+    assert len(manifest["assets"]) == len(expected)
+    assert {item["asset_id"] for item in manifest["assets"]} == expected
     for asset in manifest["assets"]:
         assert asset["license"] == "CC0-1.0"
         levels = asset["lod_levels"]

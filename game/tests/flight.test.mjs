@@ -39,3 +39,39 @@ test('frame conversion includes spin and timeline stays within committed bounds'
   assert.deepEqual(interpolateSystem(track,6),{'planet-1':[2,4,6]});
   assert.equal(interpolateSystem(track,9),null);
 });
+
+test('planet framing retains a margin in both viewport orientations',async()=>{
+  const {angularDiameter,wholePlanetAltitude}=await import('../src/observation.ts');
+  const radius=6371000,bound=15000,fov=1.05;
+  for(const aspect of [16/9,9/16]){
+    const distance=radius+wholePlanetAltitude(radius,bound,fov,aspect);
+    const shortFov=2*Math.atan(Math.min(1,aspect)*Math.tan(fov/2));
+    assert.ok(Math.abs(angularDiameter(radius+bound,distance)/shortFov-.86)<1e-12);
+  }
+});
+
+test('planet-fixed navigation axes and stellar occlusion handle thin horizons',async()=>{
+  const {basisProject,inertialToFixedBasis,planetOccludes}=await import('../src/observation.ts');
+  const axes=inertialToFixedBasis([0,0,3],Math.PI/2);
+  const expected=[1,0,0];
+  basisProject(axes,[0,1,0]).forEach((value,i)=>assert.ok(Math.abs(value-expected[i])<1e-12));
+  assert.ok(planetOccludes([2,0,0],[-1,0,0],1,4));
+  assert.ok(!planetOccludes([2,0,0],[1,0,0],1,4));
+  assert.ok(!planetOccludes([2,0,0],[-1,0,0],1,.9));
+  assert.ok(!planetOccludes([2,0,0],[0,1,0],1,4));
+});
+
+test('regional terrain leaves are disjoint as visible horizon expands',async()=>{
+  const {cubeTileAt,playerTileCover,regionalDepth,tileKey,tileNormal}=await import('../src/physics.ts');
+  const radius=6e6,level=12,tileWidth=2*radius/2**level;
+  assert.equal(regionalDepth(0,radius,tileWidth),3);
+  assert.ok(regionalDepth(10000,radius,tileWidth)>regionalDepth(100,radius,tileWidth));
+  for(const dir of [[1,0,0],[1,1,1],[0,0,1]]){
+    const tiles=playerTileCover(dir,level,7),leaves=new Set(tiles.map(tileKey));
+    assert.equal(leaves.size,tiles.length);
+    assert.ok(tiles.some(tile=>tile.level===level-7));
+    for(const tile of tiles)for(let parent=level-7;parent<tile.level;parent++){
+      assert.ok(!leaves.has(tileKey(cubeTileAt(tileNormal(tile,.5,.5),parent))));
+    }
+  }
+});

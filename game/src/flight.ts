@@ -14,13 +14,20 @@ export function synchronousReference(radius:number, gravity:number, omega:number
   return {radius:r,speed:Math.sqrt(mu/r),ratio,status};
 }
 
-export function interpolateSystem(samples:readonly {t_s:number;positions_m:Record<string,Vec3>}[],t:number){
+export function interpolateSystem(
+ samples:readonly {t_s:number;positions_m:Record<string,Vec3>;velocities_mps?:Record<string,Vec3>}[],
+ t:number, quantity:'positions_m'|'velocities_mps'='positions_m',
+){
   let lo=0,hi=samples.length-1;
   if(hi<0||t<samples[lo]!.t_s||t>samples[hi]!.t_s)return null;
   while(hi-lo>1){const mid=(lo+hi)>>1;if(samples[mid]!.t_s<=t)lo=mid;else hi=mid}
   const a=samples[lo]!,b=samples[hi]!,f=hi===lo?0:(t-a.t_s)/(b.t_s-a.t_s);
-  return Object.fromEntries(Object.entries(a.positions_m).map(([key,pos])=>
-    [key,add(pos,scale(sub(b.positions_m[key]!,pos),f))]));
+  const left=a[quantity],right=b[quantity];
+  if(!left||!right)return null;
+  return Object.fromEntries(Object.entries(left).flatMap(([key,value])=>{
+   const other=right[key];
+   return other?[[key,add(value,scale(sub(other,value),f))]]:[];
+  }));
 }
 
 export function fixedToInertial(p:Vec3,v:Vec3,basis:readonly Vec3[],origin:Vec3,velocity:Vec3,omega:number){
@@ -66,6 +73,7 @@ export class Flight {
     const speed=Math.min(preset*(input.boost?2:1),Math.max(10,clearance*1.4),
       global?1000000:10000);
     const landing=this.mode==='Landing';
+    if(!landing&&input.up!==0)this.orbitAltitude=null;
     const targetAltitude=this.orbitAltitude;
     let cruise:Vec3|null=null;
     if(landing&&this.returnSite){
@@ -84,7 +92,7 @@ export class Flight {
     }
     const target:Vec3=input.brake?[0,0,0]:landing
       ?cruise??[0,0,-Math.min(global?1000000:10000,Math.max(2,clearance*.60))]
-      :targetAltitude!==null?[0,0,Math.max(-1000000,Math.min(1000000,(targetAltitude-this.height)*.75))]
+      :targetAltitude!==null?[input.east*speed,input.north*speed,Math.max(-1000000,Math.min(1000000,(targetAltitude-this.height)*.75))]
         :[input.east*speed,input.north*speed,input.up*speed];
     if(length(target)>speed&&!landing&&targetAltitude===null)
       target.forEach((value,i,values)=>{values[i]=value/Math.hypot(input.east,input.north,input.up)});

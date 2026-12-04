@@ -114,11 +114,12 @@ export function tileRing(center: CubeTile, radius: number): CubeTile[] {
  }
  return [...result.values()];
 }
-export function tileCover(direction: Vec3, level: number,nearRadius=4): CubeTile[] {
+export function tileCover(direction: Vec3, level: number,nearRadius=4,outerDepth=3): CubeTile[] {
+ const outerLevel=Math.max(0,level-outerDepth);
  const near=tileRing(cubeTileAt(direction,level),nearRadius);
  const selected=new Set(near.map(tileKey));
  const ancestors=new Set<string>();
- for(const tile of near)for(let parent=level-1;parent>=level-3;parent--){
+ for(const tile of near)for(let parent=level-1;parent>=outerLevel;parent--){
   const factor=2**(level-parent);
   ancestors.add(tileKey({
    face:tile.face,level:parent,column:Math.floor(tile.column/factor),row:Math.floor(tile.row/factor),
@@ -133,11 +134,11 @@ export function tileCover(direction: Vec3, level: number,nearRadius=4): CubeTile
    face:tile.face,level:tile.level+1,column:tile.column*2+x,row:tile.row*2+y,
   });
  }
- for(const tile of tileRing(cubeTileAt(direction,level-3),1))cover(tile);
+ for(const tile of tileRing(cubeTileAt(direction,outerLevel),1))cover(tile);
  return result;
 }
 /** Refine both sides of nearby tile boundaries, including across cube faces. */
-export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
+export function playerTileCover(direction:Vec3,level:number,outerDepth=3):CubeTile[] {
  const center=normalize(direction);
  const cover:CubeTile[]=[];
  let refinement=1.16;
@@ -157,11 +158,15 @@ export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
  for(const [nearRadius,reach] of [[4,1.16],[3,1.16],[2,1.16],[2,.88],[2,.68],[2,.54]] as const){
   refinement=reach;
   cover.length=0;
-  for(const tile of tileCover(direction,level,nearRadius))refine(tile);
+  for(const tile of tileCover(direction,level,nearRadius,outerDepth))refine(tile);
   // Keep the background coverage while bounding the denser ring at cube seams.
   if(cover.length<=220)break;
  }
  return cover;
+}
+export function regionalDepth(clearanceM:number,radiusM:number,tileWidthM:number){
+ const horizon=Math.sqrt(clearanceM*(2*radiusM+clearanceM));
+ return Math.min(8,Math.max(3,Math.ceil(Math.log2(Math.max(1,1.4*horizon/tileWidthM)))));
 }
 export function tileResolution(distanceM:number,widthM:number):number{
  const distance=distanceM/widthM;

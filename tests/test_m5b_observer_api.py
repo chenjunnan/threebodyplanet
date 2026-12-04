@@ -72,6 +72,7 @@ def test_range_sampling_preserves_existing_endpoints_and_actual_vectors(run_dir)
     assert all_points["sample_count"] == 7
     assert [p["t_s"] for p in all_points["samples"]] == [0, 10, 20, 30, 40, 50, 60]
     assert len(all_points["samples"][0]["positions_m"]) == 4
+    assert all_points["units"]["velocity"] == "m/s"
     sampled = query_trajectory(run_dir, start_s=10, end_s=50, max_points=3)
     assert sampled["sample_count"] == 5
     assert [p["t_s"] for p in sampled["samples"]] == [10, 30, 50]
@@ -79,7 +80,7 @@ def test_range_sampling_preserves_existing_endpoints_and_actual_vectors(run_dir)
     for point in sampled["samples"]:
         assert all(
             math.isfinite(v)
-            for xyz in point["positions_m"].values()
+            for xyz in (*point["positions_m"].values(), *point["velocities_mps"].values())
             for v in xyz
         )
 
