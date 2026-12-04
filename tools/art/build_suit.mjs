@@ -130,14 +130,14 @@ function parentsOf(index) {
   }
   return ancestry;
 }
-function relaxArms(){
-  // Convert a small inward rotation about the suit's forward axis into each shoulder frame.
+function openArmStance(){
+  // Convert a small outward rotation about the suit's forward axis into each shoulder frame.
   for(const side of ['L','R']){
     const id=bone('upperarm_'+side);
     const rest=parentsOf(id).reverse().reduce((q,node)=>multiply(q,firstRotation(node)),[0,0,0,1]);
     const inverse=[-rest[0],-rest[1],-rest[2],rest[3]];
     const axis=multiply(multiply(inverse,[0,0,1,0]),rest);
-    const angle=side==='L'?-.02:.02;
+    const angle=side==='L'?.10:-.10;
     const adjustment=[...axis.slice(0,3).map(v=>v*Math.sin(angle/2)),Math.cos(angle/2)];
     for(const animation of doc.animations){
       const channel=animation.channels.find(c=>c.target.node===id&&c.target.path==='rotation');
@@ -148,7 +148,7 @@ function relaxArms(){
     }
   }
 }
-relaxArms();
+openArmStance();
 
 const walk=doc.animations.find(animation=>animation.name==='walk');
 const run=structuredClone(walk);

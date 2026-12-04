@@ -11,9 +11,9 @@
       "label": "舱外勘察压力服",
       "license": "CC0-1.0",
       "attribution": "tevy • Astronaut in Spacesuit v1",
-      "signature": "6132c2a69901d6ff8c52e2810de91cb9bc4d7abf6861b323690a6ae26ff4a8d9",
+      "signature": "df04cd12450ca10900769117adce13b3aff1762e479bd7013d949515af1cff3c",
       "runtime_path": "astronaut-high.glb",
-      "sha256": "548ec37e2acc8c76193537df6259704ea802f112c896657e84d154c57b9a0370",
+      "sha256": "ca50358e24540e28780ed5c4c41d38f7df0b9a949828cd3b9d629a1c40edb0a8",
       "file_size_bytes": 3547748,
       "triangle_count": 32852,
       "material_count": 1,
@@ -44,7 +44,7 @@
       "lod_levels": {
         "high": {
           "runtime_path": "astronaut-high.glb",
-          "sha256": "548ec37e2acc8c76193537df6259704ea802f112c896657e84d154c57b9a0370",
+          "sha256": "ca50358e24540e28780ed5c4c41d38f7df0b9a949828cd3b9d629a1c40edb0a8",
           "file_size_bytes": 3547748,
           "triangle_count": 32852,
           "material_count": 1,
@@ -75,7 +75,7 @@
         },
         "medium": {
           "runtime_path": "astronaut-medium.glb",
-          "sha256": "63b73885fe0ffaaafd026084ba708b98b596f419be236a29544f27dfec179632",
+          "sha256": "0cc1bba8d57e47147d8194fabd64c886233f2dc030ab7081837356026f5cfecb",
           "file_size_bytes": 1251080,
           "triangle_count": 10372,
           "material_count": 1,
@@ -106,7 +106,7 @@
         },
         "low": {
           "runtime_path": "astronaut-low.glb",
-          "sha256": "c791c5702b40f5f0e224469ec2d284fa5a65fd364d006a1224b6ea699789ddd3",
+          "sha256": "aa86b6a737f5e6ef4eb7a433057d22cbd7545104796b667ca1ca36030694d3af",
           "file_size_bytes": 460968,
           "triangle_count": 1997,
           "material_count": 1,
