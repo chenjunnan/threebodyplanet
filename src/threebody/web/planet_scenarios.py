@@ -567,7 +567,7 @@ def _stellar_disk_transmission(
             transmissions[channel] += (
                 half_span * float(weight) * area_weight * math.exp(-depth*air_mass)
             )
-    return visible_fraction, transmissions
+    return visible_fraction, [min(visible_fraction, max(0., value)) for value in transmissions]
 
 
 def _direct_disc_visibility(visible_fraction: float, irradiance_w_m2: float) -> str:

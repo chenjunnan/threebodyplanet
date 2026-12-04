@@ -56,20 +56,9 @@ def _apply_profile(
     raw["initial_surface_liquid_water_kg_m2"] = 250. if profile == "temperate" else 0.
     raw["initial_surface_ice_kg_m2"] = 500. if profile == "ice" else 0.
     if profile == "vacuum":
-        components = raw["material_profile"]["components"]
-        for item in components:
-            if item["material_id"] == "water_ice":
-                replacement = next(
-                    (other for other in components if other["material_id"] == "basaltic_silicate"),
-                    None,
-                )
-                if replacement:
-                    replacement["mass_fraction"] += item["mass_fraction"]
-                else:
-                    item["material_id"] = "basaltic_silicate"
-                    continue
-                item["mass_fraction"] = 0.
-        raw["material_profile"]["components"] = [x for x in components if x["mass_fraction"] > 0.]
+        materials = {item["material_id"]: item for item in raw["material_profile"]["components"]}
+        materials["basaltic_silicate"]["mass_fraction"] += materials["water_ice"]["mass_fraction"]
+        materials["water_ice"]["mass_fraction"] = 0.0
     return IntegratedEnvironmentConfig.model_validate_json(json.dumps(raw), strict=True)
 
 
