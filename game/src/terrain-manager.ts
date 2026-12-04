@@ -57,6 +57,7 @@ export class TerrainManager {
     this.width=2*scenario.radius_m/2**this.level;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
     this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures,normalDetail);
+    this.appearance.surface.geology(scenario.terrain_model.geology_profile?.indices.fracture??0);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
   }

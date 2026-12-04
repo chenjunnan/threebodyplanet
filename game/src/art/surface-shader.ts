@@ -82,7 +82,7 @@ const surfaceLayers=`
   float patches=p235Noise(plane/64.0+vec2(broad*.73,-broad*.62),1024.0);
   float weathered=p235Noise(plane/16.0+vec2(patches,-broad)*.9,4096.0);
   float slope=1.0-abs(normalW.y);
-  float rock=smoothstep(.012,.19,slope);
+  float rock=smoothstep(.012,.19,slope+p231View.x*(patches-.34)*.10);
   float primary=p231Style.x;
   float secondary=5.0;
   float deposit=smoothstep(.38,.76,patches)*(1.0-rock);
@@ -101,6 +101,8 @@ const surfaceLayers=`
   vec3 warp=vec3(patches-.5,weathered-.5,broad-.5);
   vec3 nearPoint=local+warp*1.35;
   vec3 farPoint=(local+warp*28.0)*.0625;
+  float nearPixelSize=max(length(dFdx(nearPoint)),length(dFdy(nearPoint)));
+  textureWeight*=1.0-.86*(1.0-farWeight)*smoothstep(.18,1.1,nearPixelSize);
   vec3 tint=mix(p235TileColor(primary),p235TileColor(secondary),blend);
   float macro=1.0+(broad-.5)*.24+(patches-.5)*.19;
 `;

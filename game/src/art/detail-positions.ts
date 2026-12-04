@@ -6,7 +6,7 @@ export const DETAIL_VERSION='p235-dressing-v2';
 export interface Detail {id:string;asset:string;site:Site;scale:number;yaw:number}
 export interface DetailInput {
   world:string;seed:number;radiusM:number;center:Site;quality:'high'|'medium'|'low';ice:boolean;
-  melted?:boolean;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
+  melted?:boolean;fracture?:number;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
 }
 const SMALL=['gravel-sharp','gravel-coarse','stone-spall','stone-ledge'] as const;
 const BOULDERS=['boulder-scarp','boulder-rounded','boulder-iron','boulder-scarp','boulder-rounded','boulder-slab'] as const;
@@ -26,8 +26,10 @@ export function routeClear(point:Site,route:readonly Site[],radiusM:number,clear
 export function dressingLevel(radiusM:number){return Math.max(3,Math.min(22,Math.round(Math.log2(2*radiusM/14))))}
 export function dressing(input:DetailInput):Detail[]{
   const {center,radiusM,quality}=input,level=dressingLevel(radiusM);
-  const max=quality==='high'?122:quality==='medium'?50:18;
-  const extent=quality==='high'?5:quality==='medium'?3:2;
+  const geology=input.fracture;
+  const density=geology===undefined?1:1.6+2.6*geology;
+  const max=Math.round((quality==='high'?122:quality==='medium'?50:18)*density);
+  const extent=(quality==='high'?5:quality==='medium'?3:2)+(density>2?1:0);
   const around=cubeTileAt(geodeticUnit(center.latitude,center.longitude),level);
   const result:{detail:Detail;distance:number}[]=[];
   const stable=contentHash(`${DETAIL_VERSION}/${input.world}/${input.seed}`);
@@ -37,7 +39,8 @@ export function dressing(input:DetailInput):Detail[]{
     const patch=contentHash(`${stable}/patch/${tile.face}/${tile.column>>2}/${tile.row>>2}`)/0x100000000;
     let state=contentHash(`${stable}/${key}`);
     const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
-    for(let i=0;i<(quality==='low'?1:2);i++){
+    const candidates=(quality==='low'?1:2)+(geology===undefined?0:2+Math.round(geology*3));
+    for(let i=0;i<candidates;i++){
       const u=.12+.76*next(),v=.12+.76*next(), roll=next();
       const siteAt=(u:number,v:number)=>{
         const g=unitToGeodetic(tileNormal(tile,u,v));return {latitude:g.latitudeDeg,longitude:g.longitudeDeg};
@@ -51,12 +54,15 @@ export function dressing(input:DetailInput):Detail[]{
       const slope=Math.abs(h-input.elevation(edge))/Math.max(.25,span);
       // Draw shapes separately so a new silhouette does not move existing dressing.
       const shape=contentHash(`${stable}/shape/${key}/${i}`);
-      const asset=input.ice&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
+      if(i>=2&&roll<.35-slope*.18-(geology??0)*.2)continue;
+      const extra=i>=2&&roll<.80;
+      const asset=extra&&!input.ice&&!input.melted?
+        SMALL[shape%SMALL.length]!:input.ice&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
         input.melted&&roll>.54?'stone-basalt':
         slope>.32&&roll>.50?(roll>.93?'spire-broken':OUTCROPS[shape%OUTCROPS.length]!):
         roll>.87?BOULDERS[shape%BOULDERS.length]!:
         SMALL[Math.min(3,Math.floor(roll*4))]!;
-      const size=roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
+      const size=extra?.19+sizeRoll*.44:roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
       const large=asset.startsWith('spire')||asset.startsWith('strata')||asset.startsWith('boulder');
       if(!routeClear(site,input.protectedRoute,radiusM,large?3.6+size:1.5))continue;
       result.push({detail:{id:`${key}/${i}`,asset,site,scale:size,yaw},distance});

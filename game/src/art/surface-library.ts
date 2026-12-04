@@ -20,6 +20,7 @@ class GroundPlugin extends MaterialPluginBase {
   style:[number,number,number,number]=[0,0,0,0];
   preview=-1;
   haze=0;
+  fracture=0;
   active=false;
   normalDetail=true;
   quality:ArtQuality='medium';
@@ -39,7 +40,7 @@ class GroundPlugin extends MaterialPluginBase {
     for(const [i,name] of ['p231East','p231Up','p231North'].entries())buffer.updateFloat4(name,...this.basis[i]!,0);
     buffer.updateFloat4('p231Origin',...this.anchor,0);
     buffer.updateFloat4('p231Style',...this.style);
-    buffer.updateFloat4('p231View',0,this.preview,this.haze,0);
+    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,0);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
     buffer.setTexture('p231Normal',this.loaded.normal??this.placeholder);
     buffer.setTexture('p231ORM',this.loaded.orm??this.placeholder);
@@ -156,6 +157,7 @@ export class SurfaceLibrary {
       this.fast.specularColor.set(.012+style.ice*.09,.014+style.ice*.11,.016+style.ice*.12);
     }
   }
+  geology(fracture:number){for(const plugin of this.plugins)plugin.fracture=fracture}
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}
   sample(slot:number){for(const plugin of this.plugins)plugin.preview=slot;this.material.albedoColor.set(.92,.92,.92)}
   stats(){return this.marker}
