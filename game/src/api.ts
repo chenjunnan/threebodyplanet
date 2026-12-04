@@ -9,7 +9,7 @@ export interface WorldReadiness {
 }
 export interface Body{id:string;kind:string;mass_kg:number;radius_m:number;rotation_rate_rad_s:number|null;rotation_axis_inertial_unit:Vec3|null;luminosity_w:number|null}
 export interface TrajectoryPoint{t_s:number;positions_m:Record<string,Vec3>}
-export interface Scenario{scenario_sha256:string;world_id:string;run_id:string;terrain_modes:TerrainMode[];terrain_model:TerrainModel;terrain_contract_sha256:string;terrain_source_semantics:string;parameters:{seed:number;relief_m:number;terrain_shape_exponent:number};sea_level_m:number;water_surface_visible?:boolean;has_surface_water?:boolean;radius_m:number;gravity_m_s2:number;pressure_pa:number;regions?:{elevation_m:number}[];atmospheric_optics?:{sky_display_srgb?:[number,number,number]};environment_material_profile?:MaterialProfile;integrated_environment_result_sha256:string;integrated_environment_coverage_s:[number,number]}
+export interface Scenario{scenario_sha256:string;world_id:string;run_id:string;terrain_modes:TerrainMode[];terrain_model:TerrainModel;terrain_contract_sha256:string;terrain_source_semantics:string;terrain_statistics?:{landing_site:{latitude:number;longitude:number}|null};parameters:{seed:number;relief_m:number;terrain_shape_exponent:number;rotation_rate_rad_s:number|null;rotation_axis:Vec3|null;longitude_phase_rad:number};sea_level_m:number;water_surface_visible?:boolean;has_surface_water?:boolean;radius_m:number;gravity_m_s2:number;pressure_pa:number;regions?:{elevation_m:number}[];atmospheric_optics?:{sky_display_srgb?:[number,number,number]};environment_material_profile?:MaterialProfile;integrated_environment_result_sha256:string;integrated_environment_coverage_s:[number,number]}
 export interface OpticalColor { linear_srgb: Vec3; display_srgb: Vec3; xyz: Vec3 }
 export interface OpticalStar {
   id: string;
@@ -52,7 +52,7 @@ export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v
 export const worldReadiness=(run:string,signal?:AbortSignal)=>request<WorldReadiness&{trashed?:boolean}>(
   '/api/v1/worlds/'+encodeURIComponent(run)+'/readiness',{signal});
 export const bodies=(run:string)=>request<{initial_state_sha256:string;bodies:Body[]}>('/api/v1/runs/'+encodeURIComponent(run)+'/bodies');
-export const trajectory=(run:string)=>request<{samples:TrajectoryPoint[];range_start_s:number;range_end_s:number;data_status:string}>('/api/v1/runs/'+encodeURIComponent(run)+'/trajectory?max_points=2');
+export const trajectory=(run:string,maxPoints=2)=>request<{samples:TrajectoryPoint[];range_start_s:number;range_end_s:number;data_status:string}>('/api/v1/runs/'+encodeURIComponent(run)+'/trajectory?max_points='+maxPoints);
 export const scenario=(run:string,t:number)=>request<Scenario>('/api/v1/game/worlds/'+encodeURIComponent(run)+'/scenario?t_s='+encodeURIComponent(String(t)));
 export function environmentPoint(run: string, t: number, lat: number, lon: number, view?: OpticalView, signal?: AbortSignal) {
   const query = new URLSearchParams({t_s: String(t), latitude_deg: String(lat), longitude_deg: String(lon)});

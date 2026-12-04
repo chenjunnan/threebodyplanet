@@ -137,11 +137,12 @@ export class Astronaut {
   dispose(){this.equipment.dispose();this.suit?.dispose()}
 
   update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning:boolean,terminal:boolean,
-    viewYaw:number,groundAt:(x:number,z:number)=>number){
+    viewYaw:number,groundAt:(x:number,z:number)=>number,flying=false){
     this.root.setEnabled(!firstPerson||!!this.suit);
     this.root.position.copyFrom(feet);
     this.root.rotation.y=firstPerson?viewYaw:motion.heading;
-    if(!firstPerson&&motion.isGrounded){
+    this.root.rotation.x=flying&&!firstPerson?.14:0;
+    if(!flying&&!firstPerson&&motion.isGrounded){
       const sideX=Math.cos(motion.heading)*.16,sideZ=-Math.sin(motion.heading)*.16;
       const left=groundAt(feet.x-sideX,feet.z-sideZ),right=groundAt(feet.x+sideX,feet.z+sideZ);
       this.root.position.y+=(this.suit ? .025 : 0)+Math.min(.16,Math.max(0,left-feet.y,right-feet.y));

@@ -132,9 +132,10 @@ test('cube tiles retain shared edges across face and tessellation boundaries', a
   const tiles = tileCover([1,0,0],12);
   assert.equal(tiles.length,new Set(tiles.map(tileKey)).size);
   assert.ok(tiles.some(tile=>tile.level<12));
-  for(const direction of [[1,0,0],[-1,1,1],[1,-1,1]]){
+  for(const direction of [[1,0,0],[-1,1,1],[1,-1,1],geodeticUnit(45,90)]){
     const refined=playerTileCover(direction,12).map(tileKey);
     assert.equal(refined.length,new Set(refined).size);
+    assert.ok(refined.length<=220);
     assert.ok(!refined.includes(tileKey(cubeTileAt(direction,12))));
     assert.ok(refined.includes(tileKey(cubeTileAt(direction,16))));
   }

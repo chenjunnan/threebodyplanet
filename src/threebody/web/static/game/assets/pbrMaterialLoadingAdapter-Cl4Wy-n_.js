@@ -1,1 +1,0 @@
-export{n as PBRMaterialLoadingAdapter}from"./glTF-Bpl7e8EI.js";

@@ -54,6 +54,12 @@
       height+=localization*(fault.scarp_height_fraction*Math.tanh(signed/(width*.38))-
         fault.canyon_depth_fraction*Math.exp(-((signed/width)**2)));
     }
+    for(const basin of model.basins||[]){
+      const u=Math.acos(clamp(dot(n,basin.center_unit)))/basin.width_rad;
+      const shape=basin.kind==='crater'?.48*Math.exp(-(((u-1)/.22)**2))-Math.exp(-((u/.76)**4)):
+        (basin.kind==='glacial'?-1:1)*Math.exp(-u*u);
+      height+=basin.amplitude*shape;
+    }
     return scene.parameters.relief_m*Math.max(-1,Math.min(1,height));
   }
   global.planetSurfaceHeight=heightAt;

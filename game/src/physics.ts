@@ -5,8 +5,9 @@ interface TerrainRidge {amplitude_fraction:number;center_unit:Vec3;crest_frequen
 interface TerrainFault {canyon_depth_fraction:number;center_unit:Vec3;extent_rad:number;great_circle_normal_unit:Vec3;half_width_rad:number;scarp_height_fraction:number}
 interface RuggedMode {amplitude_fraction:number;direction:Vec3;frequency:number;phase:number}
 export interface TerrainModel {
+ geology_profile?:{condensed_ice_fraction:number;tide:{eta_max:number};indices:{fracture:number;ruggedness:number}};
  model?:string;base_scale?:number;plains?:TerrainPlain[];ridges?:TerrainRidge[];
- faults?:TerrainFault[];rugged_modes?:RuggedMode[];
+ faults?:TerrainFault[]; basins?:{kind:string;center_unit:Vec3;width_rad:number;amplitude:number}[];rugged_modes?:RuggedMode[];
  continent_scale?:number;mountain_strength?:number;fault_strength?:number;
  canyon_strength?:number;plain_fraction?:number;ridge_directions?:Vec3[];
  fault_normals?:Vec3[];
@@ -27,7 +28,7 @@ export function unitToGeodetic(v:Vec3){const n=normalize(v);return{latitudeDeg:M
 export function terrainHeight(n0:Vec3,modes:TerrainMode[],m:TerrainModel,relief:number,exponent:number):number{
  const n=normalize(n0);let base=0;for(const x of modes)base+=x.amplitude*Math.sin(x.frequency*dot(n,x.direction)+x.phase);
  const shaped=Math.sign(base)*Math.pow(Math.abs(base),exponent);
- if(m.model==='environment_morphology_proxy_v2'||Number.isFinite(m.base_scale)){
+ if(['environment_morphology_proxy_v2','planetary_terrain_v3'].includes(m.model??'')||Number.isFinite(m.base_scale)){
   if(!Number.isFinite(m.base_scale))throw Error('invalid terrain morphology base scale');
   let height=(m.base_scale as number)*shaped;
   for(const mode of m.rugged_modes??[])height+=mode.amplitude_fraction*Math.sin(dot(n,mode.direction)*mode.frequency+mode.phase);
@@ -48,6 +49,12 @@ export function terrainHeight(n0:Vec3,modes:TerrainMode[],m:TerrainModel,relief:
    const signed=Math.asin(clamp(dot(n,fault.great_circle_normal_unit))),along=Math.acos(clamp(dot(n,fault.center_unit)));
    const localization=Math.exp(-Math.pow(along/fault.extent_rad,4)),width=fault.half_width_rad;
    height+=localization*(fault.scarp_height_fraction*Math.tanh(signed/(width*.38))-fault.canyon_depth_fraction*Math.exp(-Math.pow(signed/width,2)));
+  }
+  for(const basin of m.basins??[]){
+   const u=Math.acos(clamp(dot(n,basin.center_unit)))/basin.width_rad;
+   const shape=basin.kind==='crater'?.48*Math.exp(-Math.pow((u-1)/.22,2))-Math.exp(-Math.pow(u/.76,4)):
+    (basin.kind==='glacial'?-1:1)*Math.exp(-u*u);
+   height+=basin.amplitude*shape;
   }
   const result=Math.max(-1,Math.min(1,height))*relief;
   if(!Number.isFinite(result))throw Error('non-finite terrain morphology result');
@@ -107,8 +114,8 @@ export function tileRing(center: CubeTile, radius: number): CubeTile[] {
  }
  return [...result.values()];
 }
-export function tileCover(direction: Vec3, level: number): CubeTile[] {
- const near=tileRing(cubeTileAt(direction,level),4);
+export function tileCover(direction: Vec3, level: number,nearRadius=4): CubeTile[] {
+ const near=tileRing(cubeTileAt(direction,level),nearRadius);
  const selected=new Set(near.map(tileKey));
  const ancestors=new Set<string>();
  for(const tile of near)for(let parent=level-1;parent>=level-3;parent--){
@@ -133,10 +140,13 @@ export function tileCover(direction: Vec3, level: number): CubeTile[] {
 export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
  const center=normalize(direction);
  const cover:CubeTile[]=[];
+ let refinement=1.16;
+ const focusKeys=new Set(Array.from({length:4},(_,depth)=>tileKey(cubeTileAt(center,level+depth))));
  function refine(tile:CubeTile){
   const distance=Math.hypot(...sub(center,tileNormal(tile,.5,.5)));
   const width=2/2**tile.level;
-  if(tile.level<level||tile.level>=level+4||distance>width*1.16){
+  if(tile.level<level||tile.level>=level+4||
+    (distance>width*refinement&&!focusKeys.has(tileKey(tile)))){
    cover.push(tile);
    return;
   }
@@ -144,7 +154,13 @@ export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
    face:tile.face,level:tile.level+1,column:tile.column*2+column,row:tile.row*2+row,
   });
  }
- for(const tile of tileCover(direction,level))refine(tile);
+ for(const [nearRadius,reach] of [[4,1.16],[3,1.16],[2,1.16],[2,.88],[2,.68],[2,.54]] as const){
+  refinement=reach;
+  cover.length=0;
+  for(const tile of tileCover(direction,level,nearRadius))refine(tile);
+  // Keep the background coverage while bounding the denser ring at cube seams.
+  if(cover.length<=220)break;
+ }
  return cover;
 }
 export function tileResolution(distanceM:number,widthM:number):number{

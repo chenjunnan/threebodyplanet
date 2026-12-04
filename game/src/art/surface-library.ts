@@ -20,15 +20,17 @@ class GroundPlugin extends MaterialPluginBase {
   style:[number,number,number,number]=[0,0,0,0];
   preview=-1;
   haze=0;
+  fracture=0;
   active=false;
   normalDetail=true;
   quality:ArtQuality='medium';
   loaded:Partial<Record<MapKind,Texture>>={};
   constructor(material:PBRMaterial|StandardMaterial,private readonly placeholder:Texture,private readonly pbr:boolean){
-    super(material,'P231Surface',220,{P231_ACTIVE:false,P231_HIGH:false,P235_NEAR_NORMAL:false},true,true);
+    super(material,'P231Surface',220,{P231_ACTIVE:false,P231_HIGH:false,P235_NEAR_NORMAL:false,P236_GEOLOGY:false},true,true);
   }
   prepareDefines(defines:Record<string,unknown>){
     defines.P231_ACTIVE=this.active;
+    defines.P236_GEOLOGY=this.fracture>0;
     defines.P231_HIGH=this.pbr&&this.quality==='high'&&!!this.loaded.normal&&!!this.loaded.orm;
     defines.P235_NEAR_NORMAL=this.normalDetail&&this.quality==='medium'&&!!this.loaded.normal;
   }
@@ -39,7 +41,7 @@ class GroundPlugin extends MaterialPluginBase {
     for(const [i,name] of ['p231East','p231Up','p231North'].entries())buffer.updateFloat4(name,...this.basis[i]!,0);
     buffer.updateFloat4('p231Origin',...this.anchor,0);
     buffer.updateFloat4('p231Style',...this.style);
-    buffer.updateFloat4('p231View',0,this.preview,this.haze,0);
+    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,0);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
     buffer.setTexture('p231Normal',this.loaded.normal??this.placeholder);
     buffer.setTexture('p231ORM',this.loaded.orm??this.placeholder);
@@ -154,6 +156,13 @@ export class SurfaceLibrary {
     if(this.fast){
       this.fast.specularPower=29+style.ice*48;
       this.fast.specularColor.set(.012+style.ice*.09,.014+style.ice*.11,.016+style.ice*.12);
+    }
+  }
+  geology(fracture:number){
+    for(const plugin of this.plugins){
+      if(plugin.fracture===fracture)continue;
+      plugin.fracture=fracture;
+      plugin.markAllDefinesAsDirty();
     }
   }
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}

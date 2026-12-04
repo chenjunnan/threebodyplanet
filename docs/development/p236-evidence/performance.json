@@ -1,0 +1,1521 @@
+{
+  "main": {
+    "runs": [
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 4591,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11989253479987383,
+                -0.8641947507858276,
+                -0.010929584503173828
+              ],
+              [
+                0.08809641283005476,
+                -0.8642458021640778,
+                -0.010166645050048828
+              ]
+            ],
+            "hands": [
+              [
+                -0.27746420074254274,
+                -0.04140937328338623,
+                0.21680116653442383
+              ],
+              [
+                0.2777434987947345,
+                -0.07559847831726074,
+                0.213958740234375
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.27816750574856997,
+              -0.027190804481506348,
+              0.09877204895019531
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 11.5,
+        "frameP50Ms": 44.70000000298023,
+        "frameP95Ms": 52.79999999701977,
+        "frameP99Ms": 55.900000005960464,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 42.629241943359375,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.5,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1241.4000000059605,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 1.7000000029802322,
+        "renderSubmitP95Ms": 3.7999999970197678,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.699999988079071,
+        "transferMiB": 7.396592140197754,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 4793,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11631723213940859,
+                -0.864900141954422,
+                -0.010836601257324219
+              ],
+              [
+                0.09201150666922331,
+                -0.8649117052555084,
+                -0.010724067687988281
+              ]
+            ],
+            "hands": [
+              [
+                -0.2803949313238263,
+                -0.03994345664978027,
+                0.21232223510742188
+              ],
+              [
+                0.28159941267222166,
+                -0.07050848007202148,
+                0.22478389739990234
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.27961959410458803,
+              -0.026380419731140137,
+              0.09421634674072266
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 3.5,
+        "frameP50Ms": 58.099999994039536,
+        "frameP95Ms": 75.29999999701977,
+        "frameP99Ms": 89.90000000596046,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 42.629241943359375,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.200000002980232,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1075,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2,
+        "renderSubmitP95Ms": 4.600000008940697,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 6,
+        "transferMiB": 7.396592140197754,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 5100,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11592854652553797,
+                -0.864963948726654,
+                -0.010905265808105469
+              ],
+              [
+                0.09241097327321768,
+                -0.8649973571300507,
+                -0.010818004608154297
+              ]
+            ],
+            "hands": [
+              [
+                -0.28077338729053736,
+                -0.03960001468658447,
+                0.21216726303100586
+              ],
+              [
+                0.2820854326710105,
+                -0.07005107402801514,
+                0.2256608009338379
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.2798623600974679,
+              -0.02615940570831299,
+              0.09404850006103516
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 9.799999997019768,
+        "frameP50Ms": 59.70000000298023,
+        "frameP95Ms": 67.90000000596046,
+        "frameP99Ms": 71.59999999403954,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 35.572052001953125,
+        "mainP50Ms": 0.5999999940395355,
+        "mainP95Ms": 4.0999999940395355,
+        "materials": 52,
+        "opticsRequests": 3,
+        "readyMs": 1263.300000011921,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.0999999940395355,
+        "renderSubmitP95Ms": 4.600000008940697,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 6,
+        "transferMiB": 7.4281206130981445,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "median": {
+      "frameP50Ms": 58.1,
+      "frameP95Ms": 67.9,
+      "frameP99Ms": 71.6
+    }
+  },
+  "p236_before_shader_gate": {
+    "runs": [
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 5182,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11721297260373831,
+                -0.8647200167179108,
+                -0.01100778579711914
+              ],
+              [
+                0.09079106245189905,
+                -0.8647904992103577,
+                -0.010544776916503906
+              ]
+            ],
+            "hands": [
+              [
+                -0.2800230970606208,
+                -0.04046058654785156,
+                0.2124934196472168
+              ],
+              [
+                0.2805425236001611,
+                -0.0715862512588501,
+                0.22302579879760742
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.2794500282034278,
+              -0.026633501052856445,
+              0.09441661834716797
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 15.299999997019768,
+        "frameP50Ms": 64.8999999910593,
+        "frameP95Ms": 80.20000000298023,
+        "frameP99Ms": 99.29999999701977,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 37.7655029296875,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1341.8999999910593,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.0999999940395355,
+        "renderSubmitP95Ms": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.700000002980232,
+        "transferMiB": 7.413494110107422,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 5073,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11592854652553797,
+                -0.864963948726654,
+                -0.010905265808105469
+              ],
+              [
+                0.09241097327321768,
+                -0.8649973571300507,
+                -0.010818004608154297
+              ]
+            ],
+            "hands": [
+              [
+                -0.28077338729053736,
+                -0.03960001468658447,
+                0.21216726303100586
+              ],
+              [
+                0.2820854326710105,
+                -0.07005107402801514,
+                0.2256608009338379
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.2798623600974679,
+              -0.02615940570831299,
+              0.09404850006103516
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 1.6000000089406967,
+        "frameP50Ms": 63.70000000298023,
+        "frameP95Ms": 77,
+        "frameP99Ms": 84,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 57.506561279296875,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.100000008940697,
+        "materials": 52,
+        "opticsRequests": 3,
+        "readyMs": 1149.699999988079,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.0999999940395355,
+        "renderSubmitP95Ms": 4.5999999940395355,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.9000000059604645,
+        "transferMiB": 7.445005416870117,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 4872,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11654888652265072,
+                -0.8648490309715271,
+                -0.010909557342529297
+              ],
+              [
+                0.09166804142296314,
+                -0.8648797273635864,
+                -0.01067352294921875
+              ]
+            ],
+            "hands": [
+              [
+                -0.28029601089656353,
+                -0.04008519649505615,
+                0.21236133575439453
+              ],
+              [
+                0.28132607229053974,
+                -0.0707939863204956,
+                0.22432231903076172
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.27957351319491863,
+              -0.026450753211975098,
+              0.09426307678222656
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 6.299999997019768,
+        "frameP50Ms": 64.70000000298023,
+        "frameP95Ms": 76.09999999403954,
+        "frameP99Ms": 82.70000000298023,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 48.065185546875,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 5,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1144.5,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.1000000089406967,
+        "renderSubmitP95Ms": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.799999997019768,
+        "transferMiB": 7.413494110107422,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "median": {
+      "frameP50Ms": 64.7,
+      "frameP95Ms": 77,
+      "frameP99Ms": 84
+    }
+  },
+  "p236_final_medium": {
+    "runs": [
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 5474,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11973358411341906,
+                -0.8642532527446747,
+                -0.010848045349121094
+              ],
+              [
+                0.08846836071461439,
+                -0.8643637895584106,
+                -0.010190010070800781
+              ]
+            ],
+            "hands": [
+              [
+                -0.27787711936980486,
+                -0.041515469551086426,
+                0.21503448486328125
+              ],
+              [
+                0.2781912414357066,
+                -0.07440483570098877,
+                0.21700143814086914
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.27822255808860064,
+              -0.027261018753051758,
+              0.09700775146484375
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 13.200000002980232,
+        "frameP50Ms": 51.70000000298023,
+        "frameP95Ms": 66.09999999403954,
+        "frameP99Ms": 71.79999999701977,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 35.572052001953125,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.299999997019768,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1370.7999999970198,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 1.9000000059604645,
+        "renderSubmitP95Ms": 4.299999997019768,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.9000000059604645,
+        "transferMiB": 7.413660049438477,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 4904,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11592854652553797,
+                -0.864963948726654,
+                -0.010905265808105469
+              ],
+              [
+                0.09241097327321768,
+                -0.8649973571300507,
+                -0.010818004608154297
+              ]
+            ],
+            "hands": [
+              [
+                -0.28077338729053736,
+                -0.03960001468658447,
+                0.21216726303100586
+              ],
+              [
+                0.2820854326710105,
+                -0.07005107402801514,
+                0.2256608009338379
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.2798623600974679,
+              -0.02615940570831299,
+              0.09404850006103516
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 4.5999999940395355,
+        "frameP50Ms": 64.79999999701977,
+        "frameP95Ms": 95.5,
+        "frameP99Ms": 107.79999999701977,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 33.473968505859375,
+        "mainP50Ms": 0.5999999940395355,
+        "mainP95Ms": 4.5,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1188,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.2000000029802322,
+        "renderSubmitP95Ms": 5.200000002980232,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.5999999940395355,
+        "transferMiB": 7.413660049438477,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      },
+      {
+        "activeMeshes": 124,
+        "activeTriangles": 52257,
+        "art": {
+          "assets": {
+            "activeAssets": 10,
+            "cacheHits": 0,
+            "cachedModels": 10,
+            "failed": 0,
+            "loadMs": 4810,
+            "modelFileBytes": 1784336,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 27,
+            "instances": 27,
+            "triangles": 4436
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11654888652265072,
+                -0.8648490309715271,
+                -0.010909557342529297
+              ],
+              [
+                0.09166804142296314,
+                -0.8648797273635864,
+                -0.01067352294921875
+              ]
+            ],
+            "hands": [
+              [
+                -0.28029601089656353,
+                -0.04008519649505615,
+                0.21236133575439453
+              ],
+              [
+                0.28132607229053974,
+                -0.0707939863204956,
+                0.22432231903076172
+              ]
+            ],
+            "tier": "medium",
+            "triangles": 10372,
+            "viewArms": false,
+            "wrist": [
+              -0.27957351319491863,
+              -0.026450753211975098,
+              0.09426307678222656
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "medium",
+            "textureBytes": 1602331
+          }
+        },
+        "drawCalls": 120,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 11.399999991059303,
+        "frameP50Ms": 60.900000005960464,
+        "frameP95Ms": 71.3999999910593,
+        "frameP99Ms": 76.8999999910593,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1.5,
+        "heapUsedMiB": 35.572052001953125,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.200000002980232,
+        "materials": 52,
+        "opticsRequests": 2,
+        "readyMs": 1146.9000000059605,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          853,
+          480
+        ],
+        "renderSubmitP50Ms": 2.2000000029802322,
+        "renderSubmitP95Ms": 4.300000011920929,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 12,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.700000002980232,
+        "transferMiB": 7.413660049438477,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "median": {
+      "frameP50Ms": 60.9,
+      "frameP95Ms": 71.4,
+      "frameP99Ms": 76.9
+    }
+  },
+  "p236_low_sample": {
+    "runs": [
+      {
+        "activeMeshes": 118,
+        "activeTriangles": 38141,
+        "art": {
+          "assets": {
+            "activeAssets": 9,
+            "cacheHits": 0,
+            "cachedModels": 18,
+            "failed": 0,
+            "loadMs": 10667,
+            "modelFileBytes": 2266328,
+            "uniqueModels": 10
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 13,
+            "instances": 13,
+            "triangles": 704
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.10991362202912569,
+                -0.8660720884799957,
+                -0.011012077331542969
+              ],
+              [
+                0.09837100934237242,
+                -0.8661531209945679,
+                -0.010385990142822266
+              ]
+            ],
+            "hands": [
+              [
+                -0.28252478409558535,
+                -0.03239643573760986,
+                0.22431278228759766
+              ],
+              [
+                0.2886355919763446,
+                -0.06682014465332031,
+                0.22347450256347656
+              ]
+            ],
+            "tier": "low",
+            "triangles": 1997,
+            "viewArms": false,
+            "wrist": [
+              -0.2819724874570966,
+              -0.022522330284118652,
+              0.10584020614624023
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": false,
+            "quality": "low",
+            "textureBytes": 208000
+          }
+        },
+        "drawCalls": 114,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 1.5,
+        "frameP50Ms": 37.599999994039536,
+        "frameP95Ms": 46,
+        "frameP99Ms": 78,
+        "gpuMs": null,
+        "hardwareScalingLevel": 2,
+        "heapUsedMiB": 45.20416259765625,
+        "mainP50Ms": 0.5,
+        "mainP95Ms": 4.700000002980232,
+        "materials": 56,
+        "opticsRequests": 3,
+        "readyMs": 1385.7999999970198,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          640,
+          360
+        ],
+        "renderSubmitP50Ms": 2,
+        "renderSubmitP95Ms": 4.5999999940395355,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 15,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.700000002980232,
+        "transferMiB": 8.238110542297363,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "median": {
+      "frameP50Ms": 37.6,
+      "frameP95Ms": 46,
+      "frameP99Ms": 78
+    }
+  },
+  "p236_high_sample": {
+    "runs": [
+      {
+        "activeMeshes": 140,
+        "activeTriangles": 94137,
+        "art": {
+          "assets": {
+            "activeAssets": 23,
+            "cacheHits": 0,
+            "cachedModels": 23,
+            "failed": 0,
+            "loadMs": 41027,
+            "modelFileBytes": 4837364,
+            "uniqueModels": 14
+          },
+          "devices": {
+            "animated": 0,
+            "loaded": [
+              "landing-beacon"
+            ]
+          },
+          "equipment": {
+            "handErrorM": null,
+            "scannerOnHand": false,
+            "slots": [
+              {
+                "id": "life-support",
+                "slot": "BACK"
+              },
+              {
+                "id": "wrist",
+                "slot": "WRIST"
+              },
+              {
+                "id": "lamp",
+                "slot": "HEAD"
+              },
+              {
+                "id": "scanner",
+                "slot": "BELT"
+              }
+            ],
+            "sockets": [
+              "socket_head",
+              "socket_chest",
+              "socket_back",
+              "socket_hand_l",
+              "socket_hand_r",
+              "socket_wrist",
+              "socket_belt",
+              "socket_legs",
+              "socket_feet"
+            ]
+          },
+          "haze": 3.327262036434776e-05,
+          "landscape": {
+            "colliders": 107,
+            "instances": 107,
+            "triangles": 15682
+          },
+          "reference": false,
+          "suit": {
+            "clip": "idle",
+            "feet": [
+              [
+                -0.11654888652265072,
+                -0.8648490309715271,
+                -0.010909557342529297
+              ],
+              [
+                0.09166804142296314,
+                -0.8648797273635864,
+                -0.01067352294921875
+              ]
+            ],
+            "hands": [
+              [
+                -0.28029601089656353,
+                -0.04008519649505615,
+                0.21236133575439453
+              ],
+              [
+                0.28132607229053974,
+                -0.0707939863204956,
+                0.22432231903076172
+              ]
+            ],
+            "tier": "high",
+            "triangles": 32852,
+            "viewArms": false,
+            "wrist": [
+              -0.27957351319491863,
+              -0.026450753211975098,
+              0.09426307678222656
+            ]
+          },
+          "surface": {
+            "format": "ktx2-basis",
+            "normalDetail": true,
+            "quality": "high",
+            "textureBytes": 9763054
+          }
+        },
+        "drawCalls": 147,
+        "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "firstFrameMs": 9.699999988079071,
+        "frameP50Ms": 467.40000000596046,
+        "frameP95Ms": 646.8999999910593,
+        "frameP99Ms": 656.4000000059605,
+        "gpuMs": null,
+        "hardwareScalingLevel": 1,
+        "heapUsedMiB": 35.572052001953125,
+        "mainP50Ms": 0.7000000029802322,
+        "mainP95Ms": 5,
+        "materials": 65,
+        "opticsRequests": 3,
+        "readyMs": 1357.5,
+        "rebaseP95Ms": null,
+        "renderPx": [
+          1280,
+          720
+        ],
+        "renderSubmitP50Ms": 2.9000000059604645,
+        "renderSubmitP95Ms": 11.799999997019768,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 150,
+        "shaderCompiles": 20,
+        "terrainCache": 204,
+        "terrainTriangles": 64832,
+        "tileBuildP95Ms": 5.9000000059604645,
+        "transferMiB": 21.3358154296875,
+        "viewportPx": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "median": {
+      "frameP50Ms": 467.4,
+      "frameP95Ms": 646.9,
+      "frameP99Ms": 656.4
+    }
+  }
+}

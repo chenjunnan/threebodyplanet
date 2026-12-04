@@ -11,7 +11,7 @@ from threebody.config.loader import resolve_mapping
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_models import IntegratedEnvironmentConfig
 from threebody.web.pipeline import integrated_environment_config_from_state
-from threebody.web.world_definition import WorldInputs
+from threebody.web.world_definition import TerrainDefinition, WorldInputs
 from threebody.web.worldsets import simulation_settings
 from threebody.world.generators import generate_initial_state_with_metadata
 
@@ -56,20 +56,9 @@ def _apply_profile(
     raw["initial_surface_liquid_water_kg_m2"] = 250. if profile == "temperate" else 0.
     raw["initial_surface_ice_kg_m2"] = 500. if profile == "ice" else 0.
     if profile == "vacuum":
-        components = raw["material_profile"]["components"]
-        for item in components:
-            if item["material_id"] == "water_ice":
-                replacement = next(
-                    (other for other in components if other["material_id"] == "basaltic_silicate"),
-                    None,
-                )
-                if replacement:
-                    replacement["mass_fraction"] += item["mass_fraction"]
-                else:
-                    item["material_id"] = "basaltic_silicate"
-                    continue
-                item["mass_fraction"] = 0.
-        raw["material_profile"]["components"] = [x for x in components if x["mass_fraction"] > 0.]
+        materials = {item["material_id"]: item for item in raw["material_profile"]["components"]}
+        materials["basaltic_silicate"]["mass_fraction"] += materials["water_ice"]["mass_fraction"]
+        materials["water_ice"]["mass_fraction"] = 0.0
     return IntegratedEnvironmentConfig.model_validate_json(json.dumps(raw), strict=True)
 
 
@@ -94,6 +83,7 @@ def draft_world(request: DraftRequest) -> WorldInputs:
         world_id=request.world_id, name=request.name, initial_state=state,
         simulation=simulation_settings(*MODES[request.mode]),
         environment=environment,
+        terrain=TerrainDefinition(model="planetary_terrain_v3"),
         generation_provenance={
             "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES",
             "algorithm": "PCG64",
