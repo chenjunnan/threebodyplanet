@@ -1,5 +1,6 @@
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
+import { Material } from '@babylonjs/core/Materials/material';
 import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
@@ -14,8 +15,6 @@ import { surfaceDefinitions, surfaceFragment } from './surface-shader';
 const maps=['color','normal','orm'] as const;
 const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View'] as const;
 class GroundPlugin extends MaterialPluginBase {
-  altitude=0;
-  curvature=0;
   basis:[Vec3,Vec3,Vec3]=[[1,0,0],[0,1,0],[0,0,1]];
   anchor:Vec3=[0,0,0];
   style:[number,number,number,number]=[0,0,0,0];
@@ -40,7 +39,7 @@ class GroundPlugin extends MaterialPluginBase {
     for(const [i,name] of ['p231East','p231Up','p231North'].entries())buffer.updateFloat4(name,...this.basis[i]!,0);
     buffer.updateFloat4('p231Origin',...this.anchor,0);
     buffer.updateFloat4('p231Style',...this.style);
-    buffer.updateFloat4('p231View',this.altitude,this.preview,this.haze,this.curvature);
+    buffer.updateFloat4('p231View',0,this.preview,this.haze,0);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
     buffer.setTexture('p231Normal',this.loaded.normal??this.placeholder);
     buffer.setTexture('p231ORM',this.loaded.orm??this.placeholder);
@@ -75,12 +74,13 @@ export class SurfaceLibrary {
     this.material=new PBRMaterial('multi-scale-regolith',scene);
     this.material.roughness=.87;this.material.metallic=0.;this.material.albedoColor.set(.59,.53,.47);
     this.material.backFaceCulling=false;
+    this.material.transparencyMode=Material.MATERIAL_OPAQUE;
     this.material.maxSimultaneousLights=5;this.material.directIntensity=.88;
     this.placeholder=RawTexture.CreateRGBTexture(new Uint8Array([220,220,220]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
     this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene):null;
     if(this.fast){
-      this.fast.backFaceCulling=false;this.fast.maxSimultaneousLights=5;
+      this.fast.backFaceCulling=false;this.fast.transparencyMode=Material.MATERIAL_OPAQUE;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;
       this.plugins.push(new GroundPlugin(this.fast,this.placeholder,false));
     }
@@ -137,12 +137,10 @@ export class SurfaceLibrary {
     }
     this.localCache.set(q,entry);return entry;
   }
-  frame(frame:LocalFrame,altitude:number){
+  frame(frame:LocalFrame){
     const anchor=frame.originEcef.map(n=>n-Math.round(n/65536)*65536) as Vec3;
-    const curvature=.5/Math.max(1,Math.hypot(...frame.originEcef));
     for(const plugin of this.plugins){
       plugin.basis=[frame.east,frame.up,frame.north];plugin.anchor=anchor;
-      plugin.altitude=altitude;plugin.curvature=curvature;
     }
   }
   style(style:SurfaceStyle,profile?:MaterialProfile){

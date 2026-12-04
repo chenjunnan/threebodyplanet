@@ -83,3 +83,19 @@
 ## 扫描与腕部终端动作修复
 
 走跑时双臂的前后摆动已在实际 Game 中测得。扫描和终端片段的肩肘旋转方向有误，导致右手扫描仪和左腕终端被拉到相机身后。修正三档 GLB 的动作关键帧，并调整站姿和步态的手臂间距。新增 Chromium 回归覆盖走路双手交替、扫描仪挂点、腕部伸到身前和第一人称前臂启用，保留双腿起落回归。
+
+## 地形接触、岩石与手部复测
+
+在归档 `my-world-2-3` 纬度 −0.3741°、经度 0° 处，旧版根据连续球面高度计算角色脚下位置，渲染使用经过不同密度分块与边界拼接的三角面。零经线一侧缺少近距细分，粗网格的边界弦把邻接细网格拉离真实地表。旧版同机位的渲染面比角色用于落脚的高度低 21.29 m。现在地形接触直接取当前渲染三角面，近距细分跨越分块边界，多级地块准备完成后整组切换。归档海拔数值继续由原高度函数提供。
+
+用 Chromium 读取当前启用的 WebGL 网格并逐三角形独立求交。指定地点周围 21 个样点的最大地表接触高度差小于 0.2 mm，中、高画质结果一致。这个数值衡量碰撞与画面的一致性。细分地表本身仍近似连续高度函数。
+
+中、高档岩石走不透明深度渲染。岩石地面定位及角色接触使用已加载模型的三角形。中档归档场景中的一块岩石挡住了普通步行，实际模型落脚面比周围约高 1.01 m，使用 Game 运动代码起跳并在空中松开方向后可落在岩顶。地面颜色与扫描材质在近远两种世界尺度间连续过渡。高档保留三轴 PBR，手电单独校正衰减与强度。在各档模型的已授权动画上调整指节，保留手腕、装备挂点及走跑、跳跃和扫描动画。
+
+[修复前中画质](p235-screenshots/terrain-contact/before-medium.png) · [修复后中画质](p235-screenshots/terrain-contact/after-medium.png) · [高画质手电](p235-screenshots/terrain-contact/high-lamp.png) · [正式宇航服手部近景](p235-screenshots/terrain-contact/gloves.png)
+
+同一荒原归档和时刻的 [近景](p235-screenshots/terrain-contact/wasteland-near.png)、[中景](p235-screenshots/terrain-contact/wasteland-mid.png) 与 [远景](p235-screenshots/terrain-contact/wasteland-far.png) 使用实际 Game 渲染。[机位与归档记录](p235-screenshots/terrain-contact/contexts.json)
+
+[地面采样与落岩记录](p235-screenshots/terrain-contact/contact-check.json) · [三轮性能原始记录](p235-screenshots/terrain-contact/performance.json)
+
+隔离运行 SwiftShader WebGL2 固定路线三轮，每轮 150 帧。中画质实际分辨率 853×480，绘制调用 120，地形三角面 64,832。三轮的 P50/P95/P99 中位数为 59.1/75.2/85.6 ms，高于 55/70/85 ms 建议值。三轮结果存在明显波动，尚未取得可用的 GPU 计时或实体 GPU 性能结果。

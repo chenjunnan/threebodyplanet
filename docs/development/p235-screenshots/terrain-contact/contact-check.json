@@ -1,0 +1,654 @@
+{
+  "run": "my-world-2-3",
+  "latitudeDeg": -0.3741,
+  "longitudeDeg": 0,
+  "terrain": {
+    "before": {
+      "1.5": {
+        "playerLocalMetres": [
+          0,
+          0,
+          0
+        ],
+        "samples": [
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -15,
+            "renderedY": -21.589779764681907,
+            "contactY": -1.9740814779197162,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -15,
+            "renderedY": -21.957620976138585,
+            "contactY": -2.0237364432223437,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -15,
+            "renderedY": -18.380349577737853,
+            "contactY": -2.0739990670999027,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -5,
+            "renderedY": -21.146979733061663,
+            "contactY": -0.6238025591709517,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -5,
+            "renderedY": -21.514820959552818,
+            "contactY": -0.6693463000026488,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -5,
+            "renderedY": -17.937549561152085,
+            "contactY": -0.7155274106182338,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -1,
+            "renderedY": -20.969859720413567,
+            "contactY": -0.0895865525993219,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -1,
+            "renderedY": -21.337694795265236,
+            "contactY": -0.1334362110063911,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -1,
+            "renderedY": -17.488254895449067,
+            "contactY": -0.177934993665313,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 0,
+            "renderedY": -20.925579717251544,
+            "contactY": 0.04342174605980321,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 0,
+            "renderedY": -21.293414793711126,
+            "contactY": 0,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 0,
+            "renderedY": -17.443974893894957,
+            "contactY": -0.044073797985281854,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 1,
+            "renderedY": -20.88129971408952,
+            "contactY": 0.17620869298503006,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 1,
+            "renderedY": -21.24913479215702,
+            "contactY": 0.1332166078663011,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 1,
+            "renderedY": -17.399694892340854,
+            "contactY": 0.08956955106480197,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 5,
+            "renderedY": -20.704179701441422,
+            "contactY": 0.7051123277955798,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 5,
+            "renderedY": -21.07201478594059,
+            "contactY": 0.6638563309337179,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 5,
+            "renderedY": -17.22257488612442,
+            "contactY": 0.6219337266676102,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 15,
+            "renderedY": -20.26137966982118,
+            "contactY": 2.011129914752581,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 15,
+            "renderedY": -20.62920888298339,
+            "contactY": 1.9743350809103422,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 15,
+            "renderedY": -16.566809012040988,
+            "contactY": 1.936844914283037,
+            "tile": "terrain-0/14/8245/8192"
+          }
+        ]
+      },
+      "1": {
+        "playerLocalMetres": [
+          0,
+          0,
+          0
+        ],
+        "samples": [
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -15,
+            "renderedY": -21.575463970915827,
+            "contactY": -1.9740814779197162,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -15,
+            "renderedY": -21.957593622419605,
+            "contactY": -2.0237364432223437,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -15,
+            "renderedY": -17.20144139180085,
+            "contactY": -2.0739990670999027,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -5,
+            "renderedY": -20.90009419808217,
+            "contactY": -0.6238025591709517,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -5,
+            "renderedY": -21.514793610570774,
+            "contactY": -0.6693463000026488,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -5,
+            "renderedY": -16.728778345584523,
+            "contactY": -0.7155274106182338,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -1,
+            "renderedY": -20.699565034545756,
+            "contactY": -0.0895865525993219,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -1,
+            "renderedY": -21.337667456889363,
+            "contactY": -0.1334362110063911,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -1,
+            "renderedY": -16.279868734407458,
+            "contactY": -0.177934993665313,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 0,
+            "renderedY": -20.655285031278865,
+            "contactY": 0.04342174605980321,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 0,
+            "renderedY": -21.2933874558088,
+            "contactY": 0,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 0,
+            "renderedY": -16.235588733326896,
+            "contactY": -0.044073797985281854,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 1,
+            "renderedY": -20.611005028011963,
+            "contactY": 0.17620869298503006,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 1,
+            "renderedY": -21.24910745472824,
+            "contactY": 0.1332166078663011,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 1,
+            "renderedY": -16.191308732246334,
+            "contactY": 0.08956955106480197,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 5,
+            "renderedY": -20.43388501494437,
+            "contactY": 0.7051123277955798,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 5,
+            "renderedY": -21.07198745040599,
+            "contactY": 0.6638563309337179,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 5,
+            "renderedY": -16.014188727924086,
+            "contactY": 0.6219337266676102,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 15,
+            "renderedY": -19.991084982275385,
+            "contactY": 2.011129914752581,
+            "tile": "terrain-0/11/1030/1023"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 15,
+            "renderedY": -20.629181490118,
+            "contactY": 1.9743350809103422,
+            "tile": "terrain-0/14/8245/8192"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 15,
+            "renderedY": -15.308344032274467,
+            "contactY": 1.936844914283037,
+            "tile": "terrain-0/14/8245/8192"
+          }
+        ]
+      }
+    },
+    "after": {
+      "1.5": {
+        "playerLocalMetres": [
+          0,
+          -0.011433011547792492,
+          1.7502930257495136e-12
+        ],
+        "samples": [
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -15,
+            "renderedY": -1.9874090993974494,
+            "contactY": -1.9875507374913266,
+            "tile": "terrain-0/15/16491/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -15,
+            "renderedY": -2.040915023656589,
+            "contactY": -2.0410573061540824,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -15,
+            "renderedY": -2.089429780829645,
+            "contactY": -2.0895720554330013,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -5,
+            "renderedY": -0.6265386302022631,
+            "contactY": -0.6266802648802263,
+            "tile": "terrain-0/15/16491/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -5,
+            "renderedY": -0.6704758982998085,
+            "contactY": -0.6706181776771016,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -5,
+            "renderedY": -0.718977754412671,
+            "contactY": -0.7191200255350463,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -1,
+            "renderedY": -0.0993883614945179,
+            "contactY": -0.0994849198195177,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -1,
+            "renderedY": -0.14287260049321693,
+            "contactY": -0.1429699505971809,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -1,
+            "renderedY": -0.17993291560645877,
+            "contactY": -0.18003025767340675,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 0,
+            "renderedY": 0.03415550136984168,
+            "contactY": 0.034058943413448395,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 0,
+            "renderedY": -0.01133566190499043,
+            "contactY": -0.011433011547792492,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 0,
+            "renderedY": -0.048395977018232283,
+            "contactY": -0.04849331862401833,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 1,
+            "renderedY": 0.16769936423420126,
+            "contactY": 0.16760280618078688,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 1,
+            "renderedY": 0.12020127668323607,
+            "contactY": 0.12010392703592081,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 1,
+            "renderedY": 0.08314096156999423,
+            "contactY": 0.08304361995971873,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 5,
+            "renderedY": 0.6953507874122586,
+            "contactY": 0.6952543544277627,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 5,
+            "renderedY": 0.6463491419848425,
+            "contactY": 0.6462516827678707,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 5,
+            "renderedY": 0.6144526567127854,
+            "contactY": 0.6143552051739894,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 15,
+            "renderedY": 2.00514086995932,
+            "contactY": 2.0050443145919523,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 15,
+            "renderedY": 1.9617184582029226,
+            "contactY": 1.9616210713992208,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 15,
+            "renderedY": 1.930151532390154,
+            "contactY": 1.9300541558424653,
+            "tile": "terrain-0/15/16490/16384"
+          }
+        ]
+      },
+      "1": {
+        "playerLocalMetres": [
+          0,
+          -0.011433011547792492,
+          1.7502930257495136e-12
+        ],
+        "samples": [
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -15,
+            "renderedY": -1.9874090993974494,
+            "contactY": -1.9875507374913266,
+            "tile": "terrain-0/15/16491/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -15,
+            "renderedY": -2.040915023656589,
+            "contactY": -2.0410573061540824,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -15,
+            "renderedY": -2.089429780829645,
+            "contactY": -2.0895720554330013,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -5,
+            "renderedY": -0.6265386302022631,
+            "contactY": -0.6266802648802263,
+            "tile": "terrain-0/15/16491/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -5,
+            "renderedY": -0.6704758982998085,
+            "contactY": -0.6706181776771016,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -5,
+            "renderedY": -0.718977754412671,
+            "contactY": -0.7191200255350463,
+            "tile": "terrain-0/15/16491/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": -1,
+            "renderedY": -0.0993883614945179,
+            "contactY": -0.0994849198195177,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": -1,
+            "renderedY": -0.14287260049321693,
+            "contactY": -0.1429699505971809,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": -1,
+            "renderedY": -0.17993291560645877,
+            "contactY": -0.18003025767340675,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 0,
+            "renderedY": 0.03415550136984168,
+            "contactY": 0.034058943413448395,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 0,
+            "renderedY": -0.01133566190499043,
+            "contactY": -0.011433011547792492,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 0,
+            "renderedY": -0.048395977018232283,
+            "contactY": -0.04849331862401833,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 1,
+            "renderedY": 0.16769936423420126,
+            "contactY": 0.16760280618078688,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 1,
+            "renderedY": 0.12020127668323607,
+            "contactY": 0.12010392703592081,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 1,
+            "renderedY": 0.08314096156999423,
+            "contactY": 0.08304361995971873,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 5,
+            "renderedY": 0.6953507874122586,
+            "contactY": 0.6952543544277627,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 5,
+            "renderedY": 0.6463491419848425,
+            "contactY": 0.6462516827678707,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 5,
+            "renderedY": 0.6144526567127854,
+            "contactY": 0.6143552051739894,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": -3,
+            "northOffsetM": 15,
+            "renderedY": 2.00514086995932,
+            "contactY": 2.0050443145919523,
+            "tile": "terrain-0/15/16490/16383"
+          },
+          {
+            "eastOffsetM": 0,
+            "northOffsetM": 15,
+            "renderedY": 1.9617184582029226,
+            "contactY": 1.9616210713992208,
+            "tile": "terrain-0/15/16490/16384"
+          },
+          {
+            "eastOffsetM": 3,
+            "northOffsetM": 15,
+            "renderedY": 1.930151532390154,
+            "contactY": 1.9300541558424653,
+            "tile": "terrain-0/15/16490/16384"
+          }
+        ]
+      }
+    }
+  },
+  "jump": {
+    "start": {
+      "latitude": -0.374122003729652,
+      "longitude": 0.00010202050959771978
+    },
+    "yaw": 0,
+    "walkStop": {
+      "latitude": -0.3741158093487549,
+      "longitude": 0.0001020205096438076
+    },
+    "landing": {
+      "latitude": -0.374093364681906,
+      "longitude": 0.0001020205096438076
+    },
+    "clearance": 1.0067744005355053,
+    "peak": 1.5380972428588393,
+    "modelTriangles": 174,
+    "blocked": true
+  }
+}

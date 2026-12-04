@@ -150,6 +150,24 @@ function openArmStance(){
 }
 openArmStance();
 
+// Curl the pressure-glove joints in every source clip. The palm and wrist sockets stay fixed.
+for(const animation of doc.animations){
+  for(const channel of animation.channels){
+    const finger=/^(thumb|index|middle|ring|pinky)_(0[123])_([LR])$/.exec(doc.nodes[channel.target.node].name);
+    if(!finger||channel.target.path!=='rotation')continue;
+    const [,digit,segment,side]=finger;
+    const joint=Number(segment)-1;
+    const thumb=digit==='thumb';
+    const curl=thumb?[-.36,.44,.42][joint]:[-1.36,-1.03,-.60][joint];
+    const angle=thumb&&joint>0&&side==='R'?-curl:curl;
+    const adjustment=rotate(thumb&&joint>0?2:0,angle);
+    const sampler=animation.samplers[channel.sampler];
+    const count=doc.accessors[sampler.output].count;
+    const values=Array.from({length:count},(_,i)=>multiply(accessorSample(sampler.output,i),adjustment));
+    sampler.output=floatAccessor(values.flat(),'VEC4',count);
+  }
+}
+
 const walk=doc.animations.find(animation=>animation.name==='walk');
 const run=structuredClone(walk);
 run.name='run';

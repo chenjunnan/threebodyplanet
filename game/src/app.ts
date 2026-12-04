@@ -1,5 +1,6 @@
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {Engine} from '@babylonjs/core/Engines/engine';
+import {Light} from '@babylonjs/core/Lights/light';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
 import {Vector3} from '@babylonjs/core/Maths/math';
 import {Scene} from '@babylonjs/core/scene';
@@ -116,6 +117,7 @@ class Game{
   this.assets=new AssetManager(this.scene);
   this.camera=new FreeCamera('camera',new Vector3(0,4,-8),this.scene);this.camera.minZ=.05;this.camera.maxZ=500000;this.camera.fov=1.05;
   this.lamp=new SpotLight('suit-lamp',Vector3.Zero(),Vector3.Forward(),1.05,2,this.scene);
+  this.lamp.falloffType=Light.FALLOFF_STANDARD;
   this.lamp.diffuse.set(.70,.85,1);this.lamp.range=30;this.lamp.intensity=1.4;
   this.lamp.setEnabled(false);
   this.astronaut=new Astronaut(this.scene,this.assets);
@@ -252,6 +254,8 @@ class Game{
  private setQuality(){
   this.quality=Number(this.ui.quality.value);
   this.resetRenderScale();
+  this.lamp.intensity=this.quality===1?3.2:1.4;
+  this.lamp.range=this.quality===1?38:30;
   this.astronaut.setQuality(this.quality);
   this.terrain.setQuality(this.quality);this.weather.setQuality(this.quality);this.optics.setQuality(this.quality);
  }
@@ -327,22 +331,23 @@ class Game{
  }
  private updatePosition(dt:number){
   this.lat=this.motion.site.latitude;this.lon=this.motion.site.longitude;
+  this.terrain.update(this.lat,this.lon,[this.camera.position.x,this.camera.position.y,this.camera.position.z]);
   const started=performance.now();
   const location=this.terrain.locate(this.lat,this.lon);
   if(location.rebased){this.cameraArm.reset();this.monitor.rebase(performance.now()-started)}
   this.worldElevation=location.elevationM;this.groundReference=location.groundY;
-  const ground=this.terrain.support(this.lat,this.lon);
-  this.feet.set(location.eastM,location.groundY+ground-location.elevationM+this.motion.feetM,location.northM);
-  this.astronaut.update(dt,this.motion,this.feet,this.first,this.exploration.activeScan,this.exploration.scannerOpen,this.camera.rotation.y);
+  const ground=this.details.support(this.motion.site,location.surfaceM);
+  this.feet.set(...this.terrain.project(this.lat,this.lon,ground+this.motion.feetM));
+  this.astronaut.update(dt,this.motion,this.feet,this.first,this.exploration.activeScan,this.exploration.scannerOpen,this.camera.rotation.y,
+   (x,z)=>this.details.groundAt(x,z));
   this.astronaut.equipment.update(this.quality,this.exploration.activeScan,this.first,this.lamp.isEnabled(),this.exploration.scannerOpen);
   this.cameraArm.update(dt,this.feet,this.first,(x,z)=>this.terrain.groundAt(x,z),
-    (x,z)=>this.exploration.blocksCamera(x,z)||this.details.blocksCamera(x,z));
+    (x,z,y)=>this.exploration.blocksCamera(x,z)||this.details.blocksCamera(x,z,y));
   if(this.lamp.isEnabled()){
    this.lamp.position.set(this.feet.x,this.feet.y+1.65,this.feet.z);
    this.lamp.direction.copyFrom(this.camera.getDirection(Vector3.Forward()));
    this.lamp.direction.y-=.26;this.lamp.direction.normalize();
   }
-  this.terrain.update(this.lat,this.lon,[this.camera.position.x,this.camera.position.y,this.camera.position.z]);
  }
  private frame(){
   const started=performance.now(),interval=started-this.lastFrame;
@@ -361,8 +366,8 @@ class Game{
    travel:Number(this.ui.movementSpeed.value),
   },dt,{
    radiusM:this.sc.radius_m,gravityMps2:this.sc.gravity_m_s2,
-   support:site=>this.terrain.support(site.latitude,site.longitude),
-   blocked:(site,radius)=>this.exploration.blocked(site,radius)||this.details.blocked(site,radius),
+   support:site=>this.details.support(site,this.terrain.support(site.latitude,site.longitude)),
+   blocked:(site,radius,height)=>this.exploration.blocked(site,radius)||this.details.blocked(site,radius,height),
   });
   this.jumpQueued=false;
   this.updatePosition(dt);

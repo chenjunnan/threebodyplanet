@@ -1,9 +1,9 @@
-import { cubeTileAt, dot, geodeticUnit, scale, sub, tileKey, tileNormal, tileRing, unitToGeodetic, type Vec3 } from '../physics.ts';
+import { cubeTileAt, dot, geodeticUnit, scale, sub, tileKey, tileNormal, tileRing, unitToGeodetic } from '../physics.ts';
 import type { Site } from '../player-motion';
 import { contentHash, geodesic } from '../expedition/poi.ts';
 
 export const DETAIL_VERSION='p235-dressing-v2';
-export interface Detail {id:string;asset:string;site:Site;scale:number;yaw:number;collisionM:number}
+export interface Detail {id:string;asset:string;site:Site;scale:number;yaw:number}
 export interface DetailInput {
   world:string;seed:number;radiusM:number;center:Site;quality:'high'|'medium'|'low';ice:boolean;
   melted?:boolean;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
@@ -54,15 +54,9 @@ export function dressing(input:DetailInput):Detail[]{
         SMALL[Math.min(3,Math.floor(roll*4))]!;
       const size=roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
       const large=asset.startsWith('spire')||asset.startsWith('strata')||asset.startsWith('boulder');
-      // A wider collision corridor tolerates the player steering by the compass instead of a straight spline.
-      const solid=large&&size>.9&&routeClear(site,input.protectedRoute,radiusM,44+size);
       if(!routeClear(site,input.protectedRoute,radiusM,large?3.6+size:1.5))continue;
-      result.push({detail:{id:`${key}/${i}`,asset,site,scale:size,yaw,collisionM:solid?size*.46:0},distance});
+      result.push({detail:{id:`${key}/${i}`,asset,site,scale:size,yaw},distance});
     }
   }
   return result.sort((a,b)=>a.distance-b.distance||a.detail.id.localeCompare(b.detail.id)).slice(0,max).map(e=>e.detail);
-}
-
-export function detailBlocks(local:Vec3,center:Vec3,clearance:number){
-  return Math.hypot(local[0]-center[0],local[2]-center[2])<clearance;
 }

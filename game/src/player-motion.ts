@@ -5,7 +5,7 @@ export interface MovementEnvironment {
   radiusM:number;
   gravityMps2:number;
   support(site:Site):number;
-  blocked(site:Site,radiusM:number):boolean;
+  blocked(site:Site,radiusM:number,feetHeight:number):boolean;
 }
 
 export const PLAYER_RADIUS_M=.32;
@@ -65,7 +65,10 @@ export class PlayerMotion {
     if(Math.hypot(east,north)<.001&&Math.hypot(this.eastMps,this.northMps)<.035){
       this.eastMps=0;this.northMps=0;
     }
-    if(input.jump&&this.grounded){this.verticalMps=4.6;this.grounded=false;this.landing=0}
+    if(input.jump&&this.grounded){
+      this.verticalMps=Math.max(4.6,Math.sqrt(2*this.gravityMps2*1.05));
+      this.grounded=false;this.landing=0;
+    }
     this.landing=Math.max(0,this.landing-dt);
     const distance=Math.hypot(this.eastMps,this.northMps)*dt;
     // Walking checks the capsule at sub-step spacing. High-speed survey mode
@@ -86,8 +89,10 @@ export class PlayerMotion {
             this.northMps*h*.24/stride,environment.radiusM);
           return Math.abs(environment.support(ahead)-floor)<.11;
         };
-        if(!environment.blocked(candidate,PLAYER_RADIUS_M)
-          &&(this.grounded?isSlope||isStep():floor<=height+STEP_UP)){
+        const nextHeight=this.grounded?Math.max(height,floor)+STEP_UP:
+          Math.max(height,height+this.verticalMps*h-.5*this.gravityMps2*h*h);
+        if((this.grounded?isSlope||isStep():floor<=nextHeight+.025)
+          &&!environment.blocked(candidate,PLAYER_RADIUS_M,nextHeight)){
           if(this.grounded&&gain>=-Math.max(.45,MAX_SLOPE*stride)){
             height=floor;
           }else if(this.grounded){

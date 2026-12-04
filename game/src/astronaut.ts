@@ -136,11 +136,16 @@ export class Astronaut {
   diagnostics(){return {tier:this.displayed??'fallback',...this.suit?.diagnostics()}}
   dispose(){this.equipment.dispose();this.suit?.dispose()}
 
-  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning=false,terminal=false,viewYaw=motion.heading){
+  update(dt:number,motion:PlayerMotion,feet:Vector3,firstPerson:boolean,scanning:boolean,terminal:boolean,
+    viewYaw:number,groundAt:(x:number,z:number)=>number){
     this.root.setEnabled(!firstPerson||!!this.suit);
     this.root.position.copyFrom(feet);
     this.root.rotation.y=firstPerson?viewYaw:motion.heading;
-    if(this.suit&&!firstPerson&&motion.isGrounded)this.root.position.y-=.045;
+    if(!firstPerson&&motion.isGrounded){
+      const sideX=Math.cos(motion.heading)*.16,sideZ=-Math.sin(motion.heading)*.16;
+      const left=groundAt(feet.x-sideX,feet.z-sideZ),right=groundAt(feet.x+sideX,feet.z+sideZ);
+      this.root.position.y+=(this.suit ? .025 : 0)+Math.min(.16,Math.max(0,left-feet.y,right-feet.y));
+    }
     if(this.suit){this.suit.update(dt,motion,scanning,terminal,firstPerson);return}
     if(firstPerson)return;
     const moving=motion.state==='Walk'||motion.state==='Run';

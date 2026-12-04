@@ -12,10 +12,12 @@ import type { Site } from '../player-motion';
 import type { SurfaceStyle } from '../surface-material';
 import type { TerrainManager } from '../terrain-manager';
 import { qualityName, type ArtLease, type AssetManager } from './asset-manager';
-import { detailBlocks, dressing, dressingLevel, type Detail } from './detail-positions';
+import { dressing, dressingLevel, type Detail } from './detail-positions';
 import { geodesic } from '../expedition/poi';
+import { rockSurfaceHeight } from './rock-surface';
 
-interface Bucket { lease:ArtLease;meshes:Mesh[] }
+interface Bucket { lease:ArtLease;meshes:Mesh[];triangles:Float32Array;radius:number }
+interface Rock {center:Vec3;cos:number;sin:number;scale:number;shape:Bucket}
 
 export class LandscapeDetails {
   private readonly root:TransformNode;
@@ -23,9 +25,7 @@ export class LandscapeDetails {
   private readonly shadowMaterial:StandardMaterial;
   private readonly opacity:RawTexture;
   private readonly buckets=new Map<string,Promise<Bucket|null>>();
-  private readonly active=new Map<string,Bucket>();
-  private clip:Detail[]=[];
-  private collision:{point:Detail;local:Vec3}[]=[];
+  private collision:Rock[]=[];
   private key='';
   private revision=0;
   private instances=0;
@@ -60,67 +60,68 @@ export class LandscapeDetails {
     const key=[tileKey(cubeTileAt(n,dressingLevel(r))),quality,this.ice,this.melt,this.terrain.projectionVersion].join('/');
     if(key===this.key)return;
     this.key=key;const rev=++this.revision;
-    this.clip=dressing({world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
+    const clip=dressing({world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
       ice:this.ice,melted:this.melt,protectedRoute:this.route,waterLevelM:this.terrain.flooded?this.scenario.sea_level_m:null,
       elevation:point=>this.terrain.elevation(point.latitude,point.longitude)});
     const groups=new Map<string,Detail[]>();
-    for(const p of this.clip){
+    for(const p of clip){
       const lod=quality==='high'&&geodesic(site,p.site,r).distanceM<27?'high':
         quality==='low'||geodesic(site,p.site,r).distanceM>59?'low':'medium';
       const id=p.asset+'/'+lod,entries=groups.get(id)??[];
       entries.push(p);groups.set(id,entries);
     }
-    for(const [id,bucket] of this.active)if(!groups.has(id)){
-      for(const mesh of bucket.meshes)mesh.dispose();bucket.lease.release();
-      this.active.delete(id);this.buckets.delete(id);
-    }
-    this.collision=[];
     void Promise.all([...groups].map(async ([id,points])=>{
       let request=this.buckets.get(id);
-      if(!request){
-        request=this.load(id);this.buckets.set(id,request);
-      }
-      const bucket=await request;
-      if(!bucket)return null;
-      if(rev!==this.revision){
-        if(this.root.isDisposed())return null;
-        return null;
-      }
-      this.active.set(id,bucket);
-      const matrices=new Float32Array(points.length*16);
-      for(const [i,p] of points.entries()){
-        matrices.set(this.transform(p,false).m,i*16);
-        if(p.collisionM)this.collision.push({point:p,local:this.project(p)});
-      }
-      for(const mesh of bucket.meshes){
-        if(!id.startsWith('ice-'))mesh.material=this.terrain.rockMaterial;
-        mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true);
-      }
-      return {count:points.length,faces:points.length*bucket.lease.lod.triangle_count};
+      if(!request){request=this.load(id);this.buckets.set(id,request);}
+      return {id,points,bucket:await request};
     })).then(results=>{
       if(rev!==this.revision)return;
       for(const [id,pending] of this.buckets)if(!groups.has(id)){
-        this.buckets.delete(id);void pending.then(bucket=>{
+        this.buckets.delete(id);
+        void pending.then(bucket=>{
           if(!bucket)return;
-          for(const mesh of bucket.meshes)mesh.dispose();bucket.lease.release();
+          for(const mesh of bucket.meshes)mesh.dispose();
+          bucket.lease.release();
         });
       }
-      this.instances=results.reduce((sum,result)=>sum+(result?.count??0),0);
-      this.loadedTriangles=results.reduce((sum,result)=>sum+(result?.faces??0),0);
+      this.collision=[];this.instances=0;this.loadedTriangles=0;
+      for(const {id,points,bucket} of results){
+        if(!bucket)continue;
+        const matrices=new Float32Array(points.length*16);
+        for(const [i,p] of points.entries()){
+          matrices.set(this.transform(p,false).m,i*16);
+          this.collision.push({center:this.position.asArray() as Vec3,cos:Math.cos(p.yaw),
+            sin:Math.sin(p.yaw),scale:p.scale,shape:bucket});
+        }
+        for(const mesh of bucket.meshes){
+          if(!id.startsWith('ice-'))mesh.material=this.terrain.rockMaterial;
+          mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true);
+        }
+        this.instances+=points.length;
+        this.loadedTriangles+=points.length*bucket.lease.lod.triangle_count;
+      }
       if(quality!=='low'&&this.instances){
-        const matrices=new Float32Array(this.clip.length*16);
-        for(const [i,p] of this.clip.entries())matrices.set(this.transform(p,true).m,i*16);
+        const visible=results.flatMap(({points,bucket})=>bucket?points:[]);
+        const matrices=new Float32Array(visible.length*16);
+        for(const [i,p] of visible.entries())matrices.set(this.transform(p,true).m,i*16);
         this.shadow.thinInstanceSetBuffer('matrix',matrices,16,true);this.shadow.setEnabled(true);
       }else this.shadow.setEnabled(false);
     });
   }
   private project(p:Detail){return this.terrain.project(p.site.latitude,p.site.longitude)}
   private transform(point:Detail,shadow:boolean){
-    this.position.set(...this.project(point));this.position.y+=shadow?.023:-Math.max(.035,point.scale*.105);
+    this.position.set(...this.project(point));
+    const {x,y,z}=this.position;
+    if(shadow)this.position.y+=.023;
+    else{
+      const reach=point.scale*.28;
+      const low=Math.min(y,this.terrain.groundAt(x-reach,z),this.terrain.groundAt(x+reach,z),
+        this.terrain.groundAt(x,z-reach),this.terrain.groundAt(x,z+reach));
+      this.position.y-=Math.max(.035,point.scale*.105)+Math.min(y-low,point.scale*.28);
+    }
     this.scaling.set(point.scale,point.scale,point.scale);
     if(shadow){
       this.scaling.set(point.scale*.69,1,point.scale*.58);
-      const {x,y,z}=this.position;
       const dx=this.terrain.groundAt(x+.5,z)-y,dz=this.terrain.groundAt(x,z+.5)-y;
       Quaternion.RotationYawPitchRollToRef(0,-Math.atan2(dz,.5),Math.atan2(dx,.5),this.rotate);
     }else Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
@@ -131,22 +132,50 @@ export class LandscapeDetails {
     const [id,lod]=key.split('/') as [string,ReturnType<typeof qualityName>];
     const lease=await this.manager.instantiate(id,lod,this.root,false);
     if(!lease||this.root.isDisposed()){lease?.release();return null}
-    const meshes:Mesh[]=[];
+    const meshes:Mesh[]=[],triangles:number[]=[];
+    let radius=0;
     for(const node of lease.entries.rootNodes)for(const child of (node as TransformNode).getChildMeshes()){
       if(!(child instanceof Mesh)||!child.getTotalVertices())continue;
       child.computeWorldMatrix(true);child.makeGeometryUnique();child.bakeTransformIntoVertices(child.getWorldMatrix());
       child.parent=this.root;child.rotationQuaternion=null;child.rotation.setAll(0);
-      child.position.setAll(0);child.scaling.setAll(1);child.setEnabled(false);meshes.push(child);
+      child.position.setAll(0);child.scaling.setAll(1);child.setEnabled(false);
+      // Rock vertex colours are opaque occlusion values, including in instanced draws.
+      child.hasVertexAlpha=false;
+      meshes.push(child);
+      const vertices=child.getVerticesData('position')!;
+      for(const index of child.getIndices()!){
+        const x=vertices[index*3]!,z=vertices[index*3+2]!;
+        radius=Math.max(radius,Math.hypot(x,z));
+        triangles.push(x,vertices[index*3+1]!,z);
+      }
     }
-    return {lease,meshes};
+    return {lease,meshes,triangles:Float32Array.from(triangles),radius};
   }
-  blocked(site:Site,radius:number){return this.collision.some(({point})=>
-    geodesic(site,point.site,this.scenario.radius_m).distanceM<radius+point.collisionM)}
-  blocksCamera(x:number,z:number){return this.collision.some(({point,local})=>detailBlocks([x,0,z],local,point.collisionM+.21))}
+  private topAt(x:number,z:number,radius=0){
+    let highest=-Infinity;
+    for(const {center,cos,sin,scale,shape} of this.collision){
+      const dx=x-center[0],dz=z-center[2],reach=shape.radius*scale+radius;
+      if(Math.abs(dx)>reach||Math.abs(dz)>reach||dx*dx+dz*dz>reach*reach)continue;
+      const u=(cos*dx-sin*dz)/scale,v=(sin*dx+cos*dz)/scale;
+      const height=rockSurfaceHeight(shape.triangles,u,v,radius/scale);
+      highest=Math.max(highest,center[1]+height*scale);
+    }
+    return highest;
+  }
+  support(site:Site,terrainHeight:number){
+    const [x,y,z]=this.terrain.project(site.latitude,site.longitude,terrainHeight);
+    return terrainHeight+Math.max(0,this.topAt(x,z)-y);
+  }
+  blocked(site:Site,radius:number,feetHeight:number){
+    const [x,y,z]=this.terrain.project(site.latitude,site.longitude,feetHeight);
+    return this.topAt(x,z,radius)>y+.025;
+  }
+  groundAt(x:number,z:number){return Math.max(this.terrain.groundAt(x,z),this.topAt(x,z))}
+  blocksCamera(x:number,z:number,y:number){return this.topAt(x,z,.21)>y-.15}
   stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length}}
   dispose(){
     this.revision++;this.root.dispose();this.shadow.dispose();this.shadowMaterial.dispose();this.opacity.dispose();
     for(const request of this.buckets.values())void request.then(bucket=>bucket?.lease.release());
-    this.buckets.clear();this.active.clear();
+    this.buckets.clear();
   }
 }

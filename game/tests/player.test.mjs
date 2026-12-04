@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PlayerMotion,moveOnSurface} from '../src/player-motion.ts';
 import {blendPose,poseTarget} from '../src/player-pose.ts';
+import {rockSurfaceHeight} from '../src/art/rock-surface.ts';
 import {clearArmDistance} from '../src/camera-arm.ts';
 
 const idle={forward:0,strafe:0,yaw:0,run:false,jump:false,travel:1};
@@ -79,4 +80,33 @@ test('third-person spring arm contracts before terrain and solid obstacles',()=>
   assert.ok(clearArmDistance(anchor,back,6,(_x,z)=>z<-2?2:0)<=2);
   const blocked=clearArmDistance(anchor,back,6,()=>0,(_x,z)=>Math.abs(z+2.4)<.41);
   assert.ok(blocked<2.4&&blocked>0);
+});
+
+
+test('solid rock blocks walking and supports a jump onto the rendered top',()=>{
+  const top=.78;
+  const triangles=Float32Array.from([-1,top,1, 1,top,1, -1,top,3, 1,top,1, 1,top,3, -1,top,3]);
+  const z=site=>site.latitude*Math.PI/180*world.radiusM;
+  const environment={...world,gravityMps2:24,
+    support:site=>Math.max(0,rockSurfaceHeight(triangles,0,z(site))),
+    blocked:(site,radius,height)=>rockSurfaceHeight(triangles,0,z(site),radius)>height+.025,
+  };
+  const player=new PlayerMotion(),forward={...idle,forward:1};
+  advance(player,forward,environment);
+  assert.ok(z(player.site)<.7);
+  advance(player,{...forward,jump:true},environment,1);
+  advance(player,forward,environment,33);
+  assert.ok(Math.abs(environment.support(player.site)-top)<1e-6);
+  assert.equal(player.state,'Land');
+  assert.equal(player.feetM,0);
+  advance(player,forward,environment,65);
+  assert.ok(z(player.site)>3);
+  assert.equal(player.feetM,0);
+});
+
+test('rock footprint follows the mesh silhouette and the slope of its top',()=>{
+  const triangles=Float32Array.from([0,0,0, 2,2,0, 0,0,2]);
+  assert.equal(rockSurfaceHeight(triangles,1,0),1);
+  assert.equal(rockSurfaceHeight(triangles,1,0,.25),1.25);
+  assert.equal(rockSurfaceHeight(triangles,1.1,1.1),-Infinity);
 });

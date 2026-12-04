@@ -6,7 +6,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import type { Scenario } from './api';
 import {
   cross, cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
-  localToEcef, normalize, playerTileCover, stitchTerrainEdge, terrainHeight, tileKey, tileNormal, tileResolution,
+  localToEcef, normalize, playerTileCover, stitchTerrainEdge, terrainGridHeight, terrainHeight, tileKey, tileNormal, tileResolution,
   tileSurfacePoint, type CubeTile,
   type LocalFrame, type Vec3,
 } from './physics';
@@ -16,10 +16,10 @@ import type { AssetManager } from './art/asset-manager';
 
 export interface RenderLocation {
   latitudeDeg:number; longitudeDeg:number; elevationM:number;
-  eastM:number; northM:number; groundY:number; rebased:boolean;
+  eastM:number; northM:number; groundY:number; surfaceM:number; rebased:boolean;
 }
 interface Chunk {
-  mesh: Mesh; water: Mesh|null; origin: Vec3; resolution: number; seam: string; used: number;
+  mesh: Mesh; water: Mesh|null; origin: Vec3; tile:CubeTile; points:Float64Array; resolution: number; seam: string; used: number;
 }
 interface Selection {
   tile: CubeTile; key:string; resolution:number; distance:number;
@@ -37,6 +37,8 @@ export class TerrainManager {
   private waterActive=false;
   private projectionRevision=0;
   private readonly chunks = new Map<string,Chunk>();
+  private readonly replacements = new Map<string,Chunk>();
+  private activeCover = new Map<string,Chunk>();
   private readonly rotation = new Quaternion();
   private frame: LocalFrame;
   private quality=1.5;
@@ -72,47 +74,61 @@ export class TerrainManager {
     return value;
   }
 
+  private renderedHeight(normal:Vec3):number|null{
+    for(let level=this.level+4;level>=this.level-3;level--){
+      const chunk=this.activeCover.get(tileKey(cubeTileAt(normal,level)));
+      if(!chunk)continue;
+      const height=terrainGridHeight(normal,chunk.tile,chunk.resolution,chunk.points,this.scenario.radius_m);
+      if(height!==null)return height;
+    }
+    return null;
+  }
+
   groundAt(eastM:number,northM:number):number {
-    const {up,east,north}=this.frame, r=this.scenario.radius_m;
-    const raw=up.map((v,i)=>v+(east[i]!*eastM+north[i]!*northM)/r) as Vec3;
-    const length=Math.hypot(...raw), normal=scale(raw,1/length);
-    const ground=this.height(normal);
-    const support=this.waterActive?Math.max(ground,this.scenario.sea_level_m-.28):ground;
-    return ecefToLocal(this.frame,scale(normal,r+support))[1];
+    const radius=this.scenario.radius_m;
+    const verticalHit=(y:number)=>{
+      const normal=normalize(localToEcef(this.frame,eastM,y,northM));
+      return ecefToLocal(this.frame,scale(normal,radius+this.supportNormal(normal)))[1];
+    };
+    return verticalHit(verticalHit(0));
+  }
+
+  private supportNormal(normal:Vec3):number{
+    const ground=this.renderedHeight(normal)??this.height(normal);
+    return this.waterActive?Math.max(ground,this.scenario.sea_level_m+.025):ground;
   }
 
   support(latitude:number,longitude:number):number{
-    const ground=this.elevation(latitude,longitude);
-    return this.waterActive ? Math.max(ground,this.scenario.sea_level_m-.28):ground;
+    return this.supportNormal(geodeticUnit(latitude,longitude));
   }
 
-  project(latitude:number,longitude:number):Vec3{
-    const radius=this.scenario.radius_m+this.support(latitude,longitude);
-    return ecefToLocal(this.frame,scale(geodeticUnit(latitude,longitude),radius));
+  project(latitude:number,longitude:number,height?:number):Vec3{
+    const normal=geodeticUnit(latitude,longitude);
+    return ecefToLocal(this.frame,scale(normal,this.scenario.radius_m+(height??this.supportNormal(normal))));
   }
 
   locate(latitudeDeg:number,longitudeDeg:number):RenderLocation {
     const elevationM=this.elevation(latitudeDeg,longitudeDeg);
-    const point=scale(geodeticUnit(latitudeDeg,longitudeDeg),this.scenario.radius_m+elevationM);
-    let [eastM,groundY,northM]=ecefToLocal(this.frame,point);
+    const surfaceM=this.support(latitudeDeg,longitudeDeg);
+    let [eastM,groundY,northM]=this.project(latitudeDeg,longitudeDeg,surfaceM);
     const rebased=floatingOriginRequired(eastM,northM);
     if(rebased){
       this.setOrigin(latitudeDeg,longitudeDeg);
-      [eastM,groundY,northM]=[0,0,0];
+      [eastM,groundY,northM]=this.project(latitudeDeg,longitudeDeg,surfaceM);
     }
-    return {latitudeDeg,longitudeDeg,elevationM,eastM,northM,groundY,rebased};
+    return {latitudeDeg,longitudeDeg,elevationM,eastM,northM,groundY,surfaceM,rebased};
   }
 
   setOrigin(latitude:number,longitude:number) {
     this.projectionRevision++;
     this.frame=localFrame(latitude,longitude,this.scenario.radius_m,this.elevation(latitude,longitude));
-    this.appearance.frame(this.frame,this.elevation(latitude,longitude));
+    this.appearance.frame(this.frame);
     const {east,up,north}=this.frame;
     const axis=(i:number)=>new Vector3(east[i],up[i],north[i]);
     const matrix=Matrix.Identity();
     Matrix.FromXYZAxesToRef(axis(0),axis(2),axis(1),matrix);
     Quaternion.FromRotationMatrixToRef(matrix,this.rotation);
-    for(const chunk of this.chunks.values())this.position(chunk);
+    for(const chunk of [...this.chunks.values(),...this.replacements.values()])this.position(chunk);
     this.lastCenter='';
     this.update(latitude,longitude);
   }
@@ -121,29 +137,31 @@ export class TerrainManager {
     if(quality===this.quality)return;
     this.quality=quality;
     this.appearance.setQuality(quality);
-    for(const item of this.chunks.values())item.mesh.material=this.appearance.ground;
-    this.lastCenter='';
+    for(const item of [...this.chunks.values(),...this.replacements.values()])item.mesh.material=this.appearance.ground;
   }
 
   update(latitude:number,longitude:number,camera?:Vec3) {
     const direction=geodeticUnit(latitude,longitude);
     const view=camera?normalize(localToEcef(this.frame,...camera)):direction;
     // Sub-cell hysteresis keeps geometry stable while the camera walks or orbits.
-    const center=tileKey(cubeTileAt(direction,this.level+2));
+    const center=tileKey(cubeTileAt(direction,this.level+4));
     if(center!==this.lastCenter){
       this.generation++;
+      for(const chunk of this.replacements.values())this.release(chunk);
+      this.replacements.clear();
       this.retiring=true;
       this.lastCenter=center;
-      const cover=playerTileCover(direction,this.level);
+      const focus=cubeTileAt(direction,this.level+4);
+      const cover=playerTileCover(tileNormal(focus,.5,.5),this.level);
       const byKey=new Map(cover.map(tile=>[tileKey(tile),tile]));
       const borderProbe=[[-.001,.5],[1.001,.5],[.5,-.001],[.5,1.001]] as const;
       this.selection=cover.map(tile=>{
         const key=tileKey(tile);
         const distance=Math.hypot(...sub(view,tileNormal(tile,.5,.5)))*this.scenario.radius_m;
         const width=this.width*2**(this.level-tile.level);
-        const resolution=tile.level<this.level?4:tileResolution(distance,width,this.quality);
+        const resolution=tile.level<this.level?8:tileResolution(distance,width);
         const cached=this.chunks.get(key);
-        if(cached){cached.used=this.generation;this.enable(cached,true)}
+        if(cached)cached.used=this.generation;
         const borders=borderProbe.map(([u,v])=>{
           const point=tileNormal(tile,u,v);
           for(let level=tile.level-1;level>=this.level-3;level--){
@@ -164,10 +182,9 @@ export class TerrainManager {
     let count=0;
     while(this.pending.length&&count<5&&(count===0||performance.now()-started<3)){
       const target=this.pending.shift()!;
-      const old=this.chunks.get(target.key);
       const chunk=this.build(target);
-      this.chunks.set(target.key,chunk);
-      if(old)this.release(old);
+      this.enable(chunk,false);
+      this.replacements.set(target.key,chunk);
       count++;
     }
     if(count){
@@ -176,7 +193,17 @@ export class TerrainManager {
     }
     if(!this.pending.length&&this.retiring){
       this.retiring=false;
-      for(const item of this.chunks.values())if(item.used!==this.generation)this.enable(item,false);
+      for(const item of this.activeCover.values())this.enable(item,false);
+      for(const [key,chunk] of this.replacements){
+        const old=this.chunks.get(key);
+        if(old)this.release(old);
+        this.chunks.set(key,chunk);
+      }
+      this.replacements.clear();
+      this.activeCover=new Map(this.selection.map(({key})=>[key,this.chunks.get(key)!]));
+      for(const item of this.activeCover.values())this.enable(item,true);
+      this.projectionRevision++;
+      this.activeCount=this.activeCover.size;
       const max=this.selection.length+48;
       const spare=[...this.chunks].filter(([,item])=>!item.mesh.isEnabled()).sort((a,b)=>a[1].used-b[1].used);
       for(const [key,item] of spare){
@@ -184,10 +211,6 @@ export class TerrainManager {
         this.release(item);
         this.chunks.delete(key);
       }
-    }
-    if(count||center!==this.lastCountedCenter){
-      this.lastCountedCenter=center;
-      this.activeCount=[...this.chunks.values()].filter(x=>x.mesh.isEnabled()).length;
     }
   }
 
@@ -198,7 +221,6 @@ export class TerrainManager {
     }
   }
 
-  private lastCountedCenter='';
   setSurfaceStyle(style:SurfaceStyle) {
     this.appearance.update(style);
     if(style.uncertain)return;
@@ -232,6 +254,8 @@ export class TerrainManager {
   dispose(){
     for(const chunk of this.chunks.values())this.release(chunk);
     this.chunks.clear();
+    for(const chunk of this.replacements.values())this.release(chunk);
+    this.replacements.clear();this.activeCover.clear();
     this.pending=[];
     this.appearance.dispose();
   }
@@ -251,9 +275,11 @@ export class TerrainManager {
     const r=this.scenario.radius_m, origin=scale(tileNormal(tile,.5,.5),r);
     const point=(normal:Vec3)=>scale(normal,r+this.height(normal));
     const stride=resolution+1;
+    const points=new Float64Array(stride*stride*3);
     const tileWidth=2*r/2**tile.level;
     const push=(ecef:Vec3,u:number,v:number)=>{
       const [x,y,z]=sub(ecef,origin);
+      points.set(ecef,positions.length);
       positions.push(x,z,y);
       elevations.push(Math.hypot(...ecef)-r);
       uv.push((tile.column+u)*tileWidth/90,(tile.row+v)*tileWidth/90);
@@ -293,22 +319,17 @@ export class TerrainManager {
       const h=elevations[i]!, steep=1-Math.abs(dot(swapped,[normals[3*i]!,normals[3*i+1]!,normals[3*i+2]!]));
       const sand=Math.max(0,Math.min(1,(.14-steep)*8))*Math.max(0,1-Math.abs(h)/4000);
       const mountain=Math.max(0,Math.min(1,h/this.scenario.parameters.relief_m));
-      // Broad tilted strata live in vertex color so medium retains a single texture lookup.
-      const x=origin[0]+positions[3*i]!,z=origin[2]+positions[3*i+1]!,y=origin[1]+positions[3*i+2]!;
-      const band=.96+.04*Math.sin((h+x*.12+z*.09)*.004+Math.sin((h+y*.31)*.003));
-      const rock=.75+.25*band;
-      colors.push((.72+sand*.21+mountain*.07)*rock,(.73+sand*.13+mountain*.12)*rock,
-        (.77-sand*.12+mountain*.15)*band,1);
+      colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,
+        .77-sand*.12+mountain*.15,1);
     }
     const water=this.buildWater(key,origin,positions,elevations,indices);
-    // Skirts only cover mixed-footprint boundaries in the distant rings.
     const edges=[
       Array.from({length:stride},(_,i)=>i),
       Array.from({length:stride},(_,i)=>i*stride+resolution),
       Array.from({length:stride},(_,i)=>resolution*stride+resolution-i),
       Array.from({length:stride},(_,i)=>(resolution-i)*stride),
     ];
-    // Only cover residual corner gaps or transitional frames between streamed LODs.
+    // Cover residual corner gaps where more than two LOD boundaries meet.
     const depth=tileWidth*.014;
     for(const edge of edges){
       const first=positions.length/3;
@@ -328,7 +349,7 @@ export class TerrainManager {
     mesh.rotationQuaternion=new Quaternion();
     mesh.metadata={cubeSphereTile:key,lodLevel:tile.level,parameterizedTerrain:true};
     mesh.isPickable=false;
-    const chunk={mesh,water,origin,resolution,seam,used:this.generation};
+    const chunk={mesh,water,origin,tile,points,resolution,seam,used:this.generation};
     this.position(chunk);
     return chunk;
   }

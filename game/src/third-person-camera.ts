@@ -15,7 +15,7 @@ export class ThirdPersonCamera {
   }
   reset(){this.initialized=false;this.arm=this.distance}
   update(dt:number,feet:Vector3,first:boolean,ground:(x:number,z:number)=>number,
-    blocked:(x:number,z:number)=>boolean){
+    blocked:(x:number,z:number,y:number)=>boolean){
     const want=new Vector3(feet.x,feet.y+PLAYER_EYE_M,feet.z);
     if(!this.initialized||first){this.anchor.copyFrom(want);this.initialized=true}
     else Vector3.LerpToRef(this.anchor,want,-Math.expm1(-dt*14),this.anchor);

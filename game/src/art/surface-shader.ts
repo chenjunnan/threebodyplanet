@@ -8,12 +8,17 @@ vec3 p235SurfaceOrm = vec3(1.0, .86, 0.0);
 vec3 p235WorldToPlanet(vec3 v) {
   return v.x*p231East.xyz + v.y*p231Up.xyz + v.z*p231North.xyz;
 }
-float p235Wave(float value) {
-  float wave=1.0-abs(fract(value)*2.0-1.0);
-  return wave*wave*(3.0-2.0*wave);
+float p235Hash(vec2 cell){
+  vec3 p=fract(vec3(cell.xyx)*vec3(.1031,.11369,.13787));
+  p+=dot(p,p.yzx+19.19+p231Style.w);
+  return fract((p.x+p.y)*p.z);
 }
-float p235Height(vec3 point) {
-  return p231View.x+point.y+p231View.w*dot(point.xz,point.xz);
+float p235Noise(vec2 uv,float period){
+  vec2 i=floor(uv),t=fract(uv);
+  t=t*t*(3.0-2.0*t);
+  float a=p235Hash(mod(i,period)),b=p235Hash(mod(i+vec2(1,0),period));
+  float c=p235Hash(mod(i+vec2(0,1),period)),d=p235Hash(mod(i+vec2(1,1),period));
+  return mix(mix(a,b,t.x),mix(c,d,t.x),t.y);
 }
 vec3 p235PlanetToWorld(vec3 v) {
   return vec3(dot(v,p231East.xyz),dot(v,p231Up.xyz),dot(v,p231North.xyz));
@@ -65,138 +70,111 @@ vec3 p235NormalOffset(vec3 texel, int axis, vec3 n) {
 }
 `;
 
-// A single dominant projection and a short normal fade keep the medium tier
-// independent of the high tier's full triplanar PBR path.
-const fastSurfaceFragment=`
-  vec3 sight=vEyePosition.xyz-vPositionW;
-  float reach=dot(sight,sight);
-  vec3 p=p231Origin.xyz+p235WorldToPlanet(vPositionW);
-  vec3 phase=p/65536.0;
-  float warp=p235Wave(dot(phase,vec3(63.0,-57.0,23.0)));
-  float broad=p235Wave(dot(phase,vec3(53.0,29.0,-43.0))+warp*.67);
-  float drift=p235Wave(dot(phase,vec3(431.0,179.0,-497.0))+broad*.40);
-  float coverage=p235Wave(dot(phase,vec3(-761.0,643.0,379.0))+.46*drift);
-  float cliff=smoothstep(.016,.17,1.0-abs(normalW.y));
-  float sand=smoothstep(.56,.83,coverage)*(1.0-cliff);
-  float detail=1.0-smoothstep(2100.0,27200.0,reach);
-  float fineCoverage=coverage*detail;
-  float rockSlot=p231Style.x;
-  float outcrop=cliff>.30?(coverage>.66?6.0:5.0):rockSlot;
-  float slot=sand>.51?(broad>.64?10.0:3.0):outcrop;
-  vec3 tint=mix(p235TileColor(rockSlot),p235TileColor(3.0),sand*.46*detail);
-  tint=mix(tint,p235TileColor(5.0),cliff*.62);
+// Select compatible materials with a continuous mask, independent of tile and render origin.
+const surfaceLayers=`
+  vec3 local=p231Origin.xyz+p235WorldToPlanet(vPositionW);
+  vec3 planetNormal=p235WorldToPlanet(normalW);
+  int flatAxis=p235DominantAxis(p231Up.xyz);
+  vec2 plane=p235Projection(local,flatAxis);
+  vec3 eye=vEyePosition.xyz-vPositionW;
+  float reach=dot(eye,eye);
+  float broad=p235Noise(plane/512.0,128.0);
+  float patches=p235Noise(plane/64.0+vec2(broad*.73,-broad*.62),1024.0);
+  float weathered=p235Noise(plane/16.0+vec2(patches,-broad)*.9,4096.0);
+  float slope=1.0-abs(normalW.y);
+  float rock=smoothstep(.012,.19,slope);
+  float primary=p231Style.x;
+  float secondary=5.0;
+  float deposit=smoothstep(.38,.76,patches)*(1.0-rock);
+  float exposed=rock*.90;
+  if(deposit>exposed)secondary=10.0;
+  // The secondary material fades through the base colour wherever the masks meet.
+  float blend=max(exposed,deposit)*smoothstep(0.0,.18,abs(deposit-exposed));
   if(p231Style.y>.12){
-    // Ice inclusions and exposed frost share the water inventory's categorical branch.
-    slot=coverage<p231Style.y*.78?7.0:8.0;
-    tint=mix(p235TileColor(8.0),p235TileColor(7.0),p231Style.y*.78);
+    primary=8.0;secondary=7.0;
+    blend=smoothstep(.14,.87,patches*.55+weathered*.45+p231Style.y*.21);
   }
-  if(p231Style.z>.04){slot=9.0;tint=p235TileColor(9.0);}
-  if(detail>0.0){
-    float transition=min(abs(sand-.51),min(abs(cliff-.30),abs(cliff-.81)));
-    transition=min(transition,sand>.51?abs(broad-.64):abs(coverage-.66));
-    if(p231Style.y>.12)transition=abs(coverage-p231Style.y*.78);
-    float tileWeight=smoothstep(.008,.12,transition);
-    detail*=tileWeight;
-    int axis=p235DominantAxis(cliff>.81?p235WorldToPlanet(normalW):p231Up.xyz);
-    vec2 uv=p235Projection(p+vec3(coverage,broad*.22,-coverage*.83),axis);
-    if(slot==5.0)uv.y=p235Height(vPositionW)+coverage*.16;
-    uv/=p235MetresPerRepeat(slot);
-    float mip=.65+3.45*smoothstep(20.0,3800.0,reach);
-    vec2 sampleUV=p235AtlasCoord(uv,slot);
-    vec3 scan=textureLod(p231Color,sampleUV,mip).rgb;
-    // Match the local tint on both sides of a material switch without a second medium fetch.
-    vec3 contrast=clamp(scan/max(p235TileColor(slot),vec3(.21)),vec3(.54),vec3(1.55));
-    tint*=mix(vec3(1.0),contrast,detail);
+  if(p231Style.z>.04){secondary=9.0;blend=max(blend,p231Style.z);}
+  if(p231View.y>=0.0){primary=p231View.y;secondary=primary;blend=0.0;}
+  float farWeight=smoothstep(6000.0,55000.0,reach);
+  float textureWeight=(1.0-.66*farWeight)*(1.0-smoothstep(220000.0,3100000.0,reach));
+  vec3 warp=vec3(patches-.5,weathered-.5,broad-.5);
+  vec3 nearPoint=local+warp*1.35;
+  vec3 farPoint=(local+warp*28.0)*.0625;
+  vec3 tint=mix(p235TileColor(primary),p235TileColor(secondary),blend);
+  float macro=1.0+(broad-.5)*.24+(patches-.5)*.19;
+`;
+
+const fastSurfaceFragment=`
+  ${surfaceLayers}
+  if(textureWeight>0.0){
+    vec2 uv=p235Projection(nearPoint,flatAxis);
+    vec2 primaryUV=p235AtlasCoord(uv/p235MetresPerRepeat(primary),primary);
+    vec2 secondaryUV=p235AtlasCoord(uv/p235MetresPerRepeat(secondary),secondary);
+    float mip=.50+2.45*smoothstep(20.0,68000.0,reach);
+    vec3 color=vec3(0.0);
+    if(farWeight<1.0){
+      color=textureLod(p231Color,primaryUV,mip).rgb;
+      if(blend>.002)color=mix(color,textureLod(p231Color,secondaryUV,mip).rgb,blend);
+    }
+    if(farWeight>0.0){
+      vec2 distant=p235Projection(farPoint,flatAxis);
+      vec3 farColor=textureLod(p231Color,p235AtlasCoord(distant/p235MetresPerRepeat(primary),primary),2.0).rgb;
+      color=mix(color,farColor*tint/p235TileColor(primary),farWeight);
+    }
+    tint=mix(tint,color,textureWeight);
     #ifdef P235_NEAR_NORMAL
       float micro=1.0-smoothstep(64.0,576.0,reach);
       if(micro>0.0){
-        vec3 n=p235WorldToPlanet(normalW);
-        vec3 offset=p235NormalOffset(textureLod(p231Normal,sampleUV,mip).rgb,axis,n);
-        normalW=normalize(normalW+micro*tileWeight*.80*p235PlanetToWorld(offset));
+        vec2 normalUV=blend>.5?secondaryUV:primaryUV;
+        vec3 offset=p235NormalOffset(textureLod(p231Normal,normalUV,mip).rgb,flatAxis,planetNormal);
+        normalW=normalize(normalW+micro*.72*abs(2.0*blend-1.0)*p235PlanetToWorld(offset));
       }
     #endif
   }
-  float bed=abs(fract(p235Height(vPositionW)*.13+drift*.46)-.5);
-  baseColor.rgb*=tint*(1.38+.16*broad+.10*fineCoverage+.10*bed*cliff*detail);
+  baseColor.rgb*=tint*macro*1.46;
 `;
 
 export function surfaceFragment(pbr:boolean){
   if(!pbr)return fastSurfaceFragment;
   return `
-  vec3 groundP=p231Origin.xyz+p235WorldToPlanet(vPositionW);
-  vec3 groundN=p235WorldToPlanet(normalW);
-  vec3 phase=groundP*.0000958738;
-  // Integer frequencies make the colour fields continuous across the 65536 m origin wrap.
-  float macro=sin(phase.x*107.0+cos(phase.z*83.0))*cos(phase.y*59.0+phase.z*63.0);
-  float patches=sin(phase.x*829.0+sin(phase.y*621.0))*cos(phase.z*697.0+phase.y*337.0);
-  float folds=sin(phase.x*191.0+phase.z*263.0);
-  vec3 p=groundP+vec3(patches,macro,folds)*vec3(1.51,.32,1.17);
-  vec3 dx=dFdx(p),dy=dFdy(p);
-  vec3 eye=vEyePosition.xyz-vPositionW;
-  float reach=dot(eye,eye);
-  float cliff=smoothstep(.014,.17,1.0-abs(normalW.y));
-  float height=p235Height(vPositionW);
-  float beds=sin(height*.67+folds*1.8+.22*sin(height*2.3));
-  // These classifications are only artwork. Archive-controlled phases take priority.
-  float weathered=smoothstep(-.42,.38,patches*.65+macro*.42);
-  float upland=smoothstep(120.0,3200.0,height);
-  float slot=p231Style.x;
-  float groundSlot=slot;
-  float outcrop=cliff*(.80+.20*weathered);
-  float deposit=smoothstep(.18,.68,patches+.28*macro)*(1.0-cliff);
-  if(deposit>.40)groundSlot=weathered>.74?10.0:3.0;
-  float exposed=weathered>.66?6.0:5.0;
-  if(p231Style.x==2.0&&weathered<.43)exposed=2.0;
-  if(outcrop>.29)slot=exposed;
-  else slot=groundSlot;
-  vec3 tint=mix(p235TileColor(p231Style.x),p235TileColor(3.0),deposit*.78);
-  tint=mix(tint,p235TileColor(exposed),outcrop);
-  if(p231Style.y>.12){
-    slot=weathered<clamp(p231Style.y+.2,.2,.95)?7.0:8.0;
-    tint=mix(p235TileColor(8.0),p235TileColor(7.0),clamp(p231Style.y+.2,.2,.95));
-  }
-  if(p231Style.z>.04){
-    slot=9.0;
-    tint=mix(tint,p235TileColor(9.0),max(.38,p231Style.z));
-  }
-  if(p231View.y>=0.0){slot=p231View.y;tint=p235TileColor(slot);}
-  float detail=1.0-smoothstep(420.0,38000.0,reach);
-  vec3 texel=tint;
-  if(detail>0.0){
-    #ifdef P231_HIGH
-      vec3 w=groundN*groundN;
-      w=w*w; w/=max(1e-5,w.x+w.y+w.z);
-      texel=vec3(0.0);
-      float micro=1.0-smoothstep(256.0,4900.0,reach);
-      vec3 bump=vec3(0.0);
-      vec3 orm=vec3(0.0);
-      for(int axis=0;axis<3;axis++){
-        texel+=w[axis]*p235TileOnAxis(p231Color,p,dx,dy,slot,axis);
-        if(micro>0.0){
-          bump+=w[axis]*p235NormalOffset(p235TileOnAxis(p231Normal,p,dx,dy,slot,axis),axis,groundN);
-          orm+=w[axis]*p235TileOnAxis(p231ORM,p,dx,dy,slot,axis);
+    ${surfaceLayers}
+    vec3 dx=dFdx(nearPoint),dy=dFdy(nearPoint);
+    vec3 farDx=dFdx(farPoint),farDy=dFdy(farPoint);
+    vec3 texel=tint;
+    if(textureWeight>0.0){
+      #ifdef P231_HIGH
+        vec3 w=planetNormal*planetNormal;
+        w=w*w;w/=max(1e-5,w.x+w.y+w.z);
+        float micro=1.0-smoothstep(256.0,4900.0,reach);
+        vec3 bump=vec3(0.0),orm=vec3(0.0);
+        texel=vec3(0.0);
+        for(int axis=0;axis<3;axis++){
+          vec3 color=vec3(0.0);
+          if(farWeight<1.0){
+            color=p235TileOnAxis(p231Color,nearPoint,dx,dy,primary,axis);
+            if(blend>.002)color=mix(color,p235TileOnAxis(p231Color,nearPoint,dx,dy,secondary,axis),blend);
+          }
+          if(farWeight>0.0){
+            vec3 farColor=p235TileOnAxis(p231Color,farPoint,farDx,farDy,primary,axis);
+            if(blend>.002)farColor=mix(farColor,p235TileOnAxis(p231Color,farPoint,farDx,farDy,secondary,axis),blend);
+            color=mix(color,farColor,farWeight);
+          }
+          texel+=w[axis]*color;
+          if(micro>0.0){
+            float slot=blend>.5?secondary:primary;
+            bump+=w[axis]*p235NormalOffset(p235TileOnAxis(p231Normal,nearPoint,dx,dy,slot,axis),axis,planetNormal);
+            orm+=w[axis]*p235TileOnAxis(p231ORM,nearPoint,dx,dy,slot,axis);
+          }
         }
-      }
-      if(micro>0.0){
-        normalW=normalize(normalW+micro*.77*p235PlanetToWorld(bump));
-        p235SurfaceOrm=mix(p235SurfaceOrm,orm,micro);
-      }
-    #else
-      // Keep one base fetch. The dominant planet axis covers flat patches; steep faces
-      // use their own normal to avoid grazing-angle stretching.
-      int axis=p235DominantAxis(cliff>.55?groundN:p231Up.xyz);
-      texel=p235TileOnAxis(p231Color,p,dx,dy,slot,axis);
-      #ifdef P235_NEAR_NORMAL
-        float micro=1.0-smoothstep(72.0,1024.0,reach);
         if(micro>0.0){
-          vec3 bump=p235NormalOffset(p235TileOnAxis(p231Normal,p,dx,dy,slot,axis),axis,groundN);
-          normalW=normalize(normalW+micro*.79*p235PlanetToWorld(bump));
+          normalW=normalize(normalW+micro*.77*abs(2.0*blend-1.0)*p235PlanetToWorld(bump));
+          p235SurfaceOrm=mix(p235SurfaceOrm,orm,micro*abs(2.0*blend-1.0));
         }
+      #else
+        texel=p235TileOnAxis(p231Color,nearPoint,dx,dy,primary,flatAxis);
       #endif
-    #endif
-  }
-  float geology=1.0+macro*.15+patches*.08-upland*.04+beds*cliff*.09*detail;
-  vec3 ground=mix(tint,texel,detail)*geology;
-  surfaceAlbedo*=toLinearSpace(ground)*1.57*mix(.72,1.0,p235SurfaceOrm.r);
-`;
+    }
+    surfaceAlbedo*=toLinearSpace(mix(tint,texel,textureWeight)*macro)*1.57*mix(.72,1.0,p235SurfaceOrm.r);
+  `;
 }

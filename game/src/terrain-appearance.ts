@@ -54,7 +54,7 @@ export class TerrainAppearance {
     void this.surface.quality(quality);
     this.water.bumpTexture=quality===2?null:this.waves;
   }
-  frame(frame:LocalFrame,altitude:number){this.surface.frame(frame,altitude)}
+  frame(frame:LocalFrame){this.surface.frame(frame)}
 
   update(style:SurfaceStyle){
     this.surface.style(style,this.profile);
