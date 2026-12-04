@@ -174,6 +174,23 @@ def test_p231_archived_surface_decoration_mounts_and_optional_fallback(tmp_path)
         wait_game(page, "!game.art.equipment.slots.some(x=>x.slot==='BELT')")
         hand_choice.select_option("scanner")
         wait_game(page, "game.art.equipment.slots.some(x=>x.id==='scanner')")
+
+        hand_choice.evaluate("node => node.blur()")
+        # Track both skinned ankles relative to the hips, independent of player translation.
+        legs = "game.art.suit.feet"
+        separation = f"({legs}[0][2] - {legs}[1][2])"
+        page.keyboard.down("KeyW")
+        wait_game(page, f"game.art.suit.clip==='walk' && {separation}>.16")
+        wait_game(page, f"game.art.suit.clip==='walk' && {separation}<-.16")
+        screenshot(page, "suit-walking")
+        page.keyboard.up("KeyW")
+        wait_game(page, "game.movement==='Idle'")
+        page.keyboard.press("Space")
+        both_legs_below_hips = f"{legs}.every(foot => foot && foot[1] < -.40)"
+        wait_game(page, f"game.art.suit.clip==='jump' && game.feetM>.25 && {both_legs_below_hips}")
+        wait_game(page, f"game.art.suit.clip==='air' && {both_legs_below_hips}")
+        screenshot(page, "suit-airborne")
+        wait_game(page, f"game.movement==='Idle' && {both_legs_below_hips}")
         teleport(page, 42, 90)
         wait_game(page, "game.art.devices.loaded.length === 0 && game.scans === 1")
         for value, tier, detail in [("2", "low", "false"), ("1", "high", "true"),
