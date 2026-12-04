@@ -14,6 +14,7 @@ from threebody.common.json import sha256_json
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import IntegratedEnvironmentArchiveReader
 from threebody.physics.longrun.archive import load_run_manifest, load_run_settings
+from threebody.web.geology_contract import frozen_morphology
 from threebody.web.integrated_environment_science import query_integrated_environment_point
 from threebody.web.pipeline import integrated_environment_config_from_run
 from threebody.web.planet_scenarios import PlanetScenario, build_scenario
@@ -98,7 +99,7 @@ def scenario_parameters(
     area = 4 * math.pi * config.planet_radius_m**2
     gases = {f"{key}_mole_fraction": value
              for key, value in config.atmosphere.mole_fractions.items() if key != "nitrogen"}
-    terrain = definition.terrain.model_dump() if definition else {}
+    terrain = definition.terrain.model_dump(exclude={"model"}) if definition else {}
     return PlanetScenario(
         t_s=t_s, seed=config.world_seed, albedo=config.bond_albedo,
         emissivity=config.emissivity,
@@ -109,7 +110,10 @@ def scenario_parameters(
         rotation_rate_rad_s=config.rotation_rate_rad_s, rotation_axis=config.rotation_axis,
         longitude_phase_rad=config.longitude_phase_rad,
         latitude_deg=latitude_deg, longitude_deg=longitude_deg,
-        observer_height_m=observer_height_m, **gases, **terrain,
+        observer_height_m=observer_height_m,
+        **({"mantle_thickness_m": min(2.9e6, config.planet_radius_m * .5)}
+           if definition and definition.terrain.model == "planetary_terrain_v3" else {}),
+        **gases, **terrain,
     )
 
 
@@ -123,9 +127,12 @@ def _verify_definition(reader, definition):
 
 
 @lru_cache(maxsize=32)
-def _terrain_contract(reader, parameter_json: str) -> str:
+def _terrain_contract(reader, parameter_json: str, definition_json: str | None) -> str:
     params = PlanetScenario.model_validate_json(parameter_json, strict=True)
-    return build_scenario(reader.m5a_run_dir, params)["terrain_contract_sha256"]
+    definition = WorldDefinition.model_validate_json(definition_json) if definition_json else None
+    return build_scenario(reader.m5a_run_dir, params, morphology=frozen_morphology(
+        reader, definition
+    ))["terrain_contract_sha256"]
 
 
 @lru_cache(maxsize=16)
@@ -157,7 +164,7 @@ def world_scenario(
     sample = float(times[bisect_right(times, t_s) - 1])
     result = build_scenario(reader.m5a_run_dir, scenario_parameters(
         reader, definition, sample, latitude_deg, longitude_deg, observer_height_m,
-    ))
+    ), morphology=frozen_morphology(reader, definition))
     return {
         **result,
         "run_id": run_id,
@@ -284,7 +291,9 @@ def readiness(root: Path, run_id: str, jobs=None) -> dict:
         times = reader.forcing.times_s
         sample = float(times[bisect_right(times, interval[0]) - 1])
         params = scenario_parameters(reader, definition, sample)
-        terrain_hash = _terrain_contract(reader, params.model_dump_json())
+        terrain_hash = _terrain_contract(
+            reader, params.model_dump_json(), definition.model_dump_json() if definition else None,
+        )
         _optics_available(reader, interval[0])
         result.update(
             state="GAME_READY", can_enter_game=True, coverage_s=list(interval),

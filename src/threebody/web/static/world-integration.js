@@ -149,6 +149,13 @@
       add('物理时间与位置',`${params.get('t_s')} s · ${params.get('latitude_deg')}°, ${params.get('longitude_deg')}°`);
       add('行星质量、半径和表面重力',`${fmt(planet.mass_kg)} kg · ${fmt(planet.radius_m)} m · ${fmt(scenario.gravity_m_s2)} m/s²`);
       add('地形参数',`种子 ${scenario.parameters.seed} · 起伏 ${scenario.parameters.relief_m} m · 指数 ${scenario.parameters.terrain_shape_exponent}`);
+      const geology=scenario.terrain_model?.geology_profile;
+      if(geology){
+        add('冻结地貌诊断',geology.model+' · '+geology.window_s.join('–')+' s');
+        add('潮汐无量纲指标 η',`RMS ${fmt(geology.tide.eta_rms)} · 采样峰值 ${fmt(geology.tide.eta_max)}`);
+        add('归档热循环',`最大同地 P95−P05 ${fmt(geology.thermal.max_local_p95_minus_p05_k)} K`);
+        add('程序形态先验',`断裂 ${fmt(geology.indices.fracture)} · 崎岖 ${fmt(geology.indices.ruggedness)}`);
+      }
       add('地表物质组成先验',scenario.environment_material_profile.components.map(m=>m.material_id+' '+fmt(m.mass_fraction*100)+'%').join(' · '));
       add('参考气压与地表初始水库存',fmt(scenario.gravity_m_s2*scenario.parameters.atmosphere_mass_kg/(4*Math.PI*scenario.radius_m**2))+' Pa · '+fmt(scenario.parameters.surface_water_kg)+' kg');
       add('大气摩尔比例',Object.entries(environment.gas_mole_fractions).map(([gas,v])=>gas+' '+fmt(v*100)+'%').join(' · '));

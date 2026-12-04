@@ -11,7 +11,7 @@ from threebody.config.loader import resolve_mapping
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_models import IntegratedEnvironmentConfig
 from threebody.web.pipeline import integrated_environment_config_from_state
-from threebody.web.world_definition import WorldInputs
+from threebody.web.world_definition import TerrainDefinition, WorldInputs
 from threebody.web.worldsets import simulation_settings
 from threebody.world.generators import generate_initial_state_with_metadata
 
@@ -94,6 +94,7 @@ def draft_world(request: DraftRequest) -> WorldInputs:
         world_id=request.world_id, name=request.name, initial_state=state,
         simulation=simulation_settings(*MODES[request.mode]),
         environment=environment,
+        terrain=TerrainDefinition(model="planetary_terrain_v3"),
         generation_provenance={
             "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES",
             "algorithm": "PCG64",

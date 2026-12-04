@@ -22,6 +22,7 @@ DEFINITIONS = "world_definitions"
 
 class TerrainDefinition(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    model: Literal["legacy", "planetary_terrain_v3"] = "legacy"
     relief_m: float = Field(default=18000, gt=0, le=100000)
     terrain_shape_exponent: float = Field(default=.72, ge=.5, le=1.5)
 
@@ -90,6 +91,8 @@ class WorldDefinition(WorldInputs):
 def freeze_definition(inputs: WorldInputs) -> WorldDefinition:
     world_id = inputs.world_id
     raw = inputs.model_dump(mode="json")
+    if inputs.terrain.model == "legacy":
+        del raw["terrain"]["model"]
     digest = sha256_json(raw)
     revision = digest[:16]
     return WorldDefinition.model_validate_json(

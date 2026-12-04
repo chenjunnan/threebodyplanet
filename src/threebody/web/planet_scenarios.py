@@ -407,6 +407,16 @@ def environment_terrain_height(
             fault['scarp_height_fraction'] * np.tanh(signed / (width * .38))
             - fault['canyon_depth_fraction'] * np.exp(-(signed / width) ** 2)
         )
+    for basin in model.get("basins", ()):
+        angle = np.arccos(np.clip(normals @ basin["center_unit"], -1., 1.))
+        if basin["kind"] == "crater":
+            u = angle / basin["width_rad"]
+            shape = .48 * np.exp(-((u - 1) / .22)**2) - np.exp(-(u / .76)**4)
+        else:
+            shape = np.exp(-(angle / basin["width_rad"])**2)
+            if basin["kind"] == "glacial":
+                shape = -shape
+        height += basin["amplitude"] * shape
     return relief * np.clip(height, -1.0, 1.0)
 
 
@@ -568,7 +578,9 @@ def _direct_disc_visibility(visible_fraction: float, irradiance_w_m2: float) -> 
     return 'VISIBLE_DIRECT_DISC'
 
 
-def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
+def build_scenario(
+    directory: Path, scenario: PlanetScenario, *, morphology: dict | None = None,
+) -> dict:
     reader = SegmentedTrajectoryReader(directory)
     sample = next(reader.iter_samples(start_s=scenario.t_s, end_s=scenario.t_s), None)
     if sample is None:
@@ -670,7 +682,7 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
         (1.0 - scenario.albedo) * reference_flux / 4.0, scenario
     )
     terrain_reference_pressure = gravity * scenario.atmosphere_mass_kg / area_m2
-    morphology = environment_terrain_model(
+    morphology = morphology or environment_terrain_model(
         scenario.seed,
         reference_temperature_k=terrain_reference_temperature,
         reference_pressure_pa=terrain_reference_pressure,
@@ -786,7 +798,11 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
         scenario.terrain_shape_exponent
     )
     water_cell_area = 4*math.pi*radius**2/water_heights.size
-    water_volume = surface_water_kg/1000
+    geology = morphology.get("geology_profile")
+    water_volume = (
+        geology["condensed_water_column_kg_m2"] * area_m2 / 1000
+        if geology else surface_water_kg / 1000
+    )
     lower, upper = (float(water_heights.min()),
                     float(water_heights.max())+water_volume/(water_cell_area*water_heights.size))
     for _ in range(80):
@@ -950,6 +966,29 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
         'relief_m': scenario.relief_m,
         'terrain_shape_exponent': scenario.terrain_shape_exponent,
     })
+    terrain_summary = None
+    if geology:
+        spacing_lat = radius * np.diff(water_latitudes)[:, None]
+        spacing_lon = (radius * np.cos(water_latitudes) * (2 * math.pi / 384))[:, None]
+        slope_lat = np.diff(water_heights, axis=0) / spacing_lat
+        slope_lon = (np.roll(water_heights, -1, axis=1) - water_heights) / spacing_lon
+        slope = np.hypot(slope_lat, slope_lon[:-1])
+        dry = (water_heights[:-1] > sea_level + 3) & (slope < .12)
+        candidates = np.argwhere(dry)
+        landing = None
+        if len(candidates):
+            row, col = min(candidates, key=lambda cell: abs(int(cell[0])-96)
+                           + abs(int(cell[1])-192))
+            landing = dict(latitude=float(np.degrees(water_latitudes[row])),
+                           longitude=float(np.degrees(water_longitudes[col])))
+        terrain_summary = dict(
+            grid=[192, 384], elevation_percentiles_m=np.percentile(
+                water_heights, [5, 50, 95]
+            ).tolist(), sampled_relief_m=float(np.ptp(water_heights)),
+            slope_percentiles_deg=np.percentile(np.degrees(np.arctan(slope)), [5, 50, 95]).tolist(),
+            sea_coverage=float(np.mean(water_heights < sea_level)) if water_volume else 0.,
+            landing_site=landing,
+        )
     contour_levels = np.linspace(
         float(water_heights.min()), float(water_heights.max()),
         scenario.contour_level_count+2
@@ -959,6 +998,7 @@ def build_scenario(directory: Path, scenario: PlanetScenario) -> dict:
             'source': source, 'parameters': parameters, 'scenario_sha256': scenario_hash,
             'runtime': runtime,
             'terrain_modes': modes, 'terrain_model': morphology,
+            **({'terrain_statistics': terrain_summary} if terrain_summary else {}),
             'terrain_contract_sha256': terrain_contract_hash,
             'terrain_source_semantics': (
                 'SAME_DETERMINISTIC_HEIGHT_CONTRACT_AS_SCIENTIFIC_SURFACE_VIEW'

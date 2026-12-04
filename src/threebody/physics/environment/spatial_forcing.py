@@ -85,6 +85,7 @@ class M5ASpatialForcing:
         ])
         # A display consumer can use these verified radii without rereading M5A.
         self.star_radii_m = tuple(bodies[f"star-{index}"].radius_m for index in range(1, 4))
+        self.stellar_masses_kg = tuple(bodies[f"star-{index}"].mass_kg for index in range(1, 4))
         times = []
         relative = []
         for sample in reader.iter_samples():
