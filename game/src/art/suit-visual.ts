@@ -124,8 +124,11 @@ export class SuitVisual {
 
   diagnostics(){
     const hips=this.hips?.getAbsolutePosition();
+    const offset=(joint:TransformNode|undefined)=>
+      hips&&joint?joint.getAbsolutePosition().subtract(hips).asArray():null;
     return {clip:this.action??this.base,triangles:this.lease.lod.triangle_count,
-      feet:this.feet.map(foot=>hips&&foot?foot.getAbsolutePosition().subtract(hips).asArray():null)};
+      feet:this.feet.map(offset),hands:[offset(this.sockets.LEFT_HAND),offset(this.sockets.RIGHT_HAND)],
+      wrist:offset(this.sockets.WRIST),viewArms:this.arms?.isEnabled()??false};
   }
 
   dispose(){

@@ -137,7 +137,7 @@ function relaxArms(){
     const rest=parentsOf(id).reverse().reduce((q,node)=>multiply(q,firstRotation(node)),[0,0,0,1]);
     const inverse=[-rest[0],-rest[1],-rest[2],rest[3]];
     const axis=multiply(multiply(inverse,[0,0,1,0]),rest);
-    const angle=side==='L'?-.27:.27;
+    const angle=side==='L'?-.02:.02;
     const adjustment=[...axis.slice(0,3).map(v=>v*Math.sin(angle/2)),Math.cos(angle/2)];
     for(const animation of doc.animations){
       const channel=animation.channels.find(c=>c.target.node===id&&c.target.path==='rotation');
@@ -211,8 +211,13 @@ clip('turn',[0,.20,.42],{ hips:[1,0,-.12,0], thigh_L:[0,0,.23,0], calf_L:[0,0,-.
 clip('jump',[0,.13,.29],{thigh_L:[0,-.12,.59,.20],thigh_R:[0,-.10,.55,.28],calf_L:[0,.13,-.69,-.24],calf_R:[0,.12,-.57,-.28],spine:[0,-.12,.12,.07]});
 clip('air',[0,.32,.65],{thigh_L:[0,.20,.36,.20],thigh_R:[0,-.02,.12,-.02],calf_L:[0,-.34,-.54,-.34],calf_R:[0,-.23,-.44,-.23]});
 clip('land',[0,.15,.36],{ thigh_L:[0,.22,.52,0],thigh_R:[0,.22,.52,0],calf_L:[0,-.23,-.74,0],calf_R:[0,-.23,-.74,0],spine:[0,.06,-.20,0] });
-clip('scan',[0,.21,.42,.68],{upperarm_R:[0,0,-.63,-.72,-.72],forearm_R:[0,0,-.72,-.94,-.94],head:[0,0,-.08,-.18,-.18]});
-clip('terminal',[0,.24,.44,.68],{upperarm_L:[0,0,-.35,-.48,-.48],forearm_L:[0,0,-1.05,-1.18,-1.18],head:[0,0,-.13,-.26,-.26]});
+// Positive rotation about these arm joints lifts the equipment in front of the suit.
+clip('scan',[0,.15,.30,.68],{
+  upperarm_R:[0,0,.52,.69,.69],forearm_R:[0,0,.67,.89,.89],head:[0,0,-.08,-.18,-.18],
+});
+clip('terminal',[0,.18,.35,.68],{
+  upperarm_L:[0,0,.72,.96,.96],forearm_L:[0,0,.78,1.05,1.05],head:[0,0,-.13,-.26,-.26],
+});
 
 let offset = 0;
 const chunks = rawViews.flatMap((bytes, i) => {
