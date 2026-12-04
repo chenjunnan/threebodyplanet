@@ -59,12 +59,54 @@ def generate_morphology(base, profile, seed, radius, relief):
     return base
 
 
+def strengthen_regions(base, profile, radius, relief):
+    """Parameterize branched scarps and ridge systems in a new terrain revision."""
+    indices = profile["indices"]
+    fracture, rugged = indices["fracture"], indices["ruggedness"]
+    glacial, erosion = indices["glacialPrior"], indices["erosionPrior"]
+    gravity = profile["surface_gravity_m_s2"]
+    strength = (1 - .72 * profile["magma_fraction"]) / (1 + .032 * gravity)
+    rock = .22 + .78 * fracture
+    base["base_scale"] *= .88 + .21 * erosion
+    for i, fault in enumerate(tuple(base["faults"])):
+        center = np.asarray(fault["center_unit"])
+        normal = np.asarray(fault["great_circle_normal_unit"])
+        if i % 2:
+            normal = -normal
+        tangent = np.cross(normal, center)
+        along = min(.22, fault["extent_rad"] * .34)
+        junction = center * np.cos(along) + tangent * np.sin(along)
+        bend = (.19 + .27 * fracture) * (-1 if i % 2 else 1)
+        branch_normal = normal * np.cos(bend) + np.cross(junction, normal) * np.sin(bend)
+        fault["canyon_depth_fraction"] *= 1.16 + .17 * glacial
+        fault["scarp_height_fraction"] += .23 * rock * strength
+        fault["half_width_rad"] *= .79 - .28 * fracture
+        base["faults"].append(dict(
+            center_unit=junction.tolist(), great_circle_normal_unit=branch_normal.tolist(),
+            extent_rad=fault["extent_rad"] * .39, half_width_rad=fault["half_width_rad"] * .62,
+            canyon_depth_fraction=fault["canyon_depth_fraction"] * (.31 + .22 * glacial),
+            scarp_height_fraction=fault["scarp_height_fraction"] * .49,
+        ))
+    for i, ridge in enumerate(base["ridges"]):
+        width = ridge["half_width_rad"]
+        ridge["half_width_rad"] = max(relief / radius * .035, width * (.81 - .36 * rugged))
+        ridge["profile_exponent"] = .78 + .25 * erosion + (.14 if i % 2 else 0)
+        ridge["amplitude_fraction"] *= 1.08 + .24 * rugged
+        ridge["gully_depth_fraction"] += .16 * (rock + glacial) * strength
+    base.update(model="planetary_terrain_v4")
+    return base
+
+
+TERRAIN_MODELS = ("planetary_terrain_v3", "planetary_terrain_v4")
+
+
 def frozen_morphology(reader, definition):
-    if definition is None or definition.terrain.model != "planetary_terrain_v3":
+    if definition is None or definition.terrain.model not in TERRAIN_MODELS:
         return None
     from threebody.web.planet_scenarios import environment_terrain_model
 
-    path = reader.environment_dir / "planetary_terrain_v3.json"
+    model = definition.terrain.model
+    path = reader.environment_dir / f"{model}.json"
     source = dict(initial_sha256=definition.initial_state_sha256,
                   orbit_forcing_sha256=reader.forcing.source_sha256,
                   environment_result_sha256=reader.manifest["result_sha256"],
@@ -90,6 +132,10 @@ def frozen_morphology(reader, definition):
         payload = generate_morphology(
             base, profile, config.world_seed, config.planet_radius_m, definition.terrain.relief_m,
         )
+        if model == "planetary_terrain_v4":
+            payload = strengthen_regions(
+                payload, profile, config.planet_radius_m, definition.terrain.relief_m,
+            )
         # Atomic no-replace publication preserves the first verified reference window.
         with NamedTemporaryFile(mode="w", dir=path.parent) as pending:
             json.dump({"payload": payload, "sha256": sha256_json(payload)},
@@ -101,7 +147,7 @@ def frozen_morphology(reader, definition):
                 pass
     frozen = json.loads(path.read_text(encoding="utf-8"))
     payload = frozen["payload"]
-    if (frozen["sha256"] != sha256_json(payload) or payload["model"] != "planetary_terrain_v3"
+    if (frozen["sha256"] != sha256_json(payload) or payload["model"] != model
             or payload["geology_profile"]["source"] != source):
         raise ConfigError("frozen geology does not match this world revision and environment")
     return payload

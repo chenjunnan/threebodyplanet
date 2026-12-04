@@ -14,7 +14,7 @@ from threebody.common.json import sha256_json
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import IntegratedEnvironmentArchiveReader
 from threebody.physics.longrun.archive import load_run_manifest, load_run_settings
-from threebody.web.geology_contract import frozen_morphology
+from threebody.web.geology_contract import TERRAIN_MODELS, frozen_morphology
 from threebody.web.integrated_environment_science import query_integrated_environment_point
 from threebody.web.pipeline import integrated_environment_config_from_run
 from threebody.web.planet_scenarios import PlanetScenario, build_scenario
@@ -112,7 +112,7 @@ def scenario_parameters(
         latitude_deg=latitude_deg, longitude_deg=longitude_deg,
         observer_height_m=observer_height_m,
         **({"mantle_thickness_m": min(2.9e6, config.planet_radius_m * .5)}
-           if definition and definition.terrain.model == "planetary_terrain_v3" else {}),
+           if definition and definition.terrain.model in TERRAIN_MODELS else {}),
         **gases, **terrain,
     )
 

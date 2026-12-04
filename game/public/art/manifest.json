@@ -635,6 +635,196 @@
       "collision_profile": "optional-spherical-visual-proxy"
     },
     {
+      "asset_id": "cliff-split",
+      "asset_type": "rocks",
+      "label": "分叉岩壁",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "3cfbbb7c48a806f2f3b3ccf10deea017d016605c0e601012dc38c81c91d7a70a",
+      "runtime_path": "cliff-split-high.glb",
+      "sha256": "373351b5fa0516723d91e4ec73214f0dfdbf6209274b2175a7440f3baec0c2d4",
+      "file_size_bytes": 576920,
+      "triangle_count": 4606,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -4.57423,
+          -0.19021,
+          -2.83957
+        ],
+        [
+          3.69124,
+          7.29293,
+          3.12587
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "cliff-split-high.glb",
+          "sha256": "373351b5fa0516723d91e4ec73214f0dfdbf6209274b2175a7440f3baec0c2d4",
+          "file_size_bytes": 576920,
+          "triangle_count": 4606,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -4.57423,
+              -0.19021,
+              -2.83957
+            ],
+            [
+              3.69124,
+              7.29293,
+              3.12587
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "cliff-split-medium.glb",
+          "sha256": "c3e94b8a90ebf85d50bc95e1b35cbd816b6120c27c2009bc013e832c5ac1f4a6",
+          "file_size_bytes": 152076,
+          "triangle_count": 1214,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -4.5309,
+              -0.19021,
+              -2.83957
+            ],
+            [
+              3.62853,
+              7.29293,
+              3.12587
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "cliff-split-low.glb",
+          "sha256": "c6dbd4e69e94628b6cabdfe09588a83fe376f74587d7f158d273cea4092a4f9a",
+          "file_size_bytes": 32040,
+          "triangle_count": 250,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -4.1799,
+              -0.1774,
+              -2.77745
+            ],
+            [
+              3.68669,
+              7.28292,
+              3.12587
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "cliff-terraced",
+      "asset_type": "rocks",
+      "label": "阶状断层岩壁",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "1c82e4ec0316d86a179e785a63e0c3710f6366e3eda1a418b431080d3609676d",
+      "runtime_path": "cliff-terraced-high.glb",
+      "sha256": "eaffd0795ad13f86802bb90c62e008e5dc95e0a9b94abff56cad58fa33d9de1f",
+      "file_size_bytes": 576924,
+      "triangle_count": 4606,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -6.68021,
+          -0.17041,
+          -2.32571
+        ],
+        [
+          5.02271,
+          6.13914,
+          2.27191
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "cliff-terraced-high.glb",
+          "sha256": "eaffd0795ad13f86802bb90c62e008e5dc95e0a9b94abff56cad58fa33d9de1f",
+          "file_size_bytes": 576924,
+          "triangle_count": 4606,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -6.68021,
+              -0.17041,
+              -2.32571
+            ],
+            [
+              5.02271,
+              6.13914,
+              2.27191
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "cliff-terraced-medium.glb",
+          "sha256": "babee12064a5698091412fd30969c3110d9f086f4012f70cfe2605796c5716fd",
+          "file_size_bytes": 152084,
+          "triangle_count": 1214,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -6.45323,
+              -0.16859,
+              -2.1871
+            ],
+            [
+              4.92406,
+              6.13138,
+              2.1924
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "cliff-terraced-low.glb",
+          "sha256": "7667dc39d9da24772908196715b9572dcdc7630871c254829bbfd1ee847af144",
+          "file_size_bytes": 32044,
+          "triangle_count": 250,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -6.22815,
+              -0.15539,
+              -2.32081
+            ],
+            [
+              4.94218,
+              6.13332,
+              1.94239
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
       "asset_id": "crystal-ember",
       "asset_type": "rocks",
       "label": "琥珀结晶簇",
@@ -4288,6 +4478,196 @@
       "collision_profile": "optional-spherical-visual-proxy"
     },
     {
+      "asset_id": "spire-leaning",
+      "asset_type": "rocks",
+      "label": "倾斜石峰",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "65f9cacfdfaa8dbd098db148101c91bf5b5760662fb7b002624734d0dd1b1d0d",
+      "runtime_path": "spire-leaning-high.glb",
+      "sha256": "d37f6cd68e6518d52391d1d8c87e10955d8be3772ea9f731fda679062a73ddcc",
+      "file_size_bytes": 576928,
+      "triangle_count": 4606,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -1.09293,
+          -0.23497,
+          -1.14363
+        ],
+        [
+          1.70503,
+          8.47023,
+          1.19879
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "spire-leaning-high.glb",
+          "sha256": "d37f6cd68e6518d52391d1d8c87e10955d8be3772ea9f731fda679062a73ddcc",
+          "file_size_bytes": 576928,
+          "triangle_count": 4606,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.09293,
+              -0.23497,
+              -1.14363
+            ],
+            [
+              1.70503,
+              8.47023,
+              1.19879
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "spire-leaning-medium.glb",
+          "sha256": "e2ad0c1821ede365e5c0b90ad6e1f0f887b0f9ec34617a10c67339a61a6c0041",
+          "file_size_bytes": 152084,
+          "triangle_count": 1214,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -1.06728,
+              -0.23497,
+              -1.13155
+            ],
+            [
+              1.70503,
+              8.47023,
+              1.17208
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "spire-leaning-low.glb",
+          "sha256": "b1d95a29cd37240b7d6367ddd9ca46f85561352100e7e06af14c9ed40954085f",
+          "file_size_bytes": 32044,
+          "triangle_count": 250,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -0.99846,
+              -0.23433,
+              -1.02296
+            ],
+            [
+              1.67866,
+              8.43915,
+              1.15274
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "spire-mesa",
+      "asset_type": "rocks",
+      "label": "节理岩塔",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "3af799ad3395b75e406f62001cc4fe8d508e0d241c3b68bbc71e3a49d1bb98a0",
+      "runtime_path": "spire-mesa-high.glb",
+      "sha256": "3403a4c17098346f93cb4dd37f5e1a00a5a5a585b357274ea72e906897788f21",
+      "file_size_bytes": 576924,
+      "triangle_count": 4606,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -2.26334,
+          -0.1764,
+          -1.77091
+        ],
+        [
+          2.3569,
+          6.45499,
+          2.32483
+        ]
+      ],
+      "interaction_sockets": [],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "spire-mesa-high.glb",
+          "sha256": "3403a4c17098346f93cb4dd37f5e1a00a5a5a585b357274ea72e906897788f21",
+          "file_size_bytes": 576924,
+          "triangle_count": 4606,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -2.26334,
+              -0.1764,
+              -1.77091
+            ],
+            [
+              2.3569,
+              6.45499,
+              2.32483
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "spire-mesa-medium.glb",
+          "sha256": "d2b2f23ce782bd232e101378e2af833586d45f432e5dbf20de39e305098558a2",
+          "file_size_bytes": 152080,
+          "triangle_count": 1214,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -2.26334,
+              -0.17181,
+              -1.72607
+            ],
+            [
+              2.35106,
+              6.45139,
+              2.32483
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "spire-mesa-low.glb",
+          "sha256": "b894d109ad6ed3e774f906c5d946cb101f1617cbc8f555ae261b89d7ed65b6c2",
+          "file_size_bytes": 32040,
+          "triangle_count": 250,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -2.25275,
+              -0.17631,
+              -1.51849
+            ],
+            [
+              2.03827,
+              6.44453,
+              2.22356
+            ]
+          ],
+          "interaction_sockets": [],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
       "asset_id": "spire-needle",
       "asset_type": "rocks",
       "label": "楔形岩柱",
@@ -5442,6 +5822,113 @@
       },
       "texture_dependencies": [],
       "collision_profile": "optional-spherical-visual-proxy"
+    },
+    {
+      "asset_id": "suit-thruster",
+      "asset_type": "equipment",
+      "label": "喷气背包装置",
+      "asset_version": 1,
+      "license": "CC0-1.0",
+      "attribution": "Three-Body Planet contributors",
+      "signature": "ca03b384bf079aaf3aa6db8e958d33ed8922a6c8a7ee36425622ea6316de4419",
+      "runtime_path": "suit-thruster-high.glb",
+      "sha256": "21cc77fe1406abd02a55082739222b01dd9d83194883656735d283599997381b",
+      "file_size_bytes": 228636,
+      "triangle_count": 3492,
+      "material_count": 5,
+      "bounding_box": [
+        [
+          -0.34842,
+          0.0,
+          -0.1175
+        ],
+        [
+          0.34842,
+          0.4344,
+          0.13938
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_control",
+        "socket_mount"
+      ],
+      "animation_count": 0,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "suit-thruster-high.glb",
+          "sha256": "21cc77fe1406abd02a55082739222b01dd9d83194883656735d283599997381b",
+          "file_size_bytes": 228636,
+          "triangle_count": 3492,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.34842,
+              0.0,
+              -0.1175
+            ],
+            [
+              0.34842,
+              0.4344,
+              0.13938
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "medium": {
+          "runtime_path": "suit-thruster-medium.glb",
+          "sha256": "ef890ed27f1b820b3c1a2b650091f34d759ee4601307bd80db29b600d1d62bc9",
+          "file_size_bytes": 95900,
+          "triangle_count": 1468,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.34842,
+              0.0,
+              -0.1175
+            ],
+            [
+              0.34842,
+              0.4344,
+              0.13938
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        },
+        "low": {
+          "runtime_path": "suit-thruster-low.glb",
+          "sha256": "95700e2c742fe5fb8ba4ecded5fe2ee70b89fc35676f878a1281218e0fbfd971",
+          "file_size_bytes": 27060,
+          "triangle_count": 316,
+          "material_count": 5,
+          "bounding_box": [
+            [
+              -0.34842,
+              0.0,
+              -0.1175
+            ],
+            [
+              0.34842,
+              0.4344,
+              0.13938
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_control",
+            "socket_mount"
+          ],
+          "animation_count": 0
+        }
+      },
+      "texture_dependencies": [],
+      "collision_profile": "appearance-only"
     },
     {
       "asset_id": "surface-atlas",

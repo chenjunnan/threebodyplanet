@@ -116,6 +116,17 @@ const surfaceLayers=`
   #endif
   vec3 tint=mix(p235TileColor(primary),p235TileColor(secondary),blend);
   float macro=1.0+(broad-.5)*.24+(patches-.5)*.19;
+  #ifdef P236_GEOLOGY
+    vec3 fixedPosition=p236Radial.xyz+p235WorldToPlanet(vPositionW);
+    vec2 regionalPlane=vec2(dot(fixedPosition,vec3(.78,.45,.39)),dot(fixedPosition,vec3(-.31,.82,.48)));
+    float region=p235Noise(regionalPlane/4900.0,512.0);
+    float continent=p235Noise(regionalPlane/46000.0,256.0);
+    // The radial coordinate follows the same planet-fixed frame across tile changes.
+    float strataPhase=length(fixedPosition)*.053+broad*5.6+region*5.4;
+    float bands=sin(strataPhase)+.35*sin(strataPhase*2.67+weathered);
+    float separation=rock*max(0.0,1.0-fwidth(strataPhase)*.65);
+    macro*=1.0+(region-.5)*.25+(continent-.5)*.26+bands*separation*.11;
+  #endif
 `;
 
 const fastSurfaceFragment=`

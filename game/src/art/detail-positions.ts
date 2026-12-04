@@ -10,6 +10,7 @@ export interface DetailInput {
 }
 const SMALL=['gravel-sharp','gravel-coarse','stone-spall','stone-ledge'] as const;
 const BOULDERS=['boulder-scarp','boulder-rounded','boulder-iron','boulder-scarp','boulder-rounded','boulder-slab'] as const;
+const FORMATIONS=['spire-leaning','spire-mesa','cliff-terraced','cliff-split'] as const;
 const OUTCROPS=['strata-fold','strata-grey','strata-fold','strata-rust'] as const;
 export function routeClear(point:Site,route:readonly Site[],radiusM:number,clearanceM:number){
   if(!route.length)return true;
@@ -28,7 +29,7 @@ export function dressing(input:DetailInput):Detail[]{
   const {center,radiusM,quality}=input,level=dressingLevel(radiusM);
   const geology=input.fracture;
   const density=geology===undefined?1:1.6+2.6*geology;
-  const max=Math.round((quality==='high'?122:quality==='medium'?50:18)*density);
+  const max=Math.round((quality==='high'?(geology===undefined?122:258):quality==='medium'?(geology===undefined?50:72):18)*density);
   const extent=(quality==='high'?5:quality==='medium'?3:2)+(density>2?1:0);
   const around=cubeTileAt(geodeticUnit(center.latitude,center.longitude),level);
   const result:{detail:Detail;distance:number}[]=[];
@@ -39,7 +40,7 @@ export function dressing(input:DetailInput):Detail[]{
     const patch=contentHash(`${stable}/patch/${tile.face}/${tile.column>>2}/${tile.row>>2}`)/0x100000000;
     let state=contentHash(`${stable}/${key}`);
     const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
-    const candidates=(quality==='low'?1:2)+(geology===undefined?0:2+Math.round(geology*3));
+    const candidates=(quality==='low'?1:2)+(geology===undefined?0:(quality==='high'?5:2)+Math.round(geology*4));
     for(let i=0;i<candidates;i++){
       const u=.12+.76*next(),v=.12+.76*next(), roll=next();
       const siteAt=(u:number,v:number)=>{
@@ -56,15 +57,18 @@ export function dressing(input:DetailInput):Detail[]{
       const shape=contentHash(`${stable}/shape/${key}/${i}`);
       if(i>=2&&roll<.35-slope*.18-(geology??0)*.2)continue;
       const extra=i>=2&&roll<.80;
-      const asset=extra&&!input.ice&&!input.melted?
+      const cluster=geology!==undefined&&patch<.40+geology*.24&&slope>.16&&i===0&&roll>.39;
+      const formation=cluster&&(!input.ice&&!input.melted);
+      const asset=formation?FORMATIONS[(slope>.43?2:0)+shape%2]!:
+        extra&&!input.ice&&!input.melted?
         SMALL[shape%SMALL.length]!:input.ice&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
         input.melted&&roll>.54?'stone-basalt':
         slope>.32&&roll>.50?(roll>.93?'spire-broken':OUTCROPS[shape%OUTCROPS.length]!):
         roll>.87?BOULDERS[shape%BOULDERS.length]!:
         SMALL[Math.min(3,Math.floor(roll*4))]!;
-      const size=extra?.19+sizeRoll*.44:roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
+      const size=formation?.59+sizeRoll*.94:extra?.19+sizeRoll*.44:roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
       const large=asset.startsWith('spire')||asset.startsWith('strata')||asset.startsWith('boulder');
-      if(!routeClear(site,input.protectedRoute,radiusM,large?3.6+size:1.5))continue;
+      if(!routeClear(site,input.protectedRoute,radiusM,formation?5.4*size+3.6:large?3.6+size:1.5))continue;
       result.push({detail:{id:`${key}/${i}`,asset,site,scale:size,yaw},distance});
     }
   }

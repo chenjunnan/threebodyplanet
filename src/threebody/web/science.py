@@ -36,7 +36,7 @@ def query_trajectory(
             "samples": [], "sample_count": 0, "display_count": 0,
             "range_start_s": None, "range_end_s": None,
             "complete": False, "data_status": "NO_COMMITTED_TRAJECTORY",
-            "units": {"time": "s", "position": "m"},
+            "units": {"time": "s", "position": "m", "velocity": "m/s"},
         }
     # Two sequential passes yield exact bounded-memory, deterministic uniform sample
     # selection. No display interpolation, and both interval endpoints are included.
@@ -57,6 +57,9 @@ def query_trajectory(
             "positions_m": {
                 body.id: list(body.position_m) for body in sample.bodies
             },
+            "velocities_mps": {
+                body.id: list(body.velocity_mps) for body in sample.bodies
+            },
         })
     if len(points) != len(selected_indices):
         raise ConfigError("logical trajectory changed while querying the archive")
@@ -70,7 +73,7 @@ def query_trajectory(
         "range_end_s": points[-1]["t_s"] if points else None,
         "complete": reader.manifest.task.status in {"COMPLETED", "COLLISION"},
         "data_status": reader.manifest.task.status,
-        "units": {"time": "s", "position": "m"},
+        "units": {"time": "s", "position": "m", "velocity": "m/s"},
         "display_sampling": "uniform_record_index_no_interpolation",
     }
 

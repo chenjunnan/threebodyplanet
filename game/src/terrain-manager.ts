@@ -6,7 +6,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import type { Scenario } from './api';
 import {
   cross, cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
-  localToEcef, normalize, playerTileCover, stitchTerrainEdge, terrainGridHeight, terrainHeight, tileKey, tileNormal, tileResolution,
+  localToEcef, normalize, playerTileCover, regionalDepth, stitchTerrainEdge, terrainGridHeight, terrainHeight, tileKey, tileNormal, tileResolution,
   tileSurfacePoint, type CubeTile,
   type LocalFrame, type Vec3,
 } from './physics';
@@ -48,6 +48,7 @@ export class TerrainManager {
   private pending:Selection[]=[];
   private lastCenter='';
   private generation=0;
+  private flightClearance=0;
   private readonly builds:number[]=[];
   private cachedElevation: {latitude:number;longitude:number; value:number}|null=null;
 
@@ -76,7 +77,7 @@ export class TerrainManager {
   }
 
   private renderedHeight(normal:Vec3):number|null{
-    for(let level=this.level+4;level>=this.level-3;level--){
+    for(let level=this.level+4;level>=Math.max(0,this.level-8);level--){
       const chunk=this.activeCover.get(tileKey(cubeTileAt(normal,level)));
       if(!chunk)continue;
       const height=terrainGridHeight(normal,chunk.tile,chunk.resolution,chunk.points,this.scenario.radius_m);
@@ -137,15 +138,18 @@ export class TerrainManager {
   setQuality(quality:number) {
     if(quality===this.quality)return;
     this.quality=quality;
+    this.lastCenter='';
     this.appearance.setQuality(quality);
     for(const item of [...this.chunks.values(),...this.replacements.values()])item.mesh.material=this.appearance.ground;
   }
 
-  update(latitude:number,longitude:number,camera?:Vec3) {
+  update(latitude:number,longitude:number,camera?:Vec3,clearance=this.flightClearance) {
+    this.flightClearance=clearance;
+    const extent=regionalDepth(clearance,this.scenario.radius_m,this.width);
     const direction=geodeticUnit(latitude,longitude);
     const view=camera?normalize(localToEcef(this.frame,...camera)):direction;
     // Sub-cell hysteresis keeps geometry stable while the camera walks or orbits.
-    const center=tileKey(cubeTileAt(direction,this.level+4));
+    const center=tileKey(cubeTileAt(direction,this.level+4))+'/'+extent;
     if(center!==this.lastCenter){
       this.generation++;
       for(const chunk of this.replacements.values())this.release(chunk);
@@ -153,19 +157,20 @@ export class TerrainManager {
       this.retiring=true;
       this.lastCenter=center;
       const focus=cubeTileAt(direction,this.level+4);
-      const cover=playerTileCover(tileNormal(focus,.5,.5),this.level);
+      const cover=playerTileCover(tileNormal(focus,.5,.5),this.level,extent);
       const byKey=new Map(cover.map(tile=>[tileKey(tile),tile]));
       const borderProbe=[[-.001,.5],[1.001,.5],[.5,-.001],[.5,1.001]] as const;
       this.selection=cover.map(tile=>{
         const key=tileKey(tile);
         const distance=Math.hypot(...sub(view,tileNormal(tile,.5,.5)))*this.scenario.radius_m;
         const width=this.width*2**(this.level-tile.level);
-        const resolution=tile.level<this.level?8:tileResolution(distance,width);
+        const baseResolution=tile.level<this.level?8:tileResolution(distance,width);
+        const resolution=this.quality<1&&baseResolution===32?64:baseResolution;
         const cached=this.chunks.get(key);
         if(cached)cached.used=this.generation;
         const borders=borderProbe.map(([u,v])=>{
           const point=tileNormal(tile,u,v);
-          for(let level=tile.level-1;level>=this.level-3;level--){
+          for(let level=tile.level-1;level>=Math.max(0,this.level-extent);level--){
             const neighbour=byKey.get(tileKey(cubeTileAt(point,level)));
             if(neighbour)return neighbour;
           }
@@ -237,6 +242,7 @@ export class TerrainManager {
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 
   get meshCount(){return this.activeCount}
+  get renderOrigin(){return this.frame.originEcef}
   get projectionVersion(){return this.projectionRevision}
   get rockMaterial(){return this.appearance.ground}
   get surfaceStats(){return this.appearance.surface.stats()}

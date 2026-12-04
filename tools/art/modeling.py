@@ -164,7 +164,24 @@ def industrial(model: Model, family: str, dimensions, code: int):  # noqa: PLR09
         model.material(*args)
     box, pipe = model.box, model.tube
     box((0, 0, h * 0.05), (w * 0.96, d * 0.94, h * 0.1), "elastomer")
-    if family in {"mast", "weather", "dish", "sign"}:
+    if family == "thruster":
+        box((0, 0, h * .51), (w * .48, d * .77, h * .78), "shell")
+        box((0, -d * .41, h * .65), (w * .32, d * .20, h * .25), "paint")
+        for side in [-1, 1]:
+            x = side * w * .397
+            box((x, 0, h * .60), (w * .19, d * .88, h * .61), "shell")
+            pipe((x, -d * .11, h * .51), d * .23, h * .53, "bare-metal")
+            pipe((x, -d * .11, h * .15), d * .26, h * .21, "bare-metal", top_radius=d * .18)
+            pipe((x, -d * .11, h * .045), d * .15, h * .035, "elastomer")
+            pipe((x + side * w * .08, -d * .20, h * .76), d * .13, h * .14,
+                 "bare-metal", rotation=(0, math.pi / 2, 0), top_radius=d * .085)
+            for j in range((8, 5, 3)[model.lod]):
+                box((side * w * .16, -d * .475, (.29 + j * .04) * h),
+                    (w * .13, d * .08, h * .015), "bare-metal")
+            box((side * w * .11, -d * .54, h * .73), (w * .034, d * .035, h * .023), "status-glow")
+            model.cable([(x, -d * .23, h * .44), (side * w * .30, -d * .48, h * .29),
+                         (side * w * .17, -d * .52, h * .40)], d * .037, "elastomer")
+    elif family in {"mast", "weather", "dish", "sign"}:
         box((0, 0, h * 0.13), (w * 0.68, d * 0.70, h * 0.19), "shell")
         for i in [-1, 1]:
             box((w * 0.34 * i, 0, h * 0.08), (w * 0.18, d * 0.95, h * 0.16), "paint")
@@ -484,18 +501,28 @@ def geology(model: Model, family: str, size, seed: int):
             if count > 1
             else (0.0, 0.0)
         )
-        layered = family in {"slab", "fold"}
+        formation = family in {"scarp", "split", "needle", "joint"}
+        layered = family in {"slab", "fold"} or formation
         shaped = family in {"ridge", "rounded", "wedge"}
         large = layered or shaped or family == "boulder"
         sides = (13, 8, 6)[model.lod] if large else (7, 6, 5)[model.lod]
         levels = (6, 4, 3)[model.lod] if large else (4, 3, 3)[model.lod]
+        if formation:
+            sides = (64, 32, 14)[model.lod]
+            levels = (36, 19, 9)[model.lod]
         positions = []
         phase = rng.random() * math.tau
         grain_axis = rng.random() * math.tau
         shear = rng.uniform(-.10, .10) if layered else rng.uniform(-.26, .26)
         for layer in range(levels):
             t = layer / (levels - 1)
-            if layered:
+            if formation:
+                ledge = .058 * math.sin(t * 69 + phase) + .085 * math.sin(t * 26 + phase)
+                taper = {"scarp": .35, "split": .49, "needle": .93, "joint": .46}[family]
+                profile = (1 + ledge) * (1 - taper * t**1.45) + .15 * (1 - t)**8
+                if family == "scarp":
+                    profile -= .09 * math.tanh((t - .56) * 27) + .065 * math.tanh((t - .78) * 30)
+            elif layered:
                 ledge = .074 * math.sin(t * 18 + phase) + .069 * math.sin(t * 8 + phase)
                 profile = (.96 + ledge) * (1.0 - 0.31 * t)
             elif family == "rounded":
@@ -520,6 +547,17 @@ def geology(model: Model, family: str, size, seed: int):
                     height = t * (.73 + .23 * across) + .035 * math.sin(3 * ang + phase)
                 elif shaped:
                     height = t * (.75 + .07 * across) + .027 * math.sin(3 * ang + phase)
+                if formation:
+                    seam = max(0, math.cos(ang * 5 + phase + .6 * t))**8
+                    grain = math.sin(ang * 29 - t * 19) * math.sin(ang * 23 + t * 43)
+                    noise *= 1 - seam * .17 + grain * .042
+                    if family == "split":
+                        noise *= 1 - .33 * max(0, math.cos(2 * (ang - .16 * t)))**14 * t
+                    if family == "joint":
+                        noise *= 1 + .13 * math.cos(6 * ang)
+                    broken_edge = .021 if family == "needle" else .064
+                    height += broken_edge * t * math.sin(ang * 3 + grain_axis)
+                    shear = -.38 if family == "needle" else .10
                 positions.append(
                     (
                         origin[0]
@@ -553,7 +591,12 @@ def geology(model: Model, family: str, size, seed: int):
                     faces.extend([(a, b, b + sides), (a, b + sides, a + sides)])
             last = (levels - 1) * sides
             faces.append(tuple(reversed(range(sides))))
-            if family == "fold":
+            if formation:
+                crown = len(positions)
+                crown_height = h * (1 if family == "needle" else .88)
+                positions.append((w * (shear * .55 + .04), d * .10, crown_height))
+                faces.extend((last + j, last + (j + 1) % sides, crown) for j in range(sides))
+            elif family == "fold":
                 crown = len(positions)
                 positions.append((w * .13, -d * .14, h * .83))
                 faces.extend((last + j, last + (j + 1) % sides, crown) for j in range(sides))
@@ -591,7 +634,7 @@ def geology(model: Model, family: str, size, seed: int):
         mesh.materials.append(material)
         obj = bpy.data.objects.new(f"fracture-{i}", mesh)
         bpy.context.collection.objects.link(obj)
-        if model.lod < 2 and (large or family == "column"):
+        if model.lod < 2 and (large or family == "column") and not formation:
             bevel = obj.modifiers.new("fracture edge bevel", "BEVEL")
             bevel.width = min(w, d, h) * .041
             bevel.segments = 2 if model.lod == 0 else 1

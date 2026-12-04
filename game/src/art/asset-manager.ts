@@ -5,7 +5,7 @@ import type { Material } from '@babylonjs/core/Materials/material';
 import type { Scene } from '@babylonjs/core/scene';
 
 export type ArtQuality='high'|'medium'|'low';
-export const qualityName=(scaling:number):ArtQuality=>scaling===1?'high':scaling===2?'low':'medium';
+export const qualityName=(scaling:number):ArtQuality=>scaling<=1?'high':scaling===2?'low':'medium';
 export const ART_VERSION='p231-art-v1';
 const PATH=import.meta.env.BASE_URL+'art/';
 export const artURL=(path:string)=>PATH+path;

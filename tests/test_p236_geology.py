@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from threebody.physics.environment.geology import morphology_indices, tide_tensor, time_weights
-from threebody.web.geology_contract import generate_morphology
+from threebody.web.geology_contract import generate_morphology, strengthen_regions
 from threebody.web.planet_scenarios import (
     environment_terrain_height,
     environment_terrain_model,
@@ -44,7 +44,8 @@ def test_time_weighting_and_molten_relief_counterexample():
     assert melt["ruggedness"] < high["ruggedness"]
 
 
-def test_v3_height_matches_game_and_surface_at_poles_seams_and_features():
+@pytest.mark.parametrize("upgraded", [False, True])
+def test_height_matches_game_and_surface_at_poles_seams_and_features(upgraded):
     if not shutil.which("node"):
         pytest.skip("Node required for shared height comparison")
     seed, relief = 236, 60000.0
@@ -64,6 +65,16 @@ def test_v3_height_matches_game_and_surface_at_poles_seams_and_features():
     }
     model = generate_morphology(base, profile, seed, 6e6, relief)
     points = [[0, 0, 1], [0, 0, -1], [2**-0.5, 2**-0.5, 0], [-1, 0, 0]]
+    if upgraded:
+        old_count = len(model["faults"])
+        previous = json.loads(json.dumps(model))
+        model = strengthen_regions(model, profile, 6e6, relief)
+        assert model["model"] == "planetary_terrain_v4"
+        assert len(model["faults"]) == 2 * old_count
+        assert all(first["half_width_rad"] < old["half_width_rad"]
+                   for first, old in zip(model["ridges"], previous["ridges"], strict=True))
+        assert all(abs(np.dot(f["center_unit"], f["great_circle_normal_unit"])) < 1e-10
+                   for f in model["faults"][old_count:])
     points += [fault["center_unit"] for fault in model["faults"]]
     points += [basin["center_unit"] for basin in model["basins"]]
     modes = terrain_modes(seed)
