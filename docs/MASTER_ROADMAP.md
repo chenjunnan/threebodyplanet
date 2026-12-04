@@ -118,3 +118,9 @@ P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
 新世界的地貌由验证过的潮汐、热环境和已明确标注的物质先验生成。科学 Surface 与 Game 消费同一冻结地形。喷气背包扩展探索尺度，并使用真实归档观察行星和三恒星。归档覆盖、目标命中、实机渲染和人工美术验收分别记录。
 
 [地貌与飞行规格](P236_GEOLOGY_FLIGHT_SPEC.md) · [实测报告](development/P236_REPORT.md)
+
+### P2.3.6-bis / ter 轨道观察与行星环境
+
+扩展科学归档世界的飞行可见范围、行星几何、恒星导航和高品质地貌。地貌 v4 以新修订绑定已经核验的科学输入及独立地形来源哈希。Draft PR 等待用户在实际 Game 中验收，P2.4 生存系统继续暂缓。
+
+[轨道渲染](P236_BIS_ORBIT_RENDERING_SPEC.md) · [环境美术](P236_TER_ENVIRONMENT_ART_SPEC.md) · [验收](development/P236_BIS_TER_ACCEPTANCE.md)

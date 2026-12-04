@@ -75,7 +75,7 @@ def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--screenshot")
     parser.add_argument("--query", default="")
-    parser.add_argument("--quality", choices=("1", "1.5", "2"), default="1.5")
+    parser.add_argument("--quality", choices=("0.85", "1", "1.5", "2"), default="1.5")
     parser.add_argument("--frames", type=int, default=150)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="p231-benchmark-") as folder:

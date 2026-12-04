@@ -13,7 +13,7 @@ import numpy as np
 from test_m5b_browser import _live_server, sync_playwright
 from test_p2_gameplay import wait_game
 
-from threebody.web.world_catalog import readiness, world_archive
+from threebody.web.world_catalog import readiness, world_archive, world_scenario
 
 
 def daylight(archive, latitude, longitude):
@@ -48,7 +48,7 @@ def diagnostic_hook(route):
     route.fulfill(response=response, body=source)
 
 
-def visit(browser, base, root, row, out, movie, quality):
+def visit(browser, base, root, row, out, movie, quality, feature=None):
     expected = row["readiness"]
     run = expected["run_id"]
     verified = readiness(root, run)
@@ -58,6 +58,22 @@ def visit(browser, base, root, row, out, movie, quality):
         if verified[key] != expected[key]:
             raise ValueError(f"{run} has changed {key}")
     site = row["terrain_statistics"]["landing_site"]
+    pitch, yaw = -15.0, 0.0
+    if feature:
+        morphology = world_scenario(root, run, verified["coverage_s"][0])["terrain_model"]
+        candidates = morphology[feature]
+        key = "canyon_depth_fraction" if feature == "faults" else "amplitude_fraction"
+        part = max(candidates, key=lambda candidate: candidate[key])
+        centre = np.array(part["center_unit"])
+        side = np.array(part["great_circle_normal_unit"])
+        angle = part["half_width_rad"] * 0.80
+        up = centre * np.cos(angle) + side * np.sin(angle)
+        latitude, longitude = np.arcsin(up[2]), np.arctan2(up[1], up[0])
+        east = np.array([-np.sin(longitude), np.cos(longitude), 0.0])
+        north = np.cross(up, east)
+        yaw = float(np.rad2deg(np.arctan2(centre @ east, centre @ north)))
+        site = {"latitude": float(np.rad2deg(latitude)), "longitude": float(np.rad2deg(longitude))}
+        pitch = 5.0 if feature == "ridges" else -7.0
     t = daylight(world_archive(root, run), site["latitude"], site["longitude"])
     params = urlencode(
         {
@@ -66,7 +82,8 @@ def visit(browser, base, root, row, out, movie, quality):
             "t_s": t,
             "latitude_deg": site["latitude"],
             "longitude_deg": site["longitude"],
-            "view_elevation_deg": -15,
+            "view_elevation_deg": pitch,
+            "view_azimuth_deg": yaw,
         }
     )
     profile = {"viewport": {"width": 1152, "height": 720}}
@@ -96,6 +113,9 @@ def visit(browser, base, root, row, out, movie, quality):
             "game.quality===arg[0] && game.art.suit.tier===arg[1]",
             [float(quality), "high" if float(quality) <= 1 else "low"],
         )
+    if row["id"] == "S02" or feature:
+        page.keyboard.press("KeyF")
+        wait_game(page, "game.lamp")
     return context, page, errors
 
 
@@ -214,7 +234,7 @@ def run_world(browser, base, root, out, row, movie, quality):
           g.flight.velocity=[0,0,0]; g.flight.orbitAltitude=null;
         }""")
         page.keyboard.press("KeyL")
-        wait_game(page, "game.flight.mode==='Grounded'")
+        wait_game(page, "game.flight.mode==='Grounded'", timeout=100000)
         take("return")
     video = page.video
     context.close()
@@ -226,6 +246,65 @@ def run_world(browser, base, root, out, row, movie, quality):
     return results
 
 
+def landform_frames(browser, base, args, records):
+    scenes = [
+        ("V01", "T01", "faults"),
+        ("V02", "T01", None),
+        ("V03", "T01", "ridges"),
+        ("V04", "T04", None),
+        ("V05", "T03", None),
+        ("V06", "T03", None),
+    ]
+    frames = []
+    for label, key, feature in scenes:
+        if args.world and key not in args.world:
+            continue
+        row = records[key]
+        context, page, errors = visit(
+            browser,
+            base,
+            args.root,
+            row,
+            args.out,
+            False,
+            args.quality,
+            feature,
+        )
+        metadata = {
+            k: row["readiness"][k]
+            for k in (
+                "world_id",
+                "revision_id",
+                "initial_state_sha256",
+            )
+        }
+        if label in {"V05", "V06"}:
+            page.keyboard.press("KeyB")
+            page.wait_for_function(
+                "() => window.auditGame.flightVisual?.ready && window.auditGame.track.length>0",
+                timeout=55000,
+            )
+            if label == "V06":
+                page.keyboard.press("KeyO")
+            page.evaluate(
+                """orbit => {
+              const g=window.auditGame,f=g.flight;
+              f.height=orbit?f.orbitAltitude:g.flightSurface(f.site)+1000;f.velocity=[0,0,0];
+            }""",
+                label == "V06",
+            )
+            if label == "V06":
+                wait_game(page, "game.flight.mode==='OrbitAssist'")
+                page.locator("#orbit-panel summary").click()
+            else:
+                wait_game(page, "game.flight.clearanceM>900 && game.pendingTiles===0")
+        frames.append(shot(page, metadata, label, key, args.out, hud=label == "V06"))
+        context.close()
+        if errors:
+            raise RuntimeError(f"{label} errors: {errors[:3]}")
+    return frames
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("runs"))
@@ -235,6 +314,7 @@ def main():
     )
     parser.add_argument("--world", action="append")
     parser.add_argument("--movie", action="store_true")
+    parser.add_argument("--landforms", action="store_true")
     parser.add_argument("--quality", choices=("0.85", "1", "1.5", "2"), default="1.5")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -242,6 +322,11 @@ def main():
     results = []
     with _live_server(args.root.resolve()) as base, sync_playwright() as api:
         browser = api.chromium.launch(headless=True)
+        if args.landforms:
+            results.extend(landform_frames(browser, base, args, {row["id"]: row for row in rows}))
+            (args.out / "contexts.json").write_text(json.dumps(results, indent=2) + "\n")
+            browser.close()
+            return
         for row in rows:
             if args.world and row["id"] not in args.world:
                 continue
