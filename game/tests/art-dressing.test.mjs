@@ -23,3 +23,15 @@ test('water excludes dry dressing, ice has distinct assets and each quality has 
   assert.ok(dressing({...config,quality:'low'}).length<=18);
   assert.ok(dressing({...config,quality:'high'}).length<=122);
 });
+
+test('boulder silhouettes vary within a site and shared rocks keep their shape across qualities',()=>{
+  const medium=dressing(config);
+  const high=dressing({...config,quality:'high'});
+  const low=dressing({...config,quality:'low'});
+  const boulders=high.filter(point=>point.asset.startsWith('boulder-'));
+  assert.ok(new Set(boulders.map(point=>point.asset)).size>=3);
+  const byId=new Map(high.map(point=>[point.id,point]));
+  const shared=[...medium,...low].filter(point=>byId.has(point.id));
+  assert.ok(shared.length>=12);
+  for(const point of shared)assert.deepEqual(point,byId.get(point.id));
+});

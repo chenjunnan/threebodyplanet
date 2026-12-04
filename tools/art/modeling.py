@@ -484,17 +484,26 @@ def geology(model: Model, family: str, size, seed: int):
             if count > 1
             else (0.0, 0.0)
         )
-        sides = (13, 8, 6)[model.lod] if family in {"boulder", "slab"} else (7, 6, 5)[model.lod]
-        levels = (6, 4, 3)[model.lod] if family in {"slab", "boulder"} else (4, 3, 3)[model.lod]
+        layered = family in {"slab", "fold"}
+        shaped = family in {"ridge", "rounded", "wedge"}
+        large = layered or shaped or family == "boulder"
+        sides = (13, 8, 6)[model.lod] if large else (7, 6, 5)[model.lod]
+        levels = (6, 4, 3)[model.lod] if large else (4, 3, 3)[model.lod]
         positions = []
         phase = rng.random() * math.tau
         grain_axis = rng.random() * math.tau
-        shear = rng.uniform(-.26, .26) if family != "slab" else rng.uniform(-.10, .10)
+        shear = rng.uniform(-.10, .10) if layered else rng.uniform(-.26, .26)
         for layer in range(levels):
             t = layer / (levels - 1)
-            if family == "slab":
+            if layered:
                 ledge = .074 * math.sin(t * 18 + phase) + .069 * math.sin(t * 8 + phase)
                 profile = (.96 + ledge) * (1.0 - 0.31 * t)
+            elif family == "rounded":
+                profile = math.sqrt(1.0 - ((t - .27) / .79) ** 2)
+            elif family == "ridge":
+                profile = (0.80 + 0.24 * math.sin(math.pi * t)) * (1.0 - .55 * t**2)
+            elif family == "wedge":
+                profile = (0.85 + 0.18 * math.sin(math.pi * t)) * (1.0 - .37 * t**2)
             elif family in {"column", "crystal", "ice"}:
                 profile = 1.0 - 0.80 * t**2.5
             else:
@@ -502,9 +511,15 @@ def geology(model: Model, family: str, size, seed: int):
             for j in range(sides):
                 ang = phase + j * math.tau / sides
                 noise = 1 + .16 * math.cos(3 * ang + grain_axis) + .09 * math.sin(5 * ang)
-                if family in {"slab", "column", "boulder"}:
+                across = math.cos(ang - grain_axis)
+                if large or family == "column":
                     # Facet along the same fracture direction in all three LODs.
-                    noise *= 1 - .19 * max(0, math.cos(ang - grain_axis)) ** 6
+                    noise *= 1 - .19 * max(0, across) ** 6
+                height = t * .88 + .01 + .038 * math.sin(2 * ang + phase) + .09 * math.cos(ang) * t
+                if family in {"wedge", "fold"}:
+                    height = t * (.73 + .23 * across) + .035 * math.sin(3 * ang + phase)
+                elif shaped:
+                    height = t * (.75 + .07 * across) + .027 * math.sin(3 * ang + phase)
                 positions.append(
                     (
                         origin[0]
@@ -513,24 +528,37 @@ def geology(model: Model, family: str, size, seed: int):
                         origin[1]
                         + math.sin(ang) * d * 0.5 * profile * noise
                         + d * (t - 0.39) * 0.14,
-                        h
-                        * (
-                            t * .88 + .01 + .038 * math.sin(2 * ang + phase)
-                            + .09 * math.cos(ang) * t
-                        ),
+                        h * height,
                     )
                 )
+        if family == "rounded":
+            positions.extend([
+                (w * .10, -d * .10, h * .95),
+                (-w * .13, d * .13, h * .86),
+            ])
+        elif family == "ridge":
+            # The crest stands above broad, offset shoulders on either side.
+            positions.extend([
+                (-w * .27, d * .06, h * .85),
+                (w * .09, d * .09, h),
+                (w * .27, -d * .12, h * .91),
+            ])
         mesh = bpy.data.meshes.new("fracture rings")
-        if family == "slab":
+        if layered:
             # Deliberately retain alternating ledge rings instead of convexifying the layers.
             faces = []
             for level in range(levels - 1):
                 for j in range(sides):
                     a, b = level * sides + j, level * sides + (j + 1) % sides
                     faces.extend([(a, b, b + sides), (a, b + sides, a + sides)])
-            faces.extend(
-                [tuple(reversed(range(sides))), tuple(range((levels - 1) * sides, levels * sides))]
-            )
+            last = (levels - 1) * sides
+            faces.append(tuple(reversed(range(sides))))
+            if family == "fold":
+                crown = len(positions)
+                positions.append((w * .13, -d * .14, h * .83))
+                faces.extend((last + j, last + (j + 1) % sides, crown) for j in range(sides))
+            else:
+                faces.append(tuple(range(last, levels * sides)))
             mesh.from_pydata(positions, [], faces)
         else:
             bm = bmesh.new()
@@ -563,7 +591,7 @@ def geology(model: Model, family: str, size, seed: int):
         mesh.materials.append(material)
         obj = bpy.data.objects.new(f"fracture-{i}", mesh)
         bpy.context.collection.objects.link(obj)
-        if model.lod < 2 and family in {"slab", "boulder", "column"}:
+        if model.lod < 2 and (large or family == "column"):
             bevel = obj.modifiers.new("fracture edge bevel", "BEVEL")
             bevel.width = min(w, d, h) * .041
             bevel.segments = 2 if model.lod == 0 else 1

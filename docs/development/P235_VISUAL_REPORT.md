@@ -99,3 +99,9 @@
 [地面采样与落岩记录](p235-screenshots/terrain-contact/contact-check.json) · [三轮性能原始记录](p235-screenshots/terrain-contact/performance.json)
 
 隔离运行 SwiftShader WebGL2 固定路线三轮，每轮 150 帧。中画质实际分辨率 853×480，绘制调用 120，地形三角面 64,832。三轮的 P50/P95/P99 中位数为 59.1/75.2/85.6 ms，高于 55/70/85 ms 建议值。三轮结果存在明显波动，尚未取得可用的 GPU 计时或实体 GPU 性能结果。
+
+## 岩石轮廓与落脚
+
+巨岩按世界和地块种子混合尖脊、圆顶、楔形斜顶与少量扁岩台。起伏区增加倾斜层岩。地块间的岩形选择独立于原摆放坐标，共有的岩石切换画质后保留相同轮廓类型。三档模型均使用各自的场景网格提供碰撞和落脚面。
+
+在 `my-world-2-3` 的中画质 Game 中，用正式移动逻辑和场景模型验证了三种巨岩都会阻挡地面步行，随后可起跳并在松开方向键后站稳一秒。三个落脚点比底部地面分别高约 0.49、0.77 和 0.69 m。[圆顶](p235-screenshots/rock-variety/p235-variety-boulder-rounded.png) · [楔形斜顶](p235-screenshots/rock-variety/p235-variety-boulder-iron.png) · [尖脊](p235-screenshots/rock-variety/p235-variety-boulder-scarp.png) · [落脚记录](p235-screenshots/rock-variety/standing.json)

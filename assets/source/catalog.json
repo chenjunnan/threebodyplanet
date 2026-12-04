@@ -35,9 +35,9 @@
     ["landing-pad", "临时登陆平台", "deck", [5.5,4.9,0.37], 58]
   ],
   "rocks": [
-    ["boulder-scarp", "断壁巨岩", "boulder", [1.59,1.14,0.98], 71],
-    ["boulder-rounded", "风磨巨岩", "boulder", [1.28,1.08,0.85], 72],
-    ["boulder-iron", "铁色巨砾", "boulder", [1.4,0.84,0.62], 73],
+    ["boulder-scarp", "断壁巨岩", "ridge", [1.59,1.14,0.98], 71],
+    ["boulder-rounded", "风磨巨岩", "rounded", [1.28,1.08,0.85], 72],
+    ["boulder-iron", "铁色巨砾", "wedge", [1.4,0.84,0.62], 73],
     ["boulder-slab", "扁平岩台", "slab", [1.85,0.91,0.57], 74],
     ["stone-ledge", "裂缘岩块", "boulder", [0.9,0.69,0.57], 75],
     ["stone-basalt", "深色火成岩块", "boulder", [0.57,0.76,0.58], 76],
@@ -53,7 +53,7 @@
     ["gravel-mixed", "混合角砾群", "gravel", [0.94,0.78,0.25], 86],
     ["strata-rust", "铁锈色叠层岩", "slab", [2.1,0.94,1.14], 89],
     ["strata-grey", "灰色沉积岩层", "slab", [1.78,0.96,1.03], 90],
-    ["strata-fold", "倾斜叠层岩", "slab", [1.94,1.11,1.29], 91],
+    ["strata-fold", "倾斜叠层岩", "fold", [1.94,1.11,1.29], 91],
     ["spire-broken", "断顶岩柱", "column", [1.03,0.78,2.11], 92],
     ["spire-needle", "楔形岩柱", "column", [0.83,0.82,2.56], 93],
     ["spire-square", "方截面岩柱", "column", [1.04,0.73,1.72], 94],

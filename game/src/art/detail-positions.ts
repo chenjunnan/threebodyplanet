@@ -9,6 +9,8 @@ export interface DetailInput {
   melted?:boolean;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
 }
 const SMALL=['gravel-sharp','gravel-coarse','stone-spall','stone-ledge'] as const;
+const BOULDERS=['boulder-scarp','boulder-rounded','boulder-iron','boulder-scarp','boulder-rounded','boulder-slab'] as const;
+const OUTCROPS=['strata-fold','strata-grey','strata-fold','strata-rust'] as const;
 export function routeClear(point:Site,route:readonly Site[],radiusM:number,clearanceM:number){
   if(!route.length)return true;
   const p=geodeticUnit(point.latitude,point.longitude);
@@ -47,10 +49,12 @@ export function dressing(input:DetailInput):Detail[]{
       if(!Number.isFinite(h)||(input.waterLevelM??-Infinity)>h+.15)continue;
       const edge=siteAt(u+.10,v+.065),span=geodesic(site,edge,radiusM).distanceM;
       const slope=Math.abs(h-input.elevation(edge))/Math.max(.25,span);
+      // Draw shapes separately so a new silhouette does not move existing dressing.
+      const shape=contentHash(`${stable}/shape/${key}/${i}`);
       const asset=input.ice&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
         input.melted&&roll>.54?'stone-basalt':
-        slope>.32&&roll>.50?(patch<.37?'strata-grey':roll>.86?'spire-broken':'strata-rust'):
-        roll>.87?(patch<.41?'boulder-scarp':'boulder-slab'):
+        slope>.32&&roll>.50?(roll>.93?'spire-broken':OUTCROPS[shape%OUTCROPS.length]!):
+        roll>.87?BOULDERS[shape%BOULDERS.length]!:
         SMALL[Math.min(3,Math.floor(roll*4))]!;
       const size=roll>.87?.82+sizeRoll*1.33:roll>.65?.55+sizeRoll*.49:.34+sizeRoll*.46;
       const large=asset.startsWith('spire')||asset.startsWith('strata')||asset.startsWith('boulder');
