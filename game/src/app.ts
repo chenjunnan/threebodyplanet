@@ -41,6 +41,7 @@ declare global {
    movement:string;feetM:number;speedMps:number;cameraDistance:number;
    scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;
    flight?:{mode:string;heightM:number;speedMps:number;clearanceM:number;system:boolean;stars:number};
+   renderCamera?:{frame:string;position:number[];rotation:number[];fovDeg:number};
    expedition:ReturnType<ExpeditionGame['diagnostics']>;
    art:{assets:ReturnType<AssetManager['stats']>;surface:TerrainManager['surfaceStats'];
     landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;suit:ReturnType<Astronaut['diagnostics']>;reference:boolean;haze:number};
@@ -62,7 +63,7 @@ function makeUi(root:HTMLElement):Ui{
   '<button id="play">暂停</button><input id="time" type="range"><span id="time-text"></span>',
   '<select id="speed"><option value="1">1×</option><option value="60" selected>60×</option>',
   '<option value="3600">3600×</option></select></div>',
-  '<small>WASD · Shift 奔跑 · Space 跳跃 · ←/→ 转向 · 滚轮调镜头 · V 视角 · E 扫描 · N 放信标 · Tab 扫描器 · M 地图 · J 日志 · F 照明 · B 喷气飞行 · H 显隐 HUD · R 重置 · Esc 释放鼠标</small></div>',
+  '<small>WASD · Shift 奔跑 · Space 跳跃 · 方向键调整视角 · 滚轮调镜头 · V 视角 · E 扫描 · N 放信标 · Tab 扫描器 · M 地图 · J 日志 · F 照明 · B 喷气飞行 · H 显隐 HUD · R 重置 · Esc 释放鼠标</small></div>',
   '<aside id="map" hidden><canvas id="map-canvas" width="300" height="160" aria-label="全球传送地图"></canvas>',
   '<div>点标记导航 · 全局空白处传送 · Shift＋点击始终传送</div></aside>',
   '<aside id="settings" hidden><label>画质 <select id="graphics-quality"><option value="1">高</option>',
@@ -490,6 +491,8 @@ class Game{
   }
   const axis=(positive:string,negative:string)=>Number(this.keys.has(positive))-Number(this.keys.has(negative));
   this.camera.rotation.y+=axis('ArrowRight','ArrowLeft')*dt*1.25;
+  this.camera.rotation.x=Math.max(-1.35,Math.min(1.35,
+   this.camera.rotation.x+axis('ArrowDown','ArrowUp')*dt*1.15));
   const wasFlying=this.flight.active;
   if(wasFlying)this.updateFlight(dt,axis);
   if(!wasFlying)this.motion.step({
@@ -579,6 +582,7 @@ class Game{
     suit:this.astronaut.diagnostics(),reference:this.reference,haze:this.weather.heightHaze};
    this.lastArtDiagnostic=now;
   }
+  const viewer=this.scene.activeCamera as FreeCamera;
   window.__P1_DIAGNOSTICS__={
    runId:this.id,latitudeDeg:this.lat,longitudeDeg:this.lon,terrainMeshes:this.terrain.meshCount,
    simulationTimeS:this.t,terrainHash:this.sc.terrain_contract_sha256,observation:!!this.observation,
@@ -591,6 +595,8 @@ class Game{
    markers:this.exploration.markerCount,pendingTiles:this.terrain.pendingCount,quality:this.quality,
    art:this.artDiagnostic,
    lamp:this.lamp.isEnabled(),viewYaw:this.camera.rotation.y,
+   renderCamera:{frame:this.systemView?'system-render':this.flightGlobal?'planet-render':'local-ENU-metres',
+    position:viewer.position.asArray(),rotation:viewer.rotation.asArray(),fovDeg:viewer.fov*180/Math.PI},
    flight:{mode:this.flight.mode,heightM:this.flight.height,clearanceM:this.flightClearance,
     speedMps:this.flight.speed,system:this.systemView,stars:this.flightVisual?.observedStars??0},
    expedition:this.exploration.diagnostics(),

@@ -82,7 +82,10 @@ const surfaceLayers=`
   float patches=p235Noise(plane/64.0+vec2(broad*.73,-broad*.62),1024.0);
   float weathered=p235Noise(plane/16.0+vec2(patches,-broad)*.9,4096.0);
   float slope=1.0-abs(normalW.y);
-  float rock=smoothstep(.012,.19,slope+p231View.x*(patches-.34)*.10);
+  #ifdef P236_GEOLOGY
+    slope+=p231View.x*(patches-.34)*.10;
+  #endif
+  float rock=smoothstep(.012,.19,slope);
   float primary=p231Style.x;
   float secondary=5.0;
   float deposit=smoothstep(.38,.76,patches)*(1.0-rock);
@@ -100,9 +103,17 @@ const surfaceLayers=`
   float textureWeight=(1.0-.66*farWeight)*(1.0-smoothstep(220000.0,3100000.0,reach));
   vec3 warp=vec3(patches-.5,weathered-.5,broad-.5);
   vec3 nearPoint=local+warp*1.35;
+  #ifdef P236_GEOLOGY
+    // Distort the metre-scale scan repeats with a stable, independent local field.
+    float twist=p235Noise(plane/4.0+vec2(3.7,9.1),16384.0)-.5;
+    float shift=p235Noise(plane/8.0+vec2(7.1,-2.7),8192.0)-.5;
+    nearPoint+=vec3(twist,shift,twist-shift)*2.30;
+  #endif
   vec3 farPoint=(local+warp*28.0)*.0625;
-  float nearPixelSize=max(length(dFdx(nearPoint)),length(dFdy(nearPoint)));
-  textureWeight*=1.0-.86*(1.0-farWeight)*smoothstep(.18,1.1,nearPixelSize);
+  #ifdef P236_GEOLOGY
+    float nearPixelSize=max(length(dFdx(nearPoint)),length(dFdy(nearPoint)));
+    textureWeight*=1.0-.86*(1.0-farWeight)*smoothstep(.18,1.1,nearPixelSize);
+  #endif
   vec3 tint=mix(p235TileColor(primary),p235TileColor(secondary),blend);
   float macro=1.0+(broad-.5)*.24+(patches-.5)*.19;
 `;

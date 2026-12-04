@@ -3,6 +3,8 @@ import {DirectionalLight} from '@babylonjs/core/Lights/directionalLight';
 import {HemisphericLight} from '@babylonjs/core/Lights/hemisphericLight';
 import {Color3} from '@babylonjs/core/Maths/math.color';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
+import {RawTexture} from '@babylonjs/core/Materials/Textures/rawTexture';
+import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {FresnelParameters} from '@babylonjs/core/Materials/fresnelParameters';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
@@ -32,28 +34,40 @@ export class FlightVisual {
     this.globe=MeshBuilder.CreateSphere('scientific-terrain-globe',{diameter:2*GLOBE_RADIUS,segments:80},scene);
     this.globe.layerMask=FLIGHT_LAYER;
     const vertices=this.globe.getVerticesData(VertexBuffer.PositionKind)!;
-    const colors=new Float32Array(vertices.length/3*4);
     const {parameters,radius_m,sea_level_m}=scenario;
+    const heightFor=(up:Vec3)=>terrainHeight(up,scenario.terrain_modes,scenario.terrain_model,
+      parameters.relief_m,parameters.terrain_shape_exponent);
     for(let i=0;i<vertices.length;i+=3){
       const up=normalize([vertices[i]!,vertices[i+2]!,vertices[i+1]!]);
-      const h=terrainHeight(up,scenario.terrain_modes,scenario.terrain_model,
-        parameters.relief_m,parameters.terrain_shape_exponent);
-      const ratio=1+h/radius_m;
+      const ratio=1+heightFor(up)/radius_m;
       vertices[i]!*=ratio;vertices[i+1]!*=ratio;vertices[i+2]!*=ratio;
-      const tide=scenario.terrain_model.geology_profile;
-      const ice=(tide?.condensed_ice_fraction??0)>.65;
-      const water=!!scenario.has_surface_water&&h<sea_level_m;
-      const base=water?(ice?[.71,.80,.86]:[.10,.26,.42]):
-        ice?[.63,.66,.69]:[.46,.36,.27];
-      const tint=.82+.27*Math.max(0,Math.min(1,.5+h/parameters.relief_m));
-      colors.set([base[0]!*tint,base[1]!*tint,base[2]!*tint,1],i/3*4);
     }
     this.globe.setVerticesData(VertexBuffer.PositionKind,vertices);
-    this.globe.setVerticesData(VertexBuffer.ColorKind,colors);
+    const width=320,height=160,heights=new Float64Array(width*height);
+    for(let row=0;row<height;row++)for(let col=0;col<width;col++){
+      heights[row*width+col]=heightFor(geodeticUnit(90-(row+.5)*180/height,-(col+.5)*360/width));
+    }
+    const pixels=new Uint8Array(width*height*4);
+    const ice=(scenario.terrain_model.geology_profile?.condensed_ice_fraction??0)>.65;
+    for(let row=0;row<height;row++)for(let col=0;col<width;col++){
+      const i=row*width+col,h=heights[i]!;
+      const east=heights[row*width+(col+1)%width]!-h;
+      const south=heights[Math.min(height-1,row+1)*width+col]!-h;
+      const tint=.85+Math.max(-.18,Math.min(.25,(h-sea_level_m)/parameters.relief_m*.25));
+      const shaded=tint*(.95+Math.max(-.24,Math.min(.25,(east-south)/parameters.relief_m*2.8)));
+      const water=!!scenario.has_surface_water&&h<sea_level_m;
+      const base=water?(ice?[186,209,227]:[18,57,88]):
+        ice?[146,155,161]:[136,112,84];
+      const light=water?tint:shaded;
+      pixels.set([...base.map(value=>Math.round(Math.min(255,value*light))),255],i*4);
+    }
+    const color=RawTexture.CreateRGBATexture(pixels,width,height,scene,true,false,
+      Texture.TRILINEAR_SAMPLINGMODE);
+    color.wrapU=Texture.WRAP_ADDRESSMODE;color.wrapV=Texture.CLAMP_ADDRESSMODE;
     this.globe.hasVertexAlpha=false;
     const ground=new StandardMaterial('global-regolith',scene);
     ground.specularColor.set(0,0,0);ground.maxSimultaneousLights=4;
-    this.globe.material=ground;
+    ground.diffuseTexture=color;this.globe.material=ground;
     for(const light of scene.lights)light.excludeWithLayerMask|=FLIGHT_LAYER;
     const ambient=new HemisphericLight('globe-observation-fill',new Vector3(0,1,0),scene);
     ambient.groundColor.set(.22,.23,.28);ambient.intensity=.22;
@@ -106,9 +120,13 @@ export class FlightVisual {
     this.globe.scaling.setAll(system?Math.max(5,radius*systemScale)/GLOBE_RADIUS:1);
     this.halo.setEnabled(!system&&this.scenario.pressure_pa>0);
     if(system){
+      this.camera.fov=1.05;
       this.camera.position.set(680,860,-860);
       this.camera.upVector.set(0,1,0);this.camera.setTarget(Vector3.Zero());
     }else{
+      const framing=2.2*Math.asin(radius/(radius+Math.max(0,height)));
+      const adjust=Math.max(0,Math.min(1,(height/radius-.22)*8));
+      this.camera.fov=1.05+adjust*Math.max(0,Math.min(1.86,framing)-1.05);
       const up=vec(normal);
       this.camera.position.copyFrom(up.scale(GLOBE_RADIUS*(1+height/radius)));
       const azimuth=site.longitude*Math.PI/180;

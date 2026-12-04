@@ -26,10 +26,11 @@ class GroundPlugin extends MaterialPluginBase {
   quality:ArtQuality='medium';
   loaded:Partial<Record<MapKind,Texture>>={};
   constructor(material:PBRMaterial|StandardMaterial,private readonly placeholder:Texture,private readonly pbr:boolean){
-    super(material,'P231Surface',220,{P231_ACTIVE:false,P231_HIGH:false,P235_NEAR_NORMAL:false},true,true);
+    super(material,'P231Surface',220,{P231_ACTIVE:false,P231_HIGH:false,P235_NEAR_NORMAL:false,P236_GEOLOGY:false},true,true);
   }
   prepareDefines(defines:Record<string,unknown>){
     defines.P231_ACTIVE=this.active;
+    defines.P236_GEOLOGY=this.fracture>0;
     defines.P231_HIGH=this.pbr&&this.quality==='high'&&!!this.loaded.normal&&!!this.loaded.orm;
     defines.P235_NEAR_NORMAL=this.normalDetail&&this.quality==='medium'&&!!this.loaded.normal;
   }
@@ -157,7 +158,13 @@ export class SurfaceLibrary {
       this.fast.specularColor.set(.012+style.ice*.09,.014+style.ice*.11,.016+style.ice*.12);
     }
   }
-  geology(fracture:number){for(const plugin of this.plugins)plugin.fracture=fracture}
+  geology(fracture:number){
+    for(const plugin of this.plugins){
+      if(plugin.fracture===fracture)continue;
+      plugin.fracture=fracture;
+      plugin.markAllDefinesAsDirty();
+    }
+  }
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}
   sample(slot:number){for(const plugin of this.plugins)plugin.preview=slot;this.material.albedoColor.set(.92,.92,.92)}
   stats(){return this.marker}

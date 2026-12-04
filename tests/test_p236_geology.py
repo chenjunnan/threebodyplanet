@@ -100,8 +100,10 @@ def test_vacuum_world_draft_removes_volatile_ice_without_removing_material_slot(
     from threebody.web.world_creation import DraftRequest, draft_world
 
     draft = draft_world(DraftRequest(world_id="dry-test", name="dry", seed=23605, profile="vacuum"))
-    profile = {item.material_id: item.mass_fraction
-               for item in draft.environment.material_profile.components}
+    profile = {
+        item.material_id: item.mass_fraction
+        for item in draft.environment.material_profile.components
+    }
     assert profile["water_ice"] == 0
     assert draft.environment.atmosphere.column_mass_kg_m2 == 0
     assert draft.terrain.model == "planetary_terrain_v3"
@@ -110,6 +112,6 @@ def test_vacuum_world_draft_removes_volatile_ice_without_removing_material_slot(
 def test_thin_air_disk_quadrature_cannot_amplify_incident_starlight():
     from threebody.web.planet_scenarios import _stellar_disk_transmission
 
-    visible, transmission = _stellar_disk_transmission(1.2, .012, [1e-12, 1e-10, 1e-6])
+    visible, transmission = _stellar_disk_transmission(1.2, 0.012, [1e-12, 1e-10, 1e-6])
     assert visible == 1
     assert all(0 <= channel <= visible for channel in transmission)

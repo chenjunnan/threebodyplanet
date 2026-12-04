@@ -114,8 +114,8 @@ export function tileRing(center: CubeTile, radius: number): CubeTile[] {
  }
  return [...result.values()];
 }
-export function tileCover(direction: Vec3, level: number): CubeTile[] {
- const near=tileRing(cubeTileAt(direction,level),4);
+export function tileCover(direction: Vec3, level: number,nearRadius=4): CubeTile[] {
+ const near=tileRing(cubeTileAt(direction,level),nearRadius);
  const selected=new Set(near.map(tileKey));
  const ancestors=new Set<string>();
  for(const tile of near)for(let parent=level-1;parent>=level-3;parent--){
@@ -140,10 +140,13 @@ export function tileCover(direction: Vec3, level: number): CubeTile[] {
 export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
  const center=normalize(direction);
  const cover:CubeTile[]=[];
+ let refinement=1.16;
+ const focusKeys=new Set(Array.from({length:4},(_,depth)=>tileKey(cubeTileAt(center,level+depth))));
  function refine(tile:CubeTile){
   const distance=Math.hypot(...sub(center,tileNormal(tile,.5,.5)));
   const width=2/2**tile.level;
-  if(tile.level<level||tile.level>=level+4||distance>width*1.16){
+  if(tile.level<level||tile.level>=level+4||
+    (distance>width*refinement&&!focusKeys.has(tileKey(tile)))){
    cover.push(tile);
    return;
   }
@@ -151,7 +154,13 @@ export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
    face:tile.face,level:tile.level+1,column:tile.column*2+column,row:tile.row*2+row,
   });
  }
- for(const tile of tileCover(direction,level))refine(tile);
+ for(const [nearRadius,reach] of [[4,1.16],[3,1.16],[2,1.16],[2,.88],[2,.68],[2,.54]] as const){
+  refinement=reach;
+  cover.length=0;
+  for(const tile of tileCover(direction,level,nearRadius))refine(tile);
+  // Keep the background coverage while bounding the denser ring at cube seams.
+  if(cover.length<=220)break;
+ }
  return cover;
 }
 export function tileResolution(distanceM:number,widthM:number):number{
