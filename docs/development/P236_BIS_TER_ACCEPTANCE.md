@@ -29,3 +29,13 @@
 | V06 | T03 | [同步参考](p236-bis-ter-screenshots/planet-rendering/V06-T03.jpg) |
 
 [高画质机位与测量值](p236-bis-ter-screenshots/landmarks.json) · [T03 连续录屏](p236-bis-ter-screenshots/flight/T03-continuous.webm) · [S01 连续录屏](p236-bis-ter-screenshots/flight/S01-continuous.webm)
+
+[软件渲染四档性能](P236_BIS_TER_PERFORMANCE.md)
+
+## 回归
+
+完整 pytest 通过 356 项，包括 Chromium 科学 Web、P1.2 光学、主线探索、世界操作和正式角色。Game 的 13 个 Node 测试文件、TypeScript、离线依赖安装、生产构建、Ruff 和 Python 编译通过。Khronos glTF Validator 验证 186 个 GLB 零错误，运行时 KTX2 通过 `ktx validate`。两个归档包展开后，八个目标世界重新通过准入及三项来源哈希对比。
+
+最终轨道 HUD 高度修复后，重新用独立恢复的归档验证了 S02 新修订和 T03 超高档。两个世界都实机到达全貌观察机位，能锁定恒星 A 并显示归档相对速度。T03 超高档完整行星网格为 262,144 个索引三角形。[最终复验截图与数据](p236-bis-ter-screenshots/targeted-recheck.json)
+
+干净目录构建的 wheel 通过离线 Chromium 检查。恢复后的 T02 可进入 Game 并加载正式宇航员和 KTX2 材质，未发出外部请求。

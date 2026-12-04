@@ -529,7 +529,10 @@ class Game{
   this.ui.time.step='any';
   this.ui.time.value=String(this.t);
  }
- private observerHeight(){return this.worldElevation+this.camera.position.y-this.groundReference}
+ private observerHeight(){
+  if(this.flightGlobal)return this.flight.height;
+  return this.worldElevation+this.camera.position.y-this.groundReference;
+ }
  private async refresh(force=false,heightM?:number){
   const now=performance.now();
   if(this.flight.active&&heightM!==undefined&&heightM>100000)return;
@@ -645,6 +648,9 @@ class Game{
    const submit=performance.now();
    this.scene.render();this.monitor.frame(interval,submit-started,performance.now()-submit);
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
+   if(this.monitor.publish){
+    get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)+'°';
+   }
    this.diagnostics();if(this.monitor.publish)this.metrics();
    return;
   }
