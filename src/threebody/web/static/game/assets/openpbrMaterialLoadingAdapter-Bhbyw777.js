@@ -1,0 +1,1 @@
+export{r as OpenPBRMaterialLoadingAdapter}from"./glTF-DWIP-1sC.js";

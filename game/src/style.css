@@ -25,3 +25,12 @@
 #world-retired { position:absolute; z-index:9; top:20%; left:50%; transform:translateX(-50%);
   background:#172635; border:1px solid #8eb6ba; padding:1rem; border-radius:.55rem; }
 #world-retired a { display:block; color:#a8d8e9; margin-top:.5rem; }
+
+#settings{
+ top:auto;bottom:16px;left:16px;right:auto;
+ max-width:min(720px,calc(100vw - 360px));
+}
+#flight-status{color:#addef5}
+@media(max-width:720px){
+ #settings{top:8px;right:8px;bottom:auto;left:auto;max-width:calc(100vw - 16px)}
+}
