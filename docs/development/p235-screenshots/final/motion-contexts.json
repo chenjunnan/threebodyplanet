@@ -1,0 +1,386 @@
+{
+  "scan": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 0,
+    "longitude": 0,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "idle",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "walk": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 2.2725352538088874e-05,
+    "longitude": 0,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "walk",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "run": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 7.826017699569726e-05,
+    "longitude": 0,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "run",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "side": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 8.871748087929451e-05,
+    "longitude": 2.2725352778252272e-05,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "walk",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "front": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 6.80978060583904e-05,
+    "longitude": 2.735538771503343e-05,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "walk",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "jump": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 6.34693315564517e-05,
+    "longitude": 2.735538771503343e-05,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "jump",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "air": {
+    "runId": "my-world-2-3",
+    "time": 115.74,
+    "latitude": 6.34693315564517e-05,
+    "longitude": 2.735538771503343e-05,
+    "camera": "third",
+    "pose": {
+      "tier": "medium",
+      "clip": "air",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "d233053bb857f4340ca8a18089ba34395753b09baa17387151092d4b52a4dd2b",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  },
+  "first-person": {
+    "runId": "my-world-2-3",
+    "time": 158.11199999995526,
+    "latitude": 0,
+    "longitude": 0,
+    "camera": "first",
+    "pose": {
+      "tier": "medium",
+      "clip": "idle",
+      "triangles": 10372
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "optics": "7b4f6f2b34f9ceb031d8e93e122140b103c6a7ed6d97d5e2408628786ac32c3c",
+    "terrain": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64"
+  }
+}

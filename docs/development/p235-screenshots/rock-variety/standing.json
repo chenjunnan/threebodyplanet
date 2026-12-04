@@ -1,0 +1,84 @@
+{
+  "run": "my-world-2-3",
+  "timeS": 0,
+  "quality": "medium",
+  "variants": [
+    "boulder-rounded",
+    "boulder-iron",
+    "boulder-scarp"
+  ],
+  "results": {
+    "boulder-rounded": {
+      "start": {
+        "latitude": -0.37411921135150644,
+        "longitude": 0.00010202050956525515
+      },
+      "yaw": 0,
+      "walkStop": {
+        "latitude": -0.3741130169706093,
+        "longitude": 0.00010202050953012076
+      },
+      "landing": {
+        "latitude": -0.37408776281176237,
+        "longitude": 0.00010202050953012076
+      },
+      "standing": {
+        "latitude": -0.37408776281176237,
+        "longitude": 0.00010202050953012076
+      },
+      "clearance": 0.49455197369070447,
+      "standingHeight": 0.49455197369070447,
+      "peak": 1.969814473770839,
+      "modelTriangles": 148,
+      "blocked": true
+    },
+    "boulder-iron": {
+      "start": {
+        "latitude": -0.37395735625167387,
+        "longitude": -0.0001659498084151222
+      },
+      "yaw": 0,
+      "walkStop": {
+        "latitude": -0.3739457306890267,
+        "longitude": -0.00016594980843365192
+      },
+      "landing": {
+        "latitude": -0.3739190733570878,
+        "longitude": -0.00016594980843365192
+      },
+      "standing": {
+        "latitude": -0.3739190733570878,
+        "longitude": -0.00016594980843365192
+      },
+      "clearance": 0.7713899529148875,
+      "standingHeight": 0.7713899529148875,
+      "peak": 1.7309657333803443,
+      "modelTriangles": 118,
+      "blocked": true
+    },
+    "boulder-scarp": {
+      "start": {
+        "latitude": -0.37405907729727744,
+        "longitude": -0.0005808294581790555
+      },
+      "yaw": 0,
+      "walkStop": {
+        "latitude": -0.3740535331515448,
+        "longitude": -0.000580829458158405
+      },
+      "landing": {
+        "latitude": -0.37402546964460537,
+        "longitude": -0.000580829458158405
+      },
+      "standing": {
+        "latitude": -0.37402546964460537,
+        "longitude": -0.000580829458158405
+      },
+      "clearance": 0.6906248337591023,
+      "standingHeight": 0.6906248337591023,
+      "peak": 1.7507290895464394,
+      "modelTriangles": 136,
+      "blocked": true
+    }
+  }
+}

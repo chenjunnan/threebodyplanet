@@ -15,7 +15,7 @@ export interface ModelLod extends ArtFile { triangle_count:number;material_count
 export type MapKind='color'|'normal'|'orm';
 export interface AtlasLod {size:number;maps:Record<MapKind,Record<'ktx2'|'png',ArtFile>>}
 interface Common {asset_id:string; label:string; asset_version:1; license:string}
-export interface ModelAsset extends Common {asset_type:'rocks'|'equipment'|'stations'|'structures';lod_levels:Record<ArtQuality,ModelLod>}
+export interface ModelAsset extends Common {asset_type:'rocks'|'equipment'|'stations'|'structures'|'character';lod_levels:Record<ArtQuality,ModelLod>}
 export interface AtlasAsset extends Common {asset_type:'materials';lod_levels:Record<ArtQuality,AtlasLod>;
   materials:{id:string;label:string;slot:number}[]}
 export type ArtAsset=ModelAsset|AtlasAsset;
@@ -85,6 +85,10 @@ export class AssetManager {
     try{
       const t=performance.now();
       register??=import('@babylonjs/loaders/glTF');await register;
+      if(path.startsWith('astronaut-')){
+        const {registerKtx}=await import('./ktx');
+        registerKtx(this.scene.getEngine());
+      }
       const result=await LoadAssetContainerAsync(artURL(path),this.scene,{pluginExtension:'.glb'});
       this.loadTime+=performance.now()-t;
       if(this.disposed){result.dispose();return null}

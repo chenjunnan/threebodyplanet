@@ -1,0 +1,333 @@
+{
+  "materials": {
+    "rock": {
+      "id": "rock_boulder_dry",
+      "url": "https://polyhaven.com/a/rock_boulder_dry",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "source_extent_m": [
+        1.8,
+        1.8
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_diff_1k.jpg",
+          "sha256": "20f653a42fb24f42aa40641663070d578678da49af18cc1049dbdd4ed8679f3c"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_nor_gl_1k.jpg",
+          "sha256": "5915fea28a97357c78a04fb31c2516f1f7ed1b3a9cef4ae25aa93e4655e6c595"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_arm_1k.jpg",
+          "sha256": "350d01c63afc01cd9bcb9bc47afdd24292198ff1c5fcef1c49281c1b85dc2872"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_disp_1k.jpg",
+          "sha256": "072b971e9f9e829cb616819f1de8a33484c01f3fb47bcdc6afee8b90dccc707c"
+        }
+      }
+    },
+    "basalt": {
+      "id": "dark_rock_02",
+      "url": "https://polyhaven.com/a/dark_rock_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source_extent_m": [
+        2.001,
+        2.001
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock_02/dark_rock_02_diff_1k.jpg",
+          "sha256": "09cf66947bfe49fa1278ff341159063a43d96aae0bdf9f21536ff94feddef322"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock_02/dark_rock_02_nor_gl_1k.jpg",
+          "sha256": "011bec5690fa6bba771e745603cbd400d4cbe21ae254af0330680b3a1a7d9a92"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock_02/dark_rock_02_arm_1k.jpg",
+          "sha256": "769d8c8607b9b0cdfa588a550893a7ef041e2f058a406b18a31ae85693151a7c"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock_02/dark_rock_02_disp_1k.jpg",
+          "sha256": "bfa40abd47a88f32af11900f04d2e21b85a09e2ce90c76efcb4dc8e2b69f79b1"
+        }
+      }
+    },
+    "iron": {
+      "id": "rock_face",
+      "url": "https://polyhaven.com/a/rock_face",
+      "license": "CC0-1.0",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Dario Barresi": "Processing"
+      },
+      "source_extent_m": [
+        2.38,
+        2.38
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_diff_1k.jpg",
+          "sha256": "cce4b50517161264bdef196f5e247e328ca3739083cd6044ad3cc54d88cb82e2"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_nor_gl_1k.jpg",
+          "sha256": "e2682e1286c8b6aca7e01ba7b8fe1726cb6606042b9ee70d097aa67470d410ef"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_arm_1k.jpg",
+          "sha256": "3a0fce8658ba2bac6690f68e79630c16e004f1676c1588ef4d54906fc3907616"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_disp_1k.jpg",
+          "sha256": "83a23e8bcdaf6e3cc29c202d2d64eb82b687bc8ecd56f21b1bf4847647e61b35"
+        }
+      }
+    },
+    "sand": {
+      "id": "sandy_gravel_02",
+      "url": "https://polyhaven.com/a/sandy_gravel_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "All"
+      },
+      "source_extent_m": [
+        2.53,
+        2.53
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel_02/sandy_gravel_02_diff_1k.jpg",
+          "sha256": "c9d143db07db9a6be2eba285fae961d868520422ee5fa4d38d55da24f9968d51"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel_02/sandy_gravel_02_nor_gl_1k.jpg",
+          "sha256": "36db1d118fb74885991ada4a3028f4fe346c65a8e3c75edea123c08856068e41"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel_02/sandy_gravel_02_arm_1k.jpg",
+          "sha256": "c10a20b5736bf1785f12f1c6744d80450b98bf0ea8cb7128acb78df39688838f"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel_02/sandy_gravel_02_disp_1k.jpg",
+          "sha256": "f19c1b719734e5f2ddb4c4398d1c7986e53b4832d4c7174c65a57833c9456d1c"
+        }
+      }
+    },
+    "scree": {
+      "id": "rocks_ground_08",
+      "url": "https://polyhaven.com/a/rocks_ground_08",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source_extent_m": [
+        3.0,
+        3.0
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_08/rocks_ground_08_diff_1k.jpg",
+          "sha256": "854f22105dd5a85fbc27e840704576e1fc99353bf6d881ded71c6100d15cc57d"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_08/rocks_ground_08_nor_gl_1k.jpg",
+          "sha256": "15661239defd2560d0fd9cbc295d08774b3c039ba8dd643fca562c4674ea29e4"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_08/rocks_ground_08_arm_1k.jpg",
+          "sha256": "db1017a4a87a8e088053fe67f4d80e1fb3a77de6a17eaae64edb6ca96fea394c"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_08/rocks_ground_08_disp_1k.jpg",
+          "sha256": "cfcc8a877f532b709963b208bcf5ca8e2c28238501d7d69c8df63ab15da69092"
+        }
+      }
+    },
+    "strata": {
+      "id": "cliff_side",
+      "url": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "authors": {
+        "James Ray Cock": "Photography",
+        "Jenelle van Heerden": "Processing",
+        "Dario Barresi": "Photography"
+      },
+      "source_extent_m": [
+        1.83,
+        1.83
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_diff_1k.jpg",
+          "sha256": "5c6858541108fc34e5726ecf4d8d942d6301155c489e7341619260f2909570c5"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_nor_gl_1k.jpg",
+          "sha256": "28583860810a7d6d8ffddeaaff463408fc580338fd5a92c67b058207e75375a3"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_arm_1k.jpg",
+          "sha256": "6ec77eadb99d00a0a0e68ae40b09e4cc4931941ada1114e5a4d9dd94e8a046dd"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_disp_1k.jpg",
+          "sha256": "ea5b276f7ecc84e0f8052229499d0db2af56907e26a66768509047fdff3507bd"
+        }
+      }
+    },
+    "fracture": {
+      "id": "rock_boulder_cracked",
+      "url": "https://polyhaven.com/a/rock_boulder_cracked",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "source_extent_m": [
+        1.39,
+        1.39
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_diff_1k.jpg",
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_nor_gl_1k.jpg",
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_arm_1k.jpg",
+          "sha256": "81ae0e1d89ffcbd09aac1aac2e711f68c7c75b369b3f4e3ca8ddbe7a9975608e"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_disp_1k.jpg",
+          "sha256": "a700976abc06f11f76ed5683b9787029854206e4fe506b0e568962790fb579e0"
+        }
+      }
+    },
+    "ice": {
+      "id": "snow_04",
+      "url": "https://polyhaven.com/a/snow_04",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source_extent_m": [
+        4.0,
+        4.0
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_04/snow_04_diff_1k.jpg",
+          "sha256": "65b228b18c738aced0fbbeae64754389622f58618da155ab58f52d4233e9094b"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_04/snow_04_nor_gl_1k.jpg",
+          "sha256": "31fdc93bc2a173110f33b3e0924a9524c1d650f393692719ea369d2492905438"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_04/snow_04_arm_1k.jpg",
+          "sha256": "3264c0d95ea38c57a4e4b23ee684bf10d784374c14b8bd7fe276ae036571d4e7"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_04/snow_04_disp_1k.jpg",
+          "sha256": "72e073823e0973a2130c0cf66840bd9a79b01b3df5ec8005f32a9cc1c97cdf3c"
+        }
+      }
+    },
+    "dry-cracks": {
+      "id": "mud_cracked_dry_03",
+      "url": "https://polyhaven.com/a/mud_cracked_dry_03",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "source_extent_m": [
+        1.5,
+        1.5
+      ],
+      "files": {
+        "diffuse": {
+          "name": "Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.jpg",
+          "sha256": "b49e3d76bbb142c30ce938327f42ffdfd465429dd694fb5c2b731de08d7f6310"
+        },
+        "nor_gl": {
+          "name": "nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_nor_gl_1k.jpg",
+          "sha256": "f9fc5aa9b9e9c5d67cc77f9f6e95bdddcc6abe97400300603721f1dff4171e69"
+        },
+        "arm": {
+          "name": "arm.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_arm_1k.jpg",
+          "sha256": "83acc902bcf35670c9e6aed46c9d5d5f291553ea3cdd7c4c2edfefcc428bbc86"
+        },
+        "height": {
+          "name": "Displacement.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_disp_1k.jpg",
+          "sha256": "3f87ebedfbece4b04253b2e4f4ecec08fe06e8fdff8dff6456d14b2f201609ce"
+        }
+      }
+    }
+  },
+  "astronaut": {
+    "high": {
+      "name": "astronaut-high.glb",
+      "url": "https://tevy.dev/models/astronaut/v1/lod0.glb",
+      "sha256": "e129f8abcdebecdda64ed81f54a3f1e290393a13791b160014a4ce5ebd8e83f7"
+    },
+    "medium": {
+      "name": "astronaut-medium.glb",
+      "url": "https://tevy.dev/models/astronaut/v1/lod1.glb",
+      "sha256": "51019fd4da3a0edb7f22e814eb5933f5f9c8cde6d9ebfc2ece28d8f3a92c1964"
+    },
+    "low": {
+      "name": "astronaut-low.glb",
+      "url": "https://tevy.dev/models/astronaut/v1/lod2.glb",
+      "sha256": "db920520e75518f8d92c79d501ed884dbc5ef8e837a78248d880e0f1ecd63046"
+    }
+  }
+}

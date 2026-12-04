@@ -83,7 +83,7 @@ export class OpticalSkyVisual {
   private target: OpticalFrame | null = null;
   private skyColor: Vec3 = [...BLACK];
 
-  constructor(private readonly scene: Scene,reference=false) {
+  constructor(private readonly scene: Scene,private readonly reference=false) {
     this.presentation=new SkyPresentation(scene,reference);
     this.ambient = new HemisphericLight('molecular-sky', Vector3.Up(), scene);
     this.ambient.intensity = 0;
@@ -124,7 +124,10 @@ export class OpticalSkyVisual {
     for (const [index, light] of this.lights.entries()) {
       const linear = this.target?.stars[index]?.direct.linear_srgb ?? BLACK;
       const peak = Math.max(...linear, 0);
-      light.diffuse.set(...linear.map(c => Math.max(0, c) / (peak || 1)) as Vec3);
+      const chromaticity=linear.map(c=>Math.max(0,c)/(peak||1));
+      // A bounded art-mode white balance leaves the diagnostic sky and disk radiometry intact.
+      light.diffuse.set(...chromaticity.map((c,i)=>peak>0&&!this.reference?
+        c*.83+[1,.94,.87][i]!*.17:c) as Vec3);
     }
   }
 
@@ -156,7 +159,7 @@ export class OpticalSkyVisual {
       light.direction.copyFrom(direction).negateInPlace();
       const aboveLimb = geometry.altitude + geometry.angle > horizon;
       light.intensity = aboveLimb && star.display_disk ? Math.min(
-        4, Math.max(0, Math.sin(geometry.altitude) + geometry.angle * .25)
+        this.reference?4:2.4, Math.max(0, Math.sin(geometry.altitude) + geometry.angle * .25)
           * star.geometric_visible_disk_fraction * star.direct.xyz[1] / 150,
       ) : 0;
       disk.mesh.isVisible = aboveLimb && star.display_disk;
@@ -178,6 +181,21 @@ export class OpticalSkyVisual {
         + ' 高度 ' + (geometry.altitude * degrees).toFixed(1) + '°'
         + ' 直径 ' + (2 * geometry.angle * degrees).toFixed(3) + '°'
         + ' 透过率 ' + (star.disk_averaged_transmission?.toFixed(3) ?? '不可用'));
+    }
+    if(!this.reference){
+      // Local indirect light represents illuminated ground in shadow, including on airless worlds.
+      const key=Math.max(...this.lights.map(light=>light.intensity));
+      const sky=this.target?.sky.linear_srgb??BLACK;
+      const skyPeak=Math.max(...sky);
+      const bounce=Math.min(.18,key*.15);
+      const skyFill=Math.min(.43,Math.sqrt(skyPeak)*.18);
+      this.ambient.intensity=Math.min(.54,skyFill+bounce);
+      const color=sky.map((value,i)=>{
+        const local=([1,.87,.74][i]!*.55+value/(skyPeak||1)*.45)*skyFill;
+        return (local+[.92,.79,.61][i]!*bounce)/Math.max(.001,this.ambient.intensity);
+      }) as Vec3;
+      this.ambient.diffuse.set(...color);
+      this.ambient.groundColor.set(.40,.33,.25);
     }
     this.presentation.update(this.skyColor,eye,this.lights);
     return text;

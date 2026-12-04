@@ -129,29 +129,76 @@ export function tileCover(direction: Vec3, level: number): CubeTile[] {
  for(const tile of tileRing(cubeTileAt(direction,level-3),1))cover(tile);
  return result;
 }
-/** Subdivide the player's tile near the surface and retain its siblings. */
+/** Refine both sides of nearby tile boundaries, including across cube faces. */
 export function playerTileCover(direction:Vec3,level:number):CubeTile[] {
- const focus=cubeTileAt(direction,level),focusKey=tileKey(focus);
- const cover=tileCover(direction,level).filter(tile=>tileKey(tile)!==focusKey);
- let parent=focus;
- for(let depth=1;depth<=3;depth++){
-  const next=cubeTileAt(direction,level+depth),nextKey=tileKey(next);
-  for(let row=0;row<2;row++)for(let column=0;column<2;column++){
-   const child={face:parent.face,level:parent.level+1,
-    column:parent.column*2+column,row:parent.row*2+row};
-   if(depth===3||tileKey(child)!==nextKey)cover.push(child);
+ const center=normalize(direction);
+ const cover:CubeTile[]=[];
+ function refine(tile:CubeTile){
+  const distance=Math.hypot(...sub(center,tileNormal(tile,.5,.5)));
+  const width=2/2**tile.level;
+  if(tile.level<level||tile.level>=level+4||distance>width*1.16){
+   cover.push(tile);
+   return;
   }
-  parent=next;
+  for(let row=0;row<2;row++)for(let column=0;column<2;column++)refine({
+   face:tile.face,level:tile.level+1,column:tile.column*2+column,row:tile.row*2+row,
+  });
  }
+ for(const tile of tileCover(direction,level))refine(tile);
  return cover;
 }
-export function tileResolution(distanceM: number, widthM: number, quality: number): number {
+export function tileResolution(distanceM:number,widthM:number):number{
  const distance=distanceM/widthM;
- if(distance<.95) return quality===2?16:quality===1?32:24;
- if(distance<2.2) return quality===1?16:8;
- return distance<4.2&&quality!==2?8:4;
+ if(distance<.70)return 32;
+ if(distance<2.2)return 16;
+ return 8;
 }
-/** Pin LOD edges to the chords shared by all 4-multiple tessellations. */
+const EDGE_SEGMENTS=8;
+export function tileCoordinates(normal:Vec3,tile:CubeTile):[number,number]{
+ const [x,y,z]=normal;
+ const axes:readonly [number,number,number][]=[
+   [-z,y,x],[z,y,-x],[x,-z,y],[x,z,-y],[x,y,z],[-x,y,-z],
+ ];
+ const [s,t,depth]=axes[tile.face]!;
+ const size=2**tile.level;
+ return [(1+s/depth)*size/2-tile.column,(1+t/depth)*size/2-tile.row];
+}
+
+/** Radial intersection with the same grid triangles submitted to WebGL. */
+export function terrainGridHeight(
+ normal:Vec3,tile:CubeTile,resolution:number,points:Float64Array,radius:number,
+):number|null{
+ const [u,v]=tileCoordinates(normal,tile);
+ const x=Math.min(resolution-1,Math.max(0,Math.floor(u*resolution)));
+ const y=Math.min(resolution-1,Math.max(0,Math.floor(v*resolution)));
+ const stride=resolution+1;
+ const reference=scale(normal,radius);
+ const read=(i:number):Vec3=>[points[i*3]!,points[i*3+1]!,points[i*3+2]!];
+ const sample=(a:Vec3,b:Vec3,c:Vec3)=>{
+  const ab=sub(b,a),ac=sub(c,a),plane=cross(ab,ac),divisor=dot(plane,normal);
+  if(Math.abs(divisor)<1e-14)return null;
+  const h=dot(plane,sub(a,reference))/divisor;
+  const hit=sub(add(reference,scale(normal,h)),a);
+  const q=dot(cross(hit,ac),normal)/divisor,r=dot(cross(ab,hit),normal)/divisor;
+  return q>=-1e-7&&r>=-1e-7&&q+r<=1+1e-7?h:null;
+ };
+ const cell=(col:number,row:number)=>{
+  const a=row*stride+col;
+  const top=read(a),right=read(a+1),bottom=read(a+stride),corner=read(a+stride+1);
+  return sample(top,bottom,right)??sample(right,bottom,corner);
+ };
+ const height=cell(x,y);
+ if(height!==null)return height;
+ // Chord stitching can move the angular position of a shared vertex slightly.
+ for(let row=Math.max(0,y-1);row<=Math.min(resolution-1,y+1);row++){
+  for(let col=Math.max(0,x-1);col<=Math.min(resolution-1,x+1);col++){
+   const next=cell(col,row);
+   if(next!==null)return next;
+  }
+ }
+ return null;
+}
+/** Pin LOD edges to the chords shared by all supported tessellations. */
 export function tileSurfacePoint(
  tile:CubeTile,x:number,y:number,resolution:number,sample:(n:Vec3)=>Vec3,
 ):Vec3 {
@@ -160,9 +207,25 @@ export function tileSurfacePoint(
  const at=(u:number,v:number)=>sample(tileNormal(tile,u,v));
  const u=x/resolution,v=y/resolution;
  if(vertical===horizontal)return at(u,v);
- const offset=(vertical?v:u)*4, edge=Math.min(3,Math.floor(offset)), t=offset-edge;
- const a=vertical?at(u,edge/4):at(edge/4,v);
+ const offset=(vertical?v:u)*EDGE_SEGMENTS, edge=Math.min(EDGE_SEGMENTS-1,Math.floor(offset)), t=offset-edge;
+ const a=vertical?at(u,edge/EDGE_SEGMENTS):at(edge/EDGE_SEGMENTS,v);
  if(t===0)return a;
- const b=vertical?at(u,(edge+1)/4):at((edge+1)/4,v);
+ const b=vertical?at(u,(edge+1)/EDGE_SEGMENTS):at((edge+1)/EDGE_SEGMENTS,v);
  return add(scale(a,1-t),scale(b,t));
+}
+
+
+/** Map a descendant edge point to the neighbour's shared border segments. */
+export function stitchTerrainEdge(normal:Vec3,neighbour:CubeTile,sample:(n:Vec3)=>Vec3):Vec3 {
+ const [u,v]=tileCoordinates(normal,neighbour);
+ const uDistance=Math.min(Math.abs(u),Math.abs(u-1));
+ const vDistance=Math.min(Math.abs(v),Math.abs(v-1));
+ const vertical=uDistance<vDistance;
+ const border=Math.round(vertical?u:v);
+ const offset=Math.max(0,Math.min(EDGE_SEGMENTS,(vertical?v:u)*EDGE_SEGMENTS));
+ const start=Math.min(EDGE_SEGMENTS-1,Math.floor(offset));
+ const at=(i:number)=>sample(tileNormal(neighbour,
+   vertical?border:i/EDGE_SEGMENTS,vertical?i/EDGE_SEGMENTS:border));
+ const weight=offset-start;
+ return add(scale(at(start),1-weight),scale(at(start+1),weight));
 }

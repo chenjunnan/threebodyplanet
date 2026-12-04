@@ -106,3 +106,9 @@ P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
 独立管理页面集中展示世界就绪状态、历史归档、补算、回收站及 Game 联动。创建和 Surface 保留各自的科学职责。本阶段继续使用已有模型、归档与美术管线。
 
 [规格](P234_GAME_WORLD_MANAGEMENT_SPEC.md) · [验收报告](development/P234_WORLD_MANAGEMENT_REPORT.md)
+
+### P2.3.5 正式宇航员与环境美术垂直切片
+
+将科学归档中的荒原、断层和山脊用于实际 Game 对照，交付蒙皮压力服、动作、装备挂点、光照展示与 P2.3.5-d 地表扫描材质。地表专项包含近景法线、坡面投影、断裂岩石和固定画质性能测量。用户在 Game 中完成美术验收后再评估推广。
+
+[规格](P235_VISUAL_SPEC.md) · [实测报告](development/P235_VISUAL_REPORT.md) · [资产来源](art/P235_ASSET_PROVENANCE.md)

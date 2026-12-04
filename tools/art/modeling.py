@@ -144,6 +144,7 @@ class Model:
             export_normals=True,
             export_vertex_color="ACTIVE",
             export_animations=True,
+            export_apply=True,
         )
         return box, self.sockets
 
@@ -450,7 +451,6 @@ def industrial(model: Model, family: str, dimensions, code: int):  # noqa: PLR09
 
 
 def geology(model: Model, family: str, size, seed: int):
-    rng = random.Random(seed)
     tint = (0.31, 0.24, 0.19) if seed % 3 else (0.22, 0.21, 0.2)
     if family == "ice":
         tint = (0.36, 0.55, 0.66)
@@ -471,6 +471,7 @@ def geology(model: Model, family: str, size, seed: int):
         else 1
     )
     for i in range(count):
+        rng = random.Random(seed * 1021 + i)
         w, d, h = size
         if count > 1:
             w, d, h = (
@@ -483,44 +484,81 @@ def geology(model: Model, family: str, size, seed: int):
             if count > 1
             else (0.0, 0.0)
         )
-        sides = (13, 8, 6)[model.lod] if family in {"boulder", "slab"} else (7, 6, 5)[model.lod]
-        levels = (6, 4, 3)[model.lod] if family in {"slab", "boulder"} else (4, 3, 3)[model.lod]
+        layered = family in {"slab", "fold"}
+        shaped = family in {"ridge", "rounded", "wedge"}
+        large = layered or shaped or family == "boulder"
+        sides = (13, 8, 6)[model.lod] if large else (7, 6, 5)[model.lod]
+        levels = (6, 4, 3)[model.lod] if large else (4, 3, 3)[model.lod]
         positions = []
         phase = rng.random() * math.tau
+        grain_axis = rng.random() * math.tau
+        shear = rng.uniform(-.10, .10) if layered else rng.uniform(-.26, .26)
         for layer in range(levels):
             t = layer / (levels - 1)
-            if family == "slab":
-                profile = (0.88 + 0.12 * math.sin(t * 9 + phase)) * (1.0 - 0.34 * t)
+            if layered:
+                ledge = .074 * math.sin(t * 18 + phase) + .069 * math.sin(t * 8 + phase)
+                profile = (.96 + ledge) * (1.0 - 0.31 * t)
+            elif family == "rounded":
+                profile = math.sqrt(1.0 - ((t - .27) / .79) ** 2)
+            elif family == "ridge":
+                profile = (0.80 + 0.24 * math.sin(math.pi * t)) * (1.0 - .55 * t**2)
+            elif family == "wedge":
+                profile = (0.85 + 0.18 * math.sin(math.pi * t)) * (1.0 - .37 * t**2)
             elif family in {"column", "crystal", "ice"}:
                 profile = 1.0 - 0.80 * t**2.5
             else:
                 profile = 0.48 + 0.52 * math.sin(math.pi * (0.13 + 0.83 * t))
             for j in range(sides):
                 ang = phase + j * math.tau / sides
-                noise = rng.uniform(0.76, 1.22)
+                noise = 1 + .16 * math.cos(3 * ang + grain_axis) + .09 * math.sin(5 * ang)
+                across = math.cos(ang - grain_axis)
+                if large or family == "column":
+                    # Facet along the same fracture direction in all three LODs.
+                    noise *= 1 - .19 * max(0, across) ** 6
+                height = t * .88 + .01 + .038 * math.sin(2 * ang + phase) + .09 * math.cos(ang) * t
+                if family in {"wedge", "fold"}:
+                    height = t * (.73 + .23 * across) + .035 * math.sin(3 * ang + phase)
+                elif shaped:
+                    height = t * (.75 + .07 * across) + .027 * math.sin(3 * ang + phase)
                 positions.append(
                     (
                         origin[0]
                         + math.cos(ang) * w * 0.5 * profile * noise
-                        + w * (t - 0.45) * 0.23,
+                        + w * (t - 0.45) * shear,
                         origin[1]
                         + math.sin(ang) * d * 0.5 * profile * noise
                         + d * (t - 0.39) * 0.14,
-                        h
-                        * (t * 0.85 + 0.03 + rng.uniform(-0.065, 0.065) + 0.12 * math.cos(ang) * t),
+                        h * height,
                     )
                 )
+        if family == "rounded":
+            positions.extend([
+                (w * .10, -d * .10, h * .95),
+                (-w * .13, d * .13, h * .86),
+            ])
+        elif family == "ridge":
+            # The crest stands above broad, offset shoulders on either side.
+            positions.extend([
+                (-w * .27, d * .06, h * .85),
+                (w * .09, d * .09, h),
+                (w * .27, -d * .12, h * .91),
+            ])
         mesh = bpy.data.meshes.new("fracture rings")
-        if family == "slab":
+        if layered:
             # Deliberately retain alternating ledge rings instead of convexifying the layers.
             faces = []
             for level in range(levels - 1):
                 for j in range(sides):
                     a, b = level * sides + j, level * sides + (j + 1) % sides
                     faces.extend([(a, b, b + sides), (a, b + sides, a + sides)])
-            faces.extend(
-                [tuple(reversed(range(sides))), tuple(range((levels - 1) * sides, levels * sides))]
-            )
+            last = (levels - 1) * sides
+            faces.append(tuple(reversed(range(sides))))
+            if family == "fold":
+                crown = len(positions)
+                positions.append((w * .13, -d * .14, h * .83))
+                faces.extend((last + j, last + (j + 1) % sides, crown) for j in range(sides))
+            else:
+                faces.append(tuple(range(last, levels * sides)))
             mesh.from_pydata(positions, [], faces)
         else:
             bm = bmesh.new()
@@ -540,12 +578,12 @@ def geology(model: Model, family: str, size, seed: int):
         diameter = max(size)
         for face in mesh.polygons:
             axes = sorted(range(3), key=lambda a: abs(face.normal[a]))[:2]
-            tint_factor = rng.uniform(0.72, 1.0)
+            tint_factor = 0.87 + 0.13 * max(0.0, face.normal.z)
             for loop_index in face.loop_indices:
                 co = mesh.vertices[mesh.loops[loop_index].vertex_index].co
                 offset = 2 * loop_index
                 uv_data[offset : offset + 2] = [co[axes[0]] / diameter, co[axes[1]] / diameter]
-                decay = 0.68 + 0.32 * max(0.0, min(1.0, co.z / size[2]))
+                decay = 0.76 + 0.24 * max(0.0, min(1.0, co.z / size[2]))
                 offset = 4 * loop_index
                 rgba_data[offset : offset + 4] = [tint_factor * decay] * 3 + [1.0]
         mesh.uv_layers["fracture projection"].data.foreach_set("uv", uv_data)
@@ -553,4 +591,11 @@ def geology(model: Model, family: str, size, seed: int):
         mesh.materials.append(material)
         obj = bpy.data.objects.new(f"fracture-{i}", mesh)
         bpy.context.collection.objects.link(obj)
+        if model.lod < 2 and (large or family == "column"):
+            bevel = obj.modifiers.new("fracture edge bevel", "BEVEL")
+            bevel.width = min(w, d, h) * .041
+            bevel.segments = 2 if model.lod == 0 else 1
+            bevel.limit_method = "ANGLE"
+            bevel.angle_limit = math.radians(29)
+            bevel.harden_normals = True
         model.groups["geology", False].append(obj)

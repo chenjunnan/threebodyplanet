@@ -6,3 +6,5 @@
 - [Babylon 解码器 Apache 2.0](../../assets/licenses/BABYLON_KTX2_APACHE-2.0.md)、[NOTICE](../../assets/licenses/BABYLON_KTX2_NOTICE.md) 及 [WASM 组件许可](../../assets/licenses/BABYLON_KTX2_WASM_LICENSE.md)
 
 Blender、KTX-Software 与 Khronos Validator 用于离线开发。使用的 Babylon 解码 WASM 由锁定的 npm 包构建并在本地发布。文字参考方向用来指导配方和布局。
+
+P2.3.5 的扫描纹理与第三方压力服采用 CC0，逐项记录见[来源与构建](P235_ASSET_PROVENANCE.md)。

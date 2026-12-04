@@ -5,6 +5,145 @@
   "blender": "4.5.17",
   "assets": [
     {
+      "asset_id": "astronaut",
+      "asset_type": "character",
+      "asset_version": 1,
+      "label": "舱外勘察压力服",
+      "license": "CC0-1.0",
+      "attribution": "tevy • Astronaut in Spacesuit v1",
+      "signature": "eab9bd506a707231e480e1ad4d08b21479319897aa63c9c33a14f0a54f883f84",
+      "runtime_path": "astronaut-high.glb",
+      "sha256": "b1e2a7421f80fb2a5cd09c12099738256c8ed4ad645aa90bf49dac0969505a70",
+      "file_size_bytes": 3572916,
+      "triangle_count": 32852,
+      "material_count": 1,
+      "bounding_box": [
+        [
+          -24022,
+          -32767,
+          -11925
+        ],
+        [
+          24022,
+          32767,
+          11925
+        ]
+      ],
+      "interaction_sockets": [
+        "socket_back",
+        "socket_belt",
+        "socket_chest",
+        "socket_feet",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_head",
+        "socket_legs",
+        "socket_wrist"
+      ],
+      "animation_count": 11,
+      "lod_levels": {
+        "high": {
+          "runtime_path": "astronaut-high.glb",
+          "sha256": "b1e2a7421f80fb2a5cd09c12099738256c8ed4ad645aa90bf49dac0969505a70",
+          "file_size_bytes": 3572916,
+          "triangle_count": 32852,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -24022,
+              -32767,
+              -11925
+            ],
+            [
+              24022,
+              32767,
+              11925
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_back",
+            "socket_belt",
+            "socket_chest",
+            "socket_feet",
+            "socket_hand_l",
+            "socket_hand_r",
+            "socket_head",
+            "socket_legs",
+            "socket_wrist"
+          ],
+          "animation_count": 11
+        },
+        "medium": {
+          "runtime_path": "astronaut-medium.glb",
+          "sha256": "238e8b31ca0f377fa6c8505c93d0c2c66fa66927bbdf23e4be7f880f2099680e",
+          "file_size_bytes": 1276248,
+          "triangle_count": 10372,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -24050,
+              -32767,
+              -11909
+            ],
+            [
+              24050,
+              32767,
+              11909
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_back",
+            "socket_belt",
+            "socket_chest",
+            "socket_feet",
+            "socket_hand_l",
+            "socket_hand_r",
+            "socket_head",
+            "socket_legs",
+            "socket_wrist"
+          ],
+          "animation_count": 11
+        },
+        "low": {
+          "runtime_path": "astronaut-low.glb",
+          "sha256": "8860bb607e7b021bf0b6998360e9fc2cc448cb88194cd907f293f8f11ae5e8a4",
+          "file_size_bytes": 486020,
+          "triangle_count": 1997,
+          "material_count": 1,
+          "bounding_box": [
+            [
+              -23726,
+              -32767,
+              -11685
+            ],
+            [
+              23726,
+              32767,
+              11685
+            ]
+          ],
+          "interaction_sockets": [
+            "socket_back",
+            "socket_belt",
+            "socket_chest",
+            "socket_feet",
+            "socket_hand_l",
+            "socket_hand_r",
+            "socket_head",
+            "socket_legs",
+            "socket_wrist"
+          ],
+          "animation_count": 11
+        }
+      },
+      "texture_dependencies": [
+        "color",
+        "normal",
+        "metallic-roughness"
+      ],
+      "collision_profile": "appearance-only"
+    },
+    {
       "asset_id": "battery",
       "asset_type": "equipment",
       "label": "电池模块",
@@ -122,22 +261,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "074c20000ae20dea4f25d7c6ead4ac0172ab49af3455b443dc1d9934f003178d",
+      "signature": "41f442287acff6dda20d346ba15df7446d7018659cb68a225a7cf9746bb54bed",
       "runtime_path": "boulder-iron-high.glb",
-      "sha256": "dd67d29de832552c0825053b3d61de5e422e5677f33006988c498e874d8fce2e",
-      "file_size_bytes": 12008,
-      "triangle_count": 84,
+      "sha256": "19449525cdbca0dc64a8f2eb8bc804f923fc1f0a19c9799ff8de2d446020f479",
+      "file_size_bytes": 29564,
+      "triangle_count": 350,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.84074,
-          -0.0128,
-          -0.45172
+          -0.60051,
+          -0.023,
+          -0.44706
         ],
         [
-          0.77941,
-          0.63756,
-          0.47634
+          0.69626,
+          0.59429,
+          0.42537
         ]
       ],
       "interaction_sockets": [],
@@ -145,20 +284,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "boulder-iron-high.glb",
-          "sha256": "dd67d29de832552c0825053b3d61de5e422e5677f33006988c498e874d8fce2e",
-          "file_size_bytes": 12008,
-          "triangle_count": 84,
+          "sha256": "19449525cdbca0dc64a8f2eb8bc804f923fc1f0a19c9799ff8de2d446020f479",
+          "file_size_bytes": 29564,
+          "triangle_count": 350,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.84074,
-              -0.0128,
-              -0.45172
+              -0.60051,
+              -0.023,
+              -0.44706
             ],
             [
-              0.77941,
-              0.63756,
-              0.47634
+              0.69626,
+              0.59429,
+              0.42537
             ]
           ],
           "interaction_sockets": [],
@@ -166,20 +305,20 @@
         },
         "medium": {
           "runtime_path": "boulder-iron-medium.glb",
-          "sha256": "732697ea10081b93a3fb2f152a4384907baf682c28996f1b03cf3bdfe54c9b86",
-          "file_size_bytes": 7724,
-          "triangle_count": 50,
+          "sha256": "4a0b0f0cb5ea4d99911aed755213e1ea3885ecd923e2cf567befc64db5519381",
+          "file_size_bytes": 12132,
+          "triangle_count": 118,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.81335,
-              -0.0128,
-              -0.47396
+              -0.55692,
+              -0.02327,
+              -0.46417
             ],
             [
-              0.75399,
-              0.63228,
-              0.48982
+              0.66526,
+              0.59621,
+              0.41
             ]
           ],
           "interaction_sockets": [],
@@ -187,20 +326,20 @@
         },
         "low": {
           "runtime_path": "boulder-iron-low.glb",
-          "sha256": "3999facb33b7da07c363e0264ef9abc2ba9f9b2b594b678b88f536677ced394b",
+          "sha256": "f72d6d1f4330f775f620d292dc457c1c8668f446a441b4943f33b0445e5f791e",
           "file_size_bytes": 5196,
           "triangle_count": 30,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.61459,
-              -0.0128,
-              -0.40468
+              -0.59157,
+              -0.01232,
+              -0.47842
             ],
             [
-              0.77444,
-              0.58924,
-              0.33729
+              0.63145,
+              0.60633,
+              0.3282
             ]
           ],
           "interaction_sockets": [],
@@ -217,22 +356,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "b40e3df26c1ed79b9da8793c252b9b5dd9711d3b7482fd41b5ca6c85dee90ca4",
+      "signature": "6b230803aa00b4fbd76f5c747860bea2d2469d5047e48ef6d11bef79eb5c929e",
       "runtime_path": "boulder-rounded-high.glb",
-      "sha256": "52508419c11d252be8a0fbaef6793cf02e59af50fe98c8a247ea38746a3a5421",
-      "file_size_bytes": 12764,
-      "triangle_count": 90,
+      "sha256": "c3fef5af8dbb243fe144df9e4648229e19fa501d774b19e745857506e4ba9b16",
+      "file_size_bytes": 30936,
+      "triangle_count": 378,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.60506,
-          0.00534,
-          -0.5999
+          -0.54837,
+          -0.02257,
+          -0.62125
         ],
         [
-          0.71293,
-          0.85521,
-          0.54787
+          0.6256,
+          0.80542,
+          0.55164
         ]
       ],
       "interaction_sockets": [],
@@ -240,20 +379,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "boulder-rounded-high.glb",
-          "sha256": "52508419c11d252be8a0fbaef6793cf02e59af50fe98c8a247ea38746a3a5421",
-          "file_size_bytes": 12764,
-          "triangle_count": 90,
+          "sha256": "c3fef5af8dbb243fe144df9e4648229e19fa501d774b19e745857506e4ba9b16",
+          "file_size_bytes": 30936,
+          "triangle_count": 378,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.60506,
-              0.00534,
-              -0.5999
+              -0.54837,
+              -0.02257,
+              -0.62125
             ],
             [
-              0.71293,
-              0.85521,
-              0.54787
+              0.6256,
+              0.80542,
+              0.55164
             ]
           ],
           "interaction_sockets": [],
@@ -261,20 +400,20 @@
         },
         "medium": {
           "runtime_path": "boulder-rounded-medium.glb",
-          "sha256": "c052d8e07c7cfbead70be27fb8a6b7a67a8f4b8ef22477819499dd572d2e45ea",
-          "file_size_bytes": 7972,
-          "triangle_count": 52,
+          "sha256": "d4e4d6304508ab4abdaf080162c1650f847fe888b9cde6ea2c8cde5fb003c210",
+          "file_size_bytes": 14792,
+          "triangle_count": 148,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.60814,
-              0.01223,
-              -0.60384
+              -0.56582,
+              -0.02206,
+              -0.49059
             ],
             [
-              0.70969,
-              0.88607,
-              0.53523
+              0.6132,
+              0.79037,
+              0.55367
             ]
           ],
           "interaction_sockets": [],
@@ -282,20 +421,20 @@
         },
         "low": {
           "runtime_path": "boulder-rounded-low.glb",
-          "sha256": "66a72c4a998c7dff2e5b36ed81cdfd4816622caf9f0b287fc2c6fc8a0ecbd695",
-          "file_size_bytes": 5444,
-          "triangle_count": 32,
+          "sha256": "9e55d241720ca03f07dc2d337b80f40d443189f38ed835997267484b3a892e67",
+          "file_size_bytes": 5192,
+          "triangle_count": 30,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.55555,
-              0.01223,
-              -0.47886
+              -0.52304,
+              -0.01956,
+              -0.49224
             ],
             [
-              0.61418,
-              0.87819,
-              0.5063
+              0.62964,
+              0.8075,
+              0.59853
             ]
           ],
           "interaction_sockets": [],
@@ -312,22 +451,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "1f5f68848c8e43bdb4d04d6dee14be75489cb4e50105094ee04ff751dd048420",
+      "signature": "f00699cd7df3b991520170fb1b74a7fa15fbfab6184bde0d34c2583b17e5c88a",
       "runtime_path": "boulder-scarp-high.glb",
-      "sha256": "62c653a0b870b0d8d63d2b003e95e89516f71e4023db523fd66758e2dbe7d709",
-      "file_size_bytes": 13016,
-      "triangle_count": 92,
+      "sha256": "3d625a88c494198be5a5a98a984bbc7138e50c4d90f1c065319441871ca99012",
+      "file_size_bytes": 29680,
+      "triangle_count": 362,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.82582,
-          -0.03322,
-          -0.59994
+          -0.74747,
+          -0.02629,
+          -0.56817
         ],
         [
-          0.86573,
-          0.97999,
-          0.66989
+          0.67301,
+          0.96925,
+          0.59833
         ]
       ],
       "interaction_sockets": [],
@@ -335,20 +474,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "boulder-scarp-high.glb",
-          "sha256": "62c653a0b870b0d8d63d2b003e95e89516f71e4023db523fd66758e2dbe7d709",
-          "file_size_bytes": 13016,
-          "triangle_count": 92,
+          "sha256": "3d625a88c494198be5a5a98a984bbc7138e50c4d90f1c065319441871ca99012",
+          "file_size_bytes": 29680,
+          "triangle_count": 362,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.82582,
-              -0.03322,
-              -0.59994
+              -0.74747,
+              -0.02629,
+              -0.56817
             ],
             [
-              0.86573,
-              0.97999,
-              0.66989
+              0.67301,
+              0.96925,
+              0.59833
             ]
           ],
           "interaction_sockets": [],
@@ -356,20 +495,20 @@
         },
         "medium": {
           "runtime_path": "boulder-scarp-medium.glb",
-          "sha256": "d327500053926e28d678833212de02bfb304c67a718646906e2c3748f81215b4",
-          "file_size_bytes": 8980,
-          "triangle_count": 60,
+          "sha256": "a2c809c47a9f5e1573dd6182c560f28b1e0713d1e7cbe6095e06f7aaf60e6331",
+          "file_size_bytes": 13680,
+          "triangle_count": 136,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.82301,
-              -0.03322,
-              -0.55178
+              -0.73055,
+              -0.02429,
+              -0.49351
             ],
             [
-              0.69803,
-              0.97449,
-              0.61277
+              0.61718,
+              0.95529,
+              0.56969
             ]
           ],
           "interaction_sockets": [],
@@ -377,20 +516,20 @@
         },
         "low": {
           "runtime_path": "boulder-scarp-low.glb",
-          "sha256": "498b14be4c61c8717fad3bcb0daa9d0129de68ebbee4c6559be11f520a144d04",
-          "file_size_bytes": 5192,
-          "triangle_count": 30,
+          "sha256": "ab8e7afaeab17f61692bc1427ada0ab79b943cf54a742491ae8d1886e73a3aed",
+          "file_size_bytes": 5444,
+          "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.82492,
-              -0.03322,
-              -0.59335
+              -0.70957,
+              -0.02411,
+              -0.58022
             ],
             [
-              0.67227,
-              0.96081,
-              0.51922
+              0.59137,
+              0.98,
+              0.44687
             ]
           ],
           "interaction_sockets": [],
@@ -407,22 +546,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "189dcaeda42e84e1245f28271a4c8f8f1a69adac30c000e2b591d78bb7018fe2",
+      "signature": "7cb2d22e4fc21bb1adf52af4c295c7ca5caab606aae2a8415108873f648f9ffb",
       "runtime_path": "boulder-slab-high.glb",
-      "sha256": "be73049d949af6a3a2ac807591eda5ee509dcecf66e5ca7dbad4305beac5bb4d",
-      "file_size_bytes": 18976,
-      "triangle_count": 152,
+      "sha256": "2569696eb5cdee7e864fbc5e2a4629c848039ac105924b0ee1faeb8d9ccec4d0",
+      "file_size_bytes": 46968,
+      "triangle_count": 602,
       "material_count": 1,
       "bounding_box": [
         [
-          -1.01815,
-          -0.01995,
-          -0.38393
+          -0.91524,
+          -0.01557,
+          -0.44093
         ],
         [
-          0.76996,
-          0.58174,
-          0.51808
+          0.79025,
+          0.54512,
+          0.48457
         ]
       ],
       "interaction_sockets": [],
@@ -430,20 +569,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "boulder-slab-high.glb",
-          "sha256": "be73049d949af6a3a2ac807591eda5ee509dcecf66e5ca7dbad4305beac5bb4d",
-          "file_size_bytes": 18976,
-          "triangle_count": 152,
+          "sha256": "2569696eb5cdee7e864fbc5e2a4629c848039ac105924b0ee1faeb8d9ccec4d0",
+          "file_size_bytes": 46968,
+          "triangle_count": 602,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.01815,
-              -0.01995,
-              -0.38393
+              -0.91524,
+              -0.01557,
+              -0.44093
             ],
             [
-              0.76996,
-              0.58174,
-              0.51808
+              0.79025,
+              0.54512,
+              0.48457
             ]
           ],
           "interaction_sockets": [],
@@ -451,20 +590,20 @@
         },
         "medium": {
           "runtime_path": "boulder-slab-medium.glb",
-          "sha256": "e67271834f2c16bd8d648e5af17b33ab52aad4d45b70d5c71ed00255028a51f2",
-          "file_size_bytes": 8180,
-          "triangle_count": 60,
+          "sha256": "72fbd3ab87ec6d9005be12d13b2cebc6cda18116e4c5e72d5c754197c81681e3",
+          "file_size_bytes": 17060,
+          "triangle_count": 186,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.00077,
-              -0.01973,
-              -0.45105
+              -0.68028,
+              -0.00894,
+              -0.34437
             ],
             [
-              0.97222,
-              0.58157,
-              0.40508
+              0.73468,
+              0.54457,
+              0.43862
             ]
           ],
           "interaction_sockets": [],
@@ -472,20 +611,20 @@
         },
         "low": {
           "runtime_path": "boulder-slab-low.glb",
-          "sha256": "73ed454114ca4fdf19c208c6400cd4b1342e8422ed9dba24bf57f3db8fba2a04",
+          "sha256": "a7c2ec5d9fe56c8d51469fb1d20124736f849aa6033018aa33feaa92d95753b1",
           "file_size_bytes": 4968,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.88835,
-              -0.01153,
-              -0.38547
+              -0.87857,
+              -0.01451,
+              -0.37897
             ],
             [
-              0.94508,
-              0.57401,
-              0.37358
+              0.65464,
+              0.5482,
+              0.44451
             ]
           ],
           "interaction_sockets": [],
@@ -1116,22 +1255,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "cd870f3102feebec83aef290bd976aa7ced2a8b439c3686c894e95b240641ce3",
+      "signature": "ac9ed119c3fd004a743bc9ff19d86e3fddc640768a755642d4e75ad80fd1bf6d",
       "runtime_path": "gravel-coarse-high.glb",
-      "sha256": "44390c51a79a790e136f5ca00dcbd886d99a885f4a14a3d5a683af4c329f60a1",
-      "file_size_bytes": 64184,
-      "triangle_count": 498,
+      "sha256": "4a77a1e939faeccd0a646a24a1a26109a476716b341c3ba2590f2e4a327c5891",
+      "file_size_bytes": 72252,
+      "triangle_count": 562,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.44029,
-          -0.00681,
-          -0.40332
+          -0.39457,
+          -0.00626,
+          -0.39115
         ],
         [
-          0.43635,
-          0.2281,
-          0.38969
+          0.42188,
+          0.22724,
+          0.36439
         ]
       ],
       "interaction_sockets": [],
@@ -1139,20 +1278,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "gravel-coarse-high.glb",
-          "sha256": "44390c51a79a790e136f5ca00dcbd886d99a885f4a14a3d5a683af4c329f60a1",
-          "file_size_bytes": 64184,
-          "triangle_count": 498,
+          "sha256": "4a77a1e939faeccd0a646a24a1a26109a476716b341c3ba2590f2e4a327c5891",
+          "file_size_bytes": 72252,
+          "triangle_count": 562,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.44029,
-              -0.00681,
-              -0.40332
+              -0.39457,
+              -0.00626,
+              -0.39115
             ],
             [
-              0.43635,
-              0.2281,
-              0.38969
+              0.42188,
+              0.22724,
+              0.36439
             ]
           ],
           "interaction_sockets": [],
@@ -1160,20 +1299,20 @@
         },
         "medium": {
           "runtime_path": "gravel-coarse-medium.glb",
-          "sha256": "ef58fc2e4b2a4c6a16349c86d4cb974c1d0afa7196760075d921fb68c3a58d9c",
-          "file_size_bytes": 29152,
-          "triangle_count": 220,
+          "sha256": "a301bb5592362866ff330e95c063de00fe6c7b3289c1ebea582171b673a35c49",
+          "file_size_bytes": 29652,
+          "triangle_count": 224,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.44845,
-              -0.004,
-              -0.29486
+              -0.39503,
+              -0.00543,
+              -0.38594
             ],
             [
-              0.38009,
-              0.21842,
-              0.23368
+              0.40366,
+              0.22629,
+              0.14707
             ]
           ],
           "interaction_sockets": [],
@@ -1181,20 +1320,20 @@
         },
         "low": {
           "runtime_path": "gravel-coarse-low.glb",
-          "sha256": "a3cdb7e0a49dcac7cd54506e11c2ea6e8f6c64b14bdbcde29fce70afd4d2c9ab",
-          "file_size_bytes": 14528,
+          "sha256": "7e17cdd5914b16ec744e1755633474a53c0f87ea80613fe2c6ca089fbd0828ba",
+          "file_size_bytes": 14532,
           "triangle_count": 104,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.32849,
-              -0.004,
-              -0.26265
+              -0.1968,
+              -0.00501,
+              -0.39743
             ],
             [
-              0.39722,
-              0.22102,
-              0.29845
+              0.21881,
+              0.17419,
+              -0.10824
             ]
           ],
           "interaction_sockets": [],
@@ -1591,22 +1730,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "d5d6ad7219f27ad661aa63ebd2e437a137edce31383bcb6746c86a068cf86690",
+      "signature": "c5cca2502c023103e03d0de88933931805649a1ea7873a9aeb881a579181ebb9",
       "runtime_path": "gravel-sharp-high.glb",
-      "sha256": "5491f8b65c4fdc23e10c9d5e2613c977d268e3f6df1fc5d89518f84caf4cd67e",
-      "file_size_bytes": 62928,
-      "triangle_count": 488,
+      "sha256": "e9297c900626d586cf644abf6a6a29a1ee56392051277739230c85d2fe142469",
+      "file_size_bytes": 72252,
+      "triangle_count": 562,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.39925,
-          -0.0044,
-          -0.28356
+          -0.45309,
+          -0.00452,
+          -0.26942
         ],
         [
-          0.46004,
-          0.1757,
-          0.29111
+          0.45178,
+          0.16421,
+          0.27955
         ]
       ],
       "interaction_sockets": [],
@@ -1614,20 +1753,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "gravel-sharp-high.glb",
-          "sha256": "5491f8b65c4fdc23e10c9d5e2613c977d268e3f6df1fc5d89518f84caf4cd67e",
-          "file_size_bytes": 62928,
-          "triangle_count": 488,
+          "sha256": "e9297c900626d586cf644abf6a6a29a1ee56392051277739230c85d2fe142469",
+          "file_size_bytes": 72252,
+          "triangle_count": 562,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.39925,
-              -0.0044,
-              -0.28356
+              -0.45309,
+              -0.00452,
+              -0.26942
             ],
             [
-              0.46004,
-              0.1757,
-              0.29111
+              0.45178,
+              0.16421,
+              0.27955
             ]
           ],
           "interaction_sockets": [],
@@ -1635,20 +1774,20 @@
         },
         "medium": {
           "runtime_path": "gravel-sharp-medium.glb",
-          "sha256": "d394dde32a2fe128bfc9f3ae7d7cb65c8ca50365e274522156857efb5282d33f",
-          "file_size_bytes": 29148,
-          "triangle_count": 220,
+          "sha256": "c15287cfadfef8efbf5c599eed121777394fbbc888b217e06e36a8039a7fec64",
+          "file_size_bytes": 29492,
+          "triangle_count": 224,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.36174,
-              -0.00457,
-              -0.28419
+              -0.4203,
+              -0.00452,
+              -0.28932
             ],
             [
-              0.34803,
-              0.17181,
-              0.2764
+              0.46467,
+              0.16048,
+              0.27945
             ]
           ],
           "interaction_sockets": [],
@@ -1656,20 +1795,20 @@
         },
         "low": {
           "runtime_path": "gravel-sharp-low.glb",
-          "sha256": "17e06b6eca98f2e3a8c2acd46694f4e33396796ccc4633db9ee5acd26a99503f",
-          "file_size_bytes": 14532,
+          "sha256": "150114bfa204d74725543419ee3ad92779293bfe1c3c7bfe787b5e2b5931e3e5",
+          "file_size_bytes": 14528,
           "triangle_count": 104,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.41257,
-              -0.00299,
-              -0.2088
+              -0.36357,
+              -0.00448,
+              -0.27335
             ],
             [
-              0.37233,
-              0.11186,
-              0.2143
+              0.3857,
+              0.15408,
+              0.28158
             ]
           ],
           "interaction_sockets": [],
@@ -1793,22 +1932,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "aac479ed3ba4213469781d4a05f5cd7bff7ad41c5c386879d08ebcf49171fe13",
+      "signature": "5234953420dfdadc89992a3785b3ccfb731823088eabf57a39114b19b2ef00fa",
       "runtime_path": "ice-ridge-high.glb",
-      "sha256": "a896064cd50012df13a5fe1746ec4f418cea76307051e351059dd9502d446ece",
-      "file_size_bytes": 6712,
-      "triangle_count": 42,
+      "sha256": "ecbb3647d655b71646478d20dd9d5d1c666626389c453b3aa217894c4bd0de19",
+      "file_size_bytes": 7468,
+      "triangle_count": 48,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.5467,
-          -0.02044,
-          -0.4695
+          -0.54142,
+          -0.01808,
+          -0.3704
         ],
         [
-          0.50627,
-          0.64719,
-          0.49545
+          0.52965,
+          0.63967,
+          0.47363
         ]
       ],
       "interaction_sockets": [],
@@ -1816,20 +1955,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "ice-ridge-high.glb",
-          "sha256": "a896064cd50012df13a5fe1746ec4f418cea76307051e351059dd9502d446ece",
-          "file_size_bytes": 6712,
-          "triangle_count": 42,
+          "sha256": "ecbb3647d655b71646478d20dd9d5d1c666626389c453b3aa217894c4bd0de19",
+          "file_size_bytes": 7468,
+          "triangle_count": 48,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.5467,
-              -0.02044,
-              -0.4695
+              -0.54142,
+              -0.01808,
+              -0.3704
             ],
             [
-              0.50627,
-              0.64719,
-              0.49545
+              0.52965,
+              0.63967,
+              0.47363
             ]
           ],
           "interaction_sockets": [],
@@ -1837,20 +1976,20 @@
         },
         "medium": {
           "runtime_path": "ice-ridge-medium.glb",
-          "sha256": "b4c13554b8a8e68f9e23e31ef268fe842aa242ff691979bf4b7c32f216a34e91",
-          "file_size_bytes": 4688,
-          "triangle_count": 26,
+          "sha256": "98437a4c4c11128537fe969258e4f0ec22d5aa31d4cc0b7a687e2f815d1c711a",
+          "file_size_bytes": 5192,
+          "triangle_count": 30,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.54217,
-              -0.02044,
-              -0.46212
+              -0.6249,
+              -0.01706,
+              -0.42748
             ],
             [
-              0.55419,
-              0.65608,
-              0.5126
+              0.43622,
+              0.64437,
+              0.45926
             ]
           ],
           "interaction_sockets": [],
@@ -1858,20 +1997,20 @@
         },
         "low": {
           "runtime_path": "ice-ridge-low.glb",
-          "sha256": "bdfbd2eb5f4aa86782241b49c7d1017a5883b2ec5a96fb56d82140524dfaa23e",
-          "file_size_bytes": 4436,
-          "triangle_count": 24,
+          "sha256": "a44089c3a26a87afdb8f96061584c8af95204e3b23fe6aef999881e5712c129a",
+          "file_size_bytes": 4184,
+          "triangle_count": 22,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.51981,
-              -0.02044,
-              -0.38514
+              -0.52743,
+              -0.01873,
+              -0.30247
             ],
             [
-              0.43831,
-              0.64684,
-              0.54749
+              0.52206,
+              0.64122,
+              0.45926
             ]
           ],
           "interaction_sockets": [],
@@ -1888,22 +2027,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "cb268361bd6aeb070ea2497f8ad5338af4e2e2bd3892705e0618373301094fdb",
+      "signature": "5fb07ee846ea3ffc7efbddde2e6081403120afcb08648c666a4d0892e4836c91",
       "runtime_path": "ice-shard-high.glb",
-      "sha256": "e0cd79f56f5bcc30143eea25c7b29d14e0ef1ee5132a9489e1c31b1b633233a4",
-      "file_size_bytes": 6968,
-      "triangle_count": 44,
+      "sha256": "bc03f16c65b64846c199a5d1e0c6dc7f364ffe40525939b293298fb933f509b1",
+      "file_size_bytes": 7468,
+      "triangle_count": 48,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.33398,
-          -0.00717,
-          -0.17644
+          -0.27663,
+          -0.01677,
+          -0.19011
         ],
         [
-          0.31055,
-          0.59405,
-          0.22416
+          0.34093,
+          0.60463,
+          0.20346
         ]
       ],
       "interaction_sockets": [],
@@ -1911,20 +2050,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "ice-shard-high.glb",
-          "sha256": "e0cd79f56f5bcc30143eea25c7b29d14e0ef1ee5132a9489e1c31b1b633233a4",
-          "file_size_bytes": 6968,
-          "triangle_count": 44,
+          "sha256": "bc03f16c65b64846c199a5d1e0c6dc7f364ffe40525939b293298fb933f509b1",
+          "file_size_bytes": 7468,
+          "triangle_count": 48,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.33398,
-              -0.00717,
-              -0.17644
+              -0.27663,
+              -0.01677,
+              -0.19011
             ],
             [
-              0.31055,
-              0.59405,
-              0.22416
+              0.34093,
+              0.60463,
+              0.20346
             ]
           ],
           "interaction_sockets": [],
@@ -1932,20 +2071,20 @@
         },
         "medium": {
           "runtime_path": "ice-shard-medium.glb",
-          "sha256": "e962eb45e8cd0984362d06641e5f3e7865ca79e32974454bf6399daf4c9bb328",
-          "file_size_bytes": 4944,
-          "triangle_count": 28,
+          "sha256": "fc5f66e2fc38784552472b789460e84d214480215d24523184fe779e25b60522",
+          "file_size_bytes": 5196,
+          "triangle_count": 30,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.3189,
-              -0.00717,
-              -0.19122
+              -0.26406,
+              -0.01493,
+              -0.21686
             ],
             [
-              0.27814,
-              0.61127,
-              0.21112
+              0.34485,
+              0.61399,
+              0.20421
             ]
           ],
           "interaction_sockets": [],
@@ -1953,20 +2092,20 @@
         },
         "low": {
           "runtime_path": "ice-shard-low.glb",
-          "sha256": "4b78659dc7c2f1b74e2e6a7bdb0be4f80ddfcbba31278dc142b38534950a44ba",
-          "file_size_bytes": 4184,
-          "triangle_count": 22,
+          "sha256": "b34ae0ae51c8f94f332ace42bd586229594c152b51d9d0df67d8d74fdc60f6dc",
+          "file_size_bytes": 4436,
+          "triangle_count": 24,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.29076,
-              -0.00717,
-              -0.22209
+              -0.26406,
+              -0.01708,
+              -0.24362
             ],
             [
-              0.30231,
-              0.5965,
-              0.20099
+              0.32559,
+              0.59347,
+              0.23012
             ]
           ],
           "interaction_sockets": [],
@@ -4060,22 +4199,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "287b454066eca0adec2230a8c64da2592728f282c2b6aa17688f04600c050256",
+      "signature": "56541f450d2bab48bfc569c4dc5a96fb120adb7d01254948776b1de95d4754cb",
       "runtime_path": "spire-broken-high.glb",
-      "sha256": "32e0110603ac5e34c00400286c10bbc5051793f906446b670deef939dd7dd786",
-      "file_size_bytes": 5956,
-      "triangle_count": 36,
+      "sha256": "5645a99a94fce1e0b85cdbbc3b2b448acb02490bad88fb9052029c5a8ad0fda3",
+      "file_size_bytes": 17184,
+      "triangle_count": 200,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.59528,
-          -0.0568,
-          -0.42994
+          -0.50058,
+          -0.0581,
+          -0.40539
         ],
         [
-          0.51018,
-          2.14854,
-          0.49521
+          0.53575,
+          2.07796,
+          0.38899
         ]
       ],
       "interaction_sockets": [],
@@ -4083,20 +4222,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "spire-broken-high.glb",
-          "sha256": "32e0110603ac5e34c00400286c10bbc5051793f906446b670deef939dd7dd786",
-          "file_size_bytes": 5956,
-          "triangle_count": 36,
+          "sha256": "5645a99a94fce1e0b85cdbbc3b2b448acb02490bad88fb9052029c5a8ad0fda3",
+          "file_size_bytes": 17184,
+          "triangle_count": 200,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.59528,
-              -0.0568,
-              -0.42994
+              -0.50058,
+              -0.0581,
+              -0.40539
             ],
             [
-              0.51018,
-              2.14854,
-              0.49521
+              0.53575,
+              2.07796,
+              0.38899
             ]
           ],
           "interaction_sockets": [],
@@ -4104,20 +4243,20 @@
         },
         "medium": {
           "runtime_path": "spire-broken-medium.glb",
-          "sha256": "c9c8cc65b2668dadedd5a7f6a7b12658499662b3c5df085e09d6786c8231849d",
-          "file_size_bytes": 4436,
-          "triangle_count": 24,
+          "sha256": "2f339df2f310a7d719a6668d695131a08caa00d017ad4c827e5c3abcf7ae329f",
+          "file_size_bytes": 8776,
+          "triangle_count": 86,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.56852,
-              0.07925,
-              -0.43231
+              -0.47522,
+              -0.05405,
+              -0.29255
             ],
             [
-              0.41136,
-              2.19145,
-              0.51227
+              0.49845,
+              2.03648,
+              0.43776
             ]
           ],
           "interaction_sockets": [],
@@ -4125,20 +4264,20 @@
         },
         "low": {
           "runtime_path": "spire-broken-low.glb",
-          "sha256": "8c52b134be6e7c4044aef2f3360386542848e0b01628530498bc0e345c924a8e",
-          "file_size_bytes": 3928,
-          "triangle_count": 20,
+          "sha256": "3fc01e1307483041c4fe39eafa8430b4c3adee418ba217f7eb9dcdb42fef9683",
+          "file_size_bytes": 4436,
+          "triangle_count": 24,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.56852,
-              0.07925,
-              -0.35035
+              -0.48622,
+              -0.04995,
+              -0.32024
             ],
             [
-              0.47271,
-              2.18762,
-              0.46641
+              0.5358,
+              2.10438,
+              0.35913
             ]
           ],
           "interaction_sockets": [],
@@ -4345,22 +4484,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "e75c67d8295b770e80bf45624b07dafed6cfcad89927d0773f76648bb770b3e5",
+      "signature": "4950ea557e0acd55eafab2edc224d85af49ad586ef4318c0985b32b31489a61f",
       "runtime_path": "stone-basalt-high.glb",
-      "sha256": "fe84adb204dd8819169e0d56e5816bd1d130eca99672bcf8a58001b92f30c96b",
-      "file_size_bytes": 11504,
-      "triangle_count": 80,
+      "sha256": "c08ad7f03a73ef838d90065e6bfa7ecafc5f61defc9de24f6e28aa73ecaffd79",
+      "file_size_bytes": 31044,
+      "triangle_count": 356,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.30959,
-          -0.01277,
-          -0.43846
+          -0.26229,
+          -0.01541,
+          -0.4349
         ],
         [
-          0.31086,
-          0.60981,
-          0.43074
+          0.30152,
+          0.56923,
+          0.38979
         ]
       ],
       "interaction_sockets": [],
@@ -4368,20 +4507,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "stone-basalt-high.glb",
-          "sha256": "fe84adb204dd8819169e0d56e5816bd1d130eca99672bcf8a58001b92f30c96b",
-          "file_size_bytes": 11504,
-          "triangle_count": 80,
+          "sha256": "c08ad7f03a73ef838d90065e6bfa7ecafc5f61defc9de24f6e28aa73ecaffd79",
+          "file_size_bytes": 31044,
+          "triangle_count": 356,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.30959,
-              -0.01277,
-              -0.43846
+              -0.26229,
+              -0.01541,
+              -0.4349
             ],
             [
-              0.31086,
-              0.60981,
-              0.43074
+              0.30152,
+              0.56923,
+              0.38979
             ]
           ],
           "interaction_sockets": [],
@@ -4389,20 +4528,20 @@
         },
         "medium": {
           "runtime_path": "stone-basalt-medium.glb",
-          "sha256": "45ea62eab8e9e2e5052f1e4d8f83ec2966283e3d45a3a721a475cd17a1906037",
-          "file_size_bytes": 7472,
-          "triangle_count": 48,
+          "sha256": "db5917f42689357f8ad587cbe9f525e85cb1e33cec38f2eae45ade2d360b53a7",
+          "file_size_bytes": 14232,
+          "triangle_count": 148,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.2781,
-              -0.00522,
-              -0.41839
+              -0.25515,
+              -0.01515,
+              -0.37952
             ],
             [
-              0.29508,
-              0.57571,
-              0.3762
+              0.27952,
+              0.56301,
+              0.33111
             ]
           ],
           "interaction_sockets": [],
@@ -4410,20 +4549,20 @@
         },
         "low": {
           "runtime_path": "stone-basalt-low.glb",
-          "sha256": "bfa4de8201748122638e02c4d0f4058dc8f3a0c14246bd71121dbc7abb36a386",
-          "file_size_bytes": 5448,
+          "sha256": "07d59235f2496bb6f183c50ff452075469d339bc8ad3ea6d13c5c17b55e57a2d",
+          "file_size_bytes": 5444,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.27793,
-              -0.00522,
-              -0.35412
+              -0.25953,
+              -0.01534,
+              -0.46543
             ],
             [
-              0.22425,
-              0.60093,
-              0.42713
+              0.27398,
+              0.56887,
+              0.28411
             ]
           ],
           "interaction_sockets": [],
@@ -4630,22 +4769,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "18be385e71d99921a55cdab64fe6f014f14d99d8389763dd095e3dd414ae71a2",
+      "signature": "fbf251545bbd23c15b8ce7dbd66442c7fb6327966198114e4091e75718f5d858",
       "runtime_path": "stone-ledge-high.glb",
-      "sha256": "3d82c0d22a6802d2e5f133f350b35e7e5008b3e2d52aab2a5eed2625bc9a70c3",
-      "file_size_bytes": 12008,
-      "triangle_count": 84,
+      "sha256": "c7eae360fe720d138f56339ead6f80b1f617930298f91ae4e3f652fe71d52792",
+      "file_size_bytes": 32840,
+      "triangle_count": 388,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.52456,
-          -0.01791,
-          -0.37998
+          -0.48138,
+          -0.01543,
+          -0.33506
         ],
         [
-          0.55247,
-          0.5471,
-          0.35275
+          0.46607,
+          0.54492,
+          0.36946
         ]
       ],
       "interaction_sockets": [],
@@ -4653,20 +4792,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "stone-ledge-high.glb",
-          "sha256": "3d82c0d22a6802d2e5f133f350b35e7e5008b3e2d52aab2a5eed2625bc9a70c3",
-          "file_size_bytes": 12008,
-          "triangle_count": 84,
+          "sha256": "c7eae360fe720d138f56339ead6f80b1f617930298f91ae4e3f652fe71d52792",
+          "file_size_bytes": 32840,
+          "triangle_count": 388,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.52456,
-              -0.01791,
-              -0.37998
+              -0.48138,
+              -0.01543,
+              -0.33506
             ],
             [
-              0.55247,
-              0.5471,
-              0.35275
+              0.46607,
+              0.54492,
+              0.36946
             ]
           ],
           "interaction_sockets": [],
@@ -4674,20 +4813,20 @@
         },
         "medium": {
           "runtime_path": "stone-ledge-medium.glb",
-          "sha256": "48d8743f652fd12027714a4dfb80c072520dd7ba8ffd44da81dfc9b784d37dce",
-          "file_size_bytes": 8480,
-          "triangle_count": 56,
+          "sha256": "7d05735d98c125bdceed435d832863a2c2be09b49b0103ddd486185602c8c19e",
+          "file_size_bytes": 14424,
+          "triangle_count": 146,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.40979,
-              -0.01686,
-              -0.32143
+              -0.49787,
+              -0.01446,
+              -0.33592
             ],
             [
-              0.37244,
-              0.58003,
-              0.39399
+              0.39596,
+              0.54606,
+              0.31813
             ]
           ],
           "interaction_sockets": [],
@@ -4695,20 +4834,20 @@
         },
         "low": {
           "runtime_path": "stone-ledge-low.glb",
-          "sha256": "285cce763c1a93e3c0686826ffe61e2c0ff509e117c1f4d64ad75630bcf25737",
+          "sha256": "c3925c1b63051542452f6ef338827fbcf5ba8f379f36c106c600a307f84aa3e0",
           "file_size_bytes": 5448,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.37594,
-              -0.01686,
-              -0.33686
+              -0.38521,
+              -0.01105,
+              -0.35155
             ],
             [
-              0.41059,
-              0.57537,
-              0.29786
+              0.47224,
+              0.54482,
+              0.31042
             ]
           ],
           "interaction_sockets": [],
@@ -4725,22 +4864,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "f74817707a64116fffb75c7107b6225e115696b235e89a6c5ef001c09c4c6dcf",
+      "signature": "a5d2badfcf449ef2aff1611489b1b83fd028c9f06b4af698d0b785a53c0acb9a",
       "runtime_path": "stone-spall-high.glb",
-      "sha256": "a1047e050bd1272634297c8a437567ba361fa7881c2d4628b81a597cc5f00000",
-      "file_size_bytes": 18976,
-      "triangle_count": 152,
+      "sha256": "8a41e90ee024fb4fe7d28b43130a3e53ab2996aebb0cb9a5758434357c57e87d",
+      "file_size_bytes": 50632,
+      "triangle_count": 672,
       "material_count": 1,
       "bounding_box": [
         [
-          -0.30549,
-          -0.00689,
-          -0.18246
+          -0.34388,
+          -0.00609,
+          -0.15897
         ],
         [
-          0.3155,
-          0.22743,
-          0.19546
+          0.32899,
+          0.22346,
+          0.18858
         ]
       ],
       "interaction_sockets": [],
@@ -4748,20 +4887,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "stone-spall-high.glb",
-          "sha256": "a1047e050bd1272634297c8a437567ba361fa7881c2d4628b81a597cc5f00000",
-          "file_size_bytes": 18976,
-          "triangle_count": 152,
+          "sha256": "8a41e90ee024fb4fe7d28b43130a3e53ab2996aebb0cb9a5758434357c57e87d",
+          "file_size_bytes": 50632,
+          "triangle_count": 672,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.30549,
-              -0.00689,
-              -0.18246
+              -0.34388,
+              -0.00609,
+              -0.15897
             ],
             [
-              0.3155,
-              0.22743,
-              0.19546
+              0.32899,
+              0.22346,
+              0.18858
             ]
           ],
           "interaction_sockets": [],
@@ -4769,20 +4908,20 @@
         },
         "medium": {
           "runtime_path": "stone-spall-medium.glb",
-          "sha256": "ea08c975a47453c7b6438aea043c57c790dd5a483adabf4a1a2cda6231a2ac3a",
-          "file_size_bytes": 8184,
-          "triangle_count": 60,
+          "sha256": "5ff8410c70950da6d6648803741ad2a72e6d691e8dc98c1c6b87883ee5a4d547",
+          "file_size_bytes": 13324,
+          "triangle_count": 136,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.33561,
-              -0.00689,
-              -0.14671
+              -0.34502,
+              -0.00342,
+              -0.15634
             ],
             [
-              0.2955,
-              0.21796,
-              0.17659
+              0.3121,
+              0.22839,
+              0.18333
             ]
           ],
           "interaction_sockets": [],
@@ -4790,20 +4929,20 @@
         },
         "low": {
           "runtime_path": "stone-spall-low.glb",
-          "sha256": "388ca319f8936c29a34e32ec7b17b1c6875354b6516953e20cdab08f8e294290",
+          "sha256": "ac0525970efba545a5c5d22d9a64855cc14b0e6ee608ba1ccbfabaaeea6a3d7e",
           "file_size_bytes": 4968,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.30768,
-              -0.00689,
-              -0.16037
+              -0.35624,
+              -0.00601,
+              -0.13048
             ],
             [
-              0.28168,
-              0.21761,
-              0.14284
+              0.24252,
+              0.22051,
+              0.20167
             ]
           ],
           "interaction_sockets": [],
@@ -5026,22 +5165,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "e6bcafdd1aca1c302a5dccbfd54c94bf5ce73e93490085f089eb528cf1733bf5",
+      "signature": "adcc5f3cb1ccb65da3e2567a4502846968cdd8fcd91af42e4611c0e1fb35262f",
       "runtime_path": "strata-fold-high.glb",
-      "sha256": "e4401c5509195bc21217e55bd0937ee7b46306518c3f2d36b7afe9364ffda580",
-      "file_size_bytes": 18972,
-      "triangle_count": 152,
+      "sha256": "b55a100bbe44f4b231b8a5388d6faac29cdfdc809bec749fc1e066efad5073e1",
+      "file_size_bytes": 45860,
+      "triangle_count": 558,
       "material_count": 1,
       "bounding_box": [
         [
-          -1.25452,
-          -0.00882,
-          -0.5367
+          -1.00983,
+          -0.06402,
+          -0.59129
         ],
         [
-          0.92402,
-          1.32806,
-          0.59603
+          1.03554,
+          1.26477,
+          0.61955
         ]
       ],
       "interaction_sockets": [],
@@ -5049,20 +5188,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "strata-fold-high.glb",
-          "sha256": "e4401c5509195bc21217e55bd0937ee7b46306518c3f2d36b7afe9364ffda580",
-          "file_size_bytes": 18972,
-          "triangle_count": 152,
+          "sha256": "b55a100bbe44f4b231b8a5388d6faac29cdfdc809bec749fc1e066efad5073e1",
+          "file_size_bytes": 45860,
+          "triangle_count": 558,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.25452,
-              -0.00882,
-              -0.5367
+              -1.00983,
+              -0.06402,
+              -0.59129
             ],
             [
-              0.92402,
-              1.32806,
-              0.59603
+              1.03554,
+              1.26477,
+              0.61955
             ]
           ],
           "interaction_sockets": [],
@@ -5070,20 +5209,20 @@
         },
         "medium": {
           "runtime_path": "strata-fold-medium.glb",
-          "sha256": "ba07447de5af8b4714517dcc642ef2719c08650fe4c308649723c3796ae9e519",
-          "file_size_bytes": 8180,
-          "triangle_count": 60,
+          "sha256": "f988f57740a3d9b422a98ae1dcdc8cf0df257b5271fd27028c61bbb9147ca3bd",
+          "file_size_bytes": 15996,
+          "triangle_count": 162,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.0591,
-              -0.00882,
-              -0.45796
+              -0.96904,
+              -0.02919,
+              -0.5114
             ],
             [
-              0.83377,
-              1.31957,
-              0.60402
+              1.01465,
+              1.25317,
+              0.60863
             ]
           ],
           "interaction_sockets": [],
@@ -5091,20 +5230,20 @@
         },
         "low": {
           "runtime_path": "strata-fold-low.glb",
-          "sha256": "18503431ef76a5109488676fff0042a9ae7532fa10b7db6e2d2675052692ddf6",
-          "file_size_bytes": 4964,
-          "triangle_count": 32,
+          "sha256": "81b8cf7136425a17dcc5154a99d888a7737977048945b5e7f5c868131bd5b7e5",
+          "file_size_bytes": 5460,
+          "triangle_count": 34,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.10834,
-              0.0371,
-              -0.46347
+              -1.05601,
+              -0.04515,
+              -0.37736
             ],
             [
-              0.77308,
-              1.31684,
-              0.51563
+              1.04098,
+              1.28355,
+              0.64019
             ]
           ],
           "interaction_sockets": [],
@@ -5121,22 +5260,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "0e3a084fbf3965683d4c59f8e1e322155d21db0aaad9ab6c83af96c88e25a57d",
+      "signature": "f32993502951897a3e341df70ab810b8197c4792e9257390756435197e21be4f",
       "runtime_path": "strata-grey-high.glb",
-      "sha256": "cc78fece681d6ba20770f280bed645e3b13845163f226906b0a1477d7e73ec00",
-      "file_size_bytes": 18980,
-      "triangle_count": 152,
+      "sha256": "ecc29d8def91db2b84f62c158555e1a7ebafefdf709630456fe084046f69690f",
+      "file_size_bytes": 47520,
+      "triangle_count": 614,
       "material_count": 1,
       "bounding_box": [
         [
-          -1.13251,
-          -0.00755,
-          -0.43192
+          -1.01809,
+          -0.03654,
+          -0.43796
         ],
         [
-          0.80483,
-          1.07177,
-          0.6238
+          0.99905,
+          1.03334,
+          0.59468
         ]
       ],
       "interaction_sockets": [],
@@ -5144,20 +5283,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "strata-grey-high.glb",
-          "sha256": "cc78fece681d6ba20770f280bed645e3b13845163f226906b0a1477d7e73ec00",
-          "file_size_bytes": 18980,
-          "triangle_count": 152,
+          "sha256": "ecc29d8def91db2b84f62c158555e1a7ebafefdf709630456fe084046f69690f",
+          "file_size_bytes": 47520,
+          "triangle_count": 614,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.13251,
-              -0.00755,
-              -0.43192
+              -1.01809,
+              -0.03654,
+              -0.43796
             ],
             [
-              0.80483,
-              1.07177,
-              0.6238
+              0.99905,
+              1.03334,
+              0.59468
             ]
           ],
           "interaction_sockets": [],
@@ -5165,20 +5304,20 @@
         },
         "medium": {
           "runtime_path": "strata-grey-medium.glb",
-          "sha256": "c64ed45206b9e4844b2da7414da4988202e433c3b8b7c7e79fd88d0dd621e30a",
-          "file_size_bytes": 8180,
-          "triangle_count": 60,
+          "sha256": "c19e108ec96d0c634ca059d210929956df84eead80b9a899a8917f63ad261990",
+          "file_size_bytes": 13292,
+          "triangle_count": 132,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.09521,
-              0.00048,
-              -0.45823
+              -0.88221,
+              -0.0282,
+              -0.40534
             ],
             [
-              0.77948,
-              1.0229,
-              0.45581
+              1.05801,
+              1.03078,
+              0.58842
             ]
           ],
           "interaction_sockets": [],
@@ -5186,20 +5325,20 @@
         },
         "low": {
           "runtime_path": "strata-grey-low.glb",
-          "sha256": "dc81512a0bb1b4d554559ce418b7e91f3239069932258b3c1e0a56b931f39cff",
+          "sha256": "f5e901c6db90fe3c2b201e626d9c5ff304bb65629f8d2464e1a6ebbfd9b0af3c",
           "file_size_bytes": 4968,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -0.97976,
-              0.00048,
-              -0.36626
+              -0.95879,
+              -0.0227,
+              -0.41129
             ],
             [
-              0.65844,
-              1.06462,
-              0.58706
+              0.95902,
+              1.04411,
+              0.57767
             ]
           ],
           "interaction_sockets": [],
@@ -5216,22 +5355,22 @@
       "asset_version": 1,
       "license": "CC0-1.0",
       "attribution": "Three-Body Planet contributors",
-      "signature": "00db7ff5729eb4a371f15a58d0fdf3ce6c32592261c79f3a01bd94f4f1adfe46",
+      "signature": "c2628fa276b654790ff1c07577c758200b5cac960b59c4cde62c4348c0dc8308",
       "runtime_path": "strata-rust-high.glb",
-      "sha256": "a5048bce9cd72c59ac43873be9c08fbc3f7cd741b9fd55c5504dcadd35bca448",
-      "file_size_bytes": 18976,
-      "triangle_count": 152,
+      "sha256": "0b7bd066d3d1fb097e18633fc49f174b58b405fc85a9f39a6b2cbc659d188db0",
+      "file_size_bytes": 47500,
+      "triangle_count": 624,
       "material_count": 1,
       "bounding_box": [
         [
-          -1.33,
-          -0.02855,
-          -0.44923
+          -0.97151,
+          -0.02558,
+          -0.47431
         ],
         [
-          0.94623,
-          1.1507,
-          0.52227
+          0.88277,
+          1.1265,
+          0.51203
         ]
       ],
       "interaction_sockets": [],
@@ -5239,20 +5378,20 @@
       "lod_levels": {
         "high": {
           "runtime_path": "strata-rust-high.glb",
-          "sha256": "a5048bce9cd72c59ac43873be9c08fbc3f7cd741b9fd55c5504dcadd35bca448",
-          "file_size_bytes": 18976,
-          "triangle_count": 152,
+          "sha256": "0b7bd066d3d1fb097e18633fc49f174b58b405fc85a9f39a6b2cbc659d188db0",
+          "file_size_bytes": 47500,
+          "triangle_count": 624,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.33,
-              -0.02855,
-              -0.44923
+              -0.97151,
+              -0.02558,
+              -0.47431
             ],
             [
-              0.94623,
-              1.1507,
-              0.52227
+              0.88277,
+              1.1265,
+              0.51203
             ]
           ],
           "interaction_sockets": [],
@@ -5260,20 +5399,20 @@
         },
         "medium": {
           "runtime_path": "strata-rust-medium.glb",
-          "sha256": "592ae44c36987d3c8169adadf085481464262b5e20f4e17854e0bbd8faa46ef0",
-          "file_size_bytes": 8184,
-          "triangle_count": 60,
+          "sha256": "306e052c229724ad512f20d08133037a1adf8f8d7c4fe85b5931f8e986bd9616",
+          "file_size_bytes": 14336,
+          "triangle_count": 152,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.32874,
-              -0.02855,
-              -0.39973
+              -0.88584,
+              -0.02185,
+              -0.36896
             ],
             [
-              0.93702,
-              1.19036,
-              0.54188
+              0.74845,
+              1.09433,
+              0.45038
             ]
           ],
           "interaction_sockets": [],
@@ -5281,20 +5420,20 @@
         },
         "low": {
           "runtime_path": "strata-rust-low.glb",
-          "sha256": "b093515c37971e4ad46e5d77acd0c6ad4847ab800bcdc2114a06615796b35189",
-          "file_size_bytes": 4964,
+          "sha256": "977d59c1f79d6e35a0112af9e607ab2d3bcb673f39409f9da7acb0991e233ae0",
+          "file_size_bytes": 4968,
           "triangle_count": 32,
           "material_count": 1,
           "bounding_box": [
             [
-              -1.22571,
-              -0.02855,
-              -0.31241
+              -0.82242,
+              -0.02609,
+              -0.40352
             ],
             [
-              0.85873,
-              1.1797,
-              0.52477
+              0.88759,
+              1.1034,
+              0.47245
             ]
           ],
           "interaction_sockets": [],
@@ -5310,103 +5449,106 @@
       "asset_version": 1,
       "label": "行星 PBR 地面图集",
       "license": "CC0-1.0",
-      "attribution": "Three-Body Planet contributors",
-      "signature": "7d5e24d2b998cc47fcdb002a7a29353c6e03cc68df48810df42df4631927a5a7",
+      "attribution": "Poly Haven and Three-Body Planet contributors",
+      "signature": "96bb6c085e55d7574db71f39cf5f0d06575daf64999690db2ae27f2462a17d73",
       "runtime_path": "surface-high-color.ktx2",
-      "sha256": "538e8192c5430921c09f8bcb249f8ce547f33dd8844ef263292510cce27be390",
-      "file_size_bytes": 2916059,
+      "sha256": "619fd09cc205e0b534138ef2c9db91c9d249c4644221bc12d2353cc43ac64171",
+      "file_size_bytes": 3344566,
       "triangle_count": 0,
-      "material_count": 10,
+      "material_count": 11,
       "lod_levels": {
         "high": {
           "size": 2048,
+          "padding_px": 16,
           "maps": {
             "color": {
               "ktx2": {
                 "runtime_path": "surface-high-color.ktx2",
-                "sha256": "538e8192c5430921c09f8bcb249f8ce547f33dd8844ef263292510cce27be390",
-                "file_size_bytes": 2916059
+                "sha256": "619fd09cc205e0b534138ef2c9db91c9d249c4644221bc12d2353cc43ac64171",
+                "file_size_bytes": 3344566
               }
             },
             "normal": {
               "ktx2": {
                 "runtime_path": "surface-high-normal.ktx2",
-                "sha256": "a7d3ae1d587ff00b3b160ff2534a7d9d6e668a6e3c973c6e03d2e0ed4acb6903",
-                "file_size_bytes": 3325589
+                "sha256": "8581519a6b90c86ccd868620cc5a4c215160b510c90dd4a882d9996db9d2497b",
+                "file_size_bytes": 3318951
               }
             },
             "orm": {
               "ktx2": {
                 "runtime_path": "surface-high-orm.ktx2",
-                "sha256": "c88cb2a2b7e90334d8bebff319863fb15347dfe439e2f99ba7137f4857cf3465",
-                "file_size_bytes": 2874240
+                "sha256": "fed9381556611d42a302f8be912cdece977a1330b028d2575d6b7511a6ef1ffe",
+                "file_size_bytes": 3099537
               }
             }
           }
         },
         "medium": {
           "size": 1024,
+          "padding_px": 8,
           "maps": {
             "color": {
               "ktx2": {
                 "runtime_path": "surface-medium-color.ktx2",
-                "sha256": "239e0fab754c17048c4db2353353ea7fad40ba82ed3e6eb79c1d102c631a095e",
-                "file_size_bytes": 751793
+                "sha256": "23177769e8a7f0d1583ac357ad394b5626ef07862bdf30cff5716a8968db2ba4",
+                "file_size_bytes": 807064
               }
             },
             "normal": {
               "ktx2": {
                 "runtime_path": "surface-medium-normal.ktx2",
-                "sha256": "c111e284a2921f090e2001dbb4683f4f89062d807f2868adc3b6d2c3dd4affd3",
-                "file_size_bytes": 838057
+                "sha256": "8ab66a3de53ff7f0299e98a8e90c54491acee5fd845dae319ff1ea074b3870ff",
+                "file_size_bytes": 795267
               }
             },
             "orm": {
               "ktx2": {
                 "runtime_path": "surface-medium-orm.ktx2",
-                "sha256": "d437ace60a47fd87000ccf932368fa8540a70c862cad902530eccb8dad623d7d",
-                "file_size_bytes": 721958
+                "sha256": "7a51436cd27726cdd9c190168aa2d96f93bd796c4f9087a1ac2710ece94e5cac",
+                "file_size_bytes": 756531
               }
             }
           }
         },
         "low": {
           "size": 512,
+          "padding_px": 4,
           "maps": {
             "color": {
               "ktx2": {
                 "runtime_path": "surface-low-color.ktx2",
-                "sha256": "ff55fa06914eaa827fa70fa115fd5936f690e34b2c8f63df5db0e0ff7d13049a",
-                "file_size_bytes": 200339
+                "sha256": "3139a1370813e06e1558887362889e183edcc15e4607b38cfa10e34bd6cf0321",
+                "file_size_bytes": 208000
               },
               "png": {
                 "runtime_path": "surface-low-color.png",
-                "sha256": "6dbe47c36589e7939affef9a153e3c983fcf0e5a7c76a3801c3851380d6d227a",
-                "file_size_bytes": 300130
+                "sha256": "fe4fa29b247b0b1b7082ea1a7a10954fd10568d2c16752a50eed3e4bf041d9a4",
+                "file_size_bytes": 405551
               }
             },
             "normal": {
               "ktx2": {
                 "runtime_path": "surface-low-normal.ktx2",
-                "sha256": "3cd7c46f624dced6dd24ab7b93b20045f42b6513ea2acdf3fa7e1cf0f7b188c6",
-                "file_size_bytes": 211517
+                "sha256": "ad87a075be838c32ab369965dc5ba3f76c7b58e3fa1329bd1ed74ca59a222a38",
+                "file_size_bytes": 203243
               },
               "png": {
                 "runtime_path": "surface-low-normal.png",
-                "sha256": "0176658ae4e9b745bd1ac37832fa62532956031e28703d66f4949a06dfb4dcf4",
-                "file_size_bytes": 450235
+                "sha256": "f7fe17c88f42144151e77f8b2a2792a749649fc67209cfa6cd1bbcc0c767c838",
+                "file_size_bytes": 412175
               }
             },
             "orm": {
               "ktx2": {
                 "runtime_path": "surface-low-orm.ktx2",
-                "sha256": "87d0d4705833b8677f9527d0cc93383edb339b27ebd9a699ca97b20410d29682",
-                "file_size_bytes": 189058
+                "sha256": "f8e31ac77d1b6e68ae22655d983f6d0867b94be9eb0aac3773d695880fb0bb32",
+                "file_size_bytes": 193859
               },
               "png": {
                 "runtime_path": "surface-low-orm.png",
-                "sha256": "70910d0583e27363d069b230a4e1d64e5fee4e69fe4ca45d9e2bfb7b2ab044e1",
-                "file_size_bytes": 282048
+                "sha256": "58ab6a82dd6f511b16a58e160cdb49646722111e435375733e4347896ebcb37b",
+                "file_size_bytes": 306838
               }
             }
           }
@@ -5424,52 +5566,68 @@
         {
           "id": "rock",
           "label": "普通岩石",
-          "slot": 0
+          "slot": 0,
+          "repeat_m": 8
         },
         {
           "id": "basalt",
           "label": "深色火成岩",
-          "slot": 1
+          "slot": 1,
+          "repeat_m": 4
         },
         {
           "id": "iron",
           "label": "红褐岩石",
-          "slot": 2
+          "slot": 2,
+          "repeat_m": 4
         },
         {
           "id": "sand",
           "label": "沙质荒原",
-          "slot": 3
+          "slot": 3,
+          "repeat_m": 2
         },
         {
           "id": "scree",
           "label": "粗砂与角砾",
-          "slot": 4
+          "slot": 4,
+          "repeat_m": 2
         },
         {
           "id": "strata",
           "label": "层状岩壁",
-          "slot": 5
+          "slot": 5,
+          "repeat_m": 8
         },
         {
           "id": "fracture",
           "label": "断裂岩石",
-          "slot": 6
+          "slot": 6,
+          "repeat_m": 4
         },
         {
           "id": "ice",
           "label": "冰雪覆盖",
-          "slot": 7
+          "slot": 7,
+          "repeat_m": 4
         },
         {
           "id": "permafrost",
           "label": "冻土",
-          "slot": 8
+          "slot": 8,
+          "repeat_m": 4
         },
         {
           "id": "melt",
           "label": "熔融地表",
-          "slot": 9
+          "slot": 9,
+          "repeat_m": 4
+        },
+        {
+          "id": "dry-cracks",
+          "label": "干裂地表",
+          "slot": 10,
+          "repeat_m": 2
         }
       ]
     },

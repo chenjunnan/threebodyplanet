@@ -43,7 +43,7 @@ def main():
         for group in ("equipment", "stations", "structures", "rocks")
         for item in catalog[group]
     }
-    expected.add("surface-atlas")
+    expected.update(("surface-atlas", "astronaut"))
     assert manifest["version"] == catalog["version"] and manifest["profile"] == args.profile
     ids = [entry["asset_id"] for entry in manifest["assets"]]
     assert len(ids) == len(set(ids)) and set(ids) <= expected
@@ -77,6 +77,19 @@ def main():
             ), path
             assert set(item["interaction_sockets"]) <= {node["name"] for node in doc["nodes"]}, path
             assert item["animation_count"] == len(doc.get("animations", [])), path
+            if entry["asset_type"] == "character":
+                assert len(item["interaction_sockets"]) == 9, path
+                assert "EXT_meshopt_compression" not in doc.get("extensionsRequired", []), path
+                assert {a["name"] for a in doc["animations"]} >= {
+                    "idle", "walk", "run", "turn", "jump", "air", "land", "scan", "terminal",
+                }, path
+                assert "astronaut_view_arms" in {node["name"] for node in doc["nodes"]}, path
+                for mesh in doc["meshes"]:
+                    for primitive in mesh["primitives"]:
+                        attributes = primitive["attributes"]
+                        assert "JOINTS_1" not in attributes and "WEIGHTS_1" not in attributes, path
+                        for kind in ("JOINTS_0", "WEIGHTS_0"):
+                            assert doc["accessors"][attributes[kind]]["type"] == "VEC4", path
             if entry["asset_type"] == "rocks":
                 validate_stone_tint(path, doc)
         if entry["asset_type"] != "materials":

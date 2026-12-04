@@ -32,8 +32,8 @@ export class TerrainAppearance {
   private readonly waves:RawTexture;
   private liquid=false;
 
-  constructor(scene:Scene,assets:AssetManager,seed:number,private readonly profile?:MaterialProfile,textures=true){
-    this.surface=new SurfaceLibrary(scene,assets,seed,true,textures);
+  constructor(scene:Scene,assets:AssetManager,seed:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
+    this.surface=new SurfaceLibrary(scene,assets,seed,true,textures,normalDetail);
     this.water=new StandardMaterial('coast-surface',scene);
     this.water.backFaceCulling=false;
     this.water.twoSidedLighting=true;
@@ -54,7 +54,7 @@ export class TerrainAppearance {
     void this.surface.quality(quality);
     this.water.bumpTexture=quality===2?null:this.waves;
   }
-  frame(frame:LocalFrame,altitude:number){this.surface.frame(frame,altitude)}
+  frame(frame:LocalFrame){this.surface.frame(frame)}
 
   update(style:SurfaceStyle){
     this.surface.style(style,this.profile);

@@ -1,4 +1,4 @@
-# P2.3.1 资产生产
+# Game 资产生产
 
 `assets/source/catalog.json` 是可编辑目录，`tools/art/modeling.py` 与 `textures.py` 是原始建模和纹理配方。生产命令运行 Blender Python 4.5 LTS、Khronos KTX-Software 4.4.2 及 Khronos glTF Validator。
 
@@ -8,7 +8,9 @@ source .venv-art/bin/activate
 python -m pip install -r tools/art/requirements.txt
 # 使用本机的 KTX-Software 4.4.2 toktx 路径
 export TOKTX=/path/to/KTX-Software/bin/toktx
+export KTX=/path/to/KTX-Software/bin/ktx
 (cd game && npm ci)
+python tools/art/fetch_p235_sources.py
 python tools/art/build_assets.py --profile development
 python tools/art/build_assets.py --profile production
 python tools/art/build_assets.py --profile production --asset scanner
@@ -24,3 +26,5 @@ python tools/art/validate_assets.py
 
 - Blender 的 [glTF 导出说明](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html)
 - Khronos 的 [KTX 工具](https://github.khronos.org/KTX-Software/ktxtools/index.html) 和 [glTF Validator](https://github.com/KhronosGroup/glTF-Validator)
+
+[P2.3.5 扫描、宇航服与地表来源](P235_ASSET_PROVENANCE.md)

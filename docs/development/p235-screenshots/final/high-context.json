@@ -1,0 +1,107 @@
+{
+  "wasteland-near": {
+    "run_id": "my-world-2-3",
+    "requested_time_s": 54000,
+    "requested_latitude_deg": 0,
+    "requested_longitude_deg": 0,
+    "requested_yaw_deg": -98,
+    "requested_pitch_deg": -41,
+    "fov_deg": 60.16056848873644,
+    "simulation_time_s": 54000,
+    "latitude_deg": 0,
+    "longitude_deg": 0,
+    "terrain_contract_sha256": "fcb0ade2c79b49cb2f3dbf0bdbdf82402c635f97e8094ec98322446e69948908",
+    "environment_result_sha256": "6c6e5ddfd72517df289f11c564e28abc89724d7ca0706b52b07bcf35846abf64",
+    "optics_sha256": "5c83bbf3610abd91f2c0697ee5889b1027bd949931d2e581fb39cdf404bf74aa",
+    "elevation_m": -2399.60107208061,
+    "observer_height_m": -2397.96107208061,
+    "camera_yaw_deg": -98,
+    "camera_pitch_deg": -41,
+    "first_person": true,
+    "camera_distance_m": 6.3,
+    "viewport_px": [
+      1280,
+      800
+    ],
+    "render_px": [
+      1280,
+      800
+    ],
+    "hardware_scaling": 1,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "art": {
+      "assets": {
+        "cachedModels": 19,
+        "activeAssets": 19,
+        "failed": 0,
+        "cacheHits": 0,
+        "loadMs": 52913,
+        "modelFileBytes": 4665872,
+        "uniqueModels": 11
+      },
+      "surface": {
+        "quality": "high",
+        "format": "ktx2-basis",
+        "textureBytes": 9763054,
+        "normalDetail": true
+      },
+      "landscape": {
+        "instances": 108,
+        "triangles": 19884,
+        "colliders": 6
+      },
+      "devices": {
+        "loaded": [],
+        "animated": 0
+      },
+      "equipment": {
+        "slots": [
+          {
+            "slot": "BACK",
+            "id": "life-support"
+          },
+          {
+            "slot": "WRIST",
+            "id": "wrist"
+          },
+          {
+            "slot": "HEAD",
+            "id": "lamp"
+          },
+          {
+            "slot": "BELT",
+            "id": "scanner"
+          }
+        ],
+        "scannerOnHand": false,
+        "handErrorM": null,
+        "sockets": [
+          "socket_head",
+          "socket_chest",
+          "socket_back",
+          "socket_hand_l",
+          "socket_hand_r",
+          "socket_wrist",
+          "socket_belt",
+          "socket_legs",
+          "socket_feet"
+        ]
+      },
+      "suit": {
+        "tier": "high",
+        "clip": "idle",
+        "triangles": 32852
+      },
+      "reference": false,
+      "haze": 8.274910740370928e-05
+    },
+    "world_id": "candidate-000002",
+    "revision_id": null,
+    "initial_state_sha256": "a46d8465745350316c6030c0913f3f336e339c76039e6754c7284b5b497c799e",
+    "screenshot_path": "wasteland-near.png",
+    "exposure": "Game default",
+    "suit_lamp": false,
+    "query": ""
+  }
+}

@@ -1,0 +1,22 @@
+场景,检查项,阻塞项,基线证据,最终证据,评分0-3,未解决问题,工程状态,用户美术确认
+C,角色轮廓,是,matched-baseline/mountain.png,final/mountain.png,,待用户检查盔甲、关节和背包轮廓,已接入正式可加载资产,待用户确认
+C,步态与装备,是,,final/motion-walk.png; final/motion-run.png; final/motion-scan.png,,持续步态和握持仍需人工检查,骨骼动作与挂点回归通过,待用户确认
+C,接地,是,,final/mountain.png; final/motion-jump.png,,低成本视觉偏移，缺少逐脚 IK 的定量验收,部分验证,待用户确认
+C,山脊空间感,是,matched-baseline/mountain.png,final/mountain.png,,真实起伏较圆缓，和多层尖锐山脊参考仍有差距,美术待复核,待用户确认
+A,纹理重复,是,matched-baseline/wasteland-near.png,final/wasteland-near.png; final/wasteland-mid.png; final/wasteland-far.png,,远坡和冰岩仍可能看出层带或扫描纹样,部分验证,待用户确认
+A,接触阴影,是,,final/wasteland-far.png,,阴影代理随光源高度计算，未做实体 GPU 画面复核,部分验证,待用户确认
+A,科学光照一致性,是,,final/contexts.json,,游戏映射和观察参考模式分开,P1.2 回归通过,待用户确认
+A,天空渐变,是,matched-baseline/wasteland-far.png,final/wasteland-far.png,,固定画面受归档偏暖光色约束,可复核,待用户确认
+B,地貌连续性,是,matched-baseline/canyon.png,final/canyon.png,,当前实景峡谷断面仍比参考平缓,部分验证,待用户确认
+B,岩层方向,是,,final/canyon.png,,中档陡坡按高程映射，完整岩壁视角和局部法线待人工复核,部分验证,待用户确认
+B,真实运行可探索性,是,,final/contexts.json,,完成局部观察和固定路线，未完成逐类岩壁绕行验收,部分验证,待用户确认
+B,远景透视,是,,final/canyon.png; final/mountain.png,,远坡层次与参考的空间纵深仍有差距,美术待复核,待用户确认
+P2.3.5-d,六类材质真实资产与许可,是,,../art/P235_ASSET_PROVENANCE.md,,来源固定，色图仅使用授权扫描,已验证,待用户确认
+P2.3.5-d,PBR 通道,是,,../art/P235_ASSET_PROVENANCE.md,,高档用颜色、法线和 ORM，中档近景读取法线,资产验证通过,待用户确认
+P2.3.5-d,近中远景证据,是,,final/wasteland-near.png; final/wasteland-mid.png; final/wasteland-far.png,,尚缺六类逐一三距离和双光照全套证据,不完整,待用户确认
+P2.3.5-d,地形块和 LOD 接缝,是,,../../game/tests/physics.test.mjs,,混合边使用粗网格弦，程序测试覆盖主要连续条件,部分验证,待用户确认
+P2.3.5-d,浮动原点纹理稳定,是,,final/contexts.json,,坐标算法有周期边界，未逐材质执行同点重定位像素配对,部分验证,待用户确认
+P2.3.5-d,岩石自然分布和接地,是,,final/mountain.png; final/canyon.png,,局部岩块尺度和接触感待用户验证,部分验证,待用户确认
+P2.3.5-d,冰岩相态,是,,final/ice-near.png; final/ice-mid.png,,归档有有效冰库存，使用角色灯辅助近景检查,可复核,待用户确认
+P2.3.5-d,中档固定分辨率性能,是,,p235-performance.json,,三轮，各 150 帧，固定 853×480 内部尺寸,门限通过,待用户确认
+P2.3.5-d,实体 GPU 1080p,否,,,,本轮使用 WSL2 软件 WebGL2,未测,待用户确认

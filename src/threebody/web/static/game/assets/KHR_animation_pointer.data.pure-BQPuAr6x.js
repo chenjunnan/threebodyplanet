@@ -1,0 +1,1 @@
+export{c as _RegisterKHRAnimationPointerData}from"./glTF-Bpl7e8EI.js";

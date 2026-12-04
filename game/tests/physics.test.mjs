@@ -9,7 +9,10 @@ import {
   localToEcef,
   planetSurfaceBasis,
   stellarAngularRadius,
+  stitchTerrainEdge,
+  tileNormal,
   terrainHeight,
+  terrainGridHeight,
   wrapLongitudeDeg,
 } from '../src/physics.ts';
 
@@ -120,9 +123,9 @@ test('cube tiles retain shared edges across face and tessellation boundaries', a
   const point = n => n.map(value => value * (6.4e6 + 1700 * Math.sin(n[1] * 24)));
   for(let i=0;i<=32;i++){
     const fine = tileSurfacePoint(a,0,i,32,point);
-    const coarseStart = tileSurfacePoint(b,4,Math.floor(i/8),4,point);
-    const coarseEnd = tileSurfacePoint(b,4,Math.min(4,Math.ceil(i/8)),4,point);
-    const t = (i%8)/8;
+    const coarseStart = tileSurfacePoint(b,8,Math.floor(i/4),8,point);
+    const coarseEnd = tileSurfacePoint(b,8,Math.min(8,Math.ceil(i/4)),8,point);
+    const t = (i%4)/4;
     const expected = coarseStart.map((p,k) => p+(coarseEnd[k]-p)*t);
     assert.ok(Math.hypot(...fine.map((x,k)=>x-expected[k]))<1e-8);
   }
@@ -133,8 +136,37 @@ test('cube tiles retain shared edges across face and tessellation boundaries', a
     const refined=playerTileCover(direction,12).map(tileKey);
     assert.equal(refined.length,new Set(refined).size);
     assert.ok(!refined.includes(tileKey(cubeTileAt(direction,12))));
-    assert.ok(refined.includes(tileKey(cubeTileAt(direction,15))));
+    assert.ok(refined.includes(tileKey(cubeTileAt(direction,16))));
   }
-  assert.ok(tileResolution(100,3000,1)>tileResolution(14000,3000,1));
-  assert.ok(tileResolution(100,3000,2)<tileResolution(100,3000,1));
+  const boundary=playerTileCover([1,0,0],12);
+  assert.ok(boundary.some(t=>t.level===16&&t.column<2**15));
+  assert.ok(boundary.some(t=>t.level===16&&t.column>=2**15));
+  assert.ok(tileResolution(100,3000)>tileResolution(14000,3000));
+  assert.equal(tileResolution(100,3000),32);
+});
+
+
+test('fine terrain edges land on the shared coarse chord', () => {
+  const coarse={face:0,level:2,column:0,row:1};
+  const fine={face:0,level:4,column:4,row:5};
+  const sample=([x,y,z])=>[x*(10+z*z),y*(10+z*z),z*(10+z*z)];
+  const finePoint=tileNormal(fine,0,.25);
+  const actual=stitchTerrainEdge(finePoint,coarse,sample);
+  const a=sample(tileNormal(coarse,1,.25)),b=sample(tileNormal(coarse,1,.375));
+  assert.ok(Math.hypot(...actual.map((value,i)=>value-(a[i]+b[i])/2))<1e-12);
+});
+
+
+test('terrain contacts intersect the triangle plane rather than the analytical sphere', () => {
+  const tile={face:0,level:5,column:16,row:16};
+  const [a,b,c,d]=[[0,0],[1,0],[0,1],[1,1]].map(([u,v])=>{
+    const normal=tileNormal(tile,u,v);
+    return normal.map(value=>value*100/normal[0]);
+  });
+  const grid=Float64Array.from([...a,...b,...c,...d]);
+  for(const [u,v] of [[.25,.4],[.8,.6],[1,.5]]){
+    const normal=tileNormal(tile,u,v);
+    const expected=100/normal[0]-100;
+    assert.ok(Math.abs(terrainGridHeight(normal,tile,1,grid,100)-expected)<1e-9);
+  }
 });

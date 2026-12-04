@@ -11,12 +11,15 @@ interface Mount {anchor:TransformNode;device:DeviceVisual|null;id:string;quality
 const mounts:Partial<Record<EquipmentSlot,string>>={BACK:'life-support',WRIST:'wrist',HEAD:'lamp',BELT:'scanner'};
 
 export class EquipmentVisual {
-  private readonly sockets=new Map<EquipmentSlot,TransformNode>();
+  private readonly fallbackSockets=new Map<EquipmentSlot,TransformNode>();
+  private sockets=this.fallbackSockets;
   private readonly slots=new Map<EquipmentSlot,Mount>();
   private quality:ArtQuality='medium';
   private available=true;
   private complete=false;
   private visible=true;
+  private first=false;
+  private terminal=false;
   private scanning=false;
   private alternative='scanner';
   private gearKey='';
@@ -30,21 +33,38 @@ export class EquipmentVisual {
       this.sockets.set(name,node);
     }
   }
+  rebind(points:Record<EquipmentSlot,TransformNode>|null){
+    this.sockets=points?new Map(Object.entries(points) as [EquipmentSlot,TransformNode][]):this.fallbackSockets;
+    for(const [slot,entry] of this.slots){
+      entry.anchor.parent=this.sockets.get(slot)!;
+      if(slot==='BACK')entry.anchor.scaling.setAll(points ? .58 : 1);
+    }
+    this.placeHand();
+  }
   private ensure(slot:EquipmentSlot,id:string){
     const existing=this.slots.get(slot);
     if(existing?.id===id&&existing.quality===this.quality)return;
     const entry=existing??{anchor:new TransformNode('equipment-'+slot,this.scene),device:null,id:'',
       quality:this.quality,revision:0};
-    if(!existing){entry.anchor.parent=this.sockets.get(slot)!;this.slots.set(slot,entry)}
+    if(!existing){
+      entry.anchor.parent=this.sockets.get(slot)!;
+      if(slot==='BACK'&&this.sockets!==this.fallbackSockets)entry.anchor.scaling.setAll(.58);
+      this.slots.set(slot,entry);
+    }
     entry.id=id;entry.quality=this.quality;
     const ticket=++entry.revision;
     if(id==='none'){entry.device?.dispose();entry.device=null;return}
     void this.assets.instantiate(id,this.quality,entry.anchor,true).then(lease=>{
       if(entry.revision!==ticket||entry.anchor.isDisposed()){lease?.release();return}
       entry.device?.dispose();entry.device=lease?new DeviceVisual(lease):null;
-      entry.anchor.setEnabled(this.visible);
+      entry.anchor.setEnabled(this.slotVisible(slot));
       this.placeHand();this.complete=false;
     });
+  }
+  private slotVisible(slot:EquipmentSlot){
+    if(this.first)return this.sockets!==this.fallbackSockets&&
+      ((slot==='BELT'&&this.scanning)||(slot==='WRIST'&&this.terminal));
+    return this.visible&&(slot!=='HEAD'||this.lamp)&&(slot!=='WRIST'||this.terminal||this.quality==='high');
   }
   private placeHand(){
     const belt=this.slots.get('BELT');
@@ -55,6 +75,7 @@ export class EquipmentVisual {
   update(scaling:number,scanning:boolean,first:boolean,illuminating:boolean,terminal:boolean){
     if(!this.available)return;
     this.quality=qualityName(scaling);this.scanning=scanning;this.visible=!first;this.lamp=illuminating;
+    this.first=first;this.terminal=terminal;
     const key=[this.quality,+this.scanning,+first,+this.lamp,+terminal,this.alternative].join('/');
     if(key===this.gearKey&&this.complete)return;
     this.gearKey=key;this.complete=true;
@@ -63,7 +84,7 @@ export class EquipmentVisual {
     }
     this.placeHand();
     for(const [slot,entry] of this.slots){
-      entry.anchor.setEnabled(this.visible&&(slot!=='HEAD'||illuminating)&&(slot!=='WRIST'||terminal||scaling===1));
+      entry.anchor.setEnabled(this.slotVisible(slot));
       entry.device?.update({...nominalDevice,powered:slot!=='HEAD'||this.lamp,active:slot==='BELT'&&scanning},
         this.quality!=='low');
     }
@@ -81,6 +102,6 @@ export class EquipmentVisual {
   dispose(){
     this.available=false;
     for(const [slot,m] of this.slots){m.revision++;m.device?.dispose();m.anchor.dispose();this.slots.delete(slot)}
-    for(const socket of this.sockets.values())socket.dispose();
+    for(const socket of this.fallbackSockets.values())socket.dispose();
   }
 }
