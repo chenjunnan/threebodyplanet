@@ -125,7 +125,7 @@ const shader={
   vec3 cellSeed=fract(vec3(gl_FragCoord.xyx)*.1031);
   cellSeed+=dot(cellSeed,cellSeed.yzx+33.33);
   float jitter=fract((cellSeed.x+cellSeed.y)*cellSeed.z);
-  float jitterRange=mix(.35,.11,smoothstep(25000.,120000.,(finish-start)*radiusM));
+  float jitterRange=mix(.28,.025,smoothstep(25000.,100000.,(finish-start)*radiusM));
   vec3 light=vec3(.0);
   for(int i=0;i<256;i++){
    if(i>=raySteps)break;
@@ -145,14 +145,16 @@ const shader={
    vec3 advect=(localEast*wind.x+localNorth*wind.y)*phaseTime;
    vec3 q=(p*radiusM-advect)/2900.;
    float detailWeight=1.-smoothstep(1800.,14000.,t*radiusM*pixelAngle);
-   float regional=atlasReady>.5?texture2D(weatherMap,uv).r*(255./128.):1.;
+   float projected=max(1.,t*pixelAngle*float(textureSize(weatherMap,0).x)/6.2831853);
+   float regional=atlasReady>.5?textureLod(weatherMap,uv,log2(projected)).r*(255./128.):1.;
    if(regional<.04)continue;
    float ice=phase.y;
    vec3 finePosition=q*vec3(1.,1.,mix(1.,2.7,ice));
    float low=cloudNoise(q*.082+cloudNoise(q*.025)*2.6);
    float middle=cloudNoise(q*.25+low*.85);
    float broad=.73*low+.27*middle;
-   float fine=texture(erosionMap,fract(finePosition*.39)).r;
+   float fine=detailWeight>.005?textureLod(erosionMap,fract(finePosition*.39),
+     log2(max(1.,t*radiusM*pixelAngle/30.))).r:.35;
    float n=broad+.32*(fine-.35)*detailWeight;
    float threshold=.65-f.z*.48-.18*(regional-1.);
    float footprint=smoothstep(threshold,threshold+.15,n);
@@ -207,6 +209,7 @@ export class CloudVisual {
  private noiseMs:number|null=null;
  private ready=false;
  private atlasFailure:string|null=null;
+ private atlasLimit:string|null=null;
  shadow:CloudShadowSource|null=null;
  private response:AtmosphereDiagnostics|null=null;
  private cloudTop=0;
@@ -275,7 +278,9 @@ export class CloudVisual {
  private weatherAtlas(tier:keyof typeof qualityConfig.tiers){
   if(!this.response||!this.fieldMask||this.atlasFailure)return;
   const caps=this.scene.getEngine().getCaps();
-  const targetWidth=Math.min(caps.maxTextureSize,({Low:1024,Medium:2048,High:4096,Ultra:8192})[tier]);
+  const requestedWidth=({Low:1024,Medium:2048,High:4096,Ultra:8192})[tier];
+  const targetWidth=Math.min(caps.maxTextureSize,requestedWidth);
+  this.atlasLimit=targetWidth<requestedWidth?'GPU_MAX_TEXTURE_SIZE_'+targetWidth:null;
   const edge=({Low:32,Medium:64,High:128,Ultra:128})[tier];
   const key=[tier,this.response.grid.join('x'),this.fieldMask].join('/');
   if(this.atlasKey===key)return;
@@ -357,6 +362,7 @@ export class CloudVisual {
    weatherTexture:this.ready?[this.weather.getSize().width,this.weather.getSize().height]:null,
    weatherVersion:CLOUD_WEATHER_VERSION,noiseTextureEdge:this.detailEdge,
    weatherQuality:this.atlasFailure??(this.ready?'READY':'PENDING'),
+   weatherLimit:this.atlasLimit,
    weatherFormat:'R8 mipmapped',
    weatherBytesEstimate:Math.ceil(this.weather.getSize().width*this.weather.getSize().height*4/3),
    noiseBytesEstimate:Math.ceil(this.detailEdge**3*8/7),atlasAndUploadMs:this.atlasMs,

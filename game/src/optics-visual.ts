@@ -192,7 +192,10 @@ export class OpticalSkyVisual {
       const column=Math.floor((azimuth-Math.floor(azimuth))*columns);
       const index=3*(columns*(rows/2)+column);
       const horizon=spectral.sky_view.linear_srgb.slice(index,index+3);
-      fog=hdr?horizon.map(x=>Math.max(0,x)/SKY_WHITE) as Vec3:mapSpectralRadiance(horizon);
+      if(hdr){
+        const scale=Math.min(1/SKY_WHITE,Math.max(...frameSky,0)/Math.max(.001,...horizon));
+        fog=frameSky.map((value,i)=>.7*value+.3*Math.max(0,horizon[i]!)*scale) as Vec3;
+      }else fog=fade(frameSky,mapSpectralRadiance(horizon),.28);
     }
     this.scene.fogColor.set(...fog);
     const radius = target?.planet_radius_m ?? 1;
@@ -298,7 +301,6 @@ export class OpticalSkyVisual {
       return {direction,color};
     })??[];
   }
-  get displaySky(){return this.skyColor}
   get skyLighting(){return this.applied?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor}
   get skyReflection(){return this.applied?this.spectralView.reflectionTexture:null}
   disableLocalRendering(){
