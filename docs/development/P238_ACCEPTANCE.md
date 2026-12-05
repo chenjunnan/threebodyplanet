@@ -17,3 +17,7 @@
 | 用户验收 | 待确认 | Draft PR 保持开放，P2.4 暂停 |
 
 [六世界画面与上下文](p238-evidence/game/) · [A04 连续飞行](p238-evidence/flight/A04-continuous.webm) · [动态海面](p238-evidence/art-final/A04-dynamic-sea.webm) · [性能](P238_PERFORMANCE.md) · [科学](P238_SCIENCE_REPORT.md)
+
+## 回归
+
+最终科学与 API 回归 352 项通过，Node 44 项通过。初次全量运行 363 项通过，P1.2 光学参考浏览器测试在主线及初版分支均复现了自动播放与手动定位的竞争。参考模式改为默认暂停后，该测试独立复验通过。旧八个世界的归档哈希和 Game 准入逐一复核，S01 维持真空。正式构建、Ruff、Python 编译、186 个 GLB 和全部 KTX2 校验通过。从干净源树构建的 wheel 在阻止外部请求的 Chromium 中加载 A04 正式模型、KTX2 材质，并实际请求分层光谱 API。
