@@ -63,6 +63,7 @@ function makeUi(root:HTMLElement):Ui{
   '<div id="position"></div><div id="flight-status" hidden></div><a id="science-link" href="/#/game-worlds">返回游戏世界详情</a> ',
   '<a href="/game/">切换世界</a><details id="science-hud"><summary>归档环境与恒星</summary>',
   '<div id="environment"></div><div id="stars"></div><div id="optics-status"></div>',
+  '<a id="spectrum-link" href="/#/surface" target="_blank" rel="noopener">当前观测的光谱与库存数据</a>',
   '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
   '<button id="play">暂停</button><input id="time" type="range"><span id="time-text"></span>',
   '<select id="speed"><option value="1">1×</option><option value="60" selected>60×</option>',
@@ -228,7 +229,7 @@ class Game{
    ...this.exploration.pose,latitudeDeg:this.sc.terrain_statistics.landing_site.latitude,
    longitudeDeg:this.sc.terrain_statistics.landing_site.longitude,
   }:this.exploration.pose;
-  if(this.observation){this.playing=false;this.ui.play.textContent='播放'}
+  if(this.observation||this.reference){this.playing=false;this.ui.play.textContent='播放'}
   this.lat=pose.latitudeDeg;this.lon=pose.longitudeDeg;this.applyPose(pose);
   if(this.exploration.restored){this.t=this.exploration.restored.archiveT;this.playing=false;this.ui.play.textContent='播放'}
   this.terrain.setOrigin(this.lat,this.lon);
@@ -253,6 +254,13 @@ class Game{
     terrain:this.sc.terrain_contract_sha256,result:this.sc.integrated_environment_result_sha256,
    });
    get<HTMLAnchorElement>('#science-link').href='/?'+params+'#/game-worlds';
+  };
+  get<HTMLAnchorElement>('#spectrum-link').onclick=()=>{
+   const params=new URLSearchParams({t_s:String(this.t),latitude_deg:String(this.lat),
+    longitude_deg:String(this.lon),height_m:String(this.observerHeight()),
+    elevation_deg:String(-this.camera.rotation.x*180/Math.PI),
+    azimuth_deg:String(Math.atan2(Math.sin(this.camera.rotation.y),Math.cos(this.camera.rotation.y))*180/Math.PI)});
+   get<HTMLAnchorElement>('#spectrum-link').href='/api/v1/environment/'+encodeURIComponent(this.id)+'/spectrum?'+params;
   };
   window.__P1_GAME_READY__=true;this.metrics();
  }
@@ -687,7 +695,7 @@ class Game{
   this.terrain.setHaze(this.weather.heightHaze);
   this.weather.tick(this.feet);
   this.updateClouds();
-  this.terrain.tickMaterials(dt,this.optics.displaySky);
+  this.terrain.tickMaterials(dt,this.optics.displaySky,this.optics.waterGlints);
   if(!this.profile.has('shadows'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
   if(!this.flight.active&&!this.profile.has('devices'))this.exploration.tick(this.feet,started,this.camera.rotation.y,this.quality);
@@ -755,7 +763,8 @@ class Game{
    }
   }
   const camera=this.scene.activeCamera as FreeCamera;
-  clouds.update(camera,frame,this.t,this.quality,this.systemView,vectors,powers);
+  clouds.update(camera,frame,this.t,this.quality,this.systemView,vectors,powers,
+   this.optics.cloudLightColors(!frame),this.optics.displaySky);
  }
  private holdInput(){this.keys.clear();this.jumpQueued=false;this.motion.stopHorizontal()}
  private pose():SavedPose{

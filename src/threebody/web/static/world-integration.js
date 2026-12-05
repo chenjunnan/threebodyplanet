@@ -143,7 +143,9 @@
       }
       const add=(key,value)=>{
         const dt=document.createElement('dt'),dd=document.createElement('dd');
-        dt.textContent=key;dd.textContent=value;data.append(dt,dd);
+        dt.textContent=key;
+        if(value instanceof Node)dd.append(value);else dd.textContent=value;
+        data.append(dt,dd);
       };
       const planet=bodies.bodies.find(body=>body.id==='planet-1');
       add('物理时间与位置',`${params.get('t_s')} s · ${params.get('latitude_deg')}°, ${params.get('longitude_deg')}°`);
@@ -184,6 +186,25 @@
         }
         add('云场来源',profile.cloud_field_sha256);
       }).catch(()=>{if(id===serial&&observing)add('垂直大气诊断','UNAVAILABLE')});
+      const spectrumRoute='/api/v1/environment/'+encodeURIComponent(entry.run_id)+'/spectrum';
+      const spectrumParams=new URLSearchParams(columnParams);
+      for(const [short,full] of [['height_m','observer_height_m'],['elevation_deg','view_elevation_deg'],['azimuth_deg','view_azimuth_deg']])spectrumParams.set(short,params.get(full));
+      void web.get(spectrumRoute+'?'+spectrumParams).then(data=>{
+        if(id!==serial||!observing||data.source.environment_sha256!==readiness.environment_result_sha256)return;
+        add('动态化学',data.dynamic_chemistry.quality+' · '+data.archive_model);
+        const liquid=data.surface_liquid;
+        add('归档地表液态水',fmt(liquid.archived_water_kg_m2)+' kg/m² · '+liquid.pure_water_reference.quality);
+        const properties=liquid.pure_water_reference.properties;
+        if(properties)add('饱和纯水物性',fmt(properties.density_kg_m3)+' kg/m³ · '+fmt(properties.viscosity_pa_s)+' Pa·s');
+        const spectrum=data.optics;
+        add('分层可见光谱',spectrum.quality+' · '+spectrum.model);
+        for(const star of spectrum.stars??[]){
+          const bins=star.direct_w_m2_per_bin.reduce((sum,bin)=>sum+bin,0);
+          add(star.id,fmt(star.elevation_deg)+'° · 可见直射 '+fmt(bins)+' W/m²');
+        }
+        const link=document.createElement('a');link.href=spectrumRoute+'?'+spectrumParams;
+        link.textContent='逐波段光谱与来源数据';add('光谱数据',link);
+      }).catch(()=>{if(id===serial&&observing)add('分层可见光谱','UNAVAILABLE')});
       add('天气与水相',`${environment.weather.state} · ${environment.weather.precipitation_phase} · ${environment.water_phase_regime}`);
       const optics=environment.atmospheric_optics_v3;
       if(optics){

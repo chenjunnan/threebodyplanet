@@ -41,6 +41,7 @@ const shader={
  uniform sampler2D cloudMap,windMap;
  uniform vec3 viewer,east,up,north;
  uniform vec3 light0,light1,light2,lightPower;
+ uniform vec3 starColor0,starColor1,starColor2,skyFill;
  uniform float radiusM,outer,phaseTime,pixelAngle;
  uniform vec2 gridSize;
  uniform int raySteps;
@@ -69,6 +70,19 @@ const shader={
               dot(supported,vec4(a.y,b.y,c.y,e.y))/w,
               w,dot(weights,vec4(a.w,b.w,c.w,e.w)));
  }
+ float cloudShadow(vec3 p,vec3 toward,float stride){
+  float depth=0.;
+  for(int i=0;i<4;i++){
+   if(i>=2&&raySteps<=48)break;
+   vec3 q=p+toward*stride*(float(i)+.5);
+   float altitude=length(q)-1.;
+   vec4 c=cell(normalize(q));
+   float width=max(1.e-6,c.y-c.x);
+   float u=(altitude-c.x)/width;
+   if(u>0.&&u<1.&&c.z>.001)depth+=6.*u*(1.-u)*c.w*c.z*stride/width;
+  }
+  return exp(-min(depth,10.));
+ }
  void main(){
   vec3 direction=normalize(edge*outer-viewer);
   bool inside=length(viewer)<outer;
@@ -95,7 +109,7 @@ const shader={
   float stepSize=(finish-start)/float(raySteps);
   float trans=1.,first=-1.;
   vec3 light=vec3(.0);
-  for(int i=0;i<96;i++){
+  for(int i=0;i<256;i++){
    if(i>=raySteps)break;
    float t=start+(float(i)+.5)*stepSize;
    vec3 p=viewer+direction*t,radial=normalize(p);
@@ -118,11 +132,17 @@ const shader={
    float extinction=f.w*bell*2.1*footprint/max(1.e-6,f.y-f.x);
    float alpha=1.-exp(-min(18.,extinction*stepSize));
    if(alpha>.002&&first<0.)first=t;
-   float e0=max(0.,dot(radial,light0)+.11),e1=max(0.,dot(radial,light1)+.11);
-   float e2=max(0.,dot(radial,light2)+.11);
-   float sunlight=min(1.35,dot(vec3(e0,e1,e2),lightPower));
-   float shade=exp(-.64*footprint*(1.-level))*sunlight;
-   light+=trans*alpha*(vec3(.11,.16,.23)+shade*vec3(.82,.82,.78));
+   float horizon=-sqrt(max(0.,1.-1./dot(p,p)));
+   vec3 sunAngles=vec3(dot(radial,light0),dot(radial,light1),dot(radial,light2));
+   vec3 day=smoothstep(vec3(horizon-.012),vec3(horizon+.045),sunAngles)*lightPower;
+   if(raySteps>16){
+    float stride=(f.y-f.x)/max(.18,max(sunAngles.x,max(sunAngles.y,sunAngles.z)))*.32;
+    if(day.x>.003)day.x*=cloudShadow(p,light0,stride);
+    if(day.y>.003)day.y*=cloudShadow(p,light1,stride);
+    if(day.z>.003)day.z*=cloudShadow(p,light2,stride);
+   }
+   vec3 sun=starColor0*day.x+starColor1*day.y+starColor2*day.z;
+   light+=trans*alpha*(skyFill+sun*.86);
    trans*=1.-alpha;
    if(trans<.013)break;
   }
@@ -150,6 +170,7 @@ export class CloudVisual {
   this.material=new ShaderMaterial('p237-cloud-volume',scene,shader,{
    attributes:['position'],
    uniforms:['worldViewProjection','east','up','north','viewer','light0','light1','light2','lightPower',
+    'starColor0','starColor1','starColor2','skyFill',
     'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps'],
    samplers:['cloudMap','windMap'],needAlphaBlending:true,
   });
@@ -189,7 +210,7 @@ export class CloudVisual {
   this.material.setTexture('cloudMap',this.map);this.material.setVector2('gridSize',new Vector2(w,h));
  }
  update(camera:FreeCamera,frame:LocalFrame|null,time:number,quality:number,system:boolean,
-   directions:readonly Vec3[],flux:readonly number[]){
+   directions:readonly Vec3[],flux:readonly number[],colors:readonly Vec3[],sky:Vec3){
   const show=!system&&this.cloudTop>0&&!!this.response;
   this.mesh.setEnabled(show);
   if(!show||!this.response)return;
@@ -207,17 +228,22 @@ export class CloudVisual {
   this.material.setVector3('up',vec(frame?.up??[0,0,1]));
   this.material.setVector3('north',vec(frame?.north??[0,1,0]));
   const tier=quality<1?'Ultra':quality===1?'High':quality<2?'Medium':'Low';
-  this.raySteps=Math.max(8,qualityConfig.tiers[tier].ray_steps);
+  this.raySteps=tier==='Ultra'?256:tier==='High'?128:Math.max(16,qualityConfig.tiers[tier].ray_steps);
   this.material.setInt('raySteps',this.raySteps);
   this.material.setFloat('phaseTime',Math.max(0,time-this.response.coverage_s[0]));
   this.material.setFloat('pixelAngle',2*Math.tan(camera.fov/2)/this.scene.getEngine().getRenderHeight());
   const total=Math.max(1,flux.reduce((sum,p)=>sum+p,0));
   this.material.setVector3('lightPower',vec([0,1,2].map(i=>(flux[i]??0)/total) as Vec3));
-  for(let i=0;i<3;i++)this.material.setVector3('light'+i,vec(directions[i]??[0,0,0]));
+  this.material.setVector3('skyFill',vec(sky).scaleInPlace(.28));
+  for(let i=0;i<3;i++){
+   this.material.setVector3('light'+i,vec(directions[i]??[0,0,0]));
+   this.material.setVector3('starColor'+i,vec(colors[i]??[0,0,0]));
+  }
  }
  get stats(){
   const local=this.response?.cells[this.response.cell_id];
   return {enabled:this.mesh.isEnabled(),topM:this.cloudTop,raySteps:this.raySteps,
+   textureSize:this.map?[this.map.getSize().width,this.map.getSize().height]:null,
    localBottomM:local?.bottom_agl_m??null,localTopM:local?.top_agl_m??null,
    field:this.response?.cloud_field_sha256??null,quality:this.response?.column.quality??'UNAVAILABLE',
    wind:this.response?.wind.quality??'UNAVAILABLE',local:this.response?.cells[this.response.cell_id]?.quality??null};

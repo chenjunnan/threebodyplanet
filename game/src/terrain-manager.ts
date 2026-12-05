@@ -57,7 +57,7 @@ export class TerrainManager {
     this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
     this.width=2*scenario.radius_m/2**this.level;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
-    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures,normalDetail);
+    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.gravity_m_s2,scenario.environment_material_profile,textures,normalDetail);
     this.appearance.surface.geology(scenario.terrain_model.geology_profile?.indices.fracture??0);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
@@ -245,7 +245,7 @@ export class TerrainManager {
     this.projectionRevision++;
     for(const chunk of this.chunks.values())chunk.water?.setEnabled(enabled&&chunk.mesh.isEnabled());
   }
-  tickMaterials(dt:number,sky:readonly number[]){this.appearance.tick(dt,sky)}
+  tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
   private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 

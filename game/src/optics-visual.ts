@@ -203,6 +203,21 @@ export class OpticalSkyVisual {
 
   setQuality(quality:number){this.presentation.setQuality(quality)}
   get starLights(){return this.lights}
+  cloudLightColors(atOrbit:boolean):Vec3[]{
+    return this.target?.stars.map(star=>{
+      const channels=(atOrbit?star.intrinsic:star.direct).linear_srgb;
+      const peak=Math.max(0,...channels);
+      return channels.map(channel=>peak?Math.max(0,channel)/peak:0) as Vec3;
+    })??[];
+  }
+  get waterGlints(){
+    return this.target?.stars.map((star,i)=>{
+      const ray=this.lights[i]!.direction;
+      const direction:Vec3=[-ray.x,-ray.y,-ray.z];
+      const color=star.display_disk?star.direct.display_srgb:[0,0,0] as Vec3;
+      return {direction,color};
+    })??[];
+  }
   get displaySky(){return this.skyColor}
 
   diagnostics() {
