@@ -246,6 +246,7 @@ export class TerrainManager {
     for(const chunk of this.chunks.values())chunk.water?.setEnabled(enabled&&chunk.mesh.isEnabled());
   }
   tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
+  set cloudShadow(source:TerrainAppearance['cloudShadow']){this.appearance.cloudShadow=source;}
   private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 

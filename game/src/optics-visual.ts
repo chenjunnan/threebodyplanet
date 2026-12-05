@@ -89,6 +89,7 @@ export class OpticalSkyVisual {
   private applied:SpectralLightingFrame|null=null;
   private spectralAmbient:Vec3=[0,0,0];
   private spectralReason='PENDING';
+  private orbitalView=false;
   private skyColor: Vec3 = [...BLACK];
 
   constructor(private readonly scene: Scene,private readonly reference=false) {
@@ -165,6 +166,7 @@ export class OpticalSkyVisual {
     allowHdr=true,autoExposure=false,
   ): string[] {
     const target = this.target;
+    this.orbitalView=false;
     const frame=this.spectral, source=frame?.source;
     const usable=!this.reference&&source&&Math.abs(time-source.t_s)<90&&
       Math.abs(latitude-source.latitude_deg)<.025&&
@@ -288,9 +290,13 @@ export class OpticalSkyVisual {
   }
   get displaySky(){return this.skyColor}
   get skyLighting(){return this.applied?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor}
-  disableLocalRendering(){this.output.update(false);this.spectralView.update(false);this.applied=null;}
-  get actualModel(){return this.applied?.model??this.target?.model_id??null}
+  disableLocalRendering(){
+    this.output.update(false);this.spectralView.update(false);this.applied=null;this.orbitalView=true;
+  }
+  get actualModel(){return this.orbitalView?'orbital_atmosphere_proxy':
+    this.applied?.model??this.target?.model_id??null}
   get fallbackReason(){
+    if(this.orbitalView)return 'V4_LOCAL_VIEW_ONLY';
     if(this.applied)return null;
     if(this.reference)return 'REFERENCE_MODE';
     return this.spectral?'V4_CONTEXT_STALE':this.spectralReason;

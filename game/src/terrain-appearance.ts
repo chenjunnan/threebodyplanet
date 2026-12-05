@@ -8,12 +8,14 @@ import type { AssetManager } from './art/asset-manager';
 import { SurfaceLibrary } from './art/surface-library';
 
 import { OceanWaves } from './ocean-waves';
+import { CloudGroundShadow,type CloudShadowSource } from './clouds/ground-shadow';
 
 export class TerrainAppearance {
   readonly surface:SurfaceLibrary;
   get ground(){return this.surface.ground}
   readonly water:StandardMaterial;
   readonly waves:OceanWaves;
+  private readonly oceanShadow:CloudGroundShadow;
   private liquid=false;
 
   constructor(scene:Scene,assets:AssetManager,seed:number,gravity:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
@@ -30,6 +32,7 @@ export class TerrainAppearance {
       leftColor:new Color3(.15,.32,.42),rightColor:new Color3(0,0,0),power:3,bias:.03,
     });
     this.waves=new OceanWaves(this.water,seed,gravity);
+    this.oceanShadow=new CloudGroundShadow(this.water,false);
     this.setQuality(1.5);
   }
 
@@ -37,7 +40,8 @@ export class TerrainAppearance {
     void this.surface.quality(quality);
     this.waves.quality=quality;
   }
-  frame(frame:LocalFrame){this.surface.frame(frame);this.waves.frame(frame)}
+  frame(frame:LocalFrame){this.surface.frame(frame);this.waves.frame(frame);this.oceanShadow.frame=frame;}
+  set cloudShadow(source:CloudShadowSource|null){this.surface.cloudShadow=source;this.oceanShadow.source=source;}
 
   update(style:SurfaceStyle){
     this.surface.style(style,this.profile);

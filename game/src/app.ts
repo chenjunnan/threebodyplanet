@@ -63,6 +63,11 @@ function makeUi(root:HTMLElement):Ui{
   '<div id="position"></div><div id="flight-status" hidden></div><a id="science-link" href="/#/game-worlds">返回游戏世界详情</a> ',
   '<a href="/game/">切换世界</a><details id="science-hud"><summary>归档环境与恒星</summary>',
   '<div id="environment"></div><div id="stars"></div><div id="optics-status"></div>',
+  '<details id="render-diagnostics" hidden><summary>渲染诊断</summary>',
+  '<label>云体视图 <select id="cloud-diagnostic-view"><option value="0">最终颜色</option>',
+  '<option value="1">科学云量与天气图</option><option value="2">体积密度</option>',
+  '<option value="3">云带高度与冰相</option><option value="4">光学厚度</option></select></label>',
+  '<pre id="render-diagnostic-values"></pre></details>',
   '<a id="spectrum-link" href="/#/surface" target="_blank" rel="noopener">当前观测的光谱与库存数据</a>',
   '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
   '<button id="play">暂停</button><input id="time" type="range"><span id="time-text"></span>',
@@ -209,7 +214,7 @@ class Game{
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze'));
   if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
-   this.clouds=new CloudVisual(this.scene,this.sc.radius_m);
+   this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed);
   }
   if(this.profile.has('character'))this.astronaut.root.setEnabled(false);
   this.exploration=new ExpeditionGame(this.scene,this.assets,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
@@ -264,6 +269,15 @@ class Game{
     azimuth_deg:String(Math.atan2(Math.sin(this.camera.rotation.y),Math.cos(this.camera.rotation.y))*180/Math.PI)});
    get<HTMLAnchorElement>('#spectrum-link').href='/api/v1/environment/'+encodeURIComponent(this.id)+'/spectrum?'+params;
   };
+  if(this.artOptions.get('diagnostics')==='1'){
+   get('#render-diagnostics').hidden=false;
+   const menu=get<HTMLSelectElement>('#cloud-diagnostic-view');
+   menu.onchange=()=>this.clouds?.setDebugView(Number(menu.value));
+   const initial=this.artOptions.get('cloud-view');
+   if(initial&&[...menu.options].some(option=>option.value===initial)){
+    menu.value=initial;this.clouds?.setDebugView(Number(initial));
+   }
+  }
   window.__P1_GAME_READY__=true;this.metrics();
  }
  private async checkAvailability(){
@@ -722,6 +736,7 @@ class Game{
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
    if(this.monitor.publish){
     get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)+'°';
+    get('#optics-status').textContent='orbital_atmosphere_proxy · V4_LOCAL_VIEW_ONLY';
    }
    this.diagnostics();if(this.monitor.publish)this.metrics();
    return;
@@ -807,6 +822,7 @@ class Game{
   const camera=this.scene.activeCamera as FreeCamera;
   clouds.update(camera,frame,this.t,this.quality,this.systemView,vectors,powers,
    this.optics.cloudLightColors(!frame),this.optics.skyLighting);
+  this.terrain.cloudShadow=this.artOptions.get('cloud-shadow')==='0'?null:clouds.shadow;
  }
  private holdInput(){this.keys.clear();this.jumpQueued=false;this.motion.stopHorizontal()}
  private pose():SavedPose{
@@ -884,7 +900,15 @@ class Game{
   this.clouds?.dispose();this.weather?.dispose();this.flightVisual?.dispose();this.jetpack?.dispose();this.terrain?.dispose();this.assets.dispose();
   this.scene.dispose();this.engine.dispose();
  }
- private metrics(){window.__P1_METRICS__=this.monitor.snapshot(this.terrain);this.diagnostics()}
+ private metrics(){
+  const m=this.monitor.snapshot(this.terrain);
+  window.__P1_METRICS__=m;this.diagnostics();
+  if(this.artOptions.get('diagnostics')==='1')get('#render-diagnostic-values').textContent=
+    JSON.stringify({optics:this.optics.diagnostics(),clouds:this.clouds?.stats,
+     water:this.terrain.waterDiagnostics,viewport:[this.engine.getRenderWidth(),this.engine.getRenderHeight()],
+     renderer:this.engine.getGlInfo().renderer,orbit:this.flightVisual?.sampling,
+     draws:m.drawCalls,triangles:m.activeTriangles,p95Ms:m.frameP95Ms,gpuMs:m.gpuMs},null,2);
+ }
 
 }
 

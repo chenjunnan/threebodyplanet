@@ -1,5 +1,6 @@
 import {ShaderMaterial} from '@babylonjs/core/Materials/shaderMaterial';
 import {RawTexture} from '@babylonjs/core/Materials/Textures/rawTexture';
+import {RawTexture3D} from '@babylonjs/core/Materials/Textures/rawTexture3D';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
 import {Vector2,Vector3} from '@babylonjs/core/Maths/math.vector';
@@ -9,9 +10,12 @@ import type {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {ecefToLocal, localToEcef, type LocalFrame, type Vec3} from '../physics';
 import qualityConfig from '../orbit_quality.json';
 import {cloudNoiseGLSL} from './noise';
+import {CLOUD_WEATHER_VERSION} from './weather-atlas';
+import type {CloudShadowSource} from './ground-shadow';
 
 export interface CloudCell {
  quality:string;cell_id:number;ground_m:number;bottom_agl_m?:number;top_agl_m?:number;
+ species_candidate?:string;
  coverage?:number;optical_depth_visual?:number;wind_east_m_s?:number|null;wind_north_m_s?:number|null;
 }
 export interface AtmosphereDiagnostics {
@@ -38,13 +42,14 @@ const shader={
  }`,
  fragmentSource:`precision highp float;
  uniform mat4 worldViewProjection;
- uniform sampler2D cloudMap,windMap;
+ uniform sampler2D cloudMap,windMap,weatherMap,phaseMap;
+ uniform highp sampler3D erosionMap;
  uniform vec3 viewer,east,up,north;
  uniform vec3 light0,light1,light2,lightPower;
  uniform vec3 starColor0,starColor1,starColor2,skyFill;
- uniform float radiusM,outer,phaseTime,pixelAngle;
+ uniform float radiusM,outer,phaseTime,pixelAngle,atlasReady;
  uniform vec2 gridSize;
- uniform int raySteps;
+ uniform int raySteps,debugView;
  uniform bool linearCloudMap;
  varying vec3 edge;
  ${cloudNoiseGLSL}
@@ -87,6 +92,9 @@ const shader={
   }
   return exp(-min(depth,10.));
  }
+ vec2 cloudUV(vec3 localRadial){
+  return vec2(atan(localRadial.y,localRadial.x)/6.2831853+.5,localRadial.z*.5+.5);
+ }
  void main(){
   vec3 direction=normalize(edge*outer-viewer);
   bool inside=length(viewer)<outer;
@@ -112,10 +120,13 @@ const shader={
   if(finish<=start)discard;
   float stepSize=(finish-start)/float(raySteps);
   float trans=1.,first=-1.;
+  vec3 debugColor=vec3(0.);
+  // Static interleaved sampling avoids coherent slice banding without time flicker.
+  float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   vec3 light=vec3(.0);
   for(int i=0;i<256;i++){
    if(i>=raySteps)break;
-   float t=start+(float(i)+.5)*stepSize;
+   float t=start+(float(i)+mix(.12,.88,jitter))*stepSize;
    vec3 p=viewer+direction*t,radial=normalize(p);
    vec4 f=cell(radial);
    float level=(length(p)-1.-f.x)/max(1.e-6,f.y-f.x);
@@ -123,17 +134,27 @@ const shader={
    vec3 localEast=vec3(-radial.y,radial.x,0.);
    localEast/=max(.01,length(localEast));
    vec3 localNorth=cross(radial,localEast);
-   vec2 uv=vec2(atan(radial.y,radial.x)/6.2831853+.5,radial.z*.5+.5);
+   vec2 uv=cloudUV(radial);
+   vec2 index=(floor(uv*gridSize)+.5)/gridSize;
+   vec2 phase=texture2D(phaseMap,index).rg;
+   if(phase.x<.5)continue;
    vec2 wind=texture2D(windMap,uv).xy;
    vec3 advect=(localEast*wind.x+localNorth*wind.y)*phaseTime;
    vec3 q=(p*radiusM-advect)/2900.;
    float detailWeight=1.-smoothstep(1800.,14000.,t*radiusM*pixelAngle);
-   float broad=cloudFbm(q*.055+cloudNoise(q*.013)*3.5);
-   float fine=cloudFbm(q+cloudNoise(q*.27)*1.1);
-   float n=mix(broad,.69*broad+.31*fine,detailWeight);
-   float footprint=smoothstep(.64-f.z*.58,.77-f.z*.54,n);
-   float bell=6.*level*(1.-level);
-   float extinction=f.w*bell*2.1*footprint/max(1.e-6,f.y-f.x);
+   float regional=atlasReady>.5?texture2D(weatherMap,uv).r*(255./128.):1.;
+   if(regional<.04)continue;
+   float ice=phase.y;
+   vec3 finePosition=q*vec3(1.,1.,mix(1.,2.7,ice));
+   float low=cloudNoise(q*.082+cloudNoise(q*.025)*2.6);
+   float middle=cloudNoise(q*.25+low*.85);
+   float broad=.73*low+.27*middle;
+   float fine=texture(erosionMap,fract(finePosition*.39)).r;
+   float n=broad+.32*(fine-.35)*detailWeight;
+   float threshold=.65-f.z*.48-.18*(regional-1.);
+   float footprint=smoothstep(threshold,threshold+.15,n);
+   float bell=mix(6.*level*(1.-level),pow(sin(3.14159265*level),2.)*1.98,ice);
+   float extinction=f.w*bell*regional*2.1*footprint/max(1.e-6,f.y-f.x);
    float alpha=1.-exp(-min(18.,extinction*stepSize));
    if(alpha>.002&&first<0.)first=t;
    float horizon=-sqrt(max(0.,1.-1./dot(p,p)));
@@ -146,6 +167,10 @@ const shader={
     if(day.z>.003)day.z*=cloudShadow(p,light2,stride);
    }
    vec3 sun=starColor0*day.x+starColor1*day.y+starColor2*day.z;
+   if(debugView==1)debugColor+=trans*alpha*vec3(f.z,regional*.5,phase.x*.2);
+   if(debugView==2)debugColor+=trans*alpha*vec3(footprint*bell*.42);
+   if(debugView==3)debugColor+=trans*alpha*vec3(level,1.-level,ice);
+   if(debugView==4)debugColor+=trans*alpha*vec3(1.-exp(-f.w*.22),ice,.14);
    light+=trans*alpha*(skyFill+sun*.86);
    trans*=1.-alpha;
    if(trans<.013)break;
@@ -156,7 +181,7 @@ const shader={
   vec4 clip=worldViewProjection*vec4(local,1.);
   gl_FragDepth=clamp(.5*(clip.z/clip.w+1.),0.,1.);
   {
-   gl_FragColor=vec4(light/max(.001,1.-trans),1.-trans);
+   gl_FragColor=vec4((debugView==0?light:debugColor)/max(.001,1.-trans),1.-trans);
   }
  }`,
 };
@@ -166,17 +191,31 @@ export class CloudVisual {
  private readonly material;
  private map:RawTexture|null=null;
  private winds:RawTexture|null=null;
+ private phase:RawTexture|null=null;
+ private weather:RawTexture;
+ private detail:RawTexture3D;
+ private detailEdge=1;
+ private worker:Worker|null=null;
+ private fieldMask:string|null=null;
+ private atlasKey='';
+ private workerId=0;
+ private requestedAt=0;
+ private atlasMs:number|null=null;
+ private noiseMs:number|null=null;
+ private ready=false;
+ private atlasFailure:string|null=null;
+ shadow:CloudShadowSource|null=null;
  private response:AtmosphereDiagnostics|null=null;
  private cloudTop=0;
  private raySteps=24;
- constructor(private readonly scene:Scene,private readonly radius:number){
+ constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number){
   this.mesh=MeshBuilder.CreateSphere('archived-cloud-volume',{diameter:2,segments:96},scene);
   this.material=new ShaderMaterial('p237-cloud-volume',scene,shader,{
    attributes:['position'],
    uniforms:['worldViewProjection','east','up','north','viewer','light0','light1','light2','lightPower',
     'starColor0','starColor1','starColor2','skyFill',
-    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap'],
-   samplers:['cloudMap','windMap'],needAlphaBlending:true,
+    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap','atlasReady','debugView'],
+   samplers:['cloudMap','windMap','phaseMap','erosionMap','weatherMap'],needAlphaBlending:true,
   });
   this.material.backFaceCulling=false;
   this.material.disableDepthWrite=true;
@@ -184,6 +223,14 @@ export class CloudVisual {
   this.mesh.setEnabled(false);
   this.material.setFloat('radiusM',radius);
   this.material.setInt('linearCloudMap',Number(scene.getEngine().getCaps().textureFloatLinearFiltering));
+  this.weather=RawTexture.CreateRTexture(new Uint8Array([128]),1,1,scene,false,false,
+   Texture.BILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+  this.detail=new RawTexture3D(new Uint8Array([90]),1,1,1,Constants.TEXTUREFORMAT_RED,scene,false,
+   false,Texture.BILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+  this.material.setTexture('weatherMap',this.weather);
+  this.material.setTexture('erosionMap',this.detail);
+  this.material.setFloat('atlasReady',0);
+  this.material.setInt('debugView',0);
  }
  setField(response:AtmosphereDiagnostics|null){
   if(this.response?.cloud_field_sha256===response?.cloud_field_sha256){
@@ -193,6 +240,7 @@ export class CloudVisual {
   if(!response){this.mesh.setEnabled(false);return}
   const [h,w]=response.grid;
   const field=new Float32Array(w*h*4),winds=new Float32Array(w*h*4);
+  const phases=new Uint8Array(w*h*4);
   for(const cell of response.cells){
    if(cell.quality!=='PARAMETERIZED'||cell.bottom_agl_m===undefined||cell.top_agl_m===undefined)continue;
    const base=Math.max(10,cell.ground_m+cell.bottom_agl_m),top=Math.max(base+1,cell.ground_m+cell.top_agl_m);
@@ -201,6 +249,7 @@ export class CloudVisual {
    this.cloudTop=Math.max(top,this.cloudTop);
    field.set([coverage*base/this.radius,coverage*top/this.radius,coverage,tau],cell.cell_id*4);
    winds.set([cell.wind_east_m_s??0,cell.wind_north_m_s??0,0,1],cell.cell_id*4);
+   phases.set([255,cell.species_candidate==='C02'?255:0,0,255],cell.cell_id*4);
   }
   this.map?.dispose();
   const sampling=this.scene.getEngine().getCaps().textureFloatLinearFiltering?
@@ -213,11 +262,58 @@ export class CloudVisual {
    Constants.TEXTURETYPE_FLOAT);
   this.winds.wrapU=Texture.WRAP_ADDRESSMODE;this.winds.wrapV=Texture.CLAMP_ADDRESSMODE;
   this.material.setTexture('windMap',this.winds);
+  this.phase?.dispose();
+  this.phase=RawTexture.CreateRGBATexture(phases,w,h,this.scene,false,false,Texture.NEAREST_SAMPLINGMODE);
+  this.phase.wrapU=Texture.WRAP_ADDRESSMODE;this.phase.wrapV=Texture.CLAMP_ADDRESSMODE;
+  this.material.setTexture('phaseMap',this.phase);
   this.material.setTexture('cloudMap',this.map);this.material.setVector2('gridSize',new Vector2(w,h));
+  this.fieldMask=Array.from({length:w*h},(_,i)=>phases[i*4]?'1':'0').join('');
+ }
+ private weatherAtlas(tier:keyof typeof qualityConfig.tiers){
+  if(!this.response||!this.fieldMask||this.atlasFailure)return;
+  const caps=this.scene.getEngine().getCaps();
+  const targetWidth=Math.min(caps.maxTextureSize,({Low:1024,Medium:2048,High:4096,Ultra:8192})[tier]);
+  const edge=({Low:32,Medium:64,High:128,Ultra:128})[tier];
+  const key=[tier,this.response.grid.join('x'),this.fieldMask].join('/');
+  if(this.atlasKey===key)return;
+  this.atlasKey=key;this.ready=false;
+  this.material.setFloat('atlasReady',0);
+  try{
+   if(!this.worker){
+    this.worker=new Worker(new URL('./weather-atlas.worker.ts',import.meta.url),{type:'module'});
+    this.worker.onerror=()=>{this.atlasFailure='WEATHER_WORKER_FAILED'};
+    this.worker.onmessage=({data})=>{
+     if(data.id!==this.workerId)return;
+     if(data.atlas){
+      const {texture,width,height}=data.atlas;
+      this.weather.dispose();
+      this.weather=RawTexture.CreateRTexture(texture,width,height,this.scene,true,false,
+       Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+      this.weather.wrapU=Texture.WRAP_ADDRESSMODE;this.weather.wrapV=Texture.CLAMP_ADDRESSMODE;
+      this.material.setTexture('weatherMap',this.weather);
+      this.atlasMs=performance.now()-this.requestedAt;
+      this.ready=true;this.material.setFloat('atlasReady',1);
+     }
+     if(data.detail){
+      const n=data.edge as number;
+      this.detail.dispose();
+      this.detail=new RawTexture3D(data.detail,n,n,n,Constants.TEXTUREFORMAT_RED,this.scene,true,
+       false,Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+      this.detail.wrapU=this.detail.wrapV=this.detail.wrapR=Texture.WRAP_ADDRESSMODE;
+      this.detailEdge=n;this.material.setTexture('erosionMap',this.detail);
+      this.noiseMs=performance.now()-this.requestedAt;
+     }
+    };
+   }
+   this.requestedAt=performance.now();
+   this.worker.postMessage({id:++this.workerId,grid:this.response.grid,targetWidth,
+    edge:this.detailEdge===edge?0:edge,seed:this.seed,active:Array.from(this.fieldMask,x=>x==='1')});
+  }catch{this.atlasFailure='WEATHER_TEXTURE_UNAVAILABLE'}
  }
  update(camera:FreeCamera,frame:LocalFrame|null,time:number,quality:number,system:boolean,
    directions:readonly Vec3[],flux:readonly number[],colors:readonly Vec3[],sky:Vec3){
   const show=!system&&this.cloudTop>0&&!!this.response;
+  this.shadow=null;
   this.mesh.setEnabled(show);
   if(!show||!this.response)return;
   const vec=([x,y,z]:Vec3)=>new Vector3(x,y,z);
@@ -234,12 +330,17 @@ export class CloudVisual {
   this.material.setVector3('up',vec(frame?.up??[0,0,1]));
   this.material.setVector3('north',vec(frame?.north??[0,1,0]));
   const tier=quality<1?'Ultra':quality===1?'High':quality<2?'Medium':'Low';
+  this.weatherAtlas(tier);
   this.raySteps=tier==='Ultra'?256:tier==='High'?128:Math.max(16,qualityConfig.tiers[tier].ray_steps);
   this.material.setInt('raySteps',this.raySteps);
   this.material.setFloat('phaseTime',Math.max(0,time-this.response.coverage_s[0]));
   this.material.setFloat('pixelAngle',2*Math.tan(camera.fov/2)/this.scene.getEngine().getRenderHeight());
   const total=Math.max(1,flux.reduce((sum,p)=>sum+p,0));
-  this.material.setVector3('lightPower',vec([0,1,2].map(i=>(flux[i]??0)/total) as Vec3));
+  const weights=[0,1,2].map(i=>(flux[i]??0)/total) as Vec3;
+  this.material.setVector3('lightPower',vec(weights));
+  if(frame&&this.ready&&this.map&&quality!==2)this.shadow={
+   radius:this.radius,top:this.cloudTop,bounds:this.map,weather:this.weather,directions,weights,
+  };
   this.material.setVector3('skyFill',vec(sky).scaleInPlace(.28));
   for(let i=0;i<3;i++){
    this.material.setVector3('light'+i,vec(directions[i]??[0,0,0]));
@@ -250,9 +351,19 @@ export class CloudVisual {
   const local=this.response?.cells[this.response.cell_id];
   return {enabled:this.mesh.isEnabled(),topM:this.cloudTop,raySteps:this.raySteps,
    textureSize:this.map?[this.map.getSize().width,this.map.getSize().height]:null,
+   weatherTexture:this.ready?[this.weather.getSize().width,this.weather.getSize().height]:null,
+   weatherVersion:CLOUD_WEATHER_VERSION,noiseTextureEdge:this.detailEdge,
+   weatherQuality:this.atlasFailure??(this.ready?'READY':'PENDING'),
+   weatherFormat:'R8 mipmapped',
+   weatherBytesEstimate:Math.ceil(this.weather.getSize().width*this.weather.getSize().height*4/3),
+   noiseBytesEstimate:Math.ceil(this.detailEdge**3*8/7),atlasAndUploadMs:this.atlasMs,
+   noiseAndUploadMs:this.noiseMs,lightSamplesPerStarMax:this.raySteps<=16?0:this.raySteps<=48?2:4,
+   groundShadow:!!this.shadow,
    localBottomM:local?.bottom_agl_m??null,localTopM:local?.top_agl_m??null,
    field:this.response?.cloud_field_sha256??null,quality:this.response?.column.quality??'UNAVAILABLE',
    wind:this.response?.wind.quality??'UNAVAILABLE',local:this.response?.cells[this.response.cell_id]?.quality??null};
  }
- dispose(){this.winds?.dispose();this.map?.dispose();this.mesh.dispose(false,true)}
+ setDebugView(view:number){this.material.setInt('debugView',view);}
+ dispose(){this.worker?.terminate();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
+  this.winds?.dispose();this.map?.dispose();this.mesh.dispose(false,true)}
 }
