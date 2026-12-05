@@ -1,0 +1,30 @@
+{
+  "pack_manifest_sha256": "f4e6df29a3e42963d6de128f1594bc32d8dce898614f7a088da1fbe6af88f3c5",
+  "pure_liquid_table": {
+    "sha256": "04bc865ff787a3860f604d764c309ff688fa7cbe352465ee8226e7a81fd20411",
+    "input": {
+      "url": "https://github.com/CoolProp/CoolProp/tree/v7.2.0",
+      "license": "MIT",
+      "license_url": "https://github.com/CoolProp/CoolProp/blob/v7.2.0/LICENSE",
+      "version": "7.2.0",
+      "git_revision": "98b3523d5daa98454618d381d2ae53f7471d216b",
+      "input_distribution": "coolprop-7.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "input_distribution_sha256": "a5e14e9fe5ab4028d7424cee1fa7439544d1f710409e284efddef1c8000f19fd"
+    }
+  },
+  "pure_co2_saturation": {
+    "input_pdf_sha256": "85d732b0be26dc4736e8a768903e49e49e8ae6386447a93fd58bff6381544d34",
+    "source": "https://www.nist.gov/system/files/documents/srd/jpcrd516.pdf",
+    "scope": "Span and Wagner 1996 Eq 3.12, 130–195 K. Numeric evaluation only; PDF not redistributed."
+  },
+  "registered_species_and_reaction_topology": {
+    "chemical_species": "755e53f9300eb8f36492ebf299eddbc6052f81885ab8e21e009056ec19d17389",
+    "reaction_network": "9cf72b7a86addd8fb68cb265a0b7bf37e2cdb959c576f5527e4fe0397e83d80f"
+  },
+  "unavailable": {
+    "reaction_kinetics_and_uv": "JPL Evaluation 20 catalog verified; coefficients not imported.",
+    "external_optical_reference": "PSG documentation verified; no matched external comparison run.",
+    "acid_and_hydrocarbon_mixtures": "No verified production EOS and mixture or mineral inputs."
+  },
+  "archive_bundle_sha256": "96d94533c6ca88e85f614dd5893d78275cbd678198f67c1645ca174be9f71bb6"
+}

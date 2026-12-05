@@ -55,7 +55,8 @@ export class SkyPresentation {
 
   setQuality(quality:number){this.quality=quality;this.mesh.setEnabled(quality!==2&&!this.reference)}
 
-  update(sky:Vec3,eye:Vector3,lights:readonly DirectionalLight[]){
+  update(sky:Vec3,eye:Vector3,lights:readonly DirectionalLight[],spectral=false){
+    this.mesh.setEnabled(!spectral&&this.quality!==2&&!this.reference);
     if(this.quality===2||this.reference)return;
     this.material.setColor3('sky',new Color3(...sky));
     const camera=this.scene.activeCamera;

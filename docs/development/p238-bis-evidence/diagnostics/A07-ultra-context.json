@@ -1,0 +1,195 @@
+[
+  {
+    "activeTiles": 198,
+    "art": {
+      "colliders": 192,
+      "instances": 532,
+      "radiiM": [
+        10000,
+        3750,
+        1000,
+        0
+      ],
+      "regionalDistanceBins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 133934
+    },
+    "buffer": [
+      564,
+      352
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.749341964054259,
+      "originFixedM": [
+        3025893.3625834896,
+        601887.6121898758,
+        5576119.72388746
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -9.131358617446465e-11,
+        1198.1291327188073,
+        -6.152569664900026
+      ],
+      "rotation": [
+        -0.20943951023931953,
+        0,
+        0
+      ]
+    },
+    "camera_absolute_altitude_m": 2872.3692752831944,
+    "clouds": {
+      "atlasAndUploadMs": 17496.100000023842,
+      "enabled": true,
+      "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+      "groundShadow": true,
+      "lightSamplesPerStarMax": 4,
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.1860111652773,
+      "noiseAndUploadMs": 17498.30000001192,
+      "noiseBytesEstimate": 2396746,
+      "noiseTextureEdge": 128,
+      "quality": "PARAMETERIZED",
+      "raySteps": 256,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 13943.990763270616,
+      "weatherBytesEstimate": 44739243,
+      "weatherFormat": "R8 mipmapped",
+      "weatherQuality": "READY",
+      "weatherTexture": [
+        8192,
+        4096
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "220d6905b11a9d73ff1f6cadd479df8db5426380a0c950fbe9d4cf379739132f",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 1199.9999999999998,
+      "heightM": 2908.2558884973796,
+      "mode": "AtmosphericFlight",
+      "speedMps": 0,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 1708.2558800143088,
+    "initial_state_sha256": "6ee3f7ce34ed8a0a7daa78d8dbf9691a4be302caa48349a32595ea7e25d25932",
+    "latitude": 61.044975628,
+    "longitude": 11.25,
+    "metrics": {
+      "activeMeshes": 87,
+      "activeTriangles": 95045,
+      "drawCalls": 82,
+      "firstFrameMs": 13.900000005960464,
+      "frameP50Ms": 3295.100000023842,
+      "frameP95Ms": 4500.5999999940395,
+      "frameP99Ms": 4951.200000017881,
+      "gpuMs": null,
+      "hardwareScalingLevel": 0.85,
+      "heapUsedMiB": 42.629241943359375,
+      "mainP50Ms": 1.199999988079071,
+      "mainP95Ms": 22.900000005960464,
+      "materials": 71,
+      "opticsRequests": 3,
+      "readyMs": 7678,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 6.300000011920929,
+      "renderSubmitP95Ms": 193.7000000178814,
+      "samples": 28,
+      "shaderCompiles": 29,
+      "terrainCache": 198,
+      "terrainTriangles": 87744,
+      "tileBuildP95Ms": 6.5,
+      "transferMiB": 22.144343376159668
+    },
+    "near": 0.749341964054259,
+    "ocean": "water-or-ice",
+    "optics": {
+      "actualModel": "atmospheric_optics_v3",
+      "actualOpticsHash": "eb1b21e8d2e005078ff64ce15db57cb5aec07ad6b33821a3e550c397e9e65e82",
+      "exposureWhite": null,
+      "fallbackReason": "V4_CONTEXT_STALE",
+      "opticsHash": "eb1b21e8d2e005078ff64ce15db57cb5aec07ad6b33821a3e550c397e9e65e82",
+      "output": {
+        "exposure": null,
+        "target": "default",
+        "toneMapping": "material_or_legacy"
+      },
+      "sky": [
+        0.48504668355953096,
+        0.5770328004945127,
+        0.673127657616641
+      ],
+      "skyViewTexture": null,
+      "stars": [
+        {
+          "color": [
+            3.7541702029953967,
+            2.8795643615098907,
+            1.9173922916077535
+          ],
+          "visible": true
+        },
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "visible": false
+        },
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "visible": false
+        }
+      ]
+    },
+    "optics_status": "atmospheric_optics_v3 · PARAMETERIZED · t=162000 s · UNRESOLVED_ORBITAL_FORCING_BETWEEN_SAMPLES",
+    "orbit": null,
+    "originFixedM": [
+      3025893.3625834896,
+      601887.6121898758,
+      5576119.72388746
+    ],
+    "path": "A07-ultra.jpg",
+    "quality": 0.85,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "48398fd900fe12b5",
+    "run": "p238-a07-r-48398fd900fe12b5",
+    "samples": 0,
+    "terrain": "44ef37f913fc3c41bf7d9cc0be65745893395527650aeb48c8004b82f05f512f",
+    "time": 162000,
+    "viewport": [
+      480,
+      300
+    ],
+    "visibleTriangles": 95045,
+    "water_geometry": {
+      "enabled": true,
+      "geometryBands": 2,
+      "meanSeaLevelM": 707.6317164100906,
+      "normalBands": 7
+    },
+    "waves": 7,
+    "world_id": "p238-a07"
+  }
+]

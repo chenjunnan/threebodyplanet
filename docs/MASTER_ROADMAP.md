@@ -130,3 +130,9 @@ P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
 在归档科学与 Game 一体架构上开发高精度分块行星、低空装饰与温压云诊断。独立工作坊验证 48 种美术形态，真实世界继续受归档库存、相态和适用域限制。P2.4 暂缓。
 
 [实施规格](P237_IMPLEMENTATION_SPEC.md) · [科学诊断报告](development/P237_SCIENCE_REPORT.md) · [验收](development/P237_ACCEPTANCE.md)
+
+### P2.3.8 动态化学、海面与光谱
+
+部分交付包含有限体积库存求解、源可追溯的纯液体参考物性、分层可见光诊断、六个 M5A 与 v1 基础归档、动态水面和水云光照改动。非水生产云、混合液体与完整辐射输运仍待专项数据和 Game 验收。P2.4 暂停。
+
+[实施规格](P238_IMPLEMENTATION_SPEC.md) · [验收](development/P238_ACCEPTANCE.md)

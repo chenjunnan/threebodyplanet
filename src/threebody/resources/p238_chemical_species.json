@@ -1,0 +1,330 @@
+{
+  "schema": "p238.chemistry.v1",
+  "species": [
+    {
+      "id": "N2",
+      "elements": {
+        "N": 2
+      },
+      "molar_mass_kg_mol": 0.0280134,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "O2",
+      "elements": {
+        "O": 2
+      },
+      "molar_mass_kg_mol": 0.0319988,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "Ar",
+      "elements": {
+        "Ar": 1
+      },
+      "molar_mass_kg_mol": 0.039948,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "H2",
+      "elements": {
+        "H": 2
+      },
+      "molar_mass_kg_mol": 0.0020158800000000003,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "He",
+      "elements": {
+        "He": 1
+      },
+      "molar_mass_kg_mol": 0.004002602,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "CO2",
+      "elements": {
+        "C": 1,
+        "O": 2
+      },
+      "molar_mass_kg_mol": 0.0440095,
+      "reservoirs": [
+        "gas",
+        "liquid",
+        "solid",
+        "cloud_liquid",
+        "cloud_solid"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "CO",
+      "elements": {
+        "C": 1,
+        "O": 1
+      },
+      "molar_mass_kg_mol": 0.028010100000000003,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "CH4",
+      "elements": {
+        "C": 1,
+        "H": 4
+      },
+      "molar_mass_kg_mol": 0.016042459999999998,
+      "reservoirs": [
+        "gas",
+        "liquid",
+        "solid",
+        "cloud_liquid",
+        "cloud_solid"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C2H6",
+      "elements": {
+        "C": 2,
+        "H": 6
+      },
+      "molar_mass_kg_mol": 0.030069040000000002,
+      "reservoirs": [
+        "gas",
+        "liquid",
+        "solid",
+        "cloud_liquid",
+        "cloud_solid"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C2H2",
+      "elements": {
+        "C": 2,
+        "H": 2
+      },
+      "molar_mass_kg_mol": 0.02603728,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "H2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "molar_mass_kg_mol": 0.01801528,
+      "reservoirs": [
+        "gas",
+        "liquid",
+        "solid",
+        "cloud_liquid",
+        "cloud_solid"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "H",
+      "elements": {
+        "H": 1
+      },
+      "molar_mass_kg_mol": 0.0010079400000000001,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "O",
+      "elements": {
+        "O": 1
+      },
+      "molar_mass_kg_mol": 0.0159994,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "OH",
+      "elements": {
+        "O": 1,
+        "H": 1
+      },
+      "molar_mass_kg_mol": 0.01700734,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "NH3",
+      "elements": {
+        "N": 1,
+        "H": 3
+      },
+      "molar_mass_kg_mol": 0.01703052,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "NO",
+      "elements": {
+        "N": 1,
+        "O": 1
+      },
+      "molar_mass_kg_mol": 0.0300061,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "NO2",
+      "elements": {
+        "N": 1,
+        "O": 2
+      },
+      "molar_mass_kg_mol": 0.0460055,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "SO2",
+      "elements": {
+        "S": 1,
+        "O": 2
+      },
+      "molar_mass_kg_mol": 0.0640638,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "SO3",
+      "elements": {
+        "S": 1,
+        "O": 3
+      },
+      "molar_mass_kg_mol": 0.0800632,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "H2S",
+      "elements": {
+        "H": 2,
+        "S": 1
+      },
+      "molar_mass_kg_mol": 0.03408088,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "H2SO4",
+      "elements": {
+        "H": 2,
+        "S": 1,
+        "O": 4
+      },
+      "molar_mass_kg_mol": 0.09807848,
+      "reservoirs": [
+        "gas",
+        "liquid",
+        "solid",
+        "cloud_liquid",
+        "cloud_solid"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "S",
+      "elements": {
+        "S": 1
+      },
+      "molar_mass_kg_mol": 0.032064999999999996,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "O3",
+      "elements": {
+        "O": 3
+      },
+      "molar_mass_kg_mol": 0.0479982,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "HO2",
+      "elements": {
+        "H": 1,
+        "O": 2
+      },
+      "molar_mass_kg_mol": 0.03300674,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "HOSO2",
+      "elements": {
+        "H": 1,
+        "O": 3,
+        "S": 1
+      },
+      "molar_mass_kg_mol": 0.08107114,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "CH3",
+      "elements": {
+        "C": 1,
+        "H": 3
+      },
+      "molar_mass_kg_mol": 0.015034520000000001,
+      "reservoirs": [
+        "gas"
+      ],
+      "production_enabled": false
+    }
+  ]
+}

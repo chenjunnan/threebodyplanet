@@ -1,0 +1,502 @@
+[
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 19,
+      "instances": 45,
+      "radiiM": [
+        350,
+        105,
+        42,
+        14
+      ],
+      "regionalDistanceBins": [
+        7,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2652
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.05,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -1.3425172335506834e-11,
+        3.2703862607650844,
+        -6.085332705737947
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 0,
+      "heightM": 0,
+      "mode": "Grounded",
+      "speedMps": 0,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": null,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 164,
+      "activeTriangles": 79859,
+      "drawCalls": 152,
+      "firstFrameMs": 14.900000005960464,
+      "frameP50Ms": 321,
+      "frameP95Ms": 1893.0999999940395,
+      "frameP99Ms": 1893.0999999940395,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 1.800000011920929,
+      "mainP95Ms": 31.099999994039536,
+      "materials": 54,
+      "opticsRequests": 1,
+      "readyMs": 10916.199999988079,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 46.19999998807907,
+      "renderSubmitP95Ms": 274.2000000178814,
+      "samples": 21,
+      "shaderCompiles": 14,
+      "terrainCache": 171,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 60.19999998807907,
+      "transferMiB": 8.429908752441406
+    },
+    "near": 0.05,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-ground.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 79859,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 20,
+      "instances": 46,
+      "radiiM": [
+        385,
+        119,
+        48,
+        15
+      ],
+      "regionalDistanceBins": [
+        8,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2684
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.06034171703472291,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        1.2805442754736023e-12,
+        16.231269185882997,
+        -6.085332705639661
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 13.388866612329139,
+      "heightM": 956.8353256855007,
+      "mode": "Hover",
+      "speedMps": 7.187102579555692,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 163,
+      "activeTriangles": 80271,
+      "drawCalls": 159,
+      "firstFrameMs": 14.900000005960464,
+      "frameP50Ms": 376.69999998807907,
+      "frameP95Ms": 538.9000000059605,
+      "frameP99Ms": 541,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 1,
+      "mainP95Ms": 17.80000001192093,
+      "materials": 66,
+      "opticsRequests": 3,
+      "readyMs": 10916.199999988079,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 16.700000017881393,
+      "renderSubmitP95Ms": 122.30000001192093,
+      "samples": 61,
+      "shaderCompiles": 20,
+      "terrainCache": 171,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 60.19999998807907,
+      "transferMiB": 8.584741592407227
+    },
+    "near": 0.06034171703472291,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-hover.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 80271,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 183,
+    "art": {
+      "colliders": 13,
+      "instances": 37,
+      "radiiM": [
+        2800,
+        1050,
+        280,
+        0
+      ],
+      "regionalDistanceBins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 2110
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 1.0237809486354814,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        4.280675110637138e-12,
+        1933.4964211533777,
+        -6.085332705661513
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 1979.0446480086505,
+      "heightM": 2922.491107081822,
+      "mode": "AtmosphericFlight",
+      "speedMps": 800.0055074779525,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 126,
+      "activeTriangles": 65588,
+      "drawCalls": 126,
+      "firstFrameMs": 14.900000005960464,
+      "frameP50Ms": 272.5,
+      "frameP95Ms": 488.59999999403954,
+      "frameP99Ms": 538.9000000059605,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 4.5,
+      "mainP95Ms": 29.299999982118607,
+      "materials": 66,
+      "opticsRequests": 32,
+      "readyMs": 10916.199999988079,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 11,
+      "renderSubmitP95Ms": 68.30000001192093,
+      "samples": 170,
+      "shaderCompiles": 21,
+      "terrainCache": 196,
+      "terrainTriangles": 79286,
+      "tileBuildP95Ms": 55.099999994039536,
+      "transferMiB": 9.524394989013672
+    },
+    "near": 1.0237809486354814,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-ascent.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 65588,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 20,
+      "instances": 46,
+      "radiiM": [
+        383,
+        118,
+        47,
+        15
+      ],
+      "regionalDistanceBins": [
+        8,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2684
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.05,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -1.3188381354603866e-11,
+        3.272154915985948,
+        -6.085332705737407
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 0,
+      "heightM": 943.4464590731716,
+      "mode": "Grounded",
+      "speedMps": 0,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 166,
+      "activeTriangles": 79891,
+      "drawCalls": 153,
+      "firstFrameMs": 14.900000005960464,
+      "frameP50Ms": 189.80000001192093,
+      "frameP95Ms": 363.19999998807907,
+      "frameP99Ms": 478.2999999821186,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 4.199999988079071,
+      "mainP95Ms": 21.5,
+      "materials": 66,
+      "opticsRequests": 73,
+      "readyMs": 10916.199999988079,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 5.9000000059604645,
+      "renderSubmitP95Ms": 24.900000005960464,
+      "samples": 403,
+      "shaderCompiles": 21,
+      "terrainCache": 204,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 35.599999994039536,
+      "transferMiB": 10.76086711883545
+    },
+    "near": 0.05,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-landing.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 79891,
+    "world_id": "p238-a04"
+  }
+]

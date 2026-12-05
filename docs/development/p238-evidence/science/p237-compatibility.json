@@ -1,0 +1,2175 @@
+[
+  {
+    "id": "T01",
+    "readiness": {
+      "run_id": "p236-t01-r-5a150213915fac39",
+      "world_id": "p236-t01",
+      "revision_id": "5a150213915fac39",
+      "name": "T01 高温强潮汐 · 候选归档 · 地貌 v4",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T15:30:56.379465+00:00",
+      "world_config_sha256": "5a150213915fac39c8f1f98dda523eba51d02034e0b2d379b883d95ae4c59c2d",
+      "orbit_world_id": "candidate-000004",
+      "initial_state_sha256": "7eace13a7f4d3b610edad85d97e5df71abd6edd95f91848a4d112637545b4ca9",
+      "orbit_run_id": "p236-t01-r-937a144befdc7cf0",
+      "environment_result_sha256": "4293ebcd1e63ff407b061ba7babd7146b2370453728b84768fa2d1c91f78684e",
+      "terrain_contract_sha256": "71c5530cd5b56d0518d8eb3c67efec69d2d69105b0965a90955cbbb5e353b1d4"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "f08e38bf6ff5c4ae1accfa690f89e9fa3478d62c10a6cfc3b6cb00b02e55ac3b",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 4857.400526739576,
+              "u_m_s": 5.074340368913056,
+              "v_m_s": 10.116166305738934,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.014222120260724199,
+                0.028620492231830434
+              ],
+              "shear_s_inv": 0.0023299494230686686,
+              "richardson": 7.894683161644461
+            },
+            {
+              "z_m": 48574.00526739576,
+              "u_m_s": 4.859665001960305,
+              "v_m_s": 8.233526655078421,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013635847288662491,
+                0.023301888168346392
+              ],
+              "shear_s_inv": 4.3343707317001303e-05,
+              "richardson": 89974.96815348406
+            },
+            {
+              "z_m": 92290.61000805194,
+              "u_m_s": 4.9116444692811685,
+              "v_m_s": 8.299710314045186,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013781929489171499,
+                0.023489332839768357
+              ],
+              "shear_s_inv": 1.9250228195567608e-06,
+              "richardson": 56604250.25743647
+            },
+            {
+              "z_m": 140864.6152754477,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "eee488d3bbfade40a501e1123b1c4b776f2a8c9f195bcf2e5d6547b93bb1452b",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 31,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 2.439705414462004,
+              "v_m_s": 2.552355028825151,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -0.013456442908487748
+            },
+            {
+              "z_m": 4868.558488169271,
+              "u_m_s": 6.492215842427237,
+              "v_m_s": 11.65326250484211,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.014011740208681036,
+                0.028623014151784452
+              ],
+              "shear_s_inv": 0.0020462724661541015,
+              "richardson": 16.386359930991464
+            },
+            {
+              "z_m": 48685.58488169271,
+              "u_m_s": 6.326169713724909,
+              "v_m_s": 10.719919030950706,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.01355273420045291,
+                0.025985614415196878
+              ],
+              "shear_s_inv": 2.1635393455435366e-05,
+              "richardson": 196923.68163928707
+            },
+            {
+              "z_m": 97371.16976338542,
+              "u_m_s": 6.2741678718712475,
+              "v_m_s": 10.21076444036712,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013411281114775905,
+                0.024547277082735266
+              ],
+              "shear_s_inv": 1.0512419080416701e-05,
+              "richardson": 1887748.5297755362
+            },
+            {
+              "z_m": 146056.75464507812,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "d751b778628827dc8d0a4d3f683473eda07b23491b3e5b22efd941b9ebed8d54",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 2.870707993740303,
+              "v_m_s": 2.979172545327162,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -0.015740323591910136
+            },
+            {
+              "z_m": 4868.960091518847,
+              "u_m_s": 6.827944450057438,
+              "v_m_s": 11.957699679933501,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.014215127219453554,
+                0.028758496265570702
+              ],
+              "shear_s_inv": 0.0020151971889843918,
+              "richardson": 10.470117428570212
+            },
+            {
+              "z_m": 48689.600915188465,
+              "u_m_s": 6.655851698663036,
+              "v_m_s": 10.213747794257714,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013747632937310138,
+                0.023831979520765583
+              ],
+              "shear_s_inv": 3.9990796975810814e-05,
+              "richardson": 106540.4049958589
+            },
+            {
+              "z_m": 92510.24173885808,
+              "u_m_s": 6.740522594875259,
+              "v_m_s": 10.36506729751991,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013985129664421427,
+                0.024260183061323697
+              ],
+              "shear_s_inv": 3.956986227616023e-06,
+              "richardson": 13362874.648349728
+            },
+            {
+              "z_m": 141199.84265404654,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "175f3acd68b9a90e51a4ebb1d19955e291d1e41c83b55e83f64450b4deec533b",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 4.170846067029984,
+              "v_m_s": 4.62389846506393,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -0.024014314445267883
+            },
+            {
+              "z_m": 4875.322080528308,
+              "u_m_s": 7.624435283022653,
+              "v_m_s": 12.969789409159917,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.014214290053794567,
+                0.028817789156768137
+              ],
+              "shear_s_inv": 0.0018526426753833027,
+              "richardson": 12.35276209920897
+            },
+            {
+              "z_m": 48753.22080528308,
+              "u_m_s": 7.471583565247191,
+              "v_m_s": 11.282029055787651,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.013800534728527842,
+                0.024050153823102854
+              ],
+              "shear_s_inv": 3.862235344940091e-05,
+              "richardson": 114397.76658772517
+            },
+            {
+              "z_m": 92631.11953003786,
+              "u_m_s": 7.5716227985973354,
+              "v_m_s": 11.472176945842927,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.014081018344371917,
+                0.024588166482536717
+              ],
+              "shear_s_inv": 4.8967306524183715e-06,
+              "richardson": 8713982.377268046
+            },
+            {
+              "z_m": 141384.34033532094,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "readiness": {
+      "run_id": "p236-t02-r-d34f0f0c86b96bdf",
+      "world_id": "p236-t02",
+      "revision_id": "d34f0f0c86b96bdf",
+      "name": "T02 极寒冰封 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:16:35.930388+00:00",
+      "world_config_sha256": "d34f0f0c86b96bdf9f6d5a07e737eb5ef00fe2ae8d54b52a1b6377c9c39fca46",
+      "orbit_world_id": "candidate-000002",
+      "initial_state_sha256": "11166946e9fe6af94519f00b220fdae4f9f9ca2e911b4f579a0b977fc8396da2",
+      "orbit_run_id": "p236-t02-r-d34f0f0c86b96bdf",
+      "environment_result_sha256": "dffc6a4df1e21648f2efa18b1f835263efb1f2bb2fb6d0600a66a7363c6c7c43",
+      "terrain_contract_sha256": "c7ac3adbcf3b110438c6c56b12cb292f4359da35204c294c9c21f77227dc0802"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "634295ab0bde27e492c07f863b937f473487cd570d72d1242acda977b0592eba",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 1448.5894873565821,
+              "u_m_s": -2.2652360252826322,
+              "v_m_s": 6.053652445345683,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006439497811840796,
+                0.017078772772454197
+              ],
+              "shear_s_inv": 0.004461989099430089,
+              "richardson": 11.805556501906464
+            },
+            {
+              "z_m": 14485.894873565821,
+              "u_m_s": -2.33413407020507,
+              "v_m_s": 6.4526467640403675,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006636875053428374,
+                0.01820499708029755
+              ],
+              "shear_s_inv": 3.1056974068514896e-05,
+              "richardson": 357308.9369265561
+            },
+            {
+              "z_m": 27523.20025977506,
+              "u_m_s": -2.5116084854009735,
+              "v_m_s": 6.93830328641288,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.007141470599530108,
+                0.01957517803582181
+              ],
+              "shear_s_inv": 3.966065764572332e-05,
+              "richardson": 470889.5941594868
+            },
+            {
+              "z_m": 42009.09513334088,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "3776ca6e00474913ce8323cdd5a7cc02e2a23eaf5b0e1182d76381924563dae5",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 37,
+          "PARAMETERIZED": 91
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 6.142845222843364e-08,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0026579682905768574,
+              "v_m_s": 0.011454136450555106,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -3.610691688078962e-05
+            },
+            {
+              "z_m": 1448.6144092660886,
+              "u_m_s": -2.2636162448479853,
+              "v_m_s": 6.060709060892722,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006439584001869445,
+                0.017079106416806038
+              ],
+              "shear_s_inv": 0.004459320696829648,
+              "richardson": 11.819483693008356
+            },
+            {
+              "z_m": 14486.144092660887,
+              "u_m_s": -2.3325803329458212,
+              "v_m_s": 6.459837099697969,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006637148685569573,
+                0.01820570786739859
+              ],
+              "shear_s_inv": 3.1067408879942985e-05,
+              "richardson": 357062.6975673227
+            },
+            {
+              "z_m": 27523.673776055683,
+              "u_m_s": -2.5102256585788605,
+              "v_m_s": 6.945898854838194,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.00714222972340998,
+                0.01957703194344598
+              ],
+              "shear_s_inv": 3.969366863467371e-05,
+              "richardson": 470098.4600069284
+            },
+            {
+              "z_m": 42009.81786871657,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "43f451e7a91c3dbc60cfeabc5f500ff0080e84354d893a48ef273e488f4b57f8",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 37,
+          "PARAMETERIZED": 91
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 1.0605380116582564e-07,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0056241910756765915,
+              "v_m_s": 0.017664469027088646,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -5.4139476714317806e-05
+            },
+            {
+              "z_m": 1448.6183063374356,
+              "u_m_s": -2.2645405763558815,
+              "v_m_s": 6.064695817023427,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006447334214103269,
+                0.017079736157176388
+              ],
+              "shear_s_inv": 0.004458814554794739,
+              "richardson": 10.821026661969821
+            },
+            {
+              "z_m": 14486.183063374356,
+              "u_m_s": -2.2960317200873983,
+              "v_m_s": 6.3590545790179025,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006538340048536997,
+                0.017910746691497875
+              ],
+              "shear_s_inv": 2.2706576783935584e-05,
+              "richardson": 648306.315541185
+            },
+            {
+              "z_m": 27523.747820411278,
+              "u_m_s": -2.4784363802899616,
+              "v_m_s": 6.85628602410856,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.007056939740287307,
+                0.01931357898768642
+              ],
+              "shear_s_inv": 4.0623574701555944e-05,
+              "richardson": 448821.69849773933
+            },
+            {
+              "z_m": 42009.93088378563,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "c91771b4ffef0566da7cf00cedf0279559321088036406378fb51cbdb863e883",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 37,
+          "PARAMETERIZED": 91
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 2.2378903467982857e-07,
+        "layers": 30,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.014052105050326924,
+              "v_m_s": 0.03738785444199978,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -0.00011241405766936101
+            },
+            {
+              "z_m": 1448.6506479970571,
+              "u_m_s": -2.256652861990694,
+              "v_m_s": 6.076606067442251,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006439679201389531,
+                0.01707968603249599
+              ],
+              "shear_s_inv": 0.004453797344917125,
+              "richardson": 11.848518759436182
+            },
+            {
+              "z_m": 14486.506479970572,
+              "u_m_s": -2.3257189238296174,
+              "v_m_s": 6.476002304364335,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006637533740362729,
+                0.018207044121442143
+              ],
+              "shear_s_inv": 3.1088234051669414e-05,
+              "richardson": 356575.4116210841
+            },
+            {
+              "z_m": 27524.362311944085,
+              "u_m_s": -2.5036378354207676,
+              "v_m_s": 6.962821421522765,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.007143392699664677,
+                0.019580504962603343
+              ],
+              "shear_s_inv": 3.975443860238919e-05,
+              "richardson": 468650.40443427564
+            },
+            {
+              "z_m": 42010.868791914654,
+              "u_m_s": null,
+              "v_m_s": null,
+              "quality": "UNAVAILABLE"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "readiness": {
+      "run_id": "p236-t03-r-ce2c109a20469aee",
+      "world_id": "p236-t03",
+      "revision_id": "ce2c109a20469aee",
+      "name": "T03 常温海洋 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:11:44.756474+00:00",
+      "world_config_sha256": "ce2c109a20469aeeaa2a56c76a3f1416555941abc13f3f5e76c655e2a340048b",
+      "orbit_world_id": "candidate-000000",
+      "initial_state_sha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+      "orbit_run_id": "p236-t03-r-ce2c109a20469aee",
+      "environment_result_sha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+      "terrain_contract_sha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "d64297df32cf2c2972db8a4d39db44f10ad88499074b9290fce4f2ea8a7a3132",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 2214.35311036951,
+              "u_m_s": -4.863127225035803,
+              "v_m_s": -1.1419074342832134,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.013744936152348194,
+                -0.0031730843220549093
+              ],
+              "shear_s_inv": 0.0022559156235807836,
+              "richardson": 34.34989886556793
+            },
+            {
+              "z_m": 24357.88421406461,
+              "u_m_s": -4.550919199780524,
+              "v_m_s": -4.105524980201407,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012894694181358751,
+                -0.011545262819971933
+              ],
+              "shear_s_inv": 0.00013457732806536186,
+              "richardson": 15605.873088452605
+            },
+            {
+              "z_m": 46501.41531775971,
+              "u_m_s": -4.544007919090646,
+              "v_m_s": -4.5526060320630775,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.01287991345685215,
+                -0.012807834899918685
+              ],
+              "shear_s_inv": 2.01925549361501e-05,
+              "richardson": 1336463.0785728807
+            },
+            {
+              "z_m": 68644.9464214548,
+              "u_m_s": -4.235391351759117,
+              "v_m_s": -7.99038678849399,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012044836007793002,
+                -0.02251895072591341
+              ],
+              "shear_s_inv": 0.00015587421495547222,
+              "richardson": 20757.577786458718
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "d32e3f7e4136db57b50eb20a922ecc9cfeea6fbdfde800052dc61162de1ec92e",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 87,
+          "CLEAR_CONFIRMED": 41
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.017099335092759904,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0029604022112968776,
+              "v_m_s": -0.00899008560103185,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -8.475179219752661e-07
+            },
+            {
+              "z_m": 2214.407238753499,
+              "u_m_s": -4.82839739636906,
+              "v_m_s": -1.1458220698337884,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.013652043760343766,
+                -0.0031691312422454637
+              ],
+              "shear_s_inv": 0.00224136996169167,
+              "richardson": 26.941294135935145
+            },
+            {
+              "z_m": 24358.47962628849,
+              "u_m_s": -3.965430216728645,
+              "v_m_s": -4.064355156531985,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.011246051842352426,
+                -0.011419831153700424
+              ],
+              "shear_s_inv": 0.0001374382880941348,
+              "richardson": 29252.592844593168
+            },
+            {
+              "z_m": 46502.55201382348,
+              "u_m_s": -3.9354576959361225,
+              "v_m_s": -4.097860041548302,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.01116176824351592,
+                -0.011514762093455548
+              ],
+              "shear_s_inv": 2.030102986990374e-06,
+              "richardson": 132218575.30944556
+            },
+            {
+              "z_m": 68646.62440135847,
+              "u_m_s": -3.6559836532584975,
+              "v_m_s": -7.662448806501848,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.010410328752565362,
+                -0.02158365857830794
+              ],
+              "shear_s_inv": 0.00016146658587418118,
+              "richardson": 19344.11567454123
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "ee3c77037df8c6eb1090fc8bf83f48778581b7943c682944dfd93de1cd4518c1",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 87,
+          "CLEAR_CONFIRMED": 41
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.029498648436791276,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.006798729622063566,
+              "v_m_s": -0.018479780270808512,
+              "quality": "ARCHIVED",
+              "orographic_m_s": -4.515282165921308e-07
+            },
+            {
+              "z_m": 2214.466736078916,
+              "u_m_s": -4.858996995457863,
+              "v_m_s": -1.1531623736684045,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.013745176946813077,
+                -0.0031733107357270326
+              ],
+              "shear_s_inv": 0.0022562298389808954,
+              "richardson": 34.33856864001751
+            },
+            {
+              "z_m": 24359.134096868074,
+              "u_m_s": -4.54693516274322,
+              "v_m_s": -4.1173052636187,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012895353369444631,
+                -0.011546971188427095
+              ],
+              "shear_s_inv": 0.00013459332419906244,
+              "richardson": 15601.35349944414
+            },
+            {
+              "z_m": 46503.80145765723,
+              "u_m_s": -4.5401971310113955,
+              "v_m_s": -4.565110650556631,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012881069550240697,
+                -0.01281158686143847
+              ],
+              "shear_s_inv": 2.0224104956393255e-05,
+              "richardson": 1332226.2378401211
+            },
+            {
+              "z_m": 68648.46881844639,
+              "u_m_s": -4.231864078500983,
+              "v_m_s": -8.004698682089586,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012046811854326862,
+                -0.02252780319456833
+              ],
+              "shear_s_inv": 0.00015594635882491137,
+              "richardson": 20737.269783970045
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "6a2d4a39d2cff950a22cca40422b3c0a7c2549f4353d6244e021a3f7b5bd0fcf",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 87,
+          "CLEAR_CONFIRMED": 41
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.06325209955985621,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.023264814649955216,
+              "v_m_s": -0.04508570071307753,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 1.0978948811684103e-05
+            },
+            {
+              "z_m": 2214.626482870746,
+              "u_m_s": -4.848973460033357,
+              "v_m_s": -1.1693358905331857,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.013745447421809566,
+                -0.0031736442330263085
+              ],
+              "shear_s_inv": 0.0022578364618788256,
+              "richardson": 34.28723843697742
+            },
+            {
+              "z_m": 24360.891311578205,
+              "u_m_s": -4.536973191456207,
+              "v_m_s": -4.134175467373517,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012895805073433094,
+                -0.011549271386954897
+              ],
+              "shear_s_inv": 0.00013461461024857568,
+              "richardson": 15595.270153256124
+            },
+            {
+              "z_m": 46507.15614028566,
+              "u_m_s": -4.530302055845052,
+              "v_m_s": -4.582959612993819,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012881720527976637,
+                -0.012816650238849725
+              ],
+              "shear_s_inv": 2.0266791229399415e-05,
+              "richardson": 1326521.738713042
+            },
+            {
+              "z_m": 68653.42096899312,
+              "u_m_s": -4.221882565984028,
+              "v_m_s": -8.02498854427083,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.012047244600138087,
+                -0.02253976027169998
+              ],
+              "shear_s_inv": 0.00015604523563067738,
+              "richardson": 20709.44254512607
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "readiness": {
+      "run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+      "world_id": "p236-t04",
+      "revision_id": "9cb5fef3cf4f48cb",
+      "name": "T04 剧烈冷热循环 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:11:58.756663+00:00",
+      "world_config_sha256": "9cb5fef3cf4f48cb833c3697a4dcfc9aaff903e96a266e795dd37adb351daeb6",
+      "orbit_world_id": "candidate-000006",
+      "initial_state_sha256": "a54d8b252705d481b56a03057d8fcb3ca5246698b47f872f4b1bee67544425c5",
+      "orbit_run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+      "environment_result_sha256": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+      "terrain_contract_sha256": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "b13811fc381362daaee58d17bdaeb0bc4c58392c19a84cf9fd3d6e39d742bae0",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 2509.469276082526,
+              "u_m_s": 1.1630453641040024,
+              "v_m_s": 1.6605103175567546,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.003260825650846216,
+                0.00470547655852741
+              ],
+              "shear_s_inv": 0.0008078623935739872,
+              "richardson": 217.75590226256767
+            },
+            {
+              "z_m": 27604.162036907786,
+              "u_m_s": -0.30127885414761196,
+              "v_m_s": 3.0815729174163127,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0008942928319007477,
+                0.008697677850574532
+              ],
+              "shear_s_inv": 8.131224875629702e-05,
+              "richardson": 32331.929214202282
+            },
+            {
+              "z_m": 52698.854797733045,
+              "u_m_s": -0.9036673527768487,
+              "v_m_s": 3.8527146473476983,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.002606245503825779,
+                0.010866766801645377
+              ],
+              "shear_s_inv": 3.8993717899770586e-05,
+              "richardson": 295641.89211546996
+            },
+            {
+              "z_m": 77793.5475585583,
+              "u_m_s": -0.9622826184469878,
+              "v_m_s": 4.882961338674112,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.002786317774002612,
+                0.013775212203802479
+              ],
+              "shear_s_inv": 4.112075784765036e-05,
+              "richardson": 246586.42634079314
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "05791c2fdf80fdc60ae5bb53f8e8bcef6f33102bbc853ba956b5a571ea317c53",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 74,
+          "CLEAR_CONFIRMED": 54
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.5606108151906042,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -8.400390657304541,
+              "v_m_s": -7.194820425920841,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.006517019204453464
+            },
+            {
+              "z_m": 2530.3128628750605,
+              "u_m_s": -3.97344826325094,
+              "v_m_s": -2.72316804085243,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.0032785527809145896,
+                0.004491972746923806
+              ],
+              "shear_s_inv": 0.0024867818622433028,
+              "richardson": 22.792368326270612
+            },
+            {
+              "z_m": 27833.441491625665,
+              "u_m_s": -5.397784977024843,
+              "v_m_s": -1.7784772878434874,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0007569184110348082,
+                0.007139531016693408
+              ],
+              "shear_s_inv": 6.754677457757982e-05,
+              "richardson": 46457.75625344196
+            },
+            {
+              "z_m": 53136.57012037627,
+              "u_m_s": -5.8219518661782494,
+              "v_m_s": -1.6718320485388003,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0019562128987134536,
+                0.00743469151449076
+              ],
+              "shear_s_inv": 1.728513475188761e-05,
+              "richardson": 1491758.8922683408
+            },
+            {
+              "z_m": 78439.69874912688,
+              "u_m_s": -5.846495935107982,
+              "v_m_s": -2.0139347079220955,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0020206901704811304,
+                0.006468294564198763
+              ],
+              "shear_s_inv": 1.3554923912549642e-05,
+              "richardson": 2249762.1483415025
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "8b40c8e227f67336d58b96cda49bc1a7f45f7999c054a0f1a9ce883a44bc07d2",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 74,
+          "CLEAR_CONFIRMED": 54
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.583337259012972,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -13.769733141594578,
+              "v_m_s": -12.363825100382137,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.011086859072000754
+            },
+            {
+              "z_m": 2539.984408425822,
+              "u_m_s": -7.271153182188925,
+              "v_m_s": -5.827935992603275,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.0032587783473792776,
+                0.004476854125267034
+              ],
+              "shear_s_inv": 0.0036286833858007062,
+              "richardson": 7.691968718530082
+            },
+            {
+              "z_m": 27939.828492684042,
+              "u_m_s": -9.02446404873527,
+              "v_m_s": -4.476853837180531,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0017114098250098795,
+                0.0082673588149142
+              ],
+              "shear_s_inv": 8.714566828288748e-05,
+              "richardson": 59402.040784703335
+            },
+            {
+              "z_m": 53339.67257694226,
+              "u_m_s": -9.237890001891465,
+              "v_m_s": -4.850500311277925,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.00230881773342023,
+                0.007209218806862517
+              ],
+              "shear_s_inv": 1.694124261667758e-05,
+              "richardson": 1546825.1915680948
+            },
+            {
+              "z_m": 78739.51666120048,
+              "u_m_s": -8.993212482287996,
+              "v_m_s": -5.520262766747678,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0016084229331988485,
+                0.005321358606586506
+              ],
+              "shear_s_inv": 2.807324253487606e-05,
+              "richardson": 522408.52785778214
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "0d48009140c5d0017e193c948e8a494ccbb62d2dd5f2903bb254ae073b568a4c",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 74,
+          "CLEAR_CONFIRMED": 54
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.6430416977860434,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -25.74303283190706,
+              "v_m_s": -23.593926173624585,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.021067124303665315
+            },
+            {
+              "z_m": 2566.368494023694,
+              "u_m_s": -14.591326486030441,
+              "v_m_s": -12.678430225714134,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.0033052623062554817,
+                0.004141842701196259
+              ],
+              "shear_s_inv": 0.006080483893524204,
+              "richardson": 3.7588166515481265
+            },
+            {
+              "z_m": 28230.053434260633,
+              "u_m_s": -15.90908151597669,
+              "v_m_s": -12.561766936971765,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.00041754221470391173,
+                0.004452671985768529
+              ],
+              "shear_s_inv": 5.154790364959292e-05,
+              "richardson": 78622.71739768847
+            },
+            {
+              "z_m": 53893.738374497574,
+              "u_m_s": -15.942665816957847,
+              "v_m_s": -13.543051240215886,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0004985202196923148,
+                0.0016811873519792075
+              ],
+              "shear_s_inv": 3.825868522172105e-05,
+              "richardson": 300076.6971307963
+            },
+            {
+              "z_m": 79557.42331473451,
+              "u_m_s": -15.877381253788357,
+              "v_m_s": -16.238770661000572,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.00027609210767041905,
+                -0.005930227044481675
+              ],
+              "shear_s_inv": 0.0001050710308158837,
+              "richardson": 36891.5937808681
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S01",
+    "readiness": {
+      "run_id": "p236-s01-r-ea1a55c700b71fc4",
+      "world_id": "p236-s01",
+      "revision_id": "ea1a55c700b71fc4",
+      "name": "S01 水星类 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:42:49.368143+00:00",
+      "world_config_sha256": "ea1a55c700b71fc44c20377988a377bd94fcb196650054f0f48130eeb73abc9d",
+      "orbit_world_id": "candidate-000004",
+      "initial_state_sha256": "efcb332218ab16ed706b3d3afdeb69c1a48b62da6762115ee5ab0934a88dfc0c",
+      "orbit_run_id": "p236-s01-r-ea1a55c700b71fc4",
+      "environment_result_sha256": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+      "terrain_contract_sha256": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "9edc2ad6a50f3b96d5d5b871d465ece439230ae29c602b4450ba958086201ab7",
+        "column_quality": "VACUUM",
+        "cloud_cells": {
+          "VACUUM": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "VACUUM",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "c2ecde838d98dc127975083dd6104963959a896d051e0d43ca73f91f9cf04432",
+        "column_quality": "VACUUM",
+        "cloud_cells": {
+          "VACUUM": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "VACUUM",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "0ec9a642ecf81a11eec2fe8868295ba33f6067c3354bc07f819de90d501b2e64",
+        "column_quality": "VACUUM",
+        "cloud_cells": {
+          "VACUUM": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "VACUUM",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "bab88cd7bde89f667214fc15bb9c15bd8c3795a94ded452278e059fef428c4f9",
+        "column_quality": "VACUUM",
+        "cloud_cells": {
+          "VACUUM": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "VACUUM",
+          "levels": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "readiness": {
+      "run_id": "p236-s02-r-c44631fa61f84fa9",
+      "world_id": "p236-s02",
+      "revision_id": "c44631fa61f84fa9",
+      "name": "S02 金星类 · 候选归档 · 地貌 v4",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T16:07:08.651944+00:00",
+      "world_config_sha256": "c44631fa61f84fa921bf083232df3315c5d6abd7daa7385b9333ea78b0e2f5aa",
+      "orbit_world_id": "candidate-000008",
+      "initial_state_sha256": "f617e111b3b165f1a85e9ea9ab8a85711ddc32f949d2ad04b2572529578088c2",
+      "orbit_run_id": "p236-s02-r-7bc2a71cdc36e17e",
+      "environment_result_sha256": "036c3e39eb4009245b7f6048cd0c04c27d192593a1c34c260a6cc26d96c37f44",
+      "terrain_contract_sha256": "5b795d222973b7607c1e57d6f0fef665c5a9a30560e2cefdef8355d7b5cc0a3c"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "10721afeecc84b0da0f23494819a327bd4fadbf18dbad46a499bc70a3f66438e",
+        "column_quality": "OUT_OF_DOMAIN",
+        "cloud_cells": {
+          "UNAVAILABLE": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "UNAVAILABLE",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "c3802fc37b645490885d135bae3258cbbb725f46ff0068f477d72dee9d9bd065",
+        "column_quality": "OUT_OF_DOMAIN",
+        "cloud_cells": {
+          "UNAVAILABLE": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "UNAVAILABLE",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "49d3ade5600af04d453b7982d7d24b19ea56b2526c15a481886bd4cf53e2b800",
+        "column_quality": "OUT_OF_DOMAIN",
+        "cloud_cells": {
+          "UNAVAILABLE": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "UNAVAILABLE",
+          "levels": []
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "cf268874579ef8ca53dfdc079bf35c9a6580bddf356beaae124b08e58d5b2901",
+        "column_quality": "OUT_OF_DOMAIN",
+        "cloud_cells": {
+          "UNAVAILABLE": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 0,
+        "wind": {
+          "quality": "UNAVAILABLE",
+          "levels": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "readiness": {
+      "run_id": "p236-s03-r-3028225a3840e351",
+      "world_id": "p236-s03",
+      "revision_id": "3028225a3840e351",
+      "name": "S03 地球类 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:12:57.277450+00:00",
+      "world_config_sha256": "3028225a3840e3517e410e5c6a35d2f1b012478553fa6d9d89169b961456c400",
+      "orbit_world_id": "candidate-000002",
+      "initial_state_sha256": "24a5a86a45c26ac15e8db6410077caf34acfa11952a6e01aa37c8315042797af",
+      "orbit_run_id": "p236-s03-r-3028225a3840e351",
+      "environment_result_sha256": "21e3a818e7949a27437fcc0580c43a09d167d65660a80ce386ed3a3f31f98e28",
+      "terrain_contract_sha256": "63dfeb0e0dae4e1f85247d96c2f329cd60247b5589ed986d33385e9892ed6d62"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "befe8364b7e90103ddfb65dfed19d9df3adef1854b8f850a809660ea9f86c8cb",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 2098.181300999441,
+              "u_m_s": -1.359263904931824,
+              "v_m_s": -0.7942942712073913,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0038299479609531575,
+                -0.0022574216880940053
+              ],
+              "shear_s_inv": 0.0007503287767056737,
+              "richardson": 249.26103320388046
+            },
+            {
+              "z_m": 23079.994310993854,
+              "u_m_s": -1.6961430462451,
+              "v_m_s": 0.8089794293639051,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004798280531680012,
+                0.0022664368148256836
+              ],
+              "shear_s_inv": 7.808114067374086e-05,
+              "richardson": 95972.47879633695
+            },
+            {
+              "z_m": 44061.807320988264,
+              "u_m_s": -1.6913652668342871,
+              "v_m_s": 0.8065638793136897,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004784763045544591,
+                0.0022596663636339728
+              ],
+              "shear_s_inv": 2.5515887229126086e-07,
+              "richardson": 8869152841.295671
+            },
+            {
+              "z_m": 65043.620330982674,
+              "u_m_s": -0.6110012690327563,
+              "v_m_s": 2.226181065585553,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0017490342503617663,
+                0.006279956357938026
+              ],
+              "shear_s_inv": 8.502392462366317e-05,
+              "richardson": 73961.83260058852
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "7a314999ba6ee8b94ff0530c69214f6531d58629f4d574d899941b0dcd2846e0",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 89,
+          "CLEAR_CONFIRMED": 39
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.010918172641117366,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.005477607626184933,
+              "v_m_s": 0.002832873379973555,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 3.4683890149187007e-06
+            },
+            {
+              "z_m": 2098.215513068088,
+              "u_m_s": -1.339447820880664,
+              "v_m_s": -0.764767739737471,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.003783706912705427,
+                -0.002178642468160984
+              ],
+              "shear_s_inv": 0.0007380362185416145,
+              "richardson": 339.6182557189772
+            },
+            {
+              "z_m": 23080.370643748967,
+              "u_m_s": -1.1034148786543814,
+              "v_m_s": 0.7371596097080204,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0031331336691309986,
+                0.0020651124429297606
+              ],
+              "shear_s_inv": 7.245971187656761e-05,
+              "richardson": 57979.805336417376
+            },
+            {
+              "z_m": 44062.52577442985,
+              "u_m_s": -1.0827409897072264,
+              "v_m_s": 0.8410273813729684,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.00307585655145393,
+                0.0023586411371690993
+              ],
+              "shear_s_inv": 5.047396578358856e-06,
+              "richardson": 22665294.730414167
+            },
+            {
+              "z_m": 65044.68090511073,
+              "u_m_s": 0.1710602343660816,
+              "v_m_s": 2.530733979342429,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                0.0004467676216272799,
+                0.007143470772820509
+              ],
+              "shear_s_inv": 0.00010027919583388122,
+              "richardson": 53169.29887649257
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "4a07fc0d39f09b3bac8af9ab60859fe03ec94b8f4e1095373ea1e261e074dec4",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 89,
+          "CLEAR_CONFIRMED": 39
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.018493805907182435,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.010194943914724638,
+              "v_m_s": 0.007048634434491389,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 6.7459766772563565e-06
+            },
+            {
+              "z_m": 2098.249292005026,
+              "u_m_s": -1.3542293210003944,
+              "v_m_s": -0.7917585414034408,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.003833272995468678,
+                -0.0022622026844198845
+              ],
+              "shear_s_inv": 0.0007535132568146052,
+              "richardson": 250.7204084746149
+            },
+            {
+              "z_m": 23080.742212055284,
+              "u_m_s": -1.831910661020989,
+              "v_m_s": 0.8090207029515575,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.005199186197754773,
+                0.0022531162283879187
+              ],
+              "shear_s_inv": 7.961546587545805e-05,
+              "richardson": 92305.98681681919
+            },
+            {
+              "z_m": 44063.23513210554,
+              "u_m_s": -1.8431531846753184,
+              "v_m_s": 0.806054250671887,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.005230902115807072,
+                0.00224461993673399
+              ],
+              "shear_s_inv": 5.541430724442815e-07,
+              "richardson": 1880378281.104295
+            },
+            {
+              "z_m": 65045.7280521558,
+              "u_m_s": -0.809207533406814,
+              "v_m_s": 2.152897955480279,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.002325479720448983,
+                0.006058914023081378
+              ],
+              "shear_s_inv": 8.092218749842218e-05,
+              "richardson": 81646.97992468812
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "d93c06d83e3c606d11f6049e5720de6e303ca4a1da35da4764eae3de330ef6e6",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 89,
+          "CLEAR_CONFIRMED": 39
+        },
+        "species_candidates": [
+          "C01"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.03772163857386613,
+        "layers": 32,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.02427024823131639,
+              "v_m_s": 0.021500609880023808,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 1.6831940931207466e-05
+            },
+            {
+              "z_m": 2098.3673689117472,
+              "u_m_s": -1.346327359497316,
+              "v_m_s": -0.7840478886650919,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0038352583455296602,
+                -0.002264990529269553
+              ],
+              "shear_s_inv": 0.0007576339626297984,
+              "richardson": 249.9784664833145
+            },
+            {
+              "z_m": 23082.04105802922,
+              "u_m_s": -1.9096088884875477,
+              "v_m_s": 0.8176250582864715,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0054429048596814035,
+                0.002251942857459996
+              ],
+              "shear_s_inv": 8.091217103074603e-05,
+              "richardson": 89365.98504019265
+            },
+            {
+              "z_m": 44065.71474714669,
+              "u_m_s": -1.9401767086169395,
+              "v_m_s": 0.8228712410747633,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.005529280138528547,
+                0.0022664327118920354
+              ],
+              "shear_s_inv": 1.4780414468804644e-06,
+              "richardson": 264296067.30670914
+            },
+            {
+              "z_m": 65049.38843626416,
+              "u_m_s": -0.9370461558835032,
+              "v_m_s": 2.1227276704572353,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.0027103764919510108,
+                0.005947713522231991
+              ],
+              "shear_s_inv": 7.824744679035463e-05,
+              "richardson": 87319.1718066416
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "readiness": {
+      "run_id": "p236-s04-r-1ba4ae07504a7448",
+      "world_id": "p236-s04",
+      "revision_id": "1ba4ae07504a7448",
+      "name": "S04 火星类 · 候选归档",
+      "state": "GAME_READY",
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "issues": [],
+      "next_action": null,
+      "legacy": false,
+      "read_only": true,
+      "created_at": "2026-12-04T09:16:43.870494+00:00",
+      "world_config_sha256": "1ba4ae07504a74488b5dbf7cf58f62780b1eda22f0900aa3e6b136cfa62873f1",
+      "orbit_world_id": "candidate-000003",
+      "initial_state_sha256": "9a619f1cc8f284af12d9238b635b9014976ffac642f5826acc4e67499899f82e",
+      "orbit_run_id": "p236-s04-r-1ba4ae07504a7448",
+      "environment_result_sha256": "2677ffebc4a778d8660c016069aaf66cc086e55492a31ee129ff4807f506b528",
+      "terrain_contract_sha256": "919f73ab78c4fe0cafe3c545e6359faddee37715fa074589ade657e8a66a158d"
+    },
+    "queries": [
+      {
+        "t_s": 0.0,
+        "source_bracket_s": [
+          0.0,
+          0.0
+        ],
+        "field_sha256": "1dd91ec96475eb626204b264e067eae044a6d17f78d1c7a95e7c476dcec8ba2c",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "CLEAR_CONFIRMED": 128
+        },
+        "species_candidates": [],
+        "max_supported_cloud_water_kg_m2": null,
+        "layers": 22,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": 0.0,
+              "v_m_s": 0.0,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0
+            },
+            {
+              "z_m": 2879.276036825058,
+              "u_m_s": -1.6752436999383242,
+              "v_m_s": 8.934074115246734,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004822914493114751,
+                0.025211374687213677
+              ],
+              "shear_s_inv": 0.003156967604192063,
+              "richardson": 3.4640297954148638
+            },
+            {
+              "z_m": 20154.932257775406,
+              "u_m_s": -2.121461850037654,
+              "v_m_s": 2.767735931208921,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006019310598059538,
+                0.00779382505148201
+              ],
+              "shear_s_inv": 0.000357871330046905,
+              "richardson": 327.27367121070404
+            },
+            {
+              "z_m": 40309.86451555081,
+              "u_m_s": -3.953557840113157,
+              "v_m_s": 2.3164501488292135,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.01118825357596725,
+                0.006500536239930629
+              ],
+              "shear_s_inv": 9.361769929570254e-05,
+              "richardson": 14232.64905588803
+            },
+            {
+              "z_m": 60464.79677332621,
+              "u_m_s": -9.297478963255788,
+              "v_m_s": -3.6743998570635514,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.026216942115250014,
+                -0.010472025334836313
+              ],
+              "shear_s_inv": 0.00039831129990226523,
+              "richardson": 730.9864943987795
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 129600.0,
+        "source_bracket_s": [
+          129600.0,
+          129600.0
+        ],
+        "field_sha256": "68bd5e62867d34a48db1c52a8a37f3ddef526d3c3af77a2221555d5c27d83804",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 78,
+          "CLEAR_CONFIRMED": 50
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.0003510431219434053,
+        "layers": 23,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -0.03146921510848712,
+              "v_m_s": -0.05656239097438223,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.00020765500222524403
+            },
+            {
+              "z_m": 2879.4168217169417,
+              "u_m_s": -1.6937434983063053,
+              "v_m_s": 8.867870593743941,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004820154468246025,
+                0.02512087853267711
+              ],
+              "shear_s_inv": 0.00315269449488355,
+              "richardson": 4.018255588382346
+            },
+            {
+              "z_m": 23035.334573735534,
+              "u_m_s": -2.224668631353347,
+              "v_m_s": 2.5813265475942626,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.006254511047780337,
+                0.007363008485460478
+              ],
+              "shear_s_inv": 0.00031300602241207356,
+              "richardson": 495.66038767036275
+            },
+            {
+              "z_m": 43191.252325754125,
+              "u_m_s": -3.5621930464829634,
+              "v_m_s": 1.6969090534896492,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.010022375777133493,
+                0.00485171802928844
+              ],
+              "shear_s_inv": 7.955408212975869e-05,
+              "richardson": 16409.958328438628
+            },
+            {
+              "z_m": 63347.17007777272,
+              "u_m_s": -8.956548140615103,
+              "v_m_s": -4.995919038315339,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.02518623554070265,
+                -0.014103659705873519
+              ],
+              "shear_s_inv": 0.0004264804377632832,
+              "richardson": 635.4901459569382
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 172800.0,
+        "source_bracket_s": [
+          172800.0,
+          172800.0
+        ],
+        "field_sha256": "8a14cf508d7eb65d8155406141fa42311d6f19505ae2098970c7b980a175bbfd",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 78,
+          "CLEAR_CONFIRMED": 50
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.0005977738703253303,
+        "layers": 22,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -0.057604997609720085,
+              "v_m_s": -0.09714717786092923,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.000357057587305082
+            },
+            {
+              "z_m": 2879.4776917541485,
+              "u_m_s": -1.7077512003176027,
+              "v_m_s": 8.874967068849848,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004814719207813434,
+                0.02521009212854636
+              ],
+              "shear_s_inv": 0.00316814373908453,
+              "richardson": 3.463637925837611
+            },
+            {
+              "z_m": 20156.34384227904,
+              "u_m_s": -2.134452400326366,
+              "v_m_s": 2.7139075824756116,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.005956056468327307,
+                0.007807650362092494
+              ],
+              "shear_s_inv": 0.00035746170290975427,
+              "richardson": 329.8691402912196
+            },
+            {
+              "z_m": 40312.68768455808,
+              "u_m_s": -3.788752110086986,
+              "v_m_s": 2.2725760397130252,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.010623028492581739,
+                0.006544306751437738
+              ],
+              "shear_s_inv": 8.494382006731407e-05,
+              "richardson": 17286.466518731097
+            },
+            {
+              "z_m": 60469.03152683712,
+              "u_m_s": -8.786817101132328,
+              "v_m_s": -3.5160178839741154,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.02467715224665926,
+                -0.00985353887174345
+              ],
+              "shear_s_inv": 0.0003794227647171795,
+              "richardson": 805.5181843222758
+            }
+          ]
+        }
+      },
+      {
+        "t_s": 259200.0,
+        "source_bracket_s": [
+          259200.0,
+          259200.0
+        ],
+        "field_sha256": "fd7a35a50566d72ee97e9e5a56df1192e70174b491bef34e6c0df7c205e7bb9b",
+        "column_quality": "PARAMETERIZED",
+        "cloud_cells": {
+          "PARAMETERIZED": 78,
+          "CLEAR_CONFIRMED": 50
+        },
+        "species_candidates": [
+          "C02"
+        ],
+        "max_supported_cloud_water_kg_m2": 0.0012365710832460092,
+        "layers": 22,
+        "wind": {
+          "quality": "PARAMETERIZED",
+          "levels": [
+            {
+              "z_m": 0,
+              "u_m_s": -0.131199677827863,
+              "v_m_s": -0.19865140632603825,
+              "quality": "ARCHIVED",
+              "orographic_m_s": 0.0007316578006848134
+            },
+            {
+              "z_m": 2879.67593755584,
+              "u_m_s": -1.7515234657735708,
+              "v_m_s": 8.813126786677987,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.004810887235821423,
+                0.025208319283167614
+              ],
+              "shear_s_inv": 0.003179624167232072,
+              "richardson": 3.4648416281962082
+            },
+            {
+              "z_m": 20157.73156289088,
+              "u_m_s": -2.1678749019120773,
+              "v_m_s": 2.658095543948209,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.005923060340574063,
+                0.007823007357502987
+              ],
+              "shear_s_inv": 0.0003570481054041497,
+              "richardson": 332.65858643260276
+            },
+            {
+              "z_m": 40315.46312578176,
+              "u_m_s": -3.7184076247997884,
+              "v_m_s": 2.246268992665123,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.010297312431294043,
+                0.006644053406705911
+              ],
+              "shear_s_inv": 7.958693162867084e-05,
+              "richardson": 19690.418923639365
+            },
+            {
+              "z_m": 60473.19468867264,
+              "u_m_s": -8.546144657464046,
+              "v_m_s": -3.4014507323884597,
+              "quality": "PARAMETERIZED",
+              "pressure_gradient_acceleration_m_s2": [
+                -0.023871906532757236,
+                -0.009354223071531375
+              ],
+              "shear_s_inv": 0.0003685893328220618,
+              "richardson": 853.5022097059455
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

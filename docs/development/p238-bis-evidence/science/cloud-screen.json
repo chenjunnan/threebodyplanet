@@ -1,0 +1,288 @@
+[
+  {
+    "best": null,
+    "elevated_candidate_samples": 0,
+    "run": "p238-a04-r-588567c2637f39db",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:13:19.441970+00:00",
+      "environment_result_sha256": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+      "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+      "issues": [],
+      "legacy": false,
+      "name": "A04 水云与晚霞 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a04-r-588567c2637f39db",
+      "orbit_world_id": "candidate-000011",
+      "read_only": true,
+      "revision_id": "588567c2637f39db",
+      "run_id": "p238-a04-r-588567c2637f39db",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+      "world_config_sha256": "588567c2637f39dbd981fcd994dc54b293288f2afb176131af9dde19b371ad13",
+      "world_id": "p238-a04"
+    },
+    "supported_cell_samples": 3808,
+    "tower_morphology_validated": false
+  },
+  {
+    "best": null,
+    "elevated_candidate_samples": 0,
+    "run": "p238-a07-r-48398fd900fe12b5",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:27:10.725187+00:00",
+      "environment_result_sha256": "220d6905b11a9d73ff1f6cadd479df8db5426380a0c950fbe9d4cf379739132f",
+      "initial_state_sha256": "6ee3f7ce34ed8a0a7daa78d8dbf9691a4be302caa48349a32595ea7e25d25932",
+      "issues": [],
+      "legacy": false,
+      "name": "A07 液态水云飞行测试 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a07-r-48398fd900fe12b5",
+      "orbit_world_id": "candidate-000004",
+      "read_only": true,
+      "revision_id": "48398fd900fe12b5",
+      "run_id": "p238-a07-r-48398fd900fe12b5",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "44ef37f913fc3c41bf7d9cc0be65745893395527650aeb48c8004b82f05f512f",
+      "world_config_sha256": "48398fd900fe12b5b628b366bab59c7ef0b91505a81c4580d33cc1219c13a22f",
+      "world_id": "p238-a07"
+    },
+    "supported_cell_samples": 4041,
+    "tower_morphology_validated": false
+  },
+  {
+    "best": null,
+    "elevated_candidate_samples": 0,
+    "run": "p238-a08-r-c15d52071ae26ea2",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:27:13.245255+00:00",
+      "environment_result_sha256": "3c1174c0d4e07b64bbc0bf58d324c167f2babb567a010edc10a195e956ffcee5",
+      "initial_state_sha256": "1f6a11ef40fc9342fb115264dda4bb4410fff5dc99653de2f86f94d64c8ed42c",
+      "issues": [],
+      "legacy": false,
+      "name": "A08 水冰晶云飞行测试 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a08-r-c15d52071ae26ea2",
+      "orbit_world_id": "candidate-000005",
+      "read_only": true,
+      "revision_id": "c15d52071ae26ea2",
+      "run_id": "p238-a08-r-c15d52071ae26ea2",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "2ab4fc36a99a3266f345954dc289d459bf0ea5a3b56c6ce69fd5a19df4ad0383",
+      "world_config_sha256": "c15d52071ae26ea2416ca213866644f0737f1aa6ae7bb18c2e6c989ce47b715f",
+      "world_id": "p238-a08"
+    },
+    "supported_cell_samples": 4096,
+    "tower_morphology_validated": false
+  },
+  {
+    "best": null,
+    "elevated_candidate_samples": 0,
+    "run": "p236-t03-r-ce2c109a20469aee",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-04T09:11:44.756474+00:00",
+      "environment_result_sha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+      "initial_state_sha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+      "issues": [],
+      "legacy": false,
+      "name": "T03 常温海洋 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p236-t03-r-ce2c109a20469aee",
+      "orbit_world_id": "candidate-000000",
+      "read_only": true,
+      "revision_id": "ce2c109a20469aee",
+      "run_id": "p236-t03-r-ce2c109a20469aee",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec",
+      "world_config_sha256": "ce2c109a20469aeeaa2a56c76a3f1416555941abc13f3f5e76c655e2a340048b",
+      "world_id": "p236-t03"
+    },
+    "supported_cell_samples": 6146,
+    "tower_morphology_validated": false
+  },
+  {
+    "best": {
+      "cloud_field_sha256": "3e55ebf8c17947569d2e62cbc61df90494a909279ab9b36a07e4e4ebccfcd585",
+      "lat": 22.024312837042164,
+      "lon": -11.250000000000012,
+      "stability_n2_s_inv2": [
+        9.24609594682302e-05,
+        9.678129227138963e-05
+      ],
+      "stellar_incidence_w_m2": [
+        1968.787823017633,
+        0.0,
+        1.0788331268229192
+      ],
+      "t_s": 237600.0,
+      "terrain_coverage": {
+        "elevation_percentiles_m": [
+          -17674.568652181697,
+          -7269.767145875332,
+          14539.380901579336
+        ],
+        "grid": [
+          192,
+          384
+        ],
+        "landing_site": {
+          "latitude": 0.2984168674869386,
+          "longitude": 0.4687500000000154
+        },
+        "sampled_relief_m": 51056.069605340585,
+        "sea_coverage": 0.18272569444444445,
+        "slope_percentiles_deg": [
+          0.20775000722183515,
+          0.8665703551390751,
+          2.3296578814564266
+        ]
+      },
+      "water_band": {
+        "bottom_agl_m": 2611.683296040588,
+        "coverage": 0.3574636573161539,
+        "mass_kg_m2": 0.04423318993239961,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.5291487415499505,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 7051.544899309588
+      },
+      "wind": {
+        "levels": [
+          {
+            "orographic_m_s": 0.07348020472222898,
+            "quality": "ARCHIVED",
+            "u_m_s": -17.27527977093046,
+            "v_m_s": -5.064254647299645,
+            "z_m": 0
+          },
+          {
+            "pressure_gradient_acceleration_m_s2": [
+              0.020955671258585728,
+              -0.001614049718025586
+            ],
+            "quality": "PARAMETERIZED",
+            "richardson": 3.123213063390769,
+            "shear_s_inv": 0.005440995812318038,
+            "u_m_s": -3.1617426338725583,
+            "v_m_s": -3.4099704014363263,
+            "z_m": 2611.683296040588
+          },
+          {
+            "pressure_gradient_acceleration_m_s2": [
+              0.0860886047966938,
+              -0.01450732509929671
+            ],
+            "quality": "PARAMETERIZED",
+            "richardson": 409.1966795153135,
+            "shear_s_inv": 0.0010002727131604174,
+            "u_m_s": 19.83117370487662,
+            "v_m_s": -8.321105075386253,
+            "z_m": 26116.83296040588
+          },
+          {
+            "pressure_gradient_acceleration_m_s2": [
+              0.11207750358032702,
+              -0.028838273381195725
+            ],
+            "quality": "PARAMETERIZED",
+            "richardson": 2670.470382012436,
+            "shear_s_inv": 0.0004023946030245745,
+            "u_m_s": 28.956843061083333,
+            "v_m_s": -13.533299434912449,
+            "z_m": 52233.66592081176
+          },
+          {
+            "pressure_gradient_acceleration_m_s2": [
+              0.2037410774412363,
+              -0.09034256168815251
+            ],
+            "quality": "PARAMETERIZED",
+            "richardson": 178.94353324871784,
+            "shear_s_inv": 0.0014966708954420786,
+            "u_m_s": 61.08511110158266,
+            "v_m_s": -35.79694434236582,
+            "z_m": 78350.49888121765
+          }
+        ],
+        "quality": "PARAMETERIZED"
+      }
+    },
+    "elevated_candidate_samples": 40,
+    "run": "p236-t04-r-9cb5fef3cf4f48cb",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-04T09:11:58.756663+00:00",
+      "environment_result_sha256": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+      "initial_state_sha256": "a54d8b252705d481b56a03057d8fcb3ca5246698b47f872f4b1bee67544425c5",
+      "issues": [],
+      "legacy": false,
+      "name": "T04 剧烈冷热循环 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+      "orbit_world_id": "candidate-000006",
+      "read_only": true,
+      "revision_id": "9cb5fef3cf4f48cb",
+      "run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+      "world_config_sha256": "9cb5fef3cf4f48cb833c3697a4dcfc9aaff903e96a266e795dd37adb351daeb6",
+      "world_id": "p236-t04"
+    },
+    "supported_cell_samples": 5305,
+    "tower_morphology_validated": false
+  },
+  {
+    "best": null,
+    "elevated_candidate_samples": 0,
+    "run": "p236-s03-r-3028225a3840e351",
+    "source": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-04T09:12:57.277450+00:00",
+      "environment_result_sha256": "21e3a818e7949a27437fcc0580c43a09d167d65660a80ce386ed3a3f31f98e28",
+      "initial_state_sha256": "24a5a86a45c26ac15e8db6410077caf34acfa11952a6e01aa37c8315042797af",
+      "issues": [],
+      "legacy": false,
+      "name": "S03 地球类 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p236-s03-r-3028225a3840e351",
+      "orbit_world_id": "candidate-000002",
+      "read_only": true,
+      "revision_id": "3028225a3840e351",
+      "run_id": "p236-s03-r-3028225a3840e351",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "63dfeb0e0dae4e1f85247d96c2f329cd60247b5589ed986d33385e9892ed6d62",
+      "world_config_sha256": "3028225a3840e3517e410e5c6a35d2f1b012478553fa6d9d89169b961456c400",
+      "world_id": "p236-s03"
+    },
+    "supported_cell_samples": 6285,
+    "tower_morphology_validated": false
+  }
+]
