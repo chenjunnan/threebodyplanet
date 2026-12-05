@@ -1,0 +1,32 @@
+{
+  "id": "A01",
+  "name": "硫化学云",
+  "seed": 23801,
+  "status": "CANDIDATE_NOT_ARCHIVED",
+  "architecture": "three main sequence stars + one solid planet",
+  "target_surface_temperature_K": [
+    350,
+    500
+  ],
+  "target_surface_pressure_Pa": [
+    100000.0,
+    10000000.0
+  ],
+  "initial_gas_mole_fraction_prior": {
+    "CO2": 0.965,
+    "N2": 0.034,
+    "SO2": 0.0008,
+    "H2O": 0.0002
+  },
+  "mass_radius_rotation_prior": {
+    "mass_earth": 1,
+    "radius_earth": 1,
+    "rotation_hours": 24
+  },
+  "inventory_kg": null,
+  "source_fluxes_kg_m2_s": null,
+  "orbit_initial_state": null,
+  "required_evidence": "H2SO4 cloud; finite sulfur and water; validated photochemistry and EOS",
+  "reference_image": "references/A01.jpg",
+  "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。"
+}

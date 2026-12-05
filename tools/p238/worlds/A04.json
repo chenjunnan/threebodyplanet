@@ -1,0 +1,32 @@
+{
+  "id": "A04",
+  "name": "水云与晚霞",
+  "seed": 23804,
+  "status": "CANDIDATE_NOT_ARCHIVED",
+  "architecture": "three main sequence stars + one solid planet",
+  "target_surface_temperature_K": [
+    275,
+    305
+  ],
+  "target_surface_pressure_Pa": [
+    80000.0,
+    120000.0
+  ],
+  "initial_gas_mole_fraction_prior": {
+    "N2": 0.78,
+    "O2": 0.21,
+    "Ar": 0.0096,
+    "CO2": 0.0004
+  },
+  "mass_radius_rotation_prior": {
+    "mass_earth": 1,
+    "radius_earth": 1,
+    "rotation_hours": 24
+  },
+  "inventory_kg": null,
+  "source_fluxes_kg_m2_s": null,
+  "orbit_initial_state": null,
+  "required_evidence": "water clouds, ocean, angle-dependent sunset",
+  "reference_image": "references/A04.jpg",
+  "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。"
+}

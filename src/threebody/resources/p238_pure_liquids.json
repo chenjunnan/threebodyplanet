@@ -1,0 +1,941 @@
+{
+  "schema": "p238.pure_liquid_saturation.v1",
+  "source": {
+    "url": "https://github.com/CoolProp/CoolProp/tree/v7.2.0",
+    "license": "MIT",
+    "license_url": "https://github.com/CoolProp/CoolProp/blob/v7.2.0/LICENSE",
+    "version": "7.2.0",
+    "git_revision": "98b3523d5daa98454618d381d2ae53f7471d216b",
+    "input_distribution": "coolprop-7.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "input_distribution_sha256": "a5e14e9fe5ab4028d7424cee1fa7439544d1f710409e284efddef1c8000f19fd"
+  },
+  "fluids": {
+    "H2O": {
+      "eos": "Wagner-JPCRD-2002",
+      "viscosity": "Huber-JPCRD-2009",
+      "surface_tension": "Mulero-JPCRD-2012",
+      "temperature_domain_k": [
+        274,
+        332
+      ],
+      "phase": "saturated_pure_liquid",
+      "rows": [
+        {
+          "density_kg_m3": 999.8432546907286,
+          "viscosity_pa_s": 0.001740129163291318,
+          "surface_tension_n_m": 0.07558926786234682,
+          "heat_capacity_j_kg_k": 4217.085283729013,
+          "saturation_pressure_pa": 650.0155860877474,
+          "temperature_k": 274,
+          "latent_heat_j_kg": 2498911.9452607105
+        },
+        {
+          "density_kg_m3": 999.9144537689724,
+          "viscosity_pa_s": 0.0016271769834675265,
+          "surface_tension_n_m": 0.07531065849731816,
+          "heat_capacity_j_kg_k": 4211.035210123338,
+          "saturation_pressure_pa": 750.0556911474594,
+          "temperature_k": 276,
+          "latent_heat_j_kg": 2494150.8467423534
+        },
+        {
+          "density_kg_m3": 999.9194200587341,
+          "viscosity_pa_s": 0.0015255281473365923,
+          "surface_tension_n_m": 0.07502946350965009,
+          "heat_capacity_j_kg_k": 4205.829489600364,
+          "saturation_pressure_pa": 863.4866763260602,
+          "temperature_k": 278,
+          "latent_heat_j_kg": 2489398.153088973
+        },
+        {
+          "density_kg_m3": 999.8622100220289,
+          "viscosity_pa_s": 0.0014336914285481334,
+          "surface_tension_n_m": 0.07474569552679941,
+          "heat_capacity_j_kg_k": 4201.350463857645,
+          "saturation_pressure_pa": 991.8203199844826,
+          "temperature_k": 280,
+          "latent_heat_j_kg": 2484652.1337778396
+        },
+        {
+          "density_kg_m3": 999.7464385420747,
+          "viscosity_pa_s": 0.0013504152940722923,
+          "surface_tension_n_m": 0.07445936723782515,
+          "heat_capacity_j_kg_k": 4197.500471113545,
+          "saturation_pressure_pa": 1136.7049320671424,
+          "temperature_k": 282,
+          "latent_heat_j_kg": 2479911.2640593345
+        },
+        {
+          "density_kg_m3": 999.575342495295,
+          "viscosity_pa_s": 0.001274643190381292,
+          "surface_tension_n_m": 0.0741704913941485,
+          "heat_capacity_j_kg_k": 4194.197619298257,
+          "saturation_pressure_pa": 1299.9341695967787,
+          "temperature_k": 284,
+          "latent_heat_j_kg": 2475174.1889732773
+        },
+        {
+          "density_kg_m3": 999.3518331178143,
+          "viscosity_pa_s": 0.001205478228933335,
+          "surface_tension_n_m": 0.07387908081032699,
+          "heat_capacity_j_kg_k": 4191.372615884355,
+          "saturation_pressure_pa": 1483.4561251497037,
+          "temperature_k": 286,
+          "latent_heat_j_kg": 2470439.694751339
+        },
+        {
+          "density_kg_m3": 999.0785394492807,
+          "viscosity_pa_s": 0.001142155086177378,
+          "surface_tension_n_m": 0.07358514836484313,
+          "heat_capacity_j_kg_k": 4188.966368440911,
+          "saturation_pressure_pa": 1689.3826766369546,
+          "temperature_k": 288,
+          "latent_heat_j_kg": 2465706.685796917
+        },
+        {
+          "density_kg_m3": 998.7578446208763,
+          "viscosity_pa_s": 0.0010840174873618662,
+          "surface_tension_n_m": 0.07328870700090845,
+          "heat_capacity_j_kg_k": 4186.928150134849,
+          "saturation_pressure_pa": 1919.9990855297588,
+          "temperature_k": 290,
+          "latent_heat_j_kg": 2460974.165921383
+        },
+        {
+          "density_kg_m3": 998.391916363856,
+          "viscosity_pa_s": 0.001030500045775327,
+          "surface_tension_n_m": 0.07298976972728255,
+          "heat_capacity_j_kg_k": 4185.214181781808,
+          "saturation_pressure_pa": 2177.7738295376816,
+          "temperature_k": 292,
+          "latent_heat_j_kg": 2456241.222863353
+        },
+        {
+          "density_kg_m3": 997.9827328178459,
+          "viscosity_pa_s": 0.0009811135241513517,
+          "surface_tension_n_m": 0.07268834961910821,
+          "heat_capacity_j_kg_k": 4183.786522743758,
+          "saturation_pressure_pa": 2465.3686546820736,
+          "temperature_k": 294,
+          "latent_heat_j_kg": 2451507.0153710414
+        },
+        {
+          "density_kg_m3": 997.5321044908073,
+          "viscosity_pa_s": 0.00093543280345292,
+          "surface_tension_n_m": 0.07238445981876258,
+          "heat_capacity_j_kg_k": 4182.612192423945,
+          "saturation_pressure_pa": 2785.648830711823,
+          "temperature_k": 296,
+          "latent_heat_j_kg": 2446770.762310654
+        },
+        {
+          "density_kg_m3": 997.0416930475376,
+          "viscosity_pa_s": 0.0008930870074313827,
+          "surface_tension_n_m": 0.07207811353672505,
+          "heat_capacity_j_kg_k": 4181.662465156418,
+          "saturation_pressure_pa": 3141.693592890172,
+          "temperature_k": 298,
+          "latent_heat_j_kg": 2442031.733397182
+        },
+        {
+          "density_kg_m3": 996.5130274681309,
+          "viscosity_pa_s": 0.0008537513542430569,
+          "surface_tension_n_m": 0.07176932405246211,
+          "heat_capacity_j_kg_k": 4180.9122965645965,
+          "saturation_pressure_pa": 3536.8067523441223,
+          "temperature_k": 300,
+          "latent_heat_j_kg": 2437289.2412412083
+        },
+        {
+          "density_kg_m3": 995.9475180121498,
+          "viscosity_pa_s": 0.0008171403996709875,
+          "surface_tension_n_m": 0.07145810471532965,
+          "heat_capacity_j_kg_k": 4180.33985055013,
+          "saturation_pressure_pa": 3974.5274564175093,
+          "temperature_k": 302,
+          "latent_heat_j_kg": 2432542.634476687
+        },
+        {
+          "density_kg_m3": 995.3464683415849,
+          "viscosity_pa_s": 0.000783002407804574,
+          "surface_tension_n_m": 0.07114446894549342,
+          "heat_capacity_j_kg_k": 4179.926104076001,
+          "saturation_pressure_pa": 4458.641079808633,
+          "temperature_k": 304,
+          "latent_heat_j_kg": 2427791.2917876714
+        },
+        {
+          "density_kg_m3": 994.7110860902831,
+          "viscosity_pa_s": 0.0007511146399231724,
+          "surface_tension_n_m": 0.07082843023486765,
+          "heat_capacity_j_kg_k": 4179.654512809587,
+          "saturation_pressure_pa": 4993.1902267056375,
+          "temperature_k": 306,
+          "latent_heat_j_kg": 2423034.616690949
+        },
+        {
+          "density_kg_m3": 994.0424921158078,
+          "viscosity_pa_s": 0.0007212793948687024,
+          "surface_tension_n_m": 0.07051000214807264,
+          "heat_capacity_j_kg_k": 4179.510724982323,
+          "saturation_pressure_pa": 5582.485823661747,
+          "temperature_k": 308,
+          "latent_heat_j_kg": 2418272.0329600493
+        },
+        {
+          "density_kg_m3": 993.3417286282056,
+          "viscosity_pa_s": 0.0006933206673621047,
+          "surface_tension_n_m": 0.070189198323412,
+          "heat_capacity_j_kg_k": 4179.482333939428,
+          "saturation_pressure_pa": 6231.1182825765045,
+          "temperature_k": 310,
+          "latent_heat_j_kg": 2413502.9805995757
+        },
+        {
+          "density_kg_m3": 992.6097663570871,
+          "viscosity_pa_s": 0.000667081316735854,
+          "surface_tension_n_m": 0.06986603247386937,
+          "heat_capacity_j_kg_k": 4179.558662216542,
+          "saturation_pressure_pa": 6943.9687128732585,
+          "temperature_k": 312,
+          "latent_heat_j_kg": 2408726.9122938057
+        },
+        {
+          "density_kg_m3": 991.8475108914423,
+          "viscosity_pa_s": 0.000642420659077715,
+          "surface_tension_n_m": 0.06954051838812618,
+          "heat_capacity_j_kg_k": 4179.730571635668,
+          "saturation_pressure_pa": 7726.220161783202,
+          "temperature_k": 314,
+          "latent_heat_j_kg": 2403943.290267612
+        },
+        {
+          "density_kg_m3": 991.0558083049239,
+          "viscosity_pa_s": 0.0006192124120561414,
+          "surface_tension_n_m": 0.06921266993159977,
+          "heat_capacity_j_kg_k": 4179.990295211506,
+          "saturation_pressure_pa": 8583.368861564099,
+          "temperature_k": 316,
+          "latent_heat_j_kg": 2399151.5835070093
+        },
+        {
+          "density_kg_m3": 990.2354501615162,
+          "viscosity_pa_s": 0.0005973429346702218,
+          "surface_tension_n_m": 0.0688825010475038,
+          "heat_capacity_j_kg_k": 4180.331287591096,
+          "saturation_pressure_pa": 9521.235462495944,
+          "temperature_k": 318,
+          "latent_heat_j_kg": 2394351.2652948797
+        },
+        {
+          "density_kg_m3": 989.3871779818186,
+          "viscosity_pa_s": 0.0005767097145584578,
+          "surface_tension_n_m": 0.0685500257579302,
+          "heat_capacity_j_kg_k": 4180.748091415032,
+          "saturation_pressure_pa": 10545.976230602937,
+          "temperature_k": 320,
+          "latent_heat_j_kg": 2389541.8110240074
+        },
+        {
+          "density_kg_m3": 988.5116872382488,
+          "viscosity_pa_s": 0.0005572200638622445,
+          "surface_tension_n_m": 0.06821525816495465,
+          "heat_capacity_j_kg_k": 4181.23621755166,
+          "saturation_pressure_pa": 11664.094189250369,
+          "temperature_k": 322,
+          "latent_heat_j_kg": 2384722.696254189
+        },
+        {
+          "density_kg_m3": 987.6096309373345,
+          "viscosity_pa_s": 0.0005387899913992052,
+          "surface_tension_n_m": 0.0678782124517646,
+          "heat_capacity_j_kg_k": 4181.792037519848,
+          "saturation_pressure_pa": 12882.450184051479,
+          "temperature_k": 324,
+          "latent_heat_j_kg": 2379893.39498527
+        },
+        {
+          "density_kg_m3": 986.681622839017,
+          "viscosity_pa_s": 0.0005213432243882515,
+          "surface_tension_n_m": 0.06753890288381242,
+          "heat_capacity_j_kg_k": 4182.412686719532,
+          "saturation_pressure_pa": 14208.273850890759,
+          "temperature_k": 326,
+          "latent_heat_j_kg": 2375053.3781210883
+        },
+        {
+          "density_kg_m3": 985.728240355887,
+          "viscosity_pa_s": 0.0005048103574408388,
+          "surface_tension_n_m": 0.0671973438099924,
+          "heat_capacity_j_kg_k": 4183.095977318894,
+          "saturation_pressure_pa": 15649.174467321955,
+          "temperature_k": 328,
+          "latent_heat_j_kg": 2370202.1121028652
+        },
+        {
+          "density_kg_m3": 984.7500271693677,
+          "viscosity_pa_s": 0.0004891281101926156,
+          "surface_tension_n_m": 0.06685354966384392,
+          "heat_capacity_j_kg_k": 4183.840319817788,
+          "saturation_pressure_pa": 17213.151668125087,
+          "temperature_k": 330,
+          "latent_heat_j_kg": 2365339.057693235
+        },
+        {
+          "density_kg_m3": 983.7474955950058,
+          "viscosity_pa_s": 0.0004742386779562133,
+          "surface_tension_n_m": 0.0665075349647804,
+          "heat_capacity_j_kg_k": 4184.644652435136,
+          "saturation_pressure_pa": 18908.606006406746,
+          "temperature_k": 332,
+          "latent_heat_j_kg": 2360463.6688945754
+        }
+      ]
+    },
+    "CH4": {
+      "eos": "Setzmann-JPCRD-1991",
+      "viscosity": "QuinonesCisneros-JPCB-2006",
+      "surface_tension": "Mulero-JPCRD-2012",
+      "temperature_domain_k": [
+        91,
+        126
+      ],
+      "phase": "saturated_pure_liquid",
+      "rows": [
+        {
+          "density_kg_m3": 451.06821352089645,
+          "viscosity_pa_s": 0.00020381846774439859,
+          "surface_tension_n_m": 0.01700205727725839,
+          "heat_capacity_j_kg_k": 3368.8129573055444,
+          "saturation_pressure_pa": 12164.065070253122,
+          "temperature_k": 91,
+          "latent_heat_j_kg": 543830.1590399963
+        },
+        {
+          "density_kg_m3": 449.7350028178847,
+          "viscosity_pa_s": 0.00019725314443489418,
+          "surface_tension_n_m": 0.01680351499023856,
+          "heat_capacity_j_kg_k": 3372.32706425974,
+          "saturation_pressure_pa": 13801.474553405014,
+          "temperature_k": 92,
+          "latent_heat_j_kg": 542407.3941256491
+        },
+        {
+          "density_kg_m3": 448.39701514568526,
+          "viscosity_pa_s": 0.0001910457692733022,
+          "surface_tension_n_m": 0.01660497591554436,
+          "heat_capacity_j_kg_k": 3376.100955395421,
+          "saturation_pressure_pa": 15613.42594313659,
+          "temperature_k": 93,
+          "latent_heat_j_kg": 540971.1905235364
+        },
+        {
+          "density_kg_m3": 447.0541068794205,
+          "viscosity_pa_s": 0.00018516940704868602,
+          "surface_tension_n_m": 0.01640645788919702,
+          "heat_capacity_j_kg_k": 3380.1139171880786,
+          "saturation_pressure_pa": 17613.279738977228,
+          "temperature_k": 94,
+          "latent_heat_j_kg": 539520.8306639799
+        },
+        {
+          "density_kg_m3": 445.7061344264032,
+          "viscosity_pa_s": 0.000179599589018048,
+          "surface_tension_n_m": 0.016207978464219144,
+          "heat_capacity_j_kg_k": 3384.348476821055,
+          "saturation_pressure_pa": 19814.953598180375,
+          "temperature_k": 95,
+          "latent_heat_j_kg": 538055.611098022
+        },
+        {
+          "density_kg_m3": 444.3529538313149,
+          "viscosity_pa_s": 0.00017431405442045055,
+          "surface_tension_n_m": 0.01600955491773275,
+          "heat_capacity_j_kg_k": 3388.7900368536107,
+          "saturation_pressure_pa": 22232.91634683079,
+          "temperature_k": 96,
+          "latent_heat_j_kg": 536574.8398894231
+        },
+        {
+          "density_kg_m3": 442.9944204077868,
+          "viscosity_pa_s": 0.00016929252155893228,
+          "surface_tension_n_m": 0.015811204258116624,
+          "heat_capacity_j_kg_k": 3393.4265551145413,
+          "saturation_pressure_pa": 24882.180801246643,
+          "temperature_k": 97,
+          "latent_heat_j_kg": 535077.8343073961
+        },
+        {
+          "density_kg_m3": 441.63038839233866,
+          "viscosity_pa_s": 0.00016451648485067702,
+          "surface_tension_n_m": 0.015612943232226945,
+          "heat_capacity_j_kg_k": 3398.2482642897053,
+          "saturation_pressure_pa": 27778.295488151674,
+          "temperature_k": 98,
+          "latent_heat_j_kg": 533563.9187767959
+        },
+        {
+          "density_kg_m3": 440.2607106170791,
+          "viscosity_pa_s": 0.0001599690347061708,
+          "surface_tension_n_m": 0.015414788332685695,
+          "heat_capacity_j_kg_k": 3403.2474263965155,
+          "saturation_pressure_pa": 30937.335354860523,
+          "temperature_k": 99,
+          "latent_heat_j_kg": 532032.4230479755
+        },
+        {
+          "density_kg_m3": 438.8852381979289,
+          "viscosity_pa_s": 0.00015563469749689258,
+          "surface_tension_n_m": 0.015216755805241408,
+          "heat_capacity_j_kg_k": 3408.4181179679895,
+          "saturation_pressure_pa": 34375.89156242884,
+          "temperature_k": 100,
+          "latent_heat_j_kg": 530482.6805536961
+        },
+        {
+          "density_kg_m3": 437.50382023545956,
+          "viscosity_pa_s": 0.00015149929321707799,
+          "surface_tension_n_m": 0.015018861656207172,
+          "heat_capacity_j_kg_k": 3413.7560423110913,
+          "saturation_pressure_pa": 38111.06045545566,
+          "temperature_k": 101,
+          "latent_heat_j_kg": 528914.0269246192
+        },
+        {
+          "density_kg_m3": 436.1163035257032,
+          "viscosity_pa_s": 0.00014754980874545672,
+          "surface_tension_n_m": 0.014821121659981312,
+          "heat_capacity_j_kg_k": 3419.2583656755814,
+          "saturation_pressure_pa": 42160.43180207943,
+          "temperature_k": 102,
+          "latent_heat_j_kg": 527325.798638774
+        },
+        {
+          "density_kg_m3": 434.722532278531,
+          "viscosity_pa_s": 0.0001437742848739188,
+          "surface_tension_n_m": 0.014623551366656213,
+          "heat_capacity_j_kg_k": 3424.923574578528,
+          "saturation_pressure_pa": 46542.07639677369,
+          "temperature_k": 103,
+          "latent_heat_j_kg": 525717.3317834919
+        },
+        {
+          "density_kg_m3": 433.3223478413979,
+          "viscosity_pa_s": 0.00014016171549713807,
+          "surface_tension_n_m": 0.014426166109721415,
+          "heat_capacity_j_kg_k": 3430.7513518849673,
+          "saturation_pressure_pa": 51274.53311691769,
+          "temperature_k": 104,
+          "latent_heat_j_kg": 524087.9609111288
+        },
+        {
+          "density_kg_m3": 431.91558842639444,
+          "viscosity_pa_s": 0.00013670195755480317,
+          "surface_tension_n_m": 0.014228981013867405,
+          "heat_capacity_j_kg_k": 3436.742469556155,
+          "saturation_pressure_pa": 56376.795521880624,
+          "temperature_k": 105,
+          "latent_heat_j_kg": 522437.0179722872
+        },
+        {
+          "density_kg_m3": 430.50208883872193,
+          "viscosity_pa_s": 0.00013338565049042116,
+          "surface_tension_n_m": 0.014032011002896945,
+          "heat_capacity_j_kg_k": 3442.898696246358,
+          "saturation_pressure_pa": 61868.29808061328,
+          "temperature_k": 106,
+          "latent_heat_j_kg": 520763.83131215506
+        },
+        {
+          "density_kg_m3": 429.08168020477723,
+          "viscosity_pa_s": 0.00013020414414079913,
+          "surface_tension_n_m": 0.013835270807751333,
+          "heat_capacity_j_kg_k": 3449.2227181677426,
+          "saturation_pressure_pa": 67768.90211056233,
+          "temperature_k": 107,
+          "latent_heat_j_kg": 519067.7247175013
+        },
+        {
+          "density_kg_m3": 427.65418969814823,
+          "viscosity_pa_s": 0.00012714943410145374,
+          "surface_tension_n_m": 0.01363877497465951,
+          "heat_capacity_j_kg_k": 3455.718071849681,
+          "saturation_pressure_pa": 74098.88150720295,
+          "temperature_k": 108,
+          "latent_heat_j_kg": 517348.0165031156
+        },
+        {
+          "density_kg_m3": 426.21944026189686,
+          "viscosity_pa_s": 0.00012421410372776158,
+          "surface_tension_n_m": 0.013442537873418436,
+          "heat_capacity_j_kg_k": 3462.389087602391,
+          "saturation_pressure_pa": 80878.90833969876,
+          "temperature_k": 109,
+          "latent_heat_j_kg": 515604.01862785645
+        },
+        {
+          "density_kg_m3": 424.7772503255229,
+          "viscosity_pa_s": 0.0001213912720317296,
+          "surface_tension_n_m": 0.013246573705813829,
+          "heat_capacity_j_kg_k": 3469.240842656732,
+          "saturation_pressure_pa": 88130.0383842051,
+          "temperature_k": 110,
+          "latent_heat_j_kg": 513835.03583145136
+        },
+        {
+          "density_kg_m3": 423.3274335150639,
+          "viscosity_pa_s": 0.00011867454682196744,
+          "surface_tension_n_m": 0.013050896514191043,
+          "heat_capacity_j_kg_k": 3476.279123094654,
+          "saturation_pressure_pa": 95873.69666221886,
+          "temperature_k": 111,
+          "latent_heat_j_kg": 512040.3647840119
+        },
+        {
+          "density_kg_m3": 421.86979835480287,
+          "viscosity_pa_s": 0.00011605798251116617,
+          "surface_tension_n_m": 0.0128555201901865,
+          "heat_capacity_j_kg_k": 3483.510393812653,
+          "saturation_pressure_pa": 104131.6630471851,
+          "temperature_k": 112,
+          "latent_heat_j_kg": 510219.2932409592
+        },
+        {
+          "density_kg_m3": 420.40414795901694,
+          "viscosity_pa_s": 0.00011353604208261198,
+          "surface_tension_n_m": 0.012660458483631015,
+          "heat_capacity_j_kg_k": 3490.941775874886,
+          "saturation_pressure_pa": 112926.05799835309,
+          "temperature_k": 113,
+          "latent_heat_j_kg": 508371.0991966328
+        },
+        {
+          "density_kg_m3": 418.9302797122423,
+          "viscosity_pa_s": 0.00011110356276635753,
+          "surface_tension_n_m": 0.012465725011637093,
+          "heat_capacity_j_kg_k": 3498.581030714609,
+          "saturation_pressure_pa": 122279.32847670681,
+          "temperature_k": 114,
+          "latent_heat_j_kg": 506495.0500301953
+        },
+        {
+          "density_kg_m3": 417.44798493644606,
+          "viscosity_pa_s": 0.00010875572502739822,
+          "surface_tension_n_m": 0.012271333267883251,
+          "heat_capacity_j_kg_k": 3506.4365507364423,
+          "saturation_pressure_pa": 132214.23409366922,
+          "temperature_k": 115,
+          "latent_heat_j_kg": 504590.40163787175
+        },
+        {
+          "density_kg_m3": 415.957048543483,
+          "viscosity_pa_s": 0.00010648802451378013,
+          "surface_tension_n_m": 0.012077296632109548,
+          "heat_capacity_j_kg_k": 3514.5173559566097,
+          "saturation_pressure_pa": 142753.83353928427,
+          "temperature_k": 116,
+          "latent_heat_j_kg": 502656.3975457466
+        },
+        {
+          "density_kg_m3": 414.45724867114484,
+          "viscosity_pa_s": 0.00010429624665257974,
+          "surface_tension_n_m": 0.011883628379839405,
+          "heat_capacity_j_kg_k": 3522.83309639712,
+          "saturation_pressure_pa": 153921.47133271815,
+          "temperature_k": 117,
+          "latent_heat_j_kg": 500692.26799746027
+        },
+        {
+          "density_kg_m3": 412.9483563010236,
+          "viscosity_pa_s": 0.00010217644361692201,
+          "surface_tension_n_m": 0.011690341692344251,
+          "heat_capacity_j_kg_k": 3531.3940600230153,
+          "saturation_pressure_pa": 165740.76493421753,
+          "temperature_k": 118,
+          "latent_heat_j_kg": 498697.229011238
+        },
+        {
+          "density_kg_m3": 411.4301348563435,
+          "viscosity_pa_s": 0.0001001249134182706,
+          "surface_tension_n_m": 0.011497449666868708,
+          "heat_capacity_j_kg_k": 3540.2111860811983,
+          "saturation_pressure_pa": 178235.59225416832,
+          "temperature_k": 119,
+          "latent_heat_j_kg": 496670.48140061245
+        },
+        {
+          "density_kg_m3": 409.9023397777627,
+          "viscosity_pa_s": 9.81381809055256e-05,
+          "surface_tension_n_m": 0.011304965327135593,
+          "heat_capacity_j_kg_k": 3549.2960837661735,
+          "saturation_pressure_pa": 191430.07959158198,
+          "temperature_k": 120,
+          "latent_heat_j_kg": 494611.20975319226
+        },
+        {
+          "density_kg_m3": 408.36471807507553,
+          "viscosity_pa_s": 9.621298047667861e-05,
+          "surface_tension_n_m": 0.011112901634151582,
+          "heat_capacity_j_kg_k": 3558.661056201776,
+          "saturation_pressure_pa": 205348.5900312879,
+          "temperature_k": 121,
+          "latent_heat_j_kg": 492518.58136152814
+        },
+        {
+          "density_kg_m3": 406.8170078525448,
+          "viscosity_pa_s": 9.434624033001134e-05,
+          "surface_tension_n_m": 0.01092127149733612,
+          "heat_capacity_j_kg_k": 3568.3191297931844,
+          "saturation_pressure_pa": 220015.712326252,
+          "temperature_k": 122,
+          "latent_heat_j_kg": 490391.74510001915
+        },
+        {
+          "density_kg_m3": 405.25893780546136,
+          "viscosity_pa_s": 9.253506810070903e-05,
+          "surface_tension_n_m": 0.010730087785998247,
+          "heat_capacity_j_kg_k": 3578.284089066796,
+          "saturation_pressure_pa": 235456.25028887324,
+          "temperature_k": 123,
+          "latent_heat_j_kg": 488229.8302414284
+        },
+        {
+          "density_kg_m3": 403.6902266853124,
+          "viscosity_pa_s": 9.077673774537246e-05,
+          "surface_tension_n_m": 0.010539363341187909,
+          "heat_capacity_j_kg_k": 3588.570517181899,
+          "saturation_pressure_pa": 251695.21271276177,
+          "temperature_k": 124,
+          "latent_heat_j_kg": 486031.9452062016
+        },
+        {
+          "density_kg_m3": 402.11058273075065,
+          "viscosity_pa_s": 8.906867755169003e-05,
+          "surface_tension_n_m": 0.010349110987951035,
+          "heat_capacity_j_kg_k": 3599.193842366029,
+          "saturation_pressure_pa": 268757.803844454,
+          "temperature_k": 125,
+          "latent_heat_j_kg": 483797.1762373363
+        },
+        {
+          "density_kg_m3": 400.5197030612687,
+          "viscosity_pa_s": 8.740845916352616e-05,
+          "surface_tension_n_m": 0.010159343548019919,
+          "heat_capacity_j_kg_k": 3610.170390598524,
+          "saturation_pressure_pa": 286669.41442268767,
+          "temperature_k": 126,
+          "latent_heat_j_kg": 481524.5859930285
+        }
+      ]
+    },
+    "C2H6": {
+      "eos": "Buecker-JPCRD-2006",
+      "viscosity": "Friend-JPCRD-1991",
+      "surface_tension": "Mulero-JPCRD-2012",
+      "temperature_domain_k": [
+        91,
+        155
+      ],
+      "phase": "saturated_pure_liquid",
+      "rows": [
+        {
+          "density_kg_m3": 650.8328739763865,
+          "viscosity_pa_s": 0.0012445342653748502,
+          "surface_tension_n_m": 0.03155736261501456,
+          "heat_capacity_j_kg_k": 2321.3308864863147,
+          "saturation_pressure_pa": 1.3472746233912876,
+          "temperature_k": 91,
+          "latent_heat_j_kg": 594041.0129714578
+        },
+        {
+          "density_kg_m3": 648.6315117695009,
+          "viscosity_pa_s": 0.0011424967351235746,
+          "surface_tension_n_m": 0.031222183957161385,
+          "heat_capacity_j_kg_k": 2308.9724243063147,
+          "saturation_pressure_pa": 2.236279369311073,
+          "temperature_k": 93,
+          "latent_heat_j_kg": 591753.5146623845
+        },
+        {
+          "density_kg_m3": 646.4338213387044,
+          "viscosity_pa_s": 0.0010530729196808854,
+          "surface_tension_n_m": 0.030887176741773006,
+          "heat_capacity_j_kg_k": 2299.065262523866,
+          "saturation_pressure_pa": 3.6267909082657925,
+          "temperature_k": 95,
+          "latent_heat_j_kg": 589495.983849023
+        },
+        {
+          "density_kg_m3": 644.2386492587744,
+          "viscosity_pa_s": 0.0009742721232509907,
+          "surface_tension_n_m": 0.03055234746701903,
+          "heat_capacity_j_kg_k": 2291.235436724006,
+          "saturation_pressure_pa": 5.75565738272365,
+          "temperature_k": 97,
+          "latent_heat_j_kg": 587263.908180838
+        },
+        {
+          "density_kg_m3": 642.0450194626457,
+          "viscosity_pa_s": 0.0009044818258845285,
+          "surface_tension_n_m": 0.030217702752518043,
+          "heat_capacity_j_kg_k": 2285.1664807038483,
+          "saturation_pressure_pa": 8.950306224116668,
+          "temperature_k": 99,
+          "latent_heat_j_kg": 585053.4392123391
+        },
+        {
+          "density_kg_m3": 639.8521027459756,
+          "viscosity_pa_s": 0.0008423837080781052,
+          "surface_tension_n_m": 0.02988324934270404,
+          "heat_capacity_j_kg_k": 2280.5903331461336,
+          "saturation_pressure_pa": 13.655164658939361,
+          "temperature_k": 101,
+          "latent_heat_j_kg": 582861.2852076524
+        },
+        {
+          "density_kg_m3": 637.6591906456467,
+          "viscosity_pa_s": 0.0007868909662484086,
+          "surface_tension_n_m": 0.029548994110318656,
+          "heat_capacity_j_kg_k": 2277.2798451774215,
+          "saturation_pressure_pa": 20.463203249490054,
+          "temperature_k": 103,
+          "latent_heat_j_kg": 580684.6200667641
+        },
+        {
+          "density_kg_m3": 635.4656732712689,
+          "viscosity_pa_s": 0.0007371008828886017,
+          "surface_tension_n_m": 0.02921494406003563,
+          "heat_capacity_j_kg_k": 2275.04255933985,
+          "saturation_pressure_pa": 30.15295645665207,
+          "temperature_k": 105,
+          "latent_heat_j_kg": 578521.0056815221
+        },
+        {
+          "density_kg_m3": 633.2710206328417,
+          "viscosity_pa_s": 0.0006922584946774441,
+          "surface_tension_n_m": 0.02888110633222332,
+          "heat_capacity_j_kg_k": 2273.7155099075894,
+          "saturation_pressure_pa": 43.73127083275226,
+          "temperature_k": 107,
+          "latent_heat_j_kg": 576368.3256964288
+        },
+        {
+          "density_kg_m3": 631.0747670098433,
+          "viscosity_pa_s": 0.0006517284479935515,
+          "surface_tension_n_m": 0.02854748820685253,
+          "heat_capacity_j_kg_k": 2273.160852584751,
+          "saturation_pressure_pa": 62.48190927573459,
+          "temperature_k": 109,
+          "latent_heat_j_kg": 574224.7291623862
+        },
+        {
+          "density_kg_m3": 628.8764979321286,
+          "viscosity_pa_s": 0.0006149729724438485,
+          "surface_tension_n_m": 0.02821409710755611,
+          "heat_capacity_j_kg_k": 2273.2621743654886,
+          "saturation_pressure_pa": 88.02000323983519,
+          "temperature_k": 111,
+          "latent_heat_j_kg": 572088.5829469571
+        },
+        {
+          "density_kg_m3": 626.6758393808688,
+          "viscosity_pa_s": 0.0005815344801794138,
+          "surface_tension_n_m": 0.02788094060584847,
+          "heat_capacity_j_kg_k": 2273.9213660420423,
+          "saturation_pressure_pa": 122.35219914849677,
+          "temperature_k": 113,
+          "latent_heat_j_kg": 569958.4320084983
+        },
+        {
+          "density_kg_m3": 624.47244886105,
+          "viscosity_pa_s": 0.0005510217008422119,
+          "surface_tension_n_m": 0.02754802642551242,
+          "heat_capacity_j_kg_k": 2275.0559636249477,
+          "saturation_pressure_pa": 167.94219621733603,
+          "temperature_k": 115,
+          "latent_heat_j_kg": 567832.9667635628
+        },
+        {
+          "density_kg_m3": 622.2660080411673,
+          "viscosity_pa_s": 0.0005230985460457302,
+          "surface_tension_n_m": 0.027215362447162314,
+          "heat_capacity_j_kg_k": 2276.5968830038105,
+          "saturation_pressure_pa": 227.78122633528778,
+          "temperature_k": 117,
+          "latent_heat_j_kg": 565710.9967921654
+        },
+        {
+          "density_kg_m3": 620.0562166980461,
+          "viscosity_pa_s": 0.0004974751006200502,
+          "surface_tension_n_m": 0.026882956712991964,
+          "heat_capacity_j_kg_k": 2278.486486095057,
+          "saturation_pressure_pa": 305.46288826066683,
+          "temperature_k": 119,
+          "latent_heat_j_kg": 563591.4300602048
+        },
+        {
+          "density_kg_m3": 617.8427877434518,
+          "viscosity_pa_s": 0.0004739002851754266,
+          "surface_tension_n_m": 0.026550817431717222,
+          "heat_capacity_j_kg_k": 2280.6769276029604,
+          "saturation_pressure_pa": 405.26162339945006,
+          "temperature_k": 121,
+          "latent_heat_j_kg": 561473.2567284832
+        },
+        {
+          "density_kg_m3": 615.6254431437632,
+          "viscosity_pa_s": 0.0004521558425067106,
+          "surface_tension_n_m": 0.02621895298372324,
+          "heat_capacity_j_kg_k": 2283.128740143986,
+          "saturation_pressure_pa": 532.2140133943959,
+          "temperature_k": 123,
+          "latent_heat_j_kg": 559355.5365039851
+        },
+        {
+          "density_kg_m3": 613.4039105742453,
+          "viscosity_pa_s": 0.00043205138033352674,
+          "surface_tension_n_m": 0.02588737192642703,
+          "heat_capacity_j_kg_k": 2285.809622411414,
+          "saturation_pressure_pa": 692.2019943556409,
+          "temperature_k": 125,
+          "latent_heat_j_kg": 557237.3884127578
+        },
+        {
+          "density_kg_m3": 611.1779206755306,
+          "viscosity_pa_s": 0.0004134202627003875,
+          "surface_tension_n_m": 0.025556082999867086,
+          "heat_capacity_j_kg_k": 2288.69340068515,
+          "saturation_pressure_pa": 892.0370215154043,
+          "temperature_k": 127,
+          "latent_heat_j_kg": 555117.9818673205
+        },
+        {
+          "density_kg_m3": 608.9472048021212,
+          "viscosity_pa_s": 0.00039611618754041713,
+          "surface_tension_n_m": 0.025225095132531974,
+          "heat_capacity_j_kg_k": 2291.7591386120894,
+          "saturation_pressure_pa": 1139.5441830447737,
+          "temperature_k": 129,
+          "latent_heat_j_kg": 552996.5279858445
+        },
+        {
+          "density_kg_m3": 606.7114931714499,
+          "viscosity_pa_s": 0.0003800103223228673,
+          "surface_tension_n_m": 0.024894417447441065,
+          "heat_capacity_j_kg_k": 2294.990374007774,
+          "saturation_pressure_pa": 1443.6452532926244,
+          "temperature_k": 131,
+          "latent_heat_j_kg": 550872.2702990748
+        },
+        {
+          "density_kg_m3": 604.4705133377872,
+          "viscosity_pa_s": 0.00036498889613867825,
+          "surface_tension_n_m": 0.024564059268491232,
+          "heat_capacity_j_kg_k": 2298.374464620505,
+          "saturation_pressure_pa": 1814.439693275281,
+          "temperature_k": 133,
+          "latent_heat_j_kg": 548744.4742412086
+        },
+        {
+          "density_kg_m3": 602.2239889283371,
+          "viscosity_pa_s": 0.0003509511670377054,
+          "surface_tension_n_m": 0.024234030127084284,
+          "heat_capacity_j_kg_k": 2301.9020274747922,
+          "saturation_pressure_pa": 2263.2826483041554,
+          "temperature_k": 135,
+          "latent_heat_j_kg": 546612.4151365119
+        },
+        {
+          "density_kg_m3": 599.9716385898096,
+          "viscosity_pa_s": 0.00033780769938228426,
+          "surface_tension_n_m": 0.023904339769050965,
+          "heat_capacity_j_kg_k": 2305.566458666558,
+          "saturation_pressure_pa": 2802.859056688629,
+          "temperature_k": 137,
+          "latent_heat_j_kg": 544475.3647281372
+        },
+        {
+          "density_kg_m3": 597.7131751026726,
+          "viscosity_pa_s": 0.00032547889850160957,
+          "surface_tension_n_m": 0.023574998161888447,
+          "heat_capacity_j_kg_k": 2309.3635223906667,
+          "saturation_pressure_pa": 3447.253066196616,
+          "temperature_k": 139,
+          "latent_heat_j_kg": 542332.5766110753
+        },
+        {
+          "density_kg_m3": 595.4483046278139,
+          "viscosity_pa_s": 0.0003138937598225917,
+          "surface_tension_n_m": 0.023246015502329163,
+          "heat_capacity_j_kg_k": 2313.29099960077,
+          "saturation_pressure_pa": 4212.012052496472,
+          "temperature_k": 141,
+          "latent_heat_j_kg": 540183.271191206
+        },
+        {
+          "density_kg_m3": 593.1767260563684,
+          "viscosity_pa_s": 0.00030298879751310153,
+          "surface_tension_n_m": 0.022917402224260707,
+          "heat_capacity_j_kg_k": 2317.348388079627,
+          "saturation_pressure_pa": 5114.2046418739865,
+          "temperature_k": 143,
+          "latent_heat_j_kg": 538026.6209697782
+        },
+        {
+          "density_kg_m3": 590.898130438538,
+          "viscosity_pa_s": 0.0002927071239566161,
+          "surface_tension_n_m": 0.022589169007016983,
+          "heat_capacity_j_kg_k": 2321.5366468732373,
+          "saturation_pressure_pa": 6172.472254748444,
+          "temperature_k": 145,
+          "latent_heat_j_kg": 535861.7370309305
+        },
+        {
+          "density_kg_m3": 588.6122004713345,
+          "viscosity_pa_s": 0.0002829976564259511,
+          "surface_tension_n_m": 0.022261326784063368,
+          "heat_capacity_j_kg_k": 2325.857979046308,
+          "saturation_pressure_pa": 7407.073802697274,
+          "temperature_k": 147,
+          "latent_heat_j_kg": 533687.6575860069
+        },
+        {
+          "density_kg_m3": 586.318610028521,
+          "viscosity_pa_s": 0.00027381443140143876,
+          "surface_tension_n_m": 0.021933886752099133,
+          "heat_capacity_j_kg_k": 2330.315647576099,
+          "saturation_pressure_pa": 8839.923286045308,
+          "temperature_k": 149,
+          "latent_heat_j_kg": 531503.3393111997
+        },
+        {
+          "density_kg_m3": 584.0170237188001,
+          "viscosity_pa_s": 0.00026511601028819,
+          "surface_tension_n_m": 0.021606860380603197,
+          "heat_capacity_j_kg_k": 2334.9138199384533,
+          "saturation_pressure_pa": 10494.620148396156,
+          "temperature_k": 151,
+          "latent_heat_j_kg": 529307.652023636
+        },
+        {
+          "density_kg_m3": 581.707096460464,
+          "viscosity_pa_s": 0.00025686496298473155,
+          "surface_tension_n_m": 0.02128025942185037,
+          "heat_capacity_j_kg_k": 2339.6574375729338,
+          "saturation_pressure_pa": 12396.472346330029,
+          "temperature_k": 153,
+          "latent_heat_j_kg": 527099.3770008194
+        },
+        {
+          "density_kg_m3": 579.3884730625898,
+          "viscosity_pa_s": 0.0002490274179643905,
+          "surface_tension_n_m": 0.020954095921427773,
+          "heat_capacity_j_kg_k": 2344.55210695794,
+          "saturation_pressure_pa": 14572.512185209216,
+          "temperature_k": 155,
+          "latent_heat_j_kg": 524877.2089873606
+        }
+      ]
+    }
+  }
+}

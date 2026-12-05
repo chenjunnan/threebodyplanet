@@ -1,0 +1,32 @@
+{
+  "id": "A06",
+  "name": "假设性酸性海洋",
+  "seed": 23806,
+  "status": "CANDIDATE_NOT_ARCHIVED",
+  "architecture": "three main sequence stars + one solid planet",
+  "target_surface_temperature_K": [
+    275,
+    330
+  ],
+  "target_surface_pressure_Pa": [
+    80000.0,
+    300000.0
+  ],
+  "initial_gas_mole_fraction_prior": {
+    "N2": 0.79,
+    "CO2": 0.2,
+    "SO2": 0.005,
+    "H2O": 0.005
+  },
+  "mass_radius_rotation_prior": {
+    "mass_earth": 1,
+    "radius_earth": 1,
+    "rotation_hours": 24
+  },
+  "inventory_kg": null,
+  "source_fluxes_kg_m2_s": null,
+  "orbit_initial_state": null,
+  "required_evidence": "solution inventory, activity, mineral compatibility and persistent surface liquid; may fail",
+  "reference_image": "references/A06.jpg",
+  "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。"
+}

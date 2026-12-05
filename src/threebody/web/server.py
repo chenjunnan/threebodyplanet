@@ -378,6 +378,23 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 scenario = atmosphere_surface(reader, self.artifact_root, run_id)
                 self._json(HTTPStatus.OK, atmosphere_diagnostics(reader, scenario, t, lat, lon))
                 return
+            spectrum_match = re.fullmatch(r"/api/v1/environment/([^/]+)/spectrum", path)
+            if spectrum_match:
+                from threebody.web.environment_v2_science import query_spectrum
+
+                run_id = unquote(spectrum_match.group(1))
+                require_available(self.artifact_root, run_id)
+                params = parse_qs(parts.query, strict_parsing=True, keep_blank_values=True)
+                required = ("t_s", "latitude_deg", "longitude_deg")
+                optional = ("height_m", "elevation_deg", "azimuth_deg")
+                if (not set(required) <= params.keys() or params.keys() - set(required + optional)
+                        or any(len(v) != 1 for v in params.values())):
+                    raise ValueError("spectrum requires one time and coordinates")
+                values = [float(params.get(key, ["0"])[0]) for key in required + optional]
+                self._json(HTTPStatus.OK, query_spectrum(
+                    world_archive(self.artifact_root, run_id), *values,
+                ))
+                return
             environment_match = re.fullmatch(
                 r"/api/v1/environment/([^/]+)/(point|series)", path
             )

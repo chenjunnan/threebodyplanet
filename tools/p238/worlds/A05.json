@@ -1,0 +1,31 @@
+{
+  "id": "A05",
+  "name": "粉尘蓝色落日",
+  "seed": 23805,
+  "status": "CANDIDATE_NOT_ARCHIVED",
+  "architecture": "three main sequence stars + one solid planet",
+  "target_surface_temperature_K": [
+    190,
+    260
+  ],
+  "target_surface_pressure_Pa": [
+    400,
+    1200
+  ],
+  "initial_gas_mole_fraction_prior": {
+    "CO2": 0.95,
+    "N2": 0.03,
+    "Ar": 0.02
+  },
+  "mass_radius_rotation_prior": {
+    "mass_earth": 1,
+    "radius_earth": 1,
+    "rotation_hours": 24
+  },
+  "inventory_kg": null,
+  "source_fluxes_kg_m2_s": null,
+  "orbit_initial_state": null,
+  "required_evidence": "finite dust source, measured wavelength phase function, blue aureole conditional",
+  "reference_image": "references/A05.jpg",
+  "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。"
+}

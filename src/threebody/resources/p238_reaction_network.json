@@ -1,0 +1,185 @@
+{
+  "policy": "候选反应拓扑，非已校准闭合网络。缺速率/分支/截面则禁用；R03 有效水合需验证水团簇及压力依赖；不承诺净生成。",
+  "reactions": [
+    {
+      "id": "R01",
+      "reactants": {
+        "SO2": 1,
+        "OH": 1
+      },
+      "products": {
+        "HOSO2": 1
+      },
+      "kind": "third_body",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R02",
+      "reactants": {
+        "HOSO2": 1,
+        "O2": 1
+      },
+      "products": {
+        "HO2": 1,
+        "SO3": 1
+      },
+      "kind": "thermal",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R03",
+      "reactants": {
+        "SO3": 1,
+        "H2O": 1
+      },
+      "products": {
+        "H2SO4": 1
+      },
+      "kind": "effective_hydration",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R04",
+      "reactants": {
+        "H2O": 1
+      },
+      "products": {
+        "H": 1,
+        "OH": 1
+      },
+      "kind": "photolysis",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R05",
+      "reactants": {
+        "CH4": 1
+      },
+      "products": {
+        "CH3": 1,
+        "H": 1
+      },
+      "kind": "photolysis",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R06",
+      "reactants": {
+        "CH3": 2
+      },
+      "products": {
+        "C2H6": 1
+      },
+      "kind": "third_body",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R07",
+      "reactants": {
+        "H": 2
+      },
+      "products": {
+        "H2": 1
+      },
+      "kind": "third_body",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R08",
+      "reactants": {
+        "O2": 1
+      },
+      "products": {
+        "O": 2
+      },
+      "kind": "photolysis",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R09",
+      "reactants": {
+        "O": 1,
+        "O2": 1
+      },
+      "products": {
+        "O3": 1
+      },
+      "kind": "third_body",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R10",
+      "reactants": {
+        "O3": 1
+      },
+      "products": {
+        "O2": 1,
+        "O": 1
+      },
+      "kind": "photolysis",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R11",
+      "reactants": {
+        "HO2": 1,
+        "O": 1
+      },
+      "products": {
+        "OH": 1,
+        "O2": 1
+      },
+      "kind": "thermal",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    },
+    {
+      "id": "R12",
+      "reactants": {
+        "CO": 1,
+        "OH": 1
+      },
+      "products": {
+        "CO2": 1,
+        "H": 1
+      },
+      "kind": "thermal",
+      "rate": null,
+      "validity": null,
+      "source_to_verify": "https://science.jpl.nasa.gov/projects/data-evaluation/",
+      "enabled": false
+    }
+  ]
+}
