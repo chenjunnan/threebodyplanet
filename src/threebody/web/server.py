@@ -353,6 +353,28 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 require_available(self.artifact_root, run_id)
                 self._json(HTTPStatus.OK, world_scenario(self.artifact_root, run_id, t_s))
                 return
+            if path == "/api/v1/atmosphere/capabilities":
+                from threebody.web.atmosphere_column import capabilities
+
+                self._json(HTTPStatus.OK, capabilities())
+                return
+            atmosphere_match = re.fullmatch(r"/api/v1/environment/([^/]+)/atmosphere", path)
+            if atmosphere_match:
+                from threebody.web.atmosphere_column import atmosphere_diagnostics, atmosphere_surface
+
+                run_id = unquote(atmosphere_match.group(1))
+                require_available(self.artifact_root, run_id)
+                params = parse_qs(parts.query, strict_parsing=True, keep_blank_values=True)
+                keys = ("t_s", "latitude_deg", "longitude_deg")
+                if set(params) != set(keys) or any(len(v) != 1 for v in params.values()):
+                    raise ValueError("atmosphere requires one time, latitude and longitude")
+                t, lat, lon = (float(params[key][0]) for key in keys)
+                if not math.isfinite(t) or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                    raise ValueError("invalid atmosphere time or coordinates")
+                reader = world_archive(self.artifact_root, run_id)
+                scenario = atmosphere_surface(reader, self.artifact_root, run_id)
+                self._json(HTTPStatus.OK, atmosphere_diagnostics(reader, scenario, t, lat, lon))
+                return
             environment_match = re.fullmatch(
                 r"/api/v1/environment/([^/]+)/(point|series)", path
             )

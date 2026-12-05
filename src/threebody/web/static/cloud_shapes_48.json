@@ -1,0 +1,2393 @@
+{
+  "schema_version": "p237.cloud_shapes.v1",
+  "parameter_semantics": "art morphology only; actual altitude/thickness/coverage/optical depth constrained by archived condensate and atmosphere. No shape creates mass. IDs not WMO official taxonomy.",
+  "presets": [
+    {
+      "id": "M01",
+      "name_zh": "碎积云",
+      "slug": "cumulus_fractus",
+      "family": "convective",
+      "density_model": "cellular",
+      "requires": [
+        "shallow_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.08,
+        "thickness_fraction_of_valid_column": 0.08,
+        "horizontal_to_vertical_aspect": 1.5,
+        "coverage_preference": [
+          0.12,
+          0.32
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.55,
+        "edge_softness": 0.32,
+        "seed_salt": 237001
+      },
+      "reference_images": [
+        "references/generated/tiles/R01.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M02",
+      "name_zh": "淡积云",
+      "slug": "cumulus_humilis",
+      "family": "convective",
+      "density_model": "cellular",
+      "requires": [
+        "shallow_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.12,
+        "thickness_fraction_of_valid_column": 0.1,
+        "horizontal_to_vertical_aspect": 2.2,
+        "coverage_preference": [
+          0.15,
+          0.45
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.3,
+        "edge_softness": 0.4,
+        "seed_salt": 237002
+      },
+      "reference_images": [
+        "references/generated/tiles/R01.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M03",
+      "name_zh": "中积云",
+      "slug": "cumulus_mediocris",
+      "family": "convective",
+      "density_model": "cellular",
+      "requires": [
+        "convective_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.15,
+        "thickness_fraction_of_valid_column": 0.23,
+        "horizontal_to_vertical_aspect": 1.2,
+        "coverage_preference": [
+          0.2,
+          0.55
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.45,
+        "edge_softness": 0.4,
+        "seed_salt": 237003
+      },
+      "reference_images": [
+        "references/generated/tiles/R02.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M04",
+      "name_zh": "浓积云",
+      "slug": "cumulus_congestus",
+      "family": "convective",
+      "density_model": "tower",
+      "requires": [
+        "deep_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.1,
+        "thickness_fraction_of_valid_column": 0.55,
+        "horizontal_to_vertical_aspect": 0.65,
+        "coverage_preference": [
+          0.18,
+          0.5
+        ],
+        "detail_noise_weight": 0.75,
+        "domain_warp": 0.5,
+        "edge_softness": 0.34,
+        "seed_salt": 237004
+      },
+      "reference_images": [
+        "references/generated/tiles/R02.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M05",
+      "name_zh": "塔状积云",
+      "slug": "tower_cumulus",
+      "family": "convective",
+      "density_model": "tower",
+      "requires": [
+        "deep_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.08,
+        "thickness_fraction_of_valid_column": 0.72,
+        "horizontal_to_vertical_aspect": 0.42,
+        "coverage_preference": [
+          0.1,
+          0.35
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.6,
+        "edge_softness": 0.32,
+        "seed_salt": 237005
+      },
+      "reference_images": [
+        "references/generated/tiles/R02.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M06",
+      "name_zh": "积雨云",
+      "slug": "cumulonimbus",
+      "family": "convective",
+      "density_model": "tower_anvil",
+      "requires": [
+        "deep_precipitating_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.08,
+        "thickness_fraction_of_valid_column": 0.85,
+        "horizontal_to_vertical_aspect": 0.7,
+        "coverage_preference": [
+          0.25,
+          0.65
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.65,
+        "edge_softness": 0.32,
+        "seed_salt": 237006
+      },
+      "reference_images": [
+        "references/generated/tiles/R03.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M07",
+      "name_zh": "砧状风暴云",
+      "slug": "anvil",
+      "family": "convective",
+      "density_model": "tower_anvil",
+      "requires": [
+        "deep_lift_upper_stable_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.12,
+        "thickness_fraction_of_valid_column": 0.78,
+        "horizontal_to_vertical_aspect": 2.6,
+        "coverage_preference": [
+          0.25,
+          0.65
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.65,
+        "edge_softness": 0.4,
+        "seed_salt": 237007
+      },
+      "reference_images": [
+        "references/generated/tiles/R03.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M08",
+      "name_zh": "多胞对流云群",
+      "slug": "multicell",
+      "family": "convective",
+      "density_model": "clustered_towers",
+      "requires": [
+        "organized_convergence",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.09,
+        "thickness_fraction_of_valid_column": 0.7,
+        "horizontal_to_vertical_aspect": 1.4,
+        "coverage_preference": [
+          0.45,
+          0.85
+        ],
+        "detail_noise_weight": 0.75,
+        "domain_warp": 0.8,
+        "edge_softness": 0.34,
+        "seed_salt": 237008
+      },
+      "reference_images": [
+        "references/generated/tiles/R03.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M09",
+      "name_zh": "薄层云",
+      "slug": "thin_stratus",
+      "family": "stratiform",
+      "density_model": "sheet",
+      "requires": [
+        "stable_saturated_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.04,
+        "thickness_fraction_of_valid_column": 0.035,
+        "horizontal_to_vertical_aspect": 15,
+        "coverage_preference": [
+          0.55,
+          0.95
+        ],
+        "detail_noise_weight": 0.35,
+        "domain_warp": 0.18,
+        "edge_softness": 0.55,
+        "seed_salt": 237009
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M10",
+      "name_zh": "厚层云",
+      "slug": "thick_stratus",
+      "family": "stratiform",
+      "density_model": "sheet",
+      "requires": [
+        "stable_saturated_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.05,
+        "thickness_fraction_of_valid_column": 0.18,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.75,
+          1
+        ],
+        "detail_noise_weight": 0.4,
+        "domain_warp": 0.23,
+        "edge_softness": 0.52,
+        "seed_salt": 237010
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M11",
+      "name_zh": "碎层云",
+      "slug": "stratus_fractus",
+      "family": "stratiform",
+      "density_model": "broken_sheet",
+      "requires": [
+        "stable_saturated_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.06,
+        "thickness_fraction_of_valid_column": 0.07,
+        "horizontal_to_vertical_aspect": 5,
+        "coverage_preference": [
+          0.25,
+          0.65
+        ],
+        "detail_noise_weight": 0.72,
+        "domain_warp": 0.4,
+        "edge_softness": 0.36,
+        "seed_salt": 237011
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M12",
+      "name_zh": "层积云",
+      "slug": "stratocumulus",
+      "family": "stratiform",
+      "density_model": "cellular_sheet",
+      "requires": [
+        "shallow_mixing",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.12,
+        "thickness_fraction_of_valid_column": 0.15,
+        "horizontal_to_vertical_aspect": 4,
+        "coverage_preference": [
+          0.45,
+          0.9
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.45,
+        "edge_softness": 0.4,
+        "seed_salt": 237012
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M13",
+      "name_zh": "高层云",
+      "slug": "altostratus",
+      "family": "stratiform",
+      "density_model": "sheet",
+      "requires": [
+        "midlevel_saturation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.42,
+        "thickness_fraction_of_valid_column": 0.16,
+        "horizontal_to_vertical_aspect": 14,
+        "coverage_preference": [
+          0.65,
+          0.95
+        ],
+        "detail_noise_weight": 0.35,
+        "domain_warp": 0.2,
+        "edge_softness": 0.55,
+        "seed_salt": 237013
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M14",
+      "name_zh": "雨层云",
+      "slug": "nimbostratus",
+      "family": "stratiform",
+      "density_model": "sheet",
+      "requires": [
+        "widespread_precipitation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.14,
+        "thickness_fraction_of_valid_column": 0.38,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.8,
+          1
+        ],
+        "detail_noise_weight": 0.5,
+        "domain_warp": 0.32,
+        "edge_softness": 0.47,
+        "seed_salt": 237014
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M15",
+      "name_zh": "多层叠置云",
+      "slug": "stacked_layers",
+      "family": "stratiform",
+      "density_model": "stacked_sheet",
+      "requires": [
+        "multiple_saturated_layers",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.1,
+        "thickness_fraction_of_valid_column": 0.66,
+        "horizontal_to_vertical_aspect": 10,
+        "coverage_preference": [
+          0.5,
+          0.95
+        ],
+        "detail_noise_weight": 0.45,
+        "domain_warp": 0.35,
+        "edge_softness": 0.49,
+        "seed_salt": 237015
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M16",
+      "name_zh": "全球连续云幕",
+      "slug": "global_deck",
+      "family": "stratiform",
+      "density_model": "global_sheet",
+      "requires": [
+        "global_condensate_coverage",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.25,
+        "thickness_fraction_of_valid_column": 0.22,
+        "horizontal_to_vertical_aspect": 30,
+        "coverage_preference": [
+          0.88,
+          1
+        ],
+        "detail_noise_weight": 0.45,
+        "domain_warp": 0.25,
+        "edge_softness": 0.49,
+        "seed_salt": 237016
+      },
+      "reference_images": [
+        "references/generated/tiles/R11.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M17",
+      "name_zh": "纤维卷云",
+      "slug": "cirrus_fibratus",
+      "family": "upper",
+      "density_model": "filament",
+      "requires": [
+        "upper_ice_shear",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.73,
+        "thickness_fraction_of_valid_column": 0.07,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.1,
+          0.4
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.4,
+        "edge_softness": 0.4,
+        "seed_salt": 237017
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M18",
+      "name_zh": "羽毛状卷云",
+      "slug": "cirrus_feather",
+      "family": "upper",
+      "density_model": "filament",
+      "requires": [
+        "upper_ice_shear",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.76,
+        "thickness_fraction_of_valid_column": 0.1,
+        "horizontal_to_vertical_aspect": 8,
+        "coverage_preference": [
+          0.1,
+          0.35
+        ],
+        "detail_noise_weight": 0.9,
+        "domain_warp": 0.65,
+        "edge_softness": 0.27,
+        "seed_salt": 237018
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M19",
+      "name_zh": "钩状卷云",
+      "slug": "cirrus_uncinus",
+      "family": "upper",
+      "density_model": "hook_filament",
+      "requires": [
+        "upper_ice_shear",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.72,
+        "thickness_fraction_of_valid_column": 0.12,
+        "horizontal_to_vertical_aspect": 5,
+        "coverage_preference": [
+          0.08,
+          0.32
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.65,
+        "edge_softness": 0.32,
+        "seed_salt": 237019
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M20",
+      "name_zh": "密卷云",
+      "slug": "cirrus_spissatus",
+      "family": "upper",
+      "density_model": "dense_filament",
+      "requires": [
+        "upper_ice_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.69,
+        "thickness_fraction_of_valid_column": 0.18,
+        "horizontal_to_vertical_aspect": 4,
+        "coverage_preference": [
+          0.3,
+          0.7
+        ],
+        "detail_noise_weight": 0.7,
+        "domain_warp": 0.45,
+        "edge_softness": 0.37,
+        "seed_salt": 237020
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M21",
+      "name_zh": "卷积云",
+      "slug": "cirrocumulus",
+      "family": "upper",
+      "density_model": "cellular_sheet",
+      "requires": [
+        "upper_ice_mixing",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.78,
+        "thickness_fraction_of_valid_column": 0.045,
+        "horizontal_to_vertical_aspect": 2.5,
+        "coverage_preference": [
+          0.2,
+          0.65
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.25,
+        "edge_softness": 0.32,
+        "seed_salt": 237021
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M22",
+      "name_zh": "卷层云",
+      "slug": "cirrostratus",
+      "family": "upper",
+      "density_model": "sheet",
+      "requires": [
+        "upper_ice_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.75,
+        "thickness_fraction_of_valid_column": 0.055,
+        "horizontal_to_vertical_aspect": 20,
+        "coverage_preference": [
+          0.7,
+          1
+        ],
+        "detail_noise_weight": 0.25,
+        "domain_warp": 0.16,
+        "edge_softness": 0.59,
+        "seed_salt": 237022
+      },
+      "reference_images": [
+        "references/generated/tiles/R10.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M23",
+      "name_zh": "高空条带云",
+      "slug": "upper_bands",
+      "family": "upper",
+      "density_model": "aligned_bands",
+      "requires": [
+        "upper_shear",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.72,
+        "thickness_fraction_of_valid_column": 0.1,
+        "horizontal_to_vertical_aspect": 18,
+        "coverage_preference": [
+          0.2,
+          0.6
+        ],
+        "detail_noise_weight": 0.55,
+        "domain_warp": 0.35,
+        "edge_softness": 0.44,
+        "seed_salt": 237023
+      },
+      "reference_images": [
+        "references/generated/tiles/R05.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M24",
+      "name_zh": "稀薄冰晶云幕",
+      "slug": "ice_veil",
+      "family": "upper",
+      "density_model": "veil",
+      "requires": [
+        "upper_ice_layer",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "solid",
+      "art": {
+        "base_fraction_of_valid_column": 0.8,
+        "thickness_fraction_of_valid_column": 0.08,
+        "horizontal_to_vertical_aspect": 30,
+        "coverage_preference": [
+          0.4,
+          0.9
+        ],
+        "detail_noise_weight": 0.25,
+        "domain_warp": 0.2,
+        "edge_softness": 0.59,
+        "seed_salt": 237024
+      },
+      "reference_images": [
+        "references/generated/tiles/R10.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M25",
+      "name_zh": "透镜状云",
+      "slug": "lenticular",
+      "family": "orographic_wave",
+      "density_model": "lens_stack",
+      "requires": [
+        "stable_mountain_wave",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.3,
+        "thickness_fraction_of_valid_column": 0.15,
+        "horizontal_to_vertical_aspect": 5,
+        "coverage_preference": [
+          0.08,
+          0.35
+        ],
+        "detail_noise_weight": 0.22,
+        "domain_warp": 0.12,
+        "edge_softness": 0.61,
+        "seed_salt": 237025
+      },
+      "reference_images": [
+        "references/generated/tiles/R06.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M26",
+      "name_zh": "山帽云",
+      "slug": "cap_cloud",
+      "family": "orographic_wave",
+      "density_model": "terrain_cap",
+      "requires": [
+        "upslope_saturation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.22,
+        "thickness_fraction_of_valid_column": 0.16,
+        "horizontal_to_vertical_aspect": 2,
+        "coverage_preference": [
+          0.08,
+          0.4
+        ],
+        "detail_noise_weight": 0.5,
+        "domain_warp": 0.22,
+        "edge_softness": 0.47,
+        "seed_salt": 237026
+      },
+      "reference_images": [
+        "references/generated/tiles/R06.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M27",
+      "name_zh": "山旗云",
+      "slug": "banner_cloud",
+      "family": "orographic_wave",
+      "density_model": "terrain_banner",
+      "requires": [
+        "lee_flow_saturation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.22,
+        "thickness_fraction_of_valid_column": 0.1,
+        "horizontal_to_vertical_aspect": 7,
+        "coverage_preference": [
+          0.05,
+          0.25
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.5,
+        "edge_softness": 0.4,
+        "seed_salt": 237027
+      },
+      "reference_images": [
+        "references/generated/tiles/R06.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M28",
+      "name_zh": "山谷雾云",
+      "slug": "valley_fog",
+      "family": "orographic_wave",
+      "density_model": "terrain_fill",
+      "requires": [
+        "valley_saturation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.005,
+        "thickness_fraction_of_valid_column": 0.05,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.3,
+          0.9
+        ],
+        "detail_noise_weight": 0.4,
+        "domain_warp": 0.18,
+        "edge_softness": 0.52,
+        "seed_salt": 237028
+      },
+      "reference_images": [
+        "references/generated/tiles/R04.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M29",
+      "name_zh": "山脊波状云",
+      "slug": "ridge_wave",
+      "family": "orographic_wave",
+      "density_model": "wave_bands",
+      "requires": [
+        "stable_mountain_wave",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.3,
+        "thickness_fraction_of_valid_column": 0.12,
+        "horizontal_to_vertical_aspect": 10,
+        "coverage_preference": [
+          0.15,
+          0.6
+        ],
+        "detail_noise_weight": 0.5,
+        "domain_warp": 0.25,
+        "edge_softness": 0.47,
+        "seed_salt": 237029
+      },
+      "reference_images": [
+        "references/generated/tiles/R06.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M30",
+      "name_zh": "滚轴云",
+      "slug": "roll_cloud",
+      "family": "orographic_wave",
+      "density_model": "roll",
+      "requires": [
+        "boundary_roll",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.08,
+        "thickness_fraction_of_valid_column": 0.17,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.08,
+          0.4
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.35,
+        "edge_softness": 0.4,
+        "seed_salt": 237030
+      },
+      "reference_images": [
+        "references/generated/tiles/R08.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M31",
+      "name_zh": "重力波条带云",
+      "slug": "gravity_wave",
+      "family": "orographic_wave",
+      "density_model": "wave_bands",
+      "requires": [
+        "stable_wave",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.45,
+        "thickness_fraction_of_valid_column": 0.07,
+        "horizontal_to_vertical_aspect": 20,
+        "coverage_preference": [
+          0.2,
+          0.7
+        ],
+        "detail_noise_weight": 0.38,
+        "domain_warp": 0.25,
+        "edge_softness": 0.53,
+        "seed_salt": 237031
+      },
+      "reference_images": [
+        "references/generated/tiles/R08.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M32",
+      "name_zh": "开尔文—亥姆霍兹波状云",
+      "slug": "kelvin_helmholtz",
+      "family": "orographic_wave",
+      "density_model": "billow",
+      "requires": [
+        "shear_instability",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.42,
+        "thickness_fraction_of_valid_column": 0.09,
+        "horizontal_to_vertical_aspect": 9,
+        "coverage_preference": [
+          0.08,
+          0.4
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.6,
+        "edge_softness": 0.4,
+        "seed_salt": 237032
+      },
+      "reference_images": [
+        "references/generated/tiles/R06.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M33",
+      "name_zh": "螺旋气旋云系",
+      "slug": "cyclone",
+      "family": "organized",
+      "density_model": "spiral",
+      "requires": [
+        "cyclonic_vorticity",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.15,
+        "thickness_fraction_of_valid_column": 0.62,
+        "horizontal_to_vertical_aspect": 1.4,
+        "coverage_preference": [
+          0.4,
+          0.9
+        ],
+        "detail_noise_weight": 0.75,
+        "domain_warp": 0.65,
+        "edge_softness": 0.34,
+        "seed_salt": 237033
+      },
+      "reference_images": [
+        "references/generated/tiles/R07.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M34",
+      "name_zh": "反气旋组织云系",
+      "slug": "anticyclone",
+      "family": "organized",
+      "density_model": "curved_bands",
+      "requires": [
+        "anticyclonic_vorticity_and_condensate",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.2,
+        "thickness_fraction_of_valid_column": 0.16,
+        "horizontal_to_vertical_aspect": 3,
+        "coverage_preference": [
+          0.15,
+          0.6
+        ],
+        "detail_noise_weight": 0.55,
+        "domain_warp": 0.4,
+        "edge_softness": 0.44,
+        "seed_salt": 237034
+      },
+      "reference_images": [
+        "references/generated/tiles/R07.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M35",
+      "name_zh": "锋面云带",
+      "slug": "front",
+      "family": "organized",
+      "density_model": "front_band",
+      "requires": [
+        "resolved_front",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.15,
+        "thickness_fraction_of_valid_column": 0.46,
+        "horizontal_to_vertical_aspect": 20,
+        "coverage_preference": [
+          0.25,
+          0.8
+        ],
+        "detail_noise_weight": 0.6,
+        "domain_warp": 0.45,
+        "edge_softness": 0.42,
+        "seed_salt": 237035
+      },
+      "reference_images": [
+        "references/generated/tiles/R07.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M36",
+      "name_zh": "辐合带云群",
+      "slug": "convergence_band",
+      "family": "organized",
+      "density_model": "clustered_band",
+      "requires": [
+        "organized_convergence",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.12,
+        "thickness_fraction_of_valid_column": 0.6,
+        "horizontal_to_vertical_aspect": 14,
+        "coverage_preference": [
+          0.3,
+          0.85
+        ],
+        "detail_noise_weight": 0.8,
+        "domain_warp": 0.5,
+        "edge_softness": 0.32,
+        "seed_salt": 237036
+      },
+      "reference_images": [
+        "references/generated/tiles/R07.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M37",
+      "name_zh": "纬向条带云",
+      "slug": "zonal_band",
+      "family": "organized",
+      "density_model": "aligned_bands",
+      "requires": [
+        "zonal_flow",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.32,
+        "thickness_fraction_of_valid_column": 0.2,
+        "horizontal_to_vertical_aspect": 28,
+        "coverage_preference": [
+          0.25,
+          0.8
+        ],
+        "detail_noise_weight": 0.52,
+        "domain_warp": 0.25,
+        "edge_softness": 0.46,
+        "seed_salt": 237037
+      },
+      "reference_images": [
+        "references/generated/tiles/R08.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M38",
+      "name_zh": "云街",
+      "slug": "cloud_streets",
+      "family": "organized",
+      "density_model": "cellular_bands",
+      "requires": [
+        "boundary_roll",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.1,
+        "thickness_fraction_of_valid_column": 0.15,
+        "horizontal_to_vertical_aspect": 22,
+        "coverage_preference": [
+          0.15,
+          0.65
+        ],
+        "detail_noise_weight": 0.7,
+        "domain_warp": 0.22,
+        "edge_softness": 0.37,
+        "seed_salt": 237038
+      },
+      "reference_images": [
+        "references/generated/tiles/R08.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M39",
+      "name_zh": "极地涡旋云",
+      "slug": "polar_vortex",
+      "family": "organized",
+      "density_model": "spiral",
+      "requires": [
+        "polar_vortex",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.55,
+        "thickness_fraction_of_valid_column": 0.25,
+        "horizontal_to_vertical_aspect": 1.1,
+        "coverage_preference": [
+          0.2,
+          0.8
+        ],
+        "detail_noise_weight": 0.6,
+        "domain_warp": 0.55,
+        "edge_softness": 0.42,
+        "seed_salt": 237039
+      },
+      "reference_images": [
+        "references/generated/tiles/R07.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M40",
+      "name_zh": "半球尺度云团",
+      "slug": "hemispheric_cluster",
+      "family": "organized",
+      "density_model": "clustered_sheet",
+      "requires": [
+        "regional_organized_condensate",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.15,
+        "thickness_fraction_of_valid_column": 0.4,
+        "horizontal_to_vertical_aspect": 2,
+        "coverage_preference": [
+          0.5,
+          0.95
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.55,
+        "edge_softness": 0.4,
+        "seed_salt": 237040
+      },
+      "reference_images": [
+        "references/generated/tiles/R11.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M41",
+      "name_zh": "沙尘墙",
+      "slug": "dust_wall",
+      "family": "aerosol_extreme",
+      "density_model": "advecting_wall",
+      "requires": [
+        "dust_lifting",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C18"
+      ],
+      "allowed_particle_classes": [
+        "dust"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.005,
+        "thickness_fraction_of_valid_column": 0.25,
+        "horizontal_to_vertical_aspect": 15,
+        "coverage_preference": [
+          0.15,
+          0.7
+        ],
+        "detail_noise_weight": 0.85,
+        "domain_warp": 0.7,
+        "edge_softness": 0.3,
+        "seed_salt": 237041
+      },
+      "reference_images": [
+        "references/generated/tiles/R09.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M42",
+      "name_zh": "悬浮粉尘云",
+      "slug": "dust_plume",
+      "family": "aerosol_extreme",
+      "density_model": "plume",
+      "requires": [
+        "dust_transport",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C18"
+      ],
+      "allowed_particle_classes": [
+        "dust"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.03,
+        "thickness_fraction_of_valid_column": 0.35,
+        "horizontal_to_vertical_aspect": 4,
+        "coverage_preference": [
+          0.1,
+          0.6
+        ],
+        "detail_noise_weight": 0.75,
+        "domain_warp": 0.65,
+        "edge_softness": 0.34,
+        "seed_salt": 237042
+      },
+      "reference_images": [
+        "references/generated/tiles/R09.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M43",
+      "name_zh": "全球沙尘幕",
+      "slug": "global_dust",
+      "family": "aerosol_extreme",
+      "density_model": "global_veil",
+      "requires": [
+        "global_dust_transport",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C18"
+      ],
+      "allowed_particle_classes": [
+        "dust"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.02,
+        "thickness_fraction_of_valid_column": 0.62,
+        "horizontal_to_vertical_aspect": 30,
+        "coverage_preference": [
+          0.7,
+          1
+        ],
+        "detail_noise_weight": 0.45,
+        "domain_warp": 0.4,
+        "edge_softness": 0.49,
+        "seed_salt": 237043
+      },
+      "reference_images": [
+        "references/generated/tiles/R09.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M44",
+      "name_zh": "火山灰柱",
+      "slug": "ash_column",
+      "family": "aerosol_extreme",
+      "density_model": "buoyant_plume",
+      "requires": [
+        "volcanic_source_and_lift",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C19"
+      ],
+      "allowed_particle_classes": [
+        "ash"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.01,
+        "thickness_fraction_of_valid_column": 0.8,
+        "horizontal_to_vertical_aspect": 0.7,
+        "coverage_preference": [
+          0.02,
+          0.25
+        ],
+        "detail_noise_weight": 0.85,
+        "domain_warp": 0.8,
+        "edge_softness": 0.3,
+        "seed_salt": 237044
+      },
+      "reference_images": [
+        "references/generated/tiles/R09.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M45",
+      "name_zh": "大范围火山灰云",
+      "slug": "ash_deck",
+      "family": "aerosol_extreme",
+      "density_model": "advected_sheet",
+      "requires": [
+        "volcanic_source_and_transport",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C19"
+      ],
+      "allowed_particle_classes": [
+        "ash"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.35,
+        "thickness_fraction_of_valid_column": 0.3,
+        "horizontal_to_vertical_aspect": 12,
+        "coverage_preference": [
+          0.1,
+          0.7
+        ],
+        "detail_noise_weight": 0.65,
+        "domain_warp": 0.55,
+        "edge_softness": 0.4,
+        "seed_salt": 237045
+      },
+      "reference_images": [
+        "references/generated/tiles/R09.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M46",
+      "name_zh": "极地高层凝结云",
+      "slug": "polar_condensate",
+      "family": "aerosol_extreme",
+      "density_model": "lens_veil",
+      "requires": [
+        "polar_upper_saturation",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "allowed_particle_classes": [
+        "condensate"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.85,
+        "thickness_fraction_of_valid_column": 0.05,
+        "horizontal_to_vertical_aspect": 9,
+        "coverage_preference": [
+          0.05,
+          0.35
+        ],
+        "detail_noise_weight": 0.35,
+        "domain_warp": 0.22,
+        "edge_softness": 0.55,
+        "seed_salt": 237046
+      },
+      "reference_images": [
+        "references/generated/tiles/R10.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M47",
+      "name_zh": "光化学薄霾",
+      "slug": "photochemical_haze",
+      "family": "aerosol_extreme",
+      "density_model": "global_veil",
+      "requires": [
+        "photochemical_source",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C11",
+        "C12"
+      ],
+      "allowed_particle_classes": [
+        "photochemical"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.45,
+        "thickness_fraction_of_valid_column": 0.45,
+        "horizontal_to_vertical_aspect": 30,
+        "coverage_preference": [
+          0.35,
+          1
+        ],
+        "detail_noise_weight": 0.25,
+        "domain_warp": 0.15,
+        "edge_softness": 0.59,
+        "seed_salt": 237047
+      },
+      "reference_images": [
+        "references/generated/tiles/R10.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    },
+    {
+      "id": "M48",
+      "name_zh": "多成分混合云霾",
+      "slug": "mixed_cloud_haze",
+      "family": "aerosol_extreme",
+      "density_model": "stacked_veil",
+      "requires": [
+        "multiple_supported_particle_layers",
+        "source_inventory",
+        "valid_atmospheric_column"
+      ],
+      "allowed_species_candidates": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "allowed_particle_classes": [
+        "condensate",
+        "dust",
+        "ash",
+        "photochemical",
+        "spray"
+      ],
+      "phase_requirement": "any_compatible",
+      "art": {
+        "base_fraction_of_valid_column": 0.1,
+        "thickness_fraction_of_valid_column": 0.7,
+        "horizontal_to_vertical_aspect": 10,
+        "coverage_preference": [
+          0.35,
+          0.95
+        ],
+        "detail_noise_weight": 0.55,
+        "domain_warp": 0.4,
+        "edge_softness": 0.44,
+        "seed_salt": 237048
+      },
+      "reference_images": [
+        "references/generated/tiles/R11.jpg"
+      ],
+      "science_mode": "requires_all_runtime_gates",
+      "preview_mode": "workshop_only_if_gates_missing"
+    }
+  ]
+}

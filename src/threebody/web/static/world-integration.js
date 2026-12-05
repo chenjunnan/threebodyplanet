@@ -161,6 +161,29 @@
       add('大气摩尔比例',Object.entries(environment.gas_mole_fractions).map(([gas,v])=>gas+' '+fmt(v*100)+'%').join(' · '));
       for(const [key,value] of Object.entries(environment.fields))if(fields[key])
         add(fields[key],`${fmt(value.value)} ${value.unit} [${value.quality}]`);
+      const columnRoute='/api/v1/environment/'+encodeURIComponent(entry.run_id)+'/atmosphere';
+      const columnParams=new URLSearchParams();
+      for(const key of ['t_s','latitude_deg','longitude_deg'])columnParams.set(key,params.get(key));
+      void web.get(columnRoute+'?'+columnParams).then(profile=>{
+        if(id!==serial||!observing)return;
+        if(profile.terrain_sha256!==readiness.terrain_contract_sha256||
+           profile.environment_sha256!==readiness.environment_result_sha256)return;
+        add('垂直大气诊断',profile.column.quality+' · '+profile.model);
+        const layers=profile.column.layers;
+        for(const layer of layers.filter((_,i)=>i%7===0||i===layers.length-1)){
+          const ratios=Object.entries(layer.saturation).map(([key,value])=>key+' S='+fmt(value.S));
+          add('离地 '+fmt(layer.z_m)+' m',
+            fmt(layer.P_Pa)+' Pa · '+fmt(layer.T_K)+' K · '+ratios.join('　'));
+        }
+        const cloud=profile.cells[profile.cell_id];
+        add('水云诊断',cloud.quality+(cloud.species_candidate?' · '+cloud.species_candidate+
+          ' · '+fmt(cloud.bottom_agl_m)+'–'+fmt(cloud.top_agl_m)+' m':''));
+        for(const wind of profile.wind.levels){
+          add('风层 '+fmt(wind.z_m)+' m',wind.quality+
+            (wind.u_m_s===null?'':' · 东 '+fmt(wind.u_m_s)+' / 北 '+fmt(wind.v_m_s)+' m/s'));
+        }
+        add('云场来源',profile.cloud_field_sha256);
+      }).catch(()=>{if(id===serial&&observing)add('垂直大气诊断','UNAVAILABLE')});
       add('天气与水相',`${environment.weather.state} · ${environment.weather.precipitation_phase} · ${environment.water_phase_regime}`);
       const optics=environment.atmospheric_optics_v3;
       if(optics){
