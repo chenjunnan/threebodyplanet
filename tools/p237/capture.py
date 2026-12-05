@@ -198,8 +198,9 @@ def run_world(browser, base, root, out, row, movie, quality, msaa=False):
             page.keyboard.up("Space")
             take("above-cloud-column")
         page.locator("#orbit-panel summary").click()
-        page.locator("#orbit-whole").click()
-        wait_game(page, "game.flight.mode==='OrbitAssist'", timeout=230000)
+        command = "#orbit-low" if key == "T03" else "#orbit-whole"
+        page.locator(command).click()
+        wait_game(page, "game.flight.mode==='OrbitAssist'", timeout=320000)
     else:
         for label, height in (
             ("5m", 5),

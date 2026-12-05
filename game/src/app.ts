@@ -90,7 +90,7 @@ function makeUi(root:HTMLElement):Ui{
   '</select></label><label>缩放 <input id="orbit-zoom" type="range" min=".55" max="3" step=".01" value="1"></label>',
   '<label>轨道摄影 <select id="orbit-photo"><option value="0">关闭</option><option value="1">原生</option>',
   '<option value="1.5">1.5×</option><option value="2">2×</option></select></label>',
-  '<label>轨道地表 <select id="orbit-quality"><option value="0">跟随画质</option><option value="1">高</option>',
+  '<label>轨道地表 <select id="orbit-quality"><option value="0">跟随游戏</option><option value="1">高</option>',
   '<option value="0.85">超高</option></select></label>',
   '<label>倾角 <input id="orbit-tilt" type="range" min="0" max="70" value="0"></label>',
   '<label><input id="orbit-auto" type="checkbox"> 环绕</label><label>环绕速度 <input id="orbit-rate" type="range" min=".5" max="12" step=".5" value="3"></label>',
@@ -204,7 +204,8 @@ class Game{
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
    !this.profile.has('surface'),!this.profile.has('ground-normal'));
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze'));
-  if(this.sc.pressure_pa>0&&!this.reference&&!this.profile.has('weather')){
+  if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
+     &&!this.reference&&!this.profile.has('weather')){
    this.clouds=new CloudVisual(this.scene,this.sc.radius_m);
   }
   if(this.profile.has('character'))this.astronaut.root.setEnabled(false);
