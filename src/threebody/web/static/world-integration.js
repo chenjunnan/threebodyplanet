@@ -196,6 +196,10 @@
         add('归档地表液态水',fmt(liquid.archived_water_kg_m2)+' kg/m² · '+liquid.pure_water_reference.quality);
         const properties=liquid.pure_water_reference.properties;
         if(properties)add('饱和纯水物性',fmt(properties.density_kg_m3)+' kg/m³ · '+fmt(properties.viscosity_pa_s)+' Pa·s');
+        for(const phase of data.phase_diagnostics.filter(phase=>phase.ratio>=1)){
+          add(phase.species+' '+phase.phase+' 饱和诊断',
+            '离地 '+fmt(phase.height_m)+' m · S='+fmt(phase.ratio)+' · '+phase.quality);
+        }
         const spectrum=data.optics;
         add('分层可见光谱',spectrum.quality+' · '+spectrum.model);
         for(const star of spectrum.stars??[]){

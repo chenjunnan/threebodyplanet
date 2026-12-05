@@ -45,6 +45,7 @@ const shader={
  uniform float radiusM,outer,phaseTime,pixelAngle;
  uniform vec2 gridSize;
  uniform int raySteps;
+ uniform bool linearCloudMap;
  varying vec3 edge;
  ${cloudNoiseGLSL}
  vec2 intersections(vec3 p,vec3 d,float r){
@@ -54,6 +55,10 @@ const shader={
  }
  vec4 cell(vec3 direction){
   vec2 uv=vec2(atan(direction.y,direction.x)/6.2831853+.5,direction.z*.5+.5);
+  if(linearCloudMap){
+   vec4 weighted=texture2D(cloudMap,uv);
+   return weighted.z<.001?vec4(0.):vec4(weighted.xy/weighted.z,weighted.zw);
+  }
   vec2 ij=uv*gridSize-.5, f=fract(ij);
   vec2 base=(floor(ij)+.5)/gridSize;
   vec2 d=1./gridSize;
@@ -63,11 +68,10 @@ const shader={
   // column with an empty texel from pulling cloud altitude to zero.
   vec4 weights=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y);
   vec4 cover=vec4(a.z,b.z,c.z,e.z);
-  vec4 supported=weights*cover;
-  float w=dot(supported,vec4(1.));
+  float w=dot(weights,cover);
   if(w<.001)return vec4(0.);
-  return vec4(dot(supported,vec4(a.x,b.x,c.x,e.x))/w,
-              dot(supported,vec4(a.y,b.y,c.y,e.y))/w,
+  return vec4(dot(weights,vec4(a.x,b.x,c.x,e.x))/w,
+              dot(weights,vec4(a.y,b.y,c.y,e.y))/w,
               w,dot(weights,vec4(a.w,b.w,c.w,e.w)));
  }
  float cloudShadow(vec3 p,vec3 toward,float stride){
@@ -171,7 +175,7 @@ export class CloudVisual {
    attributes:['position'],
    uniforms:['worldViewProjection','east','up','north','viewer','light0','light1','light2','lightPower',
     'starColor0','starColor1','starColor2','skyFill',
-    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps'],
+    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap'],
    samplers:['cloudMap','windMap'],needAlphaBlending:true,
   });
   this.material.backFaceCulling=false;
@@ -179,6 +183,7 @@ export class CloudVisual {
   this.mesh.material=this.material;this.mesh.isPickable=false;this.mesh.alwaysSelectAsActiveMesh=true;
   this.mesh.setEnabled(false);
   this.material.setFloat('radiusM',radius);
+  this.material.setInt('linearCloudMap',Number(scene.getEngine().getCaps().textureFloatLinearFiltering));
  }
  setField(response:AtmosphereDiagnostics|null){
   if(this.response?.cloud_field_sha256===response?.cloud_field_sha256){
@@ -194,16 +199,17 @@ export class CloudVisual {
    const coverage=cell.coverage??0,tau=cell.optical_depth_visual??0;
    if(coverage<=0||tau<=0)continue;
    this.cloudTop=Math.max(top,this.cloudTop);
-   field.set([base/this.radius,top/this.radius,coverage,tau],cell.cell_id*4);
+   field.set([coverage*base/this.radius,coverage*top/this.radius,coverage,tau],cell.cell_id*4);
    winds.set([cell.wind_east_m_s??0,cell.wind_north_m_s??0,0,1],cell.cell_id*4);
   }
   this.map?.dispose();
-  this.map=RawTexture.CreateRGBATexture(field,w,h,this.scene,false,false,Texture.NEAREST_SAMPLINGMODE,
+  const sampling=this.scene.getEngine().getCaps().textureFloatLinearFiltering?
+   Texture.BILINEAR_SAMPLINGMODE:Texture.NEAREST_SAMPLINGMODE;
+  this.map=RawTexture.CreateRGBATexture(field,w,h,this.scene,false,false,sampling,
    Constants.TEXTURETYPE_FLOAT);
   this.map.wrapU=Texture.WRAP_ADDRESSMODE;this.map.wrapV=Texture.CLAMP_ADDRESSMODE;
   this.winds?.dispose();
-  this.winds=RawTexture.CreateRGBATexture(winds,w,h,this.scene,false,false,
-   this.scene.getEngine().getCaps().textureFloatLinearFiltering?Texture.BILINEAR_SAMPLINGMODE:Texture.NEAREST_SAMPLINGMODE,
+  this.winds=RawTexture.CreateRGBATexture(winds,w,h,this.scene,false,false,sampling,
    Constants.TEXTURETYPE_FLOAT);
   this.winds.wrapU=Texture.WRAP_ADDRESSMODE;this.winds.wrapV=Texture.CLAMP_ADDRESSMODE;
   this.material.setTexture('windMap',this.winds);
