@@ -175,13 +175,7 @@ def _point_payload(reader: IntegratedEnvironmentArchiveReader, before, after,
     }
 
 
-def query_integrated_environment_point(
-    environment_dir: str | Path, m5a_run_dir: str | Path, *, t_s: float,
-    latitude_deg: float, longitude_deg: float,
-    optics_view: tuple[float, float, float] | None = None,
-    verified_reader: IntegratedEnvironmentArchiveReader | None = None,
-) -> dict[str, Any]:
-    reader = verified_reader or IntegratedEnvironmentArchiveReader(environment_dir, m5a_run_dir)
+def _snapshot_bracket(reader, t_s):
     if reader.manifest["status"] != "COMPLETED":
         raise ConfigError("environment queries require a COMPLETED archive")
     if not math.isfinite(t_s):
@@ -204,6 +198,16 @@ def query_integrated_environment_point(
     fraction = 0.0 if before.t_s == after.t_s else (
         (t_s - before.t_s) / (after.t_s - before.t_s)
     )
+    return before, after, fraction
+
+def query_integrated_environment_point(
+    environment_dir: str | Path, m5a_run_dir: str | Path, *, t_s: float,
+    latitude_deg: float, longitude_deg: float,
+    optics_view: tuple[float, float, float] | None = None,
+    verified_reader: IntegratedEnvironmentArchiveReader | None = None,
+) -> dict[str, Any]:
+    reader = verified_reader or IntegratedEnvironmentArchiveReader(environment_dir, m5a_run_dir)
+    before, after, fraction = _snapshot_bracket(reader, t_s)
     result = _point_payload(reader, before, after, fraction, latitude_deg, longitude_deg)
     if optics_view is not None:
         result["atmospheric_optics_v3"] = _point_optics(

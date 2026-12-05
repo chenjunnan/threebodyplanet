@@ -1,0 +1,68 @@
+{
+  "schema_version": "p237.orbit_quality.v1",
+  "definition": "target active visible orbit triangles, global effective equivalent texture size; not resident allocation or hard minimum. Adapt by SSE and device capabilities.",
+  "tiers": {
+    "Low": {
+      "triangles": [
+        30000,
+        100000
+      ],
+      "surface_equivalent_px": 2048,
+      "cloud_equivalent_px": 1024,
+      "sse_px": 2.5,
+      "aa": "FXAA if supported",
+      "ray_steps": 0
+    },
+    "Medium": {
+      "triangles": [
+        100000,
+        300000
+      ],
+      "surface_equivalent_px": 4096,
+      "cloud_equivalent_px": 2048,
+      "sse_px": 1.5,
+      "aa": "2x MSAA or FXAA",
+      "ray_steps": 24
+    },
+    "High": {
+      "triangles": [
+        300000,
+        800000
+      ],
+      "surface_equivalent_px": 8192,
+      "cloud_equivalent_px": 4096,
+      "sse_px": 0.9,
+      "aa": "4x MSAA on actual target + compatible post-AA",
+      "ray_steps": 64
+    },
+    "Ultra": {
+      "triangles": [
+        800000,
+        2000000
+      ],
+      "surface_equivalent_px": 16384,
+      "cloud_equivalent_px": 8192,
+      "sse_px": 0.55,
+      "aa": "4x/8x supported or SSAA photo mode",
+      "ray_steps": 96
+    }
+  },
+  "photo_mode": {
+    "render_scale_options": [
+      1,
+      1.5,
+      2
+    ],
+    "disable_adaptive_resolution": true,
+    "cap_by_gpu_memory": true,
+    "temporal_reset_on_seek": true
+  },
+  "sampling": {
+    "tile_size_px": 512,
+    "tile_border_px": 4,
+    "mipmaps": true,
+    "anisotropy_requested": 8,
+    "tile_cache_bounded": true
+  },
+  "quality_lock": "never silently lower user-locked quality; explicit capability failure or suggested fallback"
+}

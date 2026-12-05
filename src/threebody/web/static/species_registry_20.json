@@ -1,0 +1,538 @@
+{
+  "schema_version": "p237.species_registry.v1",
+  "policy": "No entry production-enabled by this pack. Enable only after implementation tests, inventory, EOS, nucleation/particle source and provenance. Curves are reference diagnostics, not cloud forecasts. Do not equate unavailable with clear sky.",
+  "species": [
+    {
+      "id": "C01",
+      "name_zh": "水液滴",
+      "formula": "H2O",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "H2O",
+      "molar_mass_kg_mol": 0.01801528,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "water inventory, vapor and nuclei; phase-consistent liquid; supercooling only explicit",
+      "saturation_curve": {
+        "kind": "murphy_koop_liquid",
+        "T_min_K": 273.16,
+        "T_max_K": 332,
+        "source": "https://doi.org/10.1256/qj.04.94",
+        "output_unit": "Pa"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C02",
+      "name_zh": "水冰晶",
+      "formula": "H2O",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": "H2O",
+      "molar_mass_kg_mol": 0.01801528,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "water inventory, vapor and nuclei",
+      "saturation_curve": {
+        "kind": "murphy_koop_ice",
+        "T_min_K": 110,
+        "T_max_K": 273.16,
+        "source": "https://doi.org/10.1256/qj.04.94",
+        "output_unit": "Pa"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C03",
+      "name_zh": "二氧化碳冰",
+      "formula": "CO2",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": "CO2",
+      "molar_mass_kg_mol": 0.0440095,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "CO2 vapor, nuclei and sublimation range",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 154.26,
+        "T_max_K": 195.89,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Type=ANTOINE&ID=C124389",
+        "output_unit": "Pa",
+        "A": 6.81228,
+        "B": 1301.679,
+        "C": -3.494,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C04",
+      "name_zh": "甲烷液滴",
+      "formula": "CH4",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "CH4",
+      "molar_mass_kg_mol": 0.0160425,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "CH4 inventory, vapor and nuclei",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 90.99,
+        "T_max_K": 189.99,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Type=ANTOINE&ID=C74828",
+        "output_unit": "Pa",
+        "A": 3.9895,
+        "B": 443.028,
+        "C": -0.49,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C05",
+      "name_zh": "甲烷冰",
+      "formula": "CH4",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": "CH4",
+      "molar_mass_kg_mol": 0.0160425,
+      "reference_capability": "blocked_missing_curve",
+      "required_inputs": "solid sublimation data; do not extend liquid curve",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C06",
+      "name_zh": "氨凝结物",
+      "formula": "NH3",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "NH3",
+      "molar_mass_kg_mol": 0.0170305,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "liquid-only conservative fit; solid branch not supported",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 239.6,
+        "T_max_K": 371.5,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Type=ANTOINE&ID=C7664417",
+        "output_unit": "Pa",
+        "A": 4.86886,
+        "B": 1113.928,
+        "C": -10.409,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C07",
+      "name_zh": "二氧化硫凝结物",
+      "formula": "SO2",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "SO2",
+      "molar_mass_kg_mol": 0.064066,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "liquid-only conservative fit; separate solid model required",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 201,
+        "T_max_K": 263,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Formula=SO2&NoIon=on&cTG=on&cTP=on",
+        "output_unit": "Pa",
+        "A": 3.48586,
+        "B": 668.225,
+        "C": -72.252,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C08",
+      "name_zh": "氮凝结物",
+      "formula": "N2",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "N2",
+      "molar_mass_kg_mol": 0.0280134,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "cryogenic liquid branch only",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 63.14,
+        "T_max_K": 126,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Type=ANTOINE&ID=C7727379",
+        "output_unit": "Pa",
+        "A": 3.7362,
+        "B": 264.651,
+        "C": -6.788,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C09",
+      "name_zh": "氧凝结物",
+      "formula": "O2",
+      "particle_class": "condensate",
+      "phase": "liquid",
+      "gas_key": "O2",
+      "molar_mass_kg_mol": 0.0319988,
+      "reference_capability": "saturation_candidate",
+      "required_inputs": "cryogenic liquid branch only",
+      "saturation_curve": {
+        "kind": "antoine_bar",
+        "T_min_K": 54.36,
+        "T_max_K": 100.16,
+        "source": "https://webbook.nist.gov/cgi/cbook.cgi?Type=ANTOINE&ID=C7782447",
+        "output_unit": "Pa",
+        "A": 3.85845,
+        "B": 325.675,
+        "C": -5.667,
+        "source_pressure_unit": "bar"
+      },
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C10",
+      "name_zh": "硫酸液滴",
+      "formula": "H2SO4",
+      "particle_class": "condensate",
+      "phase": "solution",
+      "gas_key": null,
+      "molar_mass_kg_mol": 0.098079,
+      "reference_capability": "blocked_missing_chemistry",
+      "required_inputs": "H2SO4-H2O solution activity + sulfur/oxygen/water inventory + validated photochemical production; SO2 alone insufficient",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C11",
+      "name_zh": "元素硫颗粒",
+      "formula": "Sx",
+      "particle_class": "photochemical",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_chemistry",
+      "required_inputs": "explicit sulfur precursor inventory, UV reaction/yield and particle sink model; allotrope-dependent",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C12",
+      "name_zh": "有机烃气溶胶",
+      "formula": "organic_aerosol",
+      "particle_class": "photochemical",
+      "phase": "mixed",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_chemistry",
+      "required_inputs": "CH4/other carbon precursors, spectral UV, reaction/yield, loss and mass budget",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C13",
+      "name_zh": "硫化氢凝结物",
+      "formula": "H2S",
+      "particle_class": "condensate",
+      "phase": "unknown",
+      "gas_key": "H2S",
+      "molar_mass_kg_mol": 0.034081,
+      "reference_capability": "blocked_missing_curve",
+      "required_inputs": "explicit gas inventory, validated phase-dependent saturation curve",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C14",
+      "name_zh": "硫氢化铵",
+      "formula": "NH4SH",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": 0.051111,
+      "reference_capability": "blocked_missing_chemistry",
+      "required_inputs": "NH3 and H2S inventories, validated equilibrium constant and stoichiometric reaction",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C15",
+      "name_zh": "盐类凝结颗粒",
+      "formula": "NaCl/KCl",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_curve",
+      "required_inputs": "separate NaCl/KCl vapor inventory, phase curves and condensation budget; no inference from sea salt",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C16",
+      "name_zh": "硅酸盐凝结物",
+      "formula": "silicate",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_curve",
+      "required_inputs": "explicit rock-vapor inventory and species-resolved equilibrium, high-temperature EOS",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C17",
+      "name_zh": "金属凝结颗粒",
+      "formula": "metal",
+      "particle_class": "condensate",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_curve",
+      "required_inputs": "explicit metal vapor species and thermochemistry, not inferred from surface color",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C18",
+      "name_zh": "矿物粉尘",
+      "formula": "mineral_dust",
+      "particle_class": "dust",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "conditional_source_model",
+      "required_inputs": "erodible dry surface inventory, density and friction velocity above threshold, bounded lifting/deposition/transport",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        100
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C19",
+      "name_zh": "火山灰",
+      "formula": "volcanic_ash",
+      "particle_class": "ash",
+      "phase": "solid",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_source",
+      "required_inputs": "explicit volcanic source rate and particle size/deposition; tidal index alone insufficient",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        100
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    },
+    {
+      "id": "C20",
+      "name_zh": "海盐气溶胶",
+      "formula": "sea_salt",
+      "particle_class": "spray",
+      "phase": "mixed",
+      "gas_key": null,
+      "molar_mass_kg_mol": null,
+      "reference_capability": "blocked_missing_source",
+      "required_inputs": "liquid saline reservoir and sea spray source, salt/water budget; ocean alone insufficient",
+      "saturation_curve": null,
+      "particle_radius_um_art_preview": [
+        0.1,
+        30
+      ],
+      "optics": {
+        "refractive_index_source": null,
+        "extinction_source": null,
+        "scientific_color_ready": false,
+        "preview_tint_policy": "neutral_under_star_spectrum_unless_documented_absorption"
+      },
+      "production_enabled": false
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import type { TerrainManager } from '../terrain-manager';
 import { qualityName, type ArtLease, type AssetManager } from './asset-manager';
 import { dressing, dressingLevel, type Detail } from './detail-positions';
 import { geodesic } from '../expedition/poi';
+import {dressingRadii,regionalDressing,type RegionalView} from './regional-dressing';
 import { rockSurfaceHeight } from './rock-surface';
 
 interface Bucket { lease:ArtLease;meshes:Mesh[];triangles:Float32Array;radius:number;top:number }
@@ -55,19 +56,31 @@ export class LandscapeDetails {
     this.shadow.material=this.shadowMaterial;
   }
   style(style:SurfaceStyle){this.ice=style.ice>.21;this.melt=style.magma>.21}
-  tick(site:Site,scaling:number){
+  private distanceBins=[0,0,0,0];
+  private radii:number[]=[];
+  private completedRevision=0;
+  get ready(){return this.completedRevision===this.revision}
+  tick(site:Site,scaling:number,clearance:number,view:RegionalView){
     const quality=qualityName(scaling),r=this.scenario.radius_m;
     const n=geodeticUnit(site.latitude,site.longitude);
-    const key=[tileKey(cubeTileAt(n,dressingLevel(r))),quality,this.ice,this.melt,this.terrain.projectionVersion].join('/');
+    const key=[tileKey(cubeTileAt(n,dressingLevel(r))),scaling,this.ice,this.melt,Math.floor(clearance/8),Math.round(view.yaw*3),Math.floor(Math.hypot(...view.velocity)/30),this.terrain.projectionVersion].join('/');
     if(key===this.key)return;
     this.key=key;const rev=++this.revision;
-    const clip=dressing({world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
+    const input={world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
       ice:this.ice,melted:this.melt,fracture:this.scenario.terrain_model.geology_profile?.indices.fracture,protectedRoute:this.route,waterLevelM:this.terrain.flooded?this.scenario.sea_level_m:null,
-      elevation:point=>this.terrain.elevation(point.latitude,point.longitude)});
+      elevation:(point:Site)=>this.terrain.elevation(point.latitude,point.longitude)};
+    const regional=regionalDressing(input,scaling,clearance,this.scenario.terrain_contract_sha256,view);
+    const clip=dressing(input).concat(regional.filter(p=>this.terrain.hasCover(p.site.latitude,p.site.longitude)));
+    this.distanceBins.fill(0);
+    this.radii=dressingRadii(clearance,scaling);
     const groups=new Map<string,Detail[]>();
     for(const p of clip){
-      const lod=quality==='high'&&geodesic(site,p.site,r).distanceM<27?'high':
-        quality==='low'||geodesic(site,p.site,r).distanceM>59?'low':'medium';
+      const distance=geodesic(site,p.site,r).distanceM;
+      if(p.id.startsWith('regional/')){
+       const bin=distance<100?0:distance<500?1:distance<1500?2:3;
+       this.distanceBins[bin]=this.distanceBins[bin]!+1;
+      }
+      const lod=quality==='high'&&distance<27?'high':quality==='low'||distance>59?'low':'medium';
       const id=p.asset+'/'+lod,entries=groups.get(id)??[];
       entries.push(p);groups.set(id,entries);
     }
@@ -77,6 +90,7 @@ export class LandscapeDetails {
       return {id,points,bucket:await request};
     })).then(results=>{
       if(rev!==this.revision)return;
+      this.completedRevision=rev;
       for(const [id,pending] of this.buckets)if(!groups.has(id)){
         this.buckets.delete(id);
         void pending.then(bucket=>{
@@ -91,7 +105,7 @@ export class LandscapeDetails {
         const matrices=new Float32Array(points.length*16);
         for(const [i,p] of points.entries()){
           matrices.set(this.transform(p,false).m,i*16);
-          if(!this.scenario.terrain_model.geology_profile||bucket.top*p.scale>.23){
+          if(geodesic(site,p.site,r).distanceM<=110&&(!this.scenario.terrain_model.geology_profile||bucket.top*p.scale>.23)){
             const rock={center:this.position.asArray() as Vec3,cos:Math.cos(p.yaw),
               sin:Math.sin(p.yaw),scale:p.scale,shape:bucket};
             this.collision.push(rock);
@@ -112,7 +126,7 @@ export class LandscapeDetails {
         this.loadedTriangles+=points.length*bucket.lease.lod.triangle_count;
       }
       if(quality!=='low'&&this.instances){
-        const visible=results.flatMap(({points,bucket})=>bucket?points:[]);
+        const visible=results.flatMap(({points,bucket})=>bucket?points.filter(p=>geodesic(site,p.site,r).distanceM<85):[]);
         const matrices=new Float32Array(visible.length*16);
         for(const [i,p] of visible.entries())matrices.set(this.transform(p,true).m,i*16);
         this.shadow.thinInstanceSetBuffer('matrix',matrices,16,true);this.shadow.setEnabled(true);
@@ -185,7 +199,7 @@ export class LandscapeDetails {
   }
   groundAt(x:number,z:number){return Math.max(this.terrain.groundAt(x,z),this.topAt(x,z))}
   blocksCamera(x:number,z:number,y:number){return this.topAt(x,z,.21)>y-.15}
-  stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length}}
+  stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length,regionalDistanceBins:[...this.distanceBins],radiiM:this.radii}}
   dispose(){
     this.revision++;this.root.dispose();this.shadow.dispose();this.shadowMaterial.dispose();this.opacity.dispose();
     for(const request of this.buckets.values())void request.then(bucket=>bucket?.lease.release());

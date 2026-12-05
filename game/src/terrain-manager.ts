@@ -100,6 +100,14 @@ export class TerrainManager {
     return this.waterActive?Math.max(ground,this.scenario.sea_level_m+.025):ground;
   }
 
+  hasCover(latitude:number,longitude:number):boolean {
+    const normal=geodeticUnit(latitude,longitude);
+    for(let level=this.level+4;level>=Math.max(0,this.level-8);level--){
+      if(this.activeCover.has(tileKey(cubeTileAt(normal,level))))return true;
+    }
+    return false;
+  }
+
   support(latitude:number,longitude:number):number{
     return this.supportNormal(geodeticUnit(latitude,longitude));
   }
@@ -242,6 +250,7 @@ export class TerrainManager {
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 
   get meshCount(){return this.activeCount}
+  get renderFrame(){return this.frame}
   get renderOrigin(){return this.frame.originEcef}
   get projectionVersion(){return this.projectionRevision}
   get rockMaterial(){return this.appearance.ground}
