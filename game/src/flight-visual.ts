@@ -9,6 +9,8 @@ import {ShaderMaterial} from '@babylonjs/core/Materials/shaderMaterial';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
+import {FxaaPostProcess} from '@babylonjs/core/PostProcesses/fxaaPostProcess';
+import orbitQuality from './orbit_quality.json';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import {TransformNode} from '@babylonjs/core/Meshes/transformNode';
 import type {Scene} from '@babylonjs/core/scene';
@@ -25,9 +27,12 @@ const STAR_DISPLAY_DISTANCE=12000;
 const BASE_FOV=1.05;
 const asRender=([x,y,z]:Vec3)=>new Vector3(x,z,y);
 
+interface SurfacePatch {
+ center:Vec3; error:number; positions:Float32Array; normals:Float32Array; uv:Float32Array;
+ indices:Uint16Array; coarse:Uint16Array;
+}
 interface SurfaceData {
- width:number; height:number; columns:number; pixels:Uint8Array; positions:Float32Array;
- uv:Float32Array; indices:Uint32Array;
+ width:number; height:number; pixels:Uint8Array; waterMask:Uint8Array; patches:SurfacePatch[];
 }
 interface OrbitView {
  system:boolean; navigationScale:boolean; target:ObservationTarget|null; zoom:number; tilt:number; dt:number;
@@ -40,9 +45,17 @@ export interface ObservedStar {
 
 export class FlightVisual {
  private readonly camera:FreeCamera;
- private readonly globe:Mesh;
+ private readonly globe:TransformNode;
+ private readonly ambient:HemisphericLight;
+ private patches:{mesh:Mesh;center:Vec3;error:number;fine:Uint16Array;coarse:Uint16Array;dense:boolean}[]=[];
+ private aa:FxaaPostProcess|null=null;
+ private aaKey='';
+ private renderedScale=1;
+ private projectedError=0;
+ private textureSize=[0,0];
  private readonly ground:StandardMaterial;
  private texture:RawTexture|null=null;
+ private seaMask:RawTexture|null=null;
  private worker:Worker|null=null;
  private surfaceQuality=0;
  private readonly stars;
@@ -67,16 +80,15 @@ export class FlightVisual {
   this.sky=scene.clearColor.clone();
   this.camera=new FreeCamera('flight-observation-camera',new Vector3(0,0,20),scene);
   this.camera.layerMask=FLIGHT_LAYER;
-  this.globe=new Mesh('scientific-terrain-globe',scene);
-  this.globe.layerMask=FLIGHT_LAYER;
+  this.globe=new TransformNode('scientific-terrain-globe',scene);
   this.ground=new StandardMaterial('global-regolith',scene);
-  this.ground.specularColor.set(0,0,0);
+  this.ground.specularColor.set(.024,.041,.058);
+  this.ground.specularPower=35;
   this.ground.maxSimultaneousLights=4;
-  this.globe.material=this.ground;
   for(const light of scene.lights)light.excludeWithLayerMask|=FLIGHT_LAYER;
-  const ambient=new HemisphericLight('globe-observation-fill',new Vector3(0,1,0),scene);
+  const ambient=this.ambient=new HemisphericLight('globe-observation-fill',new Vector3(0,1,0),scene);
   ambient.groundColor.set(.18,.20,.25);ambient.intensity=.16;
-  ambient.includedOnlyMeshes=[this.globe];
+  ambient.excludeWithLayerMask=~FLIGHT_LAYER;
   this.halo=MeshBuilder.CreateSphere('atmosphere-observation-limb',{diameter:2*GLOBE_RADIUS,segments:96},scene);
   this.halo.layerMask=FLIGHT_LAYER;
   this.air=new ShaderMaterial('atmosphere-observation-material',scene,{
@@ -87,15 +99,19 @@ export class FlightVisual {
    fragmentSource:`precision highp float;
     varying vec3 shell;
     uniform vec3 viewer, lightDir, airTint;
-    uniform float airStrength;
+    uniform float airStrength,airScale;
     void main(){
      vec3 normal=normalize(shell);
      float mu=dot(normal,normalize(viewer-shell));
      float daylight=smoothstep(-.28,.25,dot(normal,lightDir));
-     float opacity=airStrength*(.018+.88*exp(-23.*mu*mu))*(.12+.88*daylight);
+     float tangent=length(cross(normalize(viewer-shell),viewer));
+     float altitude=max(0.,tangent-160.);
+     float fade=smoothstep(0.,max(.001,airScale*.8),length(shell)-tangent);
+     float opacity=airStrength*(.012+.86*exp(-23.*mu*mu))*(.12+.88*daylight)
+      *fade*exp(-altitude/max(.001,airScale));
      gl_FragColor=vec4(airTint,opacity);
     }`,
-  },{attributes:['position'],uniforms:['world','worldViewProjection','viewer','lightDir','airTint','airStrength'],
+  },{attributes:['position'],uniforms:['world','worldViewProjection','viewer','lightDir','airTint','airStrength','airScale'],
    needAlphaBlending:true});
   this.air.disableDepthWrite=true;
   this.air.setColor3('airTint',new Color3(.24,.40,.65));
@@ -118,7 +134,7 @@ export class FlightVisual {
    material.emissiveColor.set(1,.68+.27*warmth,.43+.57*warmth);
    mesh.material=material;
    const lamp=new DirectionalLight('orbital-'+body.id,new Vector3(0,-1,0),scene);
-   lamp.includedOnlyMeshes=[this.globe];lamp.diffuse.copyFrom(material.emissiveColor);
+   lamp.excludeWithLayerMask=~FLIGHT_LAYER;lamp.diffuse.copyFrom(material.emissiveColor);
    return {body,mesh,lamp};
   });
   scene.activeCamera=localCamera;
@@ -132,31 +148,30 @@ export class FlightVisual {
   this.worker=worker;
   worker.onmessage=({data}:MessageEvent<SurfaceData>)=>{
    if(this.worker!==worker)return;
-   const {positions,indices,uv,pixels,width,height,columns}=data;
-   const geometry=new VertexData();
-   geometry.positions=positions;geometry.indices=indices;geometry.uvs=uv;
-   const normals=new Float32Array(positions.length);
-   VertexData.ComputeNormals(positions,indices,normals);
-   // The longitude seam and polar rows duplicate UV vertices.
-   for(let line=0;line<=columns/2;line++){
-    const a=line*(columns+1)*3,b=a+columns*3;
-    const average=new Vector3(normals[a]!+normals[b]!,normals[a+1]!+normals[b+1]!,
-     normals[a+2]!+normals[b+2]!).normalize();
-    normals.set(average.asArray(),a);normals.set(average.asArray(),b);
-   }
-   for(let col=0;col<=columns;col++){
-    normals.set([0,1,0],col*3);
-    normals.set([0,-1,0],(columns/2*(columns+1)+col)*3);
-   }
-   geometry.normals=normals;
-   geometry.applyToMesh(this.globe);
-   this.triangleCount=indices.length/3;
-   this.texture?.dispose();
-   this.texture=RawTexture.CreateRGBATexture(pixels,width,height,this.scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
-   this.texture.wrapU=Texture.WRAP_ADDRESSMODE;
-   this.texture.wrapV=Texture.CLAMP_ADDRESSMODE;
-   this.texture.anisotropicFilteringLevel=4;
-   this.ground.diffuseTexture=this.texture;
+   const {pixels,waterMask,width,height,patches}=data;
+   const next=patches.map(({center,error,positions,normals,uv,indices,coarse},i)=>{
+    const mesh=new Mesh('orbit-surface-'+i,this.scene);
+    mesh.layerMask=FLIGHT_LAYER;mesh.parent=this.globe;mesh.material=this.ground;
+    const geometry=new VertexData();
+    geometry.positions=positions;geometry.indices=indices;geometry.uvs=uv;geometry.normals=normals;
+    geometry.applyToMesh(mesh);
+    return {mesh,center,error,fine:indices,coarse,dense:true};
+   });
+   for(const patch of this.patches)patch.mesh.dispose();
+   this.patches=next;
+   const groundMeshes=next.map(patch=>patch.mesh);
+   this.ambient.includedOnlyMeshes=groundMeshes;
+   for(const star of this.stars)star.lamp.includedOnlyMeshes=groundMeshes;
+   this.texture?.dispose();this.seaMask?.dispose();
+   const texture=(pixels:Uint8Array,linear:boolean)=>{
+    const map=RawTexture.CreateRGBATexture(pixels,width,height,this.scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
+    map.gammaSpace=!linear;map.wrapU=Texture.WRAP_ADDRESSMODE;map.wrapV=Texture.CLAMP_ADDRESSMODE;
+    map.anisotropicFilteringLevel=Math.min(8,this.scene.getEngine().getCaps().maxAnisotropy);
+    return map;
+   };
+   this.texture=texture(pixels,false);this.seaMask=texture(waterMask,true);
+   this.ground.diffuseTexture=this.texture;this.ground.specularTexture=this.seaMask;
+   this.textureSize=[width,height];
    this.ready=true;
    worker.terminate();this.worker=null;
   };
@@ -165,7 +180,58 @@ export class FlightVisual {
    worker.terminate();
    if(this.worker===worker){this.worker=null;this.surfaceQuality=0}
   };
-  worker.postMessage({scenario:this.scenario,quality});
+  worker.postMessage({scenario:this.scenario,quality,maxTextureSize:this.scene.getEngine().getCaps().maxTextureSize});
+ }
+
+ configureAA(quality:number,photo:number){
+  const engine=this.scene.getEngine(),caps=engine.getCaps();
+  const scale=photo||Math.max(1,engine.getHardwareScalingLevel());
+  const supported=Math.min(caps.maxTextureSize/engine.getRenderWidth(true),
+   caps.maxTextureSize/engine.getRenderHeight(true),2.5);
+  const ratio=Math.min(scale,supported);
+  const samples=photo>1?1:Math.max(1,Math.min(quality<=1?4:quality<2?2:1,caps.maxMSAASamples));
+  const key=ratio+'/'+samples;
+  if(key===this.aaKey)return;
+  this.aa?.dispose(this.camera);
+  this.aa=new FxaaPostProcess('orbit-antialias',ratio,this.camera,Texture.BILINEAR_SAMPLINGMODE);
+  this.aa.samples=samples;
+  this.aaKey=key;this.renderedScale=ratio;
+ }
+ get sampling(){
+  const target=this.aa?.inputTexture;
+  return {method:this.aa?'FXAA':'default',samples:target?.samples??0,
+   actual:[target?.width??0,target?.height??0],photoTargetScale:this.renderedScale,
+   texture:this.textureSize,ssePx:this.projectedError,activeTiles:this.patches.filter(p=>p.mesh.isEnabled()).length};
+ }
+ private updatePatches(system:boolean){
+  const cameraRadius=this.camera.position.length();
+  const direction=this.camera.position.scale(1/Math.max(1e-9,cameraRadius));
+  const globeScale=this.globe.scaling.x;
+  const distanceToCenter=cameraRadius/Math.max(1e-9,globeScale);
+  const resolution=this.aa?.inputTexture?.height??this.scene.getEngine().getRenderHeight();
+  const q=this.surfaceQuality;
+  const limit=orbitQuality.tiers[q<1?'Ultra':q===1?'High':q<2?'Medium':'Low'].sse_px;
+  this.projectedError=0;this.triangleCount=0;
+  for(const tile of this.patches){
+   const angle=Vector3.Dot(direction,asRender(tile.center));
+   const visible=system||angle>160/Math.max(160,distanceToCenter)-.39;
+   tile.mesh.setEnabled(visible);
+   if(!visible)continue;
+   const clearance=Math.max(.02,cameraRadius-160*globeScale);
+   const distance=Math.max(clearance*.82,asRender(tile.center).scale(160*globeScale)
+    .subtract(this.camera.position).length()-55*globeScale);
+   const epsilon=tile.error*160*globeScale/this.scenario.radius_m;
+   const projected=epsilon*resolution/(2*distance*Math.tan(this.camera.fov/2));
+   const wideDisk=distanceToCenter<800;
+   const silhouetteBudget=q<=1&&wideDisk&&!system&&angle>.10;
+   const dense=silhouetteBudget||projected>limit*(tile.dense?.78:1.12);
+   if(tile.dense!==dense){
+    tile.mesh.setIndices(dense?tile.fine:tile.coarse);
+    tile.dense=dense;
+   }
+   this.projectedError=Math.max(this.projectedError,dense?projected*.25:projected);
+   this.triangleCount+=(dense?tile.fine:tile.coarse).length/3;
+  }
  }
 
  render(site:Site,height:number,time:number,samples:readonly TrajectoryPoint[],view:OrbitView,
@@ -196,6 +262,7 @@ export class FlightVisual {
   const atmosphere=Math.min(radius*.065,airScale*5);
   this.halo.setEnabled(!view.system&&this.scenario.pressure_pa>0&&atmosphere>0);
   this.halo.scaling.setAll(1+atmosphere/radius);
+  this.air.setFloat('airScale',airScale*GLOBE_RADIUS/radius);
   this.air.setFloat('airStrength',Math.min(.57,.13*Math.log1p(this.scenario.pressure_pa/1000)));
   const sky=this.scenario.atmospheric_optics?.sky_display_srgb;
   if(sky)this.air.setColor3('airTint',new Color3(...sky));
@@ -246,6 +313,7 @@ export class FlightVisual {
   if(Math.abs(Vector3.Dot(this.forward,this.camera.upVector))>.999)
    this.camera.upVector.copyFrom(view.system?new Vector3(1,0,0):north);
   this.camera.setTarget(this.camera.position.add(this.forward));
+  this.updatePatches(view.system);
 
   this.navigation=[];
   this.air.setVector3('viewer',this.camera.position);
@@ -296,7 +364,7 @@ export class FlightVisual {
   this.scene.clearColor.copyFrom(this.sky);
  }
 
- dispose(){this.worker?.terminate()}
+ dispose(){this.worker?.terminate();this.aa?.dispose(this.camera)}
 }
 
 /** Original GLB hardware uses the existing suit root and animation. */

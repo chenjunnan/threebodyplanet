@@ -1,8 +1,8 @@
 import type {Scenario} from './api';
-import {geodeticUnit, terrainHeight} from './physics';
+import {cross, dot, geodeticUnit, normalize, scale, sub, terrainHeight, tileNormal, type Vec3} from './physics';
 import {surfacePalette} from './surface-material';
 
-const worker = self as unknown as {onmessage: ((event: MessageEvent<{scenario:Scenario; quality:number}>) => void)|null; postMessage(data: unknown, transfer: Transferable[]): void};
+const worker = self as unknown as {onmessage: ((event: MessageEvent<{scenario:Scenario; quality:number; maxTextureSize:number}>) => void)|null; postMessage(data: unknown, transfer: Transferable[]): void};
 
 function regionalNoise(x:number,y:number,z:number){
  const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z);
@@ -18,10 +18,11 @@ function regionalNoise(x:number,y:number,z:number){
   mix(mix(hash(a,b,c+1),hash(a+1,b,c+1),u),mix(hash(a,b+1,c+1),hash(a+1,b+1,c+1),u),v),w);
 }
 
-worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number}>) => {
+worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number; maxTextureSize:number}>) => {
  const {scenario:sc,quality}=data;
- const width=quality<1?2048:quality===1?1024:quality<2?512:256, height=width/2;
- const columns=quality<1?512:quality===1?384:quality<2?256:160, rows=columns/2;
+ const width=Math.min(data.maxTextureSize,quality<1?3072:quality===1?2048:quality<2?1024:512);
+ const height=width/2;
+ const resolution=quality<1?80:quality===1?56:quality<2?32:20;
  const relief=sc.parameters.relief_m;
  const ice=sc.terrain_model.geology_profile?.condensed_ice_fraction??0;
  const mineral=surfacePalette({
@@ -33,7 +34,7 @@ worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number}>) =
   heights[y*width+x]=terrainHeight(unit,sc.terrain_modes,sc.terrain_model,
    relief,sc.parameters.terrain_shape_exponent);
  }
- const pixels=new Uint8Array(width*height*4);
+ const pixels=new Uint8Array(width*height*4), waterMask=new Uint8Array(width*height*4);
  const hasWater=sc.has_surface_water===true||sc.water_surface_visible===true;
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   const i=y*width+x, h=heights[i]!, latitude=90-(y+.5)*180/height;
@@ -44,34 +45,87 @@ worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number}>) =
   const unit=geodeticUnit(latitude,(x+.5)*360/width-180);
   const mottling=regionalNoise(unit[0]*18,unit[1]*18,unit[2]*18)*.84+
    regionalNoise(unit[0]*62+31,unit[1]*62-43,unit[2]*62+13)*.46-.65;
-  const reflectance=.94+.19*Math.tanh(elevation*4)+.22*mottling-.27*Math.min(1,slope*8);
+  const lithology=regionalNoise(19*unit[0]+92,19*unit[1]-31,19*unit[2]+63);
+  const reflectance=.94+.21*Math.tanh(elevation*4)+.33*mottling-.35*Math.min(1,slope*8);
   const depth=Math.max(0,Math.min(1,-elevation*13));
   // Ice distribution is a color proxy using the archived bulk ice inventory.
   const frost=Math.max(0,Math.min(.93,ice*(.32+.75*Math.abs(unit[2])**4+.32*Math.max(0,elevation))));
-  const land=mineral.map((c,k)=>(.17+.83*c)*reflectance*(1-frost)+[.76,.81,.85][k]!*frost);
+  const land=mineral.map((c,k)=>{
+   const tint=[.12+(lithology-.5)*.15,.12+(lithology-.5)*.05,.13-(lithology-.5)*.06][k]!;
+   return (tint+.88*c)*reflectance*(1-frost)+[.76,.81,.85][k]!*frost;
+  });
   const sea=[.12-.08*depth,.33-.23*depth,.42-.23*depth].map((c,k)=>
    c*(1-frost)+[.75,.84,.90][k]!*frost);
   const blend=hasWater?Math.max(0,Math.min(1,.5-(h-sc.sea_level_m)/Math.max(1,relief*.002))):0;
   for(let k=0;k<3;k++) pixels[i*4+k]=Math.round(255*Math.max(0,Math.min(1,land[k]!*(1-blend)+sea[k]!*blend)));
   pixels[i*4+3]=255;
+  // Babylon's StandardMaterial reads the specular texture as the actual
+  // specular color. Store physical-looking display reflectance in the mask.
+  const spec=Math.round(blend*(1-frost)*25);
+  waterMask.set([spec,spec,spec,255],i*4);
  }
- const positions=new Float32Array((columns+1)*(rows+1)*3),uv=new Float32Array((columns+1)*(rows+1)*2);
- const indices=new Uint32Array(columns*rows*6);
- let index=0;
- for(let y=0;y<=rows;y++)for(let x=0;x<=columns;x++){
-  const id=y*(columns+1)+x;
-  const [a,b,c]=geodeticUnit(90-y*180/rows,x*360/columns-180);
-  const ground=terrainHeight([a,b,c],sc.terrain_modes,sc.terrain_model,
+ const patches=[];
+ const transfers:Transferable[]=[pixels.buffer,waterMask.buffer];
+ const metresPerUnit=sc.radius_m/160;
+ const point=(unit:Vec3)=>{
+  const ground=terrainHeight(unit,sc.terrain_modes,sc.terrain_model,
    relief,sc.parameters.terrain_shape_exponent);
-  const radius=160*(1+(hasWater?Math.max(ground,sc.sea_level_m):ground)/sc.radius_m);
-  positions.set([radius*a,radius*c,radius*b],id*3);
-  uv.set([x/columns,y/rows],id*2);
-  if(y<rows&&x<columns){
-   const below=id+columns+1;
-   indices.set([id,below,id+1,id+1,below,below+1],index);
-   index+=6;
+  return scale(unit,(sc.radius_m+(hasWater?Math.max(ground,sc.sea_level_m):ground))/metresPerUnit);
+ };
+ for(let face=0;face<6;face++)for(let row=0;row<4;row++)for(let column=0;column<4;column++){
+  const tile={face,level:2,row,column},stride=resolution+1;
+  const center=tileNormal(tile,.5,.5),centerU=.5+Math.atan2(center[1],center[0])/(2*Math.PI);
+  const positions=new Float32Array(stride*stride*3),uv=new Float32Array(stride*stride*2);
+  const normals=new Float32Array(positions.length);
+  const points:Vec3[]=[];
+  for(let y=0;y<=resolution;y++)for(let x=0;x<=resolution;x++){
+   const unit=tileNormal(tile,x/resolution,y/resolution);
+   points.push(point(unit));
+   let u=.5+Math.atan2(unit[1],unit[0])/(2*Math.PI);
+   u-=Math.round(u-centerU);
+   if(Math.abs(unit[2])>.9999999)u=centerU;
+   uv.set([u,.5-Math.asin(unit[2])/Math.PI],(y*stride+x)*2);
   }
+  let error=0;
+  for(let y=0;y<=resolution;y++)for(let x=0;x<=resolution;x++){
+   const i=y*stride+x;
+   const unit=tileNormal(tile,x/resolution,y/resolution);
+   const edge=x===0||x===resolution||y===0||y===resolution;
+   let position=points[i]!,normal:Vec3;
+   if(edge){
+    // Snap odd boundary samples to their shared coarse chord on both faces.
+    if(x%2)position=scale(sub(points[i-1]!,scale(points[i+1]!,-1)),.5);
+    if(y%2)position=scale(sub(points[i-stride]!,scale(points[i+stride]!,-1)),.5);
+    const e=normalize(cross(Math.abs(unit[2])>.99?[0,1,0]:[0,0,1],unit));
+    const n=cross(unit,e),d=1/(8*resolution);
+    const offset=(axis:Vec3,direction:number)=>point(normalize(sub(unit,scale(axis,-d*direction))));
+    normal=normalize(cross(sub(offset(e,1),offset(e,-1)),sub(offset(n,1),offset(n,-1))));
+   }else {
+    const du=sub(points[i+1]!,points[i-1]!),dv=sub(points[i+stride]!,points[i-stride]!);
+    normal=normalize(cross(du,dv));
+    if(dot(normal,unit)<0)normal=scale(normal,-1);
+    if(x%2)error=Math.max(error,Math.abs(dot(sub(position,
+     scale(sub(points[i-1]!,scale(points[i+1]!,-1)),.5)),unit))*metresPerUnit);
+    if(y%2)error=Math.max(error,Math.abs(dot(sub(position,
+     scale(sub(points[i-stride]!,scale(points[i+stride]!,-1)),.5)),unit))*metresPerUnit);
+   }
+   positions.set([position[0],position[2],position[1]],i*3);
+   normals.set([normal[0],normal[2],normal[1]],i*3);
+  }
+  const orientation=dot(center,cross(sub(points[1]!,points[0]!),sub(points[stride]!,points[0]!)));
+  const grid=(step:number)=>{
+   const indices=new Uint16Array((resolution/step)**2*6);
+   let cursor=0;
+   for(let y=0;y<resolution;y+=step)for(let x=0;x<resolution;x+=step){
+    const i=y*stride+x,b=i+step*stride,c=i+step,d=b+step;
+    indices.set(orientation>0?[i,c,b,c,d,b]:[i,b,c,c,b,d],cursor);
+    cursor+=6;
+   }
+   return indices;
+  };
+  const indices=grid(1),coarse=grid(2);
+  patches.push({center, error, positions,normals,uv,indices,coarse});
+  transfers.push(positions.buffer,normals.buffer,uv.buffer,indices.buffer,coarse.buffer);
  }
- worker.postMessage({width,height,columns,pixels,positions,uv,indices},
-  [pixels.buffer,positions.buffer,uv.buffer,indices.buffer]);
+ worker.postMessage({width,height,pixels,waterMask,patches},transfers);
 };

@@ -124,3 +124,9 @@ P2.3 可在扫描接口上增加探索目标、日志和已发现地点。
 扩展科学归档世界的飞行可见范围、行星几何、恒星导航和高品质地貌。地貌 v4 以新修订绑定已经核验的科学输入及独立地形来源哈希。Draft PR 等待用户在实际 Game 中验收，P2.4 生存系统继续暂缓。
 
 [轨道渲染](P236_BIS_ORBIT_RENDERING_SPEC.md) · [环境美术](P236_TER_ENVIRONMENT_ART_SPEC.md) · [验收](development/P236_BIS_TER_ACCEPTANCE.md)
+
+### P2.3.7 高精度轨道、低空环境及多成分云系
+
+在归档科学与 Game 一体架构上开发高精度分块行星、低空装饰与温压云诊断。独立工作坊验证 48 种美术形态，真实世界继续受归档库存、相态和适用域限制。P2.4 暂缓。
+
+[实施规格](P237_IMPLEMENTATION_SPEC.md) · [科学诊断报告](development/P237_SCIENCE_REPORT.md) · [验收](development/P237_ACCEPTANCE.md)

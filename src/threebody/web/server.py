@@ -360,7 +360,10 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 return
             atmosphere_match = re.fullmatch(r"/api/v1/environment/([^/]+)/atmosphere", path)
             if atmosphere_match:
-                from threebody.web.atmosphere_column import atmosphere_diagnostics, atmosphere_surface
+                from threebody.web.atmosphere_column import (
+                    atmosphere_diagnostics,
+                    atmosphere_surface,
+                )
 
                 run_id = unquote(atmosphere_match.group(1))
                 require_available(self.artifact_root, run_id)

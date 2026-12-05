@@ -20,7 +20,8 @@ def audit(root, rows):
         current = readiness(root, run)
         if not current["can_enter_game"]:
             raise ValueError(f"{run} failed admission")
-        for field in ("initial_state_sha256", "environment_result_sha256", "terrain_contract_sha256"):
+        identity = ("initial_state_sha256", "environment_result_sha256", "terrain_contract_sha256")
+        for field in identity:
             if current[field] != expected[field]:
                 raise ValueError(f"{run} changed {field}")
         reader = world_archive(root, run)

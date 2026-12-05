@@ -1,0 +1,72 @@
+{
+  "schema_version": "p237.streaming.v1",
+  "height_basis": "clearance above actual support surface in metres, NOT reference radius altitude",
+  "quality_reference": "High/Ultra",
+  "radius_knots": [
+    {
+      "clearance_m": 0,
+      "large_m": 1000,
+      "medium_m": 300,
+      "small_m": 120,
+      "micro_m": 40
+    },
+    {
+      "clearance_m": 5,
+      "large_m": 1000,
+      "medium_m": 300,
+      "small_m": 120,
+      "micro_m": 40
+    },
+    {
+      "clearance_m": 20,
+      "large_m": 1500,
+      "medium_m": 500,
+      "small_m": 200,
+      "micro_m": 60
+    },
+    {
+      "clearance_m": 50,
+      "large_m": 2500,
+      "medium_m": 800,
+      "small_m": 300,
+      "micro_m": 80
+    },
+    {
+      "clearance_m": 100,
+      "large_m": 4000,
+      "medium_m": 1500,
+      "small_m": 500,
+      "micro_m": 100
+    },
+    {
+      "clearance_m": 500,
+      "large_m": 8000,
+      "medium_m": 3000,
+      "small_m": 800,
+      "micro_m": 0
+    }
+  ],
+  "quality_multipliers": {
+    "Low": 0.35,
+    "Medium": 0.65,
+    "High": 1,
+    "Ultra": 1.25
+  },
+  "projected_pixel_min": {
+    "large": 1.5,
+    "medium": 2,
+    "small": 2.5,
+    "micro": 3
+  },
+  "hysteresis": {
+    "unload_radius_ratio": 1.2,
+    "minimum_residency_s": 2,
+    "transition_s": 0.35
+  },
+  "prefetch": {
+    "seconds_ahead": 2,
+    "max_extra_m": 4000
+  },
+  "collision_policy": "separate bounded local swept collision and landing readiness; visual far proxies never replace near support; micro no independent collision",
+  "note": "interpolate 0–100 m continuously; at 500 m fade micro out and switch distant geometry to regional proxy; budgets, not guarantees"
+}
