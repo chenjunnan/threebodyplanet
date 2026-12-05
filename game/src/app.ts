@@ -4,7 +4,7 @@ import {Light} from '@babylonjs/core/Lights/light';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
 import {Vector3} from '@babylonjs/core/Maths/math';
 import {Scene} from '@babylonjs/core/scene';
-import {bodies,environmentPoint,worldReadiness,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness,type Body,type TrajectoryPoint} from './api';
+import {bodies,environmentPoint,spectralLighting,worldReadiness,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness,type Body,type TrajectoryPoint} from './api';
 import {environmentField,formatField,surfaceStyle,weatherState} from './environment';
 import {OpticalSkyVisual} from './optics-visual';
 import {length,localToEcef,normalize,sub,wrapLongitudeDeg,type Vec3} from './physics';
@@ -153,6 +153,8 @@ class Game{
  private readonly adaptive=new AdaptiveResolution();
  private renderScale=1.5;private adaptiveEnabled=false;
  private envAbort:AbortController|null=null;private saveTimer:number|null=null;private availabilityTimer:number|null=null;
+ private spectralAbort:AbortController|null=null;
+ private spectralQuery:{t:number;lat:number;lon:number;height:number;sent:number}|null=null;
  private retired=false;private checkingAvailability=false;
  private readonly lifetime=new AbortController();
  private terrain!:TerrainManager;private weather!:WeatherVisual;private sc!:Scenario;
@@ -566,6 +568,41 @@ class Game{
   if(this.flightGlobal)return this.flight.height;
   return this.worldElevation+this.camera.position.y-this.groundReference;
  }
+ private async refreshSpectral(height:number){
+  if(this.reference||this.profile.has('sky')||this.retired)return;
+  const caps=this.engine.getCaps();
+  if(!caps.textureFloat||!caps.textureFloatLinearFiltering){
+   this.optics.setSpectral(null,'FLOAT_LINEAR_TEXTURE_UNAVAILABLE');return;
+  }
+  const old=this.spectralQuery,now=performance.now();
+  const {t,lat,lon}=this;
+  if(old&&(now-old.sent<1500||Math.abs(t-old.t)<24&&Math.abs(lat-old.lat)<.01&&
+   Math.abs(wrapLongitudeDeg(lon-old.lon))<.01&&Math.abs(height-old.height)<Math.max(22,Math.abs(height)*.02)))return;
+  this.spectralQuery={t,lat,lon,height,sent:now};
+  this.spectralAbort?.abort();
+  const abort=new AbortController();this.spectralAbort=abort;
+  try{
+   const {source,optics}=await spectralLighting(this.id,t,lat,lon,height,abort.signal);
+   if(abort.signal.aborted)return;
+   if(source.run_id!==this.id||source.initial_sha256!==this.hash||
+     source.environment_sha256!==this.sc.integrated_environment_result_sha256||
+     source.terrain_sha256!==this.sc.terrain_contract_sha256||source.t_s!==t||
+     source.latitude_deg!==lat||source.longitude_deg!==lon||source.height_m!==height||
+     optics.model!=='atmospheric_optics_v4')throw Error('SOURCE_MISMATCH');
+   if(optics.quality==='UNAVAILABLE'){this.optics.setSpectral(null,optics.reason);return}
+   const lut=optics.sky_view;
+   if(!/^[0-9a-f]{64}$/.test(optics.optics_sha256)||lut.projection!=='AZIMUTH_SIGNED_SQRT_ELEVATION'||
+     lut.size[0]!==64||lut.size[1]!==32||lut.linear_srgb.length!==64*32*3||
+     !lut.linear_srgb.every(Number.isFinite)||optics.stars.length!==3||
+     optics.stars.some((star,i)=>star.id!==STAR_IDS[i]||star.direction_enu.length!==3||
+      star.direct_color.linear_srgb.length!==3||!star.direct_color.linear_srgb.every(Number.isFinite)))
+    throw Error('INVALID_V4_LIGHTING_FRAME');
+   this.optics.setSpectral(optics);
+  }catch(error){
+   if(!abort.signal.aborted){this.optics.setSpectral(null,'V4_REQUEST_FAILED '+String(error));
+    this.spectralQuery=null;}
+  }
+ }
  private async refresh(force=false,heightM?:number){
   const now=performance.now();
   if(this.flight.active&&heightM!==undefined&&heightM>100000)return;
@@ -677,6 +714,7 @@ class Game{
   });
   this.jumpQueued=false;
   if(this.flightGlobal){
+   this.optics.disableLocalRendering();
    this.ui.crosshair.hidden=true;
    this.updateClouds();
    const submit=performance.now();
@@ -690,12 +728,14 @@ class Game{
   }
   this.updatePosition(dt);
   const eyeHeight=this.observerHeight();
-  const stars=this.optics.render(dt,this.t,this.lat,this.lon,eyeHeight,this.camera.position);
+  const stars=this.optics.render(dt,this.t,this.lat,this.lon,eyeHeight,this.camera.position,
+    !this.post,this.artOptions.get('exposure')==='auto');
+  void this.refreshSpectral(eyeHeight);
   this.weather.setClearance(this.flight.active?this.flightClearance:0);
   this.terrain.setHaze(this.weather.heightHaze);
   this.weather.tick(this.feet);
   this.updateClouds();
-  this.terrain.tickMaterials(dt,this.optics.displaySky,this.optics.waterGlints);
+  this.terrain.tickMaterials(dt,this.optics.skyLighting,this.optics.waterGlints);
   if(!this.profile.has('shadows'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
   if(!this.flight.active&&!this.profile.has('devices'))this.exploration.tick(this.feet,started,this.camera.rotation.y,this.quality);
@@ -708,6 +748,8 @@ class Game{
   void this.refresh(false,eyeHeight);
   if(this.monitor.publish){
    get('#stars').textContent=stars.join('　');
+   if(this.optics.actualModel)get('#optics-status').textContent=this.optics.actualModel+
+    (this.optics.fallbackReason?' · '+this.optics.fallbackReason:' · 可见光单次分子散射');
    get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)
     +'°　海拔 '+this.worldElevation.toFixed(1)+' m　动作 '+this.motion.state;
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
@@ -764,7 +806,7 @@ class Game{
   }
   const camera=this.scene.activeCamera as FreeCamera;
   clouds.update(camera,frame,this.t,this.quality,this.systemView,vectors,powers,
-   this.optics.cloudLightColors(!frame),this.optics.displaySky);
+   this.optics.cloudLightColors(!frame),this.optics.skyLighting);
  }
  private holdInput(){this.keys.clear();this.jumpQueued=false;this.motion.stopHorizontal()}
  private pose():SavedPose{
@@ -834,7 +876,7 @@ class Game{
   };
  }
  dispose(){
-  this.lifetime.abort();this.envAbort?.abort();this.cloudAbort?.abort();
+  this.lifetime.abort();this.envAbort?.abort();this.spectralAbort?.abort();this.cloudAbort?.abort();
   if(this.saveTimer!==null)window.clearInterval(this.saveTimer);
   if(this.availabilityTimer!==null)window.clearInterval(this.availabilityTimer);
   this.engine.stopRenderLoop();

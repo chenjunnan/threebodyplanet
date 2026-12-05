@@ -387,13 +387,22 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 params = parse_qs(parts.query, strict_parsing=True, keep_blank_values=True)
                 required = ("t_s", "latitude_deg", "longitude_deg")
                 optional = ("height_m", "elevation_deg", "azimuth_deg")
-                if (not set(required) <= params.keys() or params.keys() - set(required + optional)
+                if (not set(required) <= params.keys()
+                        or params.keys() - (set(required + optional) | {"sky_view"})
                         or any(len(v) != 1 for v in params.values())):
                     raise ValueError("spectrum requires one time and coordinates")
                 values = [float(params.get(key, ["0"])[0]) for key in required + optional]
-                self._json(HTTPStatus.OK, query_spectrum(
-                    world_archive(self.artifact_root, run_id), *values,
-                ))
+                sky_view = params.get("sky_view", ["0"])[0]
+                if sky_view not in {"0", "1"}:
+                    raise ValueError("sky_view must be 0 or 1")
+                reader = world_archive(self.artifact_root, run_id)
+                if sky_view == "1":
+                    from threebody.web.environment_v2_science import game_lighting_spectrum
+
+                    spectrum = game_lighting_spectrum(self.artifact_root, run_id, reader, *values)
+                else:
+                    spectrum = query_spectrum(reader, *values)
+                self._json(HTTPStatus.OK, spectrum)
                 return
             environment_match = re.fullmatch(
                 r"/api/v1/environment/([^/]+)/(point|series)", path

@@ -45,7 +45,9 @@ def capture(root, out, keys, wait_v4):
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda e, errors=errors: errors.append(str(e)))
-            page.on("console", lambda e, errors=errors: errors.append(e.text) if e.type == "error" else None)
+            page.on("console", lambda e, errors=errors: (
+                errors.append(e.text) if e.type == "error" else None
+            ))
             page.goto(f"{base}/game/?{params}", wait_until="domcontentloaded")
             page.locator("#runs option").first.wait_for(state="attached", timeout=90000)
             page.locator("#enter").click()
@@ -59,7 +61,8 @@ def capture(root, out, keys, wait_v4):
                 wait_game(page, "game.flight.clearanceM >= arg-1", fly, timeout=90000)
             if wait_v4 and key != "T03":
                 wait_game(page, "game.optics.actualModel==='atmospheric_optics_v4' || "
-                          "Boolean(game.optics.fallbackReason)", timeout=45000)
+                          "Boolean(game.optics.fallbackReason && game.optics.fallbackReason !== 'PENDING')",
+                          timeout=45000)
             page.wait_for_timeout(1100)
             identity = ("world_id", "revision_id", "initial_state_sha256")
             meta = {name: info[name] for name in identity}
@@ -71,7 +74,10 @@ def capture(root, out, keys, wait_v4):
                 ocean:g.terrain.flooded?'water-or-ice':null,
                 camera_absolute_altitude_m:d.observerHeightM};
             }"""))
-            rows.append(shot(page, meta, key, "fixed", out))
+            try:
+                rows.append(shot(page, meta, key, "fixed", out))
+            except RuntimeError as exc:
+                raise RuntimeError(str(exc), errors[:8], meta) from exc
             if errors:
                 raise RuntimeError(errors[:4])
             context.close()

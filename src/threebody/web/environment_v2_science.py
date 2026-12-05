@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
+
+import numpy as np
 
 from threebody.physics.environment.atmospheric_optics import OpticalStar, stellar_local_frame
 from threebody.physics.environment.atmospheric_optics_v4 import MODEL_ID, layered_visible_optics
 from threebody.physics.environment.liquid_properties import pure_liquid_properties
 from threebody.physics.environment.phase_equilibrium import pure_phase_candidates
-from threebody.web.atmosphere_column import _sample_column
+from threebody.web.atmosphere_column import _geodetic, _sample_column, atmosphere_surface
 from threebody.web.integrated_environment_science import (
     _cell_id,
     _point_payload,
@@ -15,7 +18,27 @@ from threebody.web.integrated_environment_science import (
 )
 
 
-def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation_deg, azimuth_deg):
+@lru_cache(maxsize=12)
+def game_lighting_spectrum(root, run_id, reader, t_s, lat, lon, height_m, elevation, azimuth):
+    """Use the archived terrain elevation as the datum for the local radial column."""
+    from threebody.web.planet_scenarios import environment_terrain_height
+
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError("invalid spectrum location")
+    scene = atmosphere_surface(reader, root, run_id)
+    params = scene["parameters"]
+    surface = float(environment_terrain_height(
+        np.array([_geodetic(lat, lon)]), scene["terrain_modes"], scene["terrain_model"],
+        params["relief_m"], params["terrain_shape_exponent"],
+    )[0])
+    return query_spectrum(
+        reader, t_s, lat, lon, height_m, elevation, azimuth, include_sky_view=True,
+        surface_altitude_m=surface, terrain_sha256=scene["terrain_contract_sha256"],
+    )
+
+
+def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation_deg, azimuth_deg,
+                   *, include_sky_view=False, surface_altitude_m=0.0, terrain_sha256=None):
     if not all(math.isfinite(x) for x in (
         t_s, latitude_deg, longitude_deg, height_m, elevation_deg, azimuth_deg,
     )) or not (-90 <= latitude_deg <= 90 and -180 <= longitude_deg <= 180
@@ -33,6 +56,8 @@ def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation
         ),
     )
     source = {
+        "run_id": reader.manifest["run_id"],
+        "terrain_sha256": terrain_sha256,
         "initial_sha256": reader.forcing.source_contract["initial_state_sha256"],
         "environment_sha256": reader.manifest["result_sha256"],
         "forcing_sha256": reader.forcing.source_sha256,
@@ -42,6 +67,7 @@ def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation
         "latitude_deg": latitude_deg,
         "longitude_deg": longitude_deg,
         "height_m": height_m,
+        "optical_surface_altitude_m": surface_altitude_m,
         "cell_id": cell_id,
     }
     fields = point["fields"]
@@ -56,9 +82,10 @@ def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation
         "dynamic_chemistry": {"quality": "UNAVAILABLE", "reason": "NO_V2_CHEMISTRY_ARCHIVE"},
         "surface_liquid": {"archived_water_kg_m2": water, "pure_water_reference": liquid},
     }
-    if (status not in {"PARAMETERIZED", "VACUUM"} or not 0 <= height_m <= 100_000
+    view_height_m = height_m - surface_altitude_m
+    if (status not in {"PARAMETERIZED", "VACUUM"} or not 0 <= view_height_m <= 100_000
             or status == "PARAMETERIZED" and len(layers) < 2):
-        reason = "OUTSIDE_VIEW_HEIGHT_DOMAIN" if not 0 <= height_m <= 100_000 else status
+        reason = "OUTSIDE_VIEW_HEIGHT_DOMAIN" if not 0 <= view_height_m <= 100_000 else status
         result["optics"] = {"model": MODEL_ID, "quality": "UNAVAILABLE", "reason": reason}
         return result
     frame = stellar_local_frame(
@@ -76,6 +103,7 @@ def query_spectrum(reader, t_s, latitude_deg, longitude_deg, height_m, elevation
     direction = (math.cos(elevation)*math.sin(azimuth), math.sin(elevation),
                  math.cos(elevation)*math.cos(azimuth))
     result["optics"] = layered_visible_optics(
-        config.planet_radius_m, height_m, layers, gas, stars, direction, source,
+        config.planet_radius_m + surface_altitude_m, view_height_m, layers, gas, stars, direction,
+        source, include_sky_view=include_sky_view,
     )
     return result

@@ -46,6 +46,30 @@ export interface OpticalFrame {
   };
 }
 export interface OpticalView { heightM: number; elevationDeg: number; azimuthDeg: number }
+export interface SpectralSkyLut {
+  size: [number,number];projection:'AZIMUTH_SIGNED_SQRT_ELEVATION';linear_srgb:number[];
+}
+export interface SpectralLightingSource {
+  run_id:string;initial_sha256:string;environment_sha256:string;terrain_sha256:string;
+  t_s:number;latitude_deg:number;longitude_deg:number;height_m:number;
+  optical_surface_altitude_m:number;
+}
+export interface SpectralStar {
+  id:string; elevation_deg:number; angular_radius_rad:number; direction_enu:Vec3;
+  visible_disk_fraction:number; direct_color:OpticalColor;incident_color:OpticalColor;
+}
+export interface SpectralLightingFrame {
+  model:'atmospheric_optics_v4';quality:'CLEAR_MOLECULAR_SINGLE_SCATTER'|'VACUUM';
+  source:SpectralLightingSource;stars:SpectralStar[];sky_view:SpectralSkyLut;
+  optics_sha256:string;limitations:Record<string,string>;
+}
+export function spectralLighting(run:string,t:number,lat:number,lon:number,height:number,signal:AbortSignal){
+  const query=new URLSearchParams({t_s:String(t),latitude_deg:String(lat),longitude_deg:String(lon),
+    height_m:String(height),sky_view:'1'});
+  return request<{source:SpectralLightingSource;optics:SpectralLightingFrame|{
+    model:'atmospheric_optics_v4';quality:'UNAVAILABLE';reason:string;
+  }}>('/api/v1/environment/'+encodeURIComponent(run)+'/spectrum?'+query,{signal});
+}
 export interface EnvironmentPoint{atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
 async function request<T>(url:string,init?:RequestInit):Promise<T>{const r=await fetch(url,init);if(!r.ok)throw Error(String(r.status)+' '+await r.text());return r.json()as Promise<T>}
 export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v1/worlds/catalog')).worlds;

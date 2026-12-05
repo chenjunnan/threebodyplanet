@@ -1,4 +1,4 @@
-from math import cos, radians, sin
+from math import cos, pi, radians, sin
 
 import numpy as np
 import pytest
@@ -147,3 +147,25 @@ def test_spherical_optics_angle_series_vacuum_and_linear_star_addition():
         vacuum["stars"][0]["incident_w_m2_per_bin"],
     )
     assert vacuum["stars"][2]["visible_disk_fraction"] == 0
+
+
+def test_render_sky_view_uses_the_layered_spectral_radiance():
+    radius = 6_371_000.
+    orbit = 1.5e11
+    star = OpticalStar("star-1", 3.828e26, 6.957e8, (0, orbit*.12, orbit))
+    layers = [{"z_m": 1000.*i, "P_Pa": 101325*np.exp(-i/8), "T_K": 280} for i in range(32)]
+    x, y = 7, 20
+    azimuth = (x+.5)*2*pi/64
+    elevation = (2*(y+.5)/32-1)**2*pi/2
+    direction = (cos(elevation)*sin(azimuth), sin(elevation), cos(elevation)*cos(azimuth))
+    model = layered_visible_optics(
+        radius, 10, layers, {"nitrogen": 1.}, [star], direction, {}, include_sky_view=True,
+    )
+    grid = np.array(model["sky_view"]["linear_srgb"]).reshape(32, 64, 3)
+    assert model["sky_view"]["size"] == [64, 32]
+    assert grid[y, x] == pytest.approx(model["directional_sky_color"]["linear_srgb"], rel=.004)
+    assert not np.allclose(grid[y, x], grid[y, x+32])
+    vacuum = layered_visible_optics(
+        radius, 10, [], {}, [star], direction, {}, include_sky_view=True,
+    )
+    assert not any(vacuum["sky_view"]["linear_srgb"])

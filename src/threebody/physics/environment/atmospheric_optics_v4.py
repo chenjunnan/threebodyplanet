@@ -10,6 +10,7 @@ from threebody.physics.environment.atmospheric_optics import (
     AVOGADRO,
     GAS_R,
     SPECTRAL_REFERENCE_SHA256,
+    XYZ_TO_SRGB,
     OpticalStar,
     _colors,
     blackbody,
@@ -43,9 +44,66 @@ def _paths(origin_radius, mu, radii):
     return np.diff(inside, axis=-1)
 
 
+def sky_view_lut(radial, radii, density, rayleigh, extinction, sources):
+    """Directional single-scattered radiance, with denser samples at the horizon."""
+    width, height = 64, 32
+    azimuth = (np.arange(width) + .5) * (2*math.pi / width)
+    vertical = 2 * (np.arange(height) + .5) / height - 1
+    elevation = np.sign(vertical) * vertical**2 * math.pi / 2
+    rays = np.array(np.broadcast_arrays(
+        np.cos(elevation[:, None]) * np.sin(azimuth), np.sin(elevation[:, None]),
+        np.cos(elevation[:, None]) * np.cos(azimuth),
+    )).reshape(3, -1).T
+    values = np.zeros((len(rays), 3))
+    if not density.size:
+        return width, height, values
+    mu = rays[:, 1]
+    near, far, _ = _roots(radial, mu[:, None], radii[None, :])
+    impact_ground = radial**2 * (1 - mu**2)
+    limit = np.where((mu < 0) & (impact_ground < radii[0]**2), near[:, 0], np.inf)
+    starts = np.concatenate((near[:, 1:], np.maximum(near[:, 1:], far[:, :-1])), axis=1)
+    ends = np.concatenate((np.minimum(far[:, 1:], near[:, :-1]), far[:, 1:]), axis=1)
+    # The first interval covers the incoming traverse of a shell. When the
+    # ray misses the inner boundary, only the second interval is nonempty.
+    ends = np.minimum(ends, limit[:, None])
+    view_index, segment = np.nonzero(ends > starts)
+    distance = (ends[view_index, segment] + starts[view_index, segment]) / 2
+    position = rays[view_index] * distance[:, None]
+    position[:, 1] += radial
+    point_radius = np.linalg.norm(position, axis=1)
+    normals = position / point_radius[:, None]
+    reverse = -np.einsum("ij,ij->i", normals, rays[view_index])
+    past = np.einsum("ij,j->i", _paths(radial, -mu, radii), density)
+    outgoing = np.maximum(0, np.einsum(
+        "ij,j->i", _paths(point_radius[:, None], reverse, radii), density,
+    ) - past[view_index])
+    mass = (ends[view_index, segment] - starts[view_index, segment]) * density[
+        segment % len(density)
+    ]
+    visible_rgb = spectral_data()[:, 1:4] @ XYZ_TO_SRGB.T
+    for direction, incident in sources:
+        toward = np.einsum("ij,j->i", normals, direction)
+        unobscured = (toward >= 0) | (point_radius**2 * (1-toward**2) >= radii[0]**2)
+        selected = np.flatnonzero(unobscured)
+        incident_scatter = incident * rayleigh
+        for offset in range(0, selected.size, 8192):
+            active = selected[offset:offset+8192]
+            incoming = np.einsum("ij,j->i", _paths(
+                point_radius[active, None], toward[active], radii,
+            ), density)
+            scatter_cos = np.einsum("ij,j->i", rays[view_index[active]], direction)
+            factor = mass[active] * (3*(1+scatter_cos**2)/(16*math.pi))
+            depths = incoming + outgoing[active]
+            spectrum = np.exp(-depths[:, None] * extinction) * incident_scatter
+            colors = np.einsum("ij,jk->ik", spectrum, visible_rgb)
+            np.add.at(values, view_index[active], colors*factor[:, None])
+    return width, height, values
+
+
 def layered_visible_optics(
     radius_m: float, observer_height_m: float, layers: list[dict],
     mixture: dict[str, float], stars: list[OpticalStar], view_enu, source: dict,
+    *, include_sky_view: bool = False,
 ) -> dict:
     """Integrate molecular extinction across spherical, piecewise-constant layers."""
     height = float(observer_height_m)
@@ -88,6 +146,7 @@ def layered_visible_optics(
     view_distance = _paths(radial, view[1], radii)[0]
     extinction_xs = rayleigh_xs + absorption_xs
     angle_mu = np.clip(view[1], -1, 1)
+    sources = []
     for star in stars:
         position = np.array(star.position_enu_m, dtype=float)
         distance = np.linalg.norm(position)
@@ -100,6 +159,7 @@ def layered_visible_optics(
         fraction, angles, weights = disk_rays(elevation, angular, horizon)
         _, bins = blackbody(star.luminosity_w, star.radius_m)
         incident = bins * (star.luminosity_w / (4 * math.pi * distance**2))
+        sources.append((direction, incident))
         molecular_column = _paths(radial, np.sin(angles), radii) @ number_density
         rayleigh_depth = molecular_column[:, None] * rayleigh_xs
         absorption_depth = molecular_column[:, None] * absorption_xs
@@ -148,6 +208,10 @@ def layered_visible_optics(
             "id": star.id,
             "elevation_deg": math.degrees(elevation),
             "visible_disk_fraction": fraction,
+            "direction_enu": direction.tolist(),
+            "angular_radius_rad": angular,
+            "direct_color": _colors(direct, 20.0),
+            "incident_color": _colors(incident, 20.0),
             "incident_w_m2_per_bin": incident.tolist(),
             "direct_w_m2_per_bin": direct.tolist(),
             "sky_w_m2_sr_per_bin": sky.tolist(),
@@ -172,4 +236,12 @@ def layered_visible_optics(
         },
         "source": {**source, "visible_reference_sha256": SPECTRAL_REFERENCE_SHA256},
     }
+    if include_sky_view:
+        width, rows, linear = sky_view_lut(
+            radial, radii, number_density, rayleigh_xs, extinction_xs, sources,
+        )
+        payload["sky_view"] = {
+            "size": [width, rows], "projection": "AZIMUTH_SIGNED_SQRT_ELEVATION",
+            "linear_srgb": linear.ravel().tolist(),
+        }
     return {**payload, "optics_sha256": sha256_json(payload)}
