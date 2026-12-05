@@ -103,4 +103,5 @@ export class SpectralSkyView {
   }
 
   get textureSize(){ return this.size }
+  get reflectionTexture(){return this.texture}
 }

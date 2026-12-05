@@ -1,6 +1,9 @@
 import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { UniformBuffer } from '@babylonjs/core/Materials/uniformBuffer';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import type { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { SKY_WHITE } from './spectral-sky-view';
 import { dot, type LocalFrame, type Vec3 } from './physics';
 
 const TAU=2*Math.PI;
@@ -30,13 +33,16 @@ export class OceanWaves extends MaterialPluginBase {
   liquid=false;
   quality=1.5;
   sky:Vec3=[0,0,0];
+  skyLut:Texture|null=null;
   suns:readonly {direction:Vec3;color:Vec3}[]=[];
   private readonly ecef:Vec3[];
   private local:Vec3[];
   private offsets:number[];
   private frequencies:number[];
+  private readonly blank:RawTexture;
   constructor(material:StandardMaterial,seed:number,gravity:number){
     super(material,'OceanWaves',210,{},true,true);
+    this.blank=RawTexture.CreateRGBATexture(new Uint8Array(4),1,1,material.getScene(),false);
     const turn=(seed>>>0)%1021*.00982;
     this.ecef=[...bands.map(band=>band.wavelength),48,31].map((wavelength,i)=>{
       const angle=turn+i*2.399963, tilt=Math.sin(i*1.38+turn)*.68;
@@ -59,12 +65,19 @@ export class OceanWaves extends MaterialPluginBase {
     this.offsets=this.ecef.map((k,i)=>(dot(k,frame.originEcef)+i*1.78)%TAU);
   }
   getUniforms(){
-    const uniforms=['oceanParams','oceanSky',...names,...groups,...sunDirections,...sunColors];
+    const uniforms=['oceanParams','oceanSky','oceanEye',...names,...groups,...sunDirections,...sunColors];
     return {ubo:uniforms.map(name=>({name,size:4,type:'vec4'})),
+      vertex:['oceanParams','oceanEye',...names.slice(0,2),...groups].map(name=>
+        `uniform vec4 ${name};`).join('\n'),
       fragment:uniforms.map(name=>`uniform vec4 ${name};`).join('\n')};
   }
+  getAttributes(attributes:string[]){attributes.push('oceanDepthSpacing')}
+  getSamplers(samplers:string[]){samplers.push('oceanSkyLut')}
   bindForSubMesh(buffer:UniformBuffer){
-    buffer.updateFloat4('oceanParams',this.liquid?this.bandCount:0,0,0,0);
+    const eye=this._material.getScene().activeCamera?.globalPosition;
+    buffer.updateFloat4('oceanParams',this.liquid?this.bandCount:0,this.skyLut?1:0,SKY_WHITE,0);
+    buffer.updateFloat4('oceanEye',eye?.x??0,eye?.y??0,eye?.z??0,0);
+    buffer.setTexture('oceanSkyLut',this.skyLut??this.blank);
     buffer.updateFloat4('oceanSky',...this.sky,0);
     for(const [i,name] of sunDirections.entries()){
       buffer.updateFloat4(name,...(this.suns[i]?.direction??[0,0,0]),0);
@@ -75,9 +88,26 @@ export class OceanWaves extends MaterialPluginBase {
       buffer.updateFloat4(name,...this.local[i]!,phase);
     }
   }
-  getCustomCode(type:string){
+  getCustomCode(type:string):Record<string,string>|null{
+    if(type==='vertex')return {
+      CUSTOM_VERTEX_DEFINITIONS:'attribute vec2 oceanDepthSpacing; varying float oceanWaterDepth;',
+      CUSTOM_VERTEX_UPDATE_WORLDPOS:`
+        oceanWaterDepth=oceanDepthSpacing.x;
+        if(oceanParams.x>0.){
+          float fade=1.-smoothstep(85.,190.,length(worldPos.xyz-oceanEye.xyz));
+          float wet=smoothstep(0.,2.6,oceanDepthSpacing.x);
+          float scale0=1.-smoothstep(3.,8.,oceanDepthSpacing.y);
+          float scale1=1.-smoothstep(1.4,4.,oceanDepthSpacing.y);
+          float envelope=.73+.27*cos(dot(worldPos.xyz,oceanGroup0.xyz)+oceanGroup0.w
+                                     +dot(worldPos.xyz,oceanGroup1.xyz)+oceanGroup1.w);
+          float phase0=dot(worldPos.xyz,oceanWave0.xyz)+oceanWave0.w;
+          float phase1=dot(worldPos.xyz,oceanWave1.xyz)+oceanWave1.w;
+          worldPos.y+=wet*fade*envelope*(.34*scale0*sin(phase0)+.12*scale1*sin(phase1));
+        }`,
+    };
     if(type!=='fragment')return null;
-    return {CUSTOM_FRAGMENT_BEFORE_LIGHTS:`
+    return {CUSTOM_FRAGMENT_DEFINITIONS:'uniform sampler2D oceanSkyLut; varying float oceanWaterDepth;',
+      CUSTOM_FRAGMENT_BEFORE_LIGHTS:`
       if(oceanParams.x>0.){
         vec3 gradient=vec3(0.);
         vec2 oceanGroups=vec2(dot(vPositionW,oceanGroup0.xyz)+oceanGroup0.w,
@@ -92,12 +122,23 @@ export class OceanWaves extends MaterialPluginBase {
         // F0 ≈ ((1.333-1)/(1.333+1))² for water and air. The sky and
         // broadened stellar glints approximate unresolved wave facets.
         float fresnel=.0204+.9796*pow(grazing,5.);
-        color.rgb=mix(color.rgb,oceanSky.rgb*(.48+.52*max(0.,reflection.y)),fresnel*.84);
+        vec3 ambientReflection=oceanSky.rgb*(.48+.52*max(0.,reflection.y));
+        if(oceanParams.y>.5){
+          float elevation=asin(clamp(reflection.y,0.,1.))/1.570796327;
+          float azimuth=atan(reflection.x,reflection.z)/6.283185307;
+          vec3 sky=max(vec3(0.),texture2D(oceanSkyLut,
+            vec2(fract(azimuth),.5+.5*sqrt(elevation))).rgb)/oceanParams.z;
+          float reflectedSky=smoothstep(-.05,.07,reflection.y);
+          ambientReflection=mix(ambientReflection*.36,toGammaSpace(sky),reflectedSky);
+        }
+        float shore=1.-exp(-max(0.,oceanWaterDepth)*.16);
+        color.rgb=mix(color.rgb*vec3(.86,1.09,1.08),color.rgb,shore);
+        color.rgb=mix(color.rgb,ambientReflection,fresnel*.84);
         vec3 glints=vec3(0.);
         ${sunDirections.map((direction,i)=>
           `glints+=${sunColors[i]}.rgb*pow(max(0.,dot(reflection,${direction}.xyz)),110.);`
         ).join('\n')}
-        color.rgb+=glints*fresnel;
+        color.rgb+=oceanParams.y>.5?toGammaSpace(glints*fresnel):glints*fresnel;
       }`};
   }
 }

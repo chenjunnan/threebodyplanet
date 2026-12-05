@@ -184,7 +184,17 @@ export class OpticalSkyVisual {
     this.skyColor = fade(this.skyColor, sky, fadeFraction);
     const frameSky=hdr?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor;
     this.scene.clearColor.set(...frameSky, 1);
-    this.scene.fogColor.set(...frameSky);
+    let fog=frameSky;
+    if(spectral){
+      const view=this.scene.activeCamera?.getDirection(Vector3.Forward());
+      const [columns,rows]=spectral.sky_view.size;
+      const azimuth=Math.atan2(view?.x??0,view?.z??1)/(2*Math.PI);
+      const column=Math.floor((azimuth-Math.floor(azimuth))*columns);
+      const index=3*(columns*(rows/2)+column);
+      const horizon=spectral.sky_view.linear_srgb.slice(index,index+3);
+      fog=hdr?horizon.map(x=>Math.max(0,x)/SKY_WHITE) as Vec3:mapSpectralRadiance(horizon);
+    }
+    this.scene.fogColor.set(...fog);
     const radius = target?.planet_radius_m ?? 1;
     const base=radius+(spectral?.source.optical_surface_altitude_m??0);
     const horizon = -Math.acos(Math.min(1,base / (radius + heightM)));
@@ -290,6 +300,7 @@ export class OpticalSkyVisual {
   }
   get displaySky(){return this.skyColor}
   get skyLighting(){return this.applied?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor}
+  get skyReflection(){return this.applied?this.spectralView.reflectionTexture:null}
   disableLocalRendering(){
     this.output.update(false);this.spectralView.update(false);this.applied=null;this.orbitalView=true;
   }

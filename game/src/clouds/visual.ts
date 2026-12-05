@@ -122,11 +122,14 @@ const shader={
   float trans=1.,first=-1.;
   vec3 debugColor=vec3(0.);
   // Static interleaved sampling avoids coherent slice banding without time flicker.
-  float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  vec3 cellSeed=fract(vec3(gl_FragCoord.xyx)*.1031);
+  cellSeed+=dot(cellSeed,cellSeed.yzx+33.33);
+  float jitter=fract((cellSeed.x+cellSeed.y)*cellSeed.z);
+  float jitterRange=mix(.35,.11,smoothstep(25000.,120000.,(finish-start)*radiusM));
   vec3 light=vec3(.0);
   for(int i=0;i<256;i++){
    if(i>=raySteps)break;
-   float t=start+(float(i)+mix(.12,.88,jitter))*stepSize;
+   float t=start+(float(i)+.5+(jitter-.5)*jitterRange)*stepSize;
    vec3 p=viewer+direction*t,radial=normalize(p);
    vec4 f=cell(radial);
    float level=(length(p)-1.-f.x)/max(1.e-6,f.y-f.x);

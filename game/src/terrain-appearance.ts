@@ -1,6 +1,7 @@
 import { FresnelParameters } from '@babylonjs/core/Materials/fresnelParameters';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
+import type { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
 import type { MaterialProfile, SurfaceStyle } from './surface-material';
 import type { LocalFrame, Vec3 } from './physics';
@@ -51,9 +52,9 @@ export class TerrainAppearance {
     this.water.specularPower=this.liquid?72:120;
   }
 
-  tick(dt:number,sky:Vec3,suns:OceanWaves['suns']){
+  tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null){
     this.waves.timeS+=dt;
-    this.waves.sky=sky;this.waves.suns=suns;
+    this.waves.sky=sky;this.waves.suns=suns;this.waves.skyLut=skyLut;
     this.water.emissiveColor.set(
       (sky[0]??0)*.17,(sky[1]??0)*.22,(sky[2]??0)*.28,
     );
@@ -66,14 +67,15 @@ export class TerrainAppearance {
 
 /** Clip the displayed sea surface to the interpolated height contour. */
 export function coastPolygon(points:readonly { xyz:[number,number,number]; depth:number }[]){
-  const polygon: [number,number,number][]=[];
+  const polygon: {xyz:[number,number,number];depth:number}[]=[];
   let a=points.at(-1)!;
   for(const b of points){
     if((a.depth>0)!==(b.depth>0)){
       const fraction=a.depth/(a.depth-b.depth);
-      polygon.push(a.xyz.map((value,i)=>value+fraction*(b.xyz[i]!-value)) as [number,number,number]);
+      polygon.push({xyz:a.xyz.map((value,i)=>value+fraction*(b.xyz[i]!-value)) as
+        [number,number,number],depth:0});
     }
-    if(b.depth>0)polygon.push(b.xyz);
+    if(b.depth>0)polygon.push(b);
     a=b;
   }
   return polygon;

@@ -247,6 +247,8 @@ export class TerrainManager {
   }
   tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
   set cloudShadow(source:TerrainAppearance['cloudShadow']){this.appearance.cloudShadow=source;}
+  get waterDiagnostics(){return {enabled:this.waterActive,geometryBands:this.appearance.waves.liquid?2:0,
+    normalBands:this.appearance.waves.bandCount,meanSeaLevelM:this.scenario.sea_level_m};}
   private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
 
@@ -339,7 +341,7 @@ export class TerrainManager {
       colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,
         .77-sand*.12+mountain*.15,1);
     }
-    const water=this.buildWater(key,origin,positions,elevations,indices);
+    const water=this.buildWater(key,origin,positions,elevations,indices,tileWidth/resolution);
     const edges=[
       Array.from({length:stride},(_,i)=>i),
       Array.from({length:stride},(_,i)=>i*stride+resolution),
@@ -371,10 +373,10 @@ export class TerrainManager {
     return chunk;
   }
 
-  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[]):Mesh|null{
+  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[],spacing:number):Mesh|null{
     const sea=this.scenario.sea_level_m;
     if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return null;
-    const positions:number[]=[],indices:number[]=[],uv:number[]=[];
+    const positions:number[]=[],indices:number[]=[],uv:number[]=[],depths:number[]=[];
     const marks=heights.map((height,i)=>{
       const earth:Vec3=[ground[i*3]!+origin[0],ground[i*3+2]!+origin[1],ground[i*3+1]!+origin[2]];
       const level=scale(earth,(this.scenario.radius_m+sea+.025)/Math.hypot(...earth));
@@ -386,7 +388,8 @@ export class TerrainManager {
       const polygon=coastPolygon(bounds);
       const start=positions.length/3;
       for(const p of polygon){
-        positions.push(...p); uv.push((p[0]+p[2])/100,p[1]/100);
+        positions.push(...p.xyz); uv.push((p.xyz[0]+p.xyz[2])/100,p.xyz[1]/100);
+        depths.push(p.depth,spacing);
       }
       for(let j=1;j<polygon.length-1;j++)indices.push(start,start+j,start+j+1);
     }
@@ -397,6 +400,7 @@ export class TerrainManager {
     const data=new VertexData();
     data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=uv;
     data.applyToMesh(mesh);
+    mesh.setVerticesData('oceanDepthSpacing',depths,false,2);
     mesh.material=this.appearance.water;mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
     mesh.setEnabled(this.waterActive);
     return mesh;
