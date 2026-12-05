@@ -19,8 +19,8 @@ from threebody.web.world_catalog import readiness
 from threebody.web.world_definition import WorldInputs, freeze_definition, save_definition
 from threebody.web.worldsets import simulation_settings
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "p236"))
-from generate_worlds import FLUX, GASES, RELIEF, assess, candidate  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from p236.generate_worlds import FLUX, GASES, RELIEF, assess, candidate  # noqa: E402
 
 GASES.update({"CH4": "methane", "SO2": "sulfur_dioxide", "H2O": "water_vapor"})
 BLOCKS = {
@@ -54,7 +54,9 @@ def target_inputs(target):
             "reference_pressure_pa": math.sqrt(math.prod(target["target_surface_pressure_Pa"])),
             "gas_mole_fractions": target["initial_gas_mole_fraction_prior"],
             # Explicit initial planet inventory prior for the water world only.
-            "surface_water_inventory_kg": 1.4e21 if key == "A04" else 0,
+            "surface_water_inventory_kg": target.get(
+                "surface_water_inventory_prior_kg", 1.4e21 if key == "A04" else 0,
+            ),
         },
     }
 
@@ -74,6 +76,12 @@ def run_world(root, target):
         inputs = WorldInputs.model_validate_json(base.model_dump_json(
             include=set(WorldInputs.model_fields),
         ), strict=True)
+        if target.get("initial_water_phase") == "ice":
+            environment = inputs.environment
+            inputs = inputs.model_copy(update={"environment": environment.model_copy(update={
+                "initial_surface_ice_kg_m2": environment.initial_surface_liquid_water_kg_m2,
+                "initial_surface_liquid_water_kg_m2": 0.,
+            })})
         definition = freeze_definition(inputs.model_copy(update={
             "world_id": "p238-" + target["id"].lower(),
             "simulation": simulation_settings(2 * 86400.0, 1800.0),
@@ -94,7 +102,7 @@ def run_world(root, target):
         row = assess(root, definition, fit)
         row["target"] = target
         row["science_status"] = "BASE_ARCHIVE_ONLY"
-        row["target_blocker"] = BLOCKS[target["id"]]
+        row["target_blocker"] = BLOCKS.get(target["id"], "CLOUD_OBSERVATION_NOT_YET_VERIFIED")
         row["rejected_candidates"] = rejected
         return row
     return {"id": target["id"], "readiness": None, "target": target,
