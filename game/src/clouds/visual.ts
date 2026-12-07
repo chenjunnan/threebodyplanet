@@ -11,6 +11,7 @@ import {ecefToLocal, localToEcef, type LocalFrame, type Vec3} from '../physics';
 import qualityConfig from '../orbit_quality.json';
 import {cloudNoiseGLSL} from './noise';
 import {CLOUD_WEATHER_VERSION} from './weather-atlas';
+import {scienceJson} from '../performance-requests';
 import type {CloudShadowSource} from './ground-shadow';
 
 export interface CloudCell {
@@ -26,9 +27,7 @@ export interface AtmosphereDiagnostics {
 }
 export async function atmosphereDiagnostics(id:string,t:number,lat:number,lon:number,signal:AbortSignal){
  const params=new URLSearchParams({t_s:String(t),latitude_deg:String(lat),longitude_deg:String(lon)});
- const r=await fetch('/api/v1/environment/'+encodeURIComponent(id)+'/atmosphere?'+params,{signal});
- if(!r.ok)throw Error('atmosphere '+r.status);
- return await r.json() as AtmosphereDiagnostics;
+ return scienceJson<AtmosphereDiagnostics>('/api/v1/environment/'+encodeURIComponent(id)+'/atmosphere?'+params,{signal});
 }
 
 const shader={
@@ -50,7 +49,7 @@ const shader={
  uniform float radiusM,outer,phaseTime,pixelAngle,atlasReady;
  uniform vec2 gridSize;
  uniform int raySteps,debugView;
- uniform bool linearCloudMap;
+ uniform bool linearCloudMap,selfShadow;
  varying vec3 edge;
  ${cloudNoiseGLSL}
  vec2 intersections(vec3 p,vec3 d,float r){
@@ -165,7 +164,7 @@ const shader={
    float horizon=-sqrt(max(0.,1.-1./dot(p,p)));
    vec3 sunAngles=vec3(dot(radial,light0),dot(radial,light1),dot(radial,light2));
    vec3 day=smoothstep(vec3(horizon-.012),vec3(horizon+.045),sunAngles)*lightPower;
-   if(raySteps>16){
+   if(selfShadow&&raySteps>16){
     float stride=(f.y-f.x)/max(.18,max(sunAngles.x,max(sunAngles.y,sunAngles.z)))*.32;
     if(day.x>.003)day.x*=cloudShadow(p,light0,stride);
     if(day.y>.003)day.y*=cloudShadow(p,light1,stride);
@@ -213,6 +212,7 @@ export class CloudVisual {
  shadow:CloudShadowSource|null=null;
  private response:AtmosphereDiagnostics|null=null;
  private cloudTop=0;
+ private visible=true;
  private raySteps=24;
  constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number){
   this.mesh=MeshBuilder.CreateSphere('archived-cloud-volume',{diameter:2,segments:96},scene);
@@ -220,7 +220,7 @@ export class CloudVisual {
    attributes:['position'],
    uniforms:['worldViewProjection','east','up','north','viewer','light0','light1','light2','lightPower',
     'starColor0','starColor1','starColor2','skyFill',
-    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap','atlasReady','debugView'],
+    'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap','atlasReady','debugView','selfShadow'],
    samplers:['cloudMap','windMap','phaseMap','erosionMap','weatherMap'],needAlphaBlending:true,
   });
   this.material.backFaceCulling=false;
@@ -237,6 +237,7 @@ export class CloudVisual {
   this.material.setTexture('erosionMap',this.detail);
   this.material.setFloat('atlasReady',0);
   this.material.setInt('debugView',0);
+  this.material.setInt('selfShadow',1);
  }
  setField(response:AtmosphereDiagnostics|null){
   if(this.response?.cloud_field_sha256===response?.cloud_field_sha256){
@@ -322,7 +323,7 @@ export class CloudVisual {
    directions:readonly Vec3[],flux:readonly number[],colors:readonly Vec3[],sky:Vec3){
   const show=!system&&this.cloudTop>0&&!!this.response;
   this.shadow=null;
-  this.mesh.setEnabled(show);
+  this.mesh.setEnabled(show&&this.visible);
   if(!show||!this.response)return;
   const vec=([x,y,z]:Vec3)=>new Vector3(x,y,z);
   const position=camera.position;
@@ -372,6 +373,8 @@ export class CloudVisual {
    field:this.response?.cloud_field_sha256??null,quality:this.response?.column.quality??'UNAVAILABLE',
    wind:this.response?.wind.quality??'UNAVAILABLE',local:this.response?.cells[this.response.cell_id]?.quality??null};
  }
+ setSelfShadow(enabled:boolean){this.material.setInt('selfShadow',Number(enabled));}
+ setVolumeVisible(visible:boolean){this.visible=visible;}
  setDebugView(view:number){this.material.setInt('debugView',view);}
  dispose(){this.worker?.terminate();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
   this.winds?.dispose();this.map?.dispose();this.mesh.dispose(false,true)}

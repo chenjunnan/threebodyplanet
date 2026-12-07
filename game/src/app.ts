@@ -1,3 +1,6 @@
+import {graphicsCapabilities} from './graphics-capabilities';
+import {PROFILE_EFFECTS,selectedProfile} from './graphics-profile';
+import buildVersion from '../package.json';
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {Engine} from '@babylonjs/core/Engines/engine';
 import {Light} from '@babylonjs/core/Lights/light';
@@ -31,10 +34,12 @@ import type { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/Ren
 
 interface Ui{canvas:HTMLCanvasElement;chooser:HTMLElement;runs:HTMLSelectElement;state:HTMLElement;hud:HTMLElement;map:HTMLElement;crosshair:HTMLElement;time:HTMLInputElement;timeText:HTMLElement;play:HTMLButtonElement;speed:HTMLSelectElement;movementSpeed:HTMLSelectElement;quality:HTMLSelectElement}
 type Metrics=ReturnType<PerformanceMonitor['snapshot']>;
+declare const __GAME_GIT_COMMIT__:string;
 declare global {
  interface Window {
   __P1_GAME_READY__?:boolean;
   __P1_METRICS__?:Metrics;
+  __P239_PERFORMANCE_REPORT__?:()=>unknown;
   __P1_DIAGNOSTICS__?:{
    runId:string;latitudeDeg:number;longitudeDeg:number;terrainMeshes:number;uniqueTileKeys:number;
    simulationTimeS:number;terrainHash:string;observation:boolean;
@@ -67,6 +72,11 @@ function makeUi(root:HTMLElement):Ui{
   '<label>云体视图 <select id="cloud-diagnostic-view"><option value="0">最终颜色</option>',
   '<option value="1">科学云量与天气图</option><option value="2">体积密度</option>',
   '<option value="3">云带高度与冰相</option><option value="4">光学厚度</option></select></label>',
+  '<button id="export-performance" type="button">导出性能报告</button> ',
+  '<details><summary>控制变量测试</summary><form id="performance-effects">',
+  ...Object.entries(PROFILE_EFFECTS).map(([key,label])=>
+   '<label><input type="checkbox" name="perf-off" value="'+key+'">关闭'+label+'</label> '),
+  '<button type="submit">应用并重载观测</button></form></details>',
   '<pre id="render-diagnostic-values"></pre></details>',
   '<a id="spectrum-link" href="/#/surface" target="_blank" rel="noopener">当前观测的光谱与库存数据</a>',
   '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
@@ -79,6 +89,7 @@ function makeUi(root:HTMLElement):Ui{
   '<aside id="settings" hidden><label>画质 <select id="graphics-quality"><option value="0.85">超高</option><option value="1">高</option>',
   '<option value="1.5" selected>中</option><option value="2">低</option></select></label> ',
   '<label><input id="adaptive-resolution" type="checkbox"> 自适应分辨率</label> ',
+  '<a id="restart-performance">性能诊断</a> ',
   '<label>手持外观 <select id="hand-art"><option value="scanner">扫描仪</option>',
   '<option value="lamp">照明设备</option><option value="none">空手</option></select></label>',
   '<label>移动速度 <select id="movement-speed"><option value="1" selected>1×</option>',
@@ -145,6 +156,9 @@ class Game{
  private readonly lighting=new CloseLighting();
  private readonly artOptions=new URLSearchParams(location.search);
  private readonly reference=this.artOptions.get('mode')==='optics-reference';
+ private readonly disabledEffects=selectedProfile(this.artOptions);
+ private readonly detailedMetrics=this.artOptions.get('diagnostics')==='1';
+ private graphics:ReturnType<typeof graphicsCapabilities>;
  private readonly profile=new Set((this.artOptions.get('profile')??'').split(',').filter(Boolean));
  private post:DefaultRenderingPipeline|null=null;
  private clouds:CloudVisual|null=null;
@@ -177,6 +191,7 @@ class Game{
 
   const multisample=this.artOptions.get('msaa')==='1';
   this.engine=new Engine(ui.canvas,multisample,{preserveDrawingBuffer:false,stencil:false});
+  this.graphics=graphicsCapabilities(this.engine,ui.canvas,'webgl',null);
   this.scene=new Scene(this.engine);this.scene.clearColor.set(0,0,0,1);
   this.assets=new AssetManager(this.scene);
   this.camera=new FreeCamera('camera',new Vector3(0,4,-8),this.scene);this.camera.minZ=.05;this.camera.maxZ=500000;this.camera.fov=1.05;
@@ -187,7 +202,7 @@ class Game{
   this.astronaut=new Astronaut(this.scene,this.assets);
   this.cameraArm=new ThirdPersonCamera(this.camera);
   this.shadows=new ShadowProxies(this.scene);
-  this.monitor=new PerformanceMonitor(this.scene);
+  this.monitor=new PerformanceMonitor(this.scene,this.detailedMetrics);
   this.optics=new OpticalSkyVisual(this.scene,this.reference||this.profile.has('sky'));this.controls();
  }
  get id(){return this.world.run_id}
@@ -212,10 +227,12 @@ class Game{
   const saved=this.observation?null:loadPlayer(this.id,this.hash);
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
    !this.profile.has('surface'),!this.profile.has('ground-normal'));
-  this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze'));
+  this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
   if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
    this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed);
+   this.clouds.setVolumeVisible(!this.disabledEffects.has('cloud-volume'));
+   this.clouds.setSelfShadow(!this.disabledEffects.has('cloud-self-shadow'));
   }
   if(this.profile.has('character'))this.astronaut.root.setEnabled(false);
   this.exploration=new ExpeditionGame(this.scene,this.assets,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
@@ -223,11 +240,11 @@ class Game{
    archiveRange:[this.startT,this.endT]},saved,get('#map-canvas'),get('#interaction'),get('#app'),this.lifetime.signal,{
     site:()=>this.motion.site,pose:()=>this.pose(),archiveTime:()=>this.t,apply:save=>this.imported(save),
     teleport:site=>{this.relocate(site.latitude,site.longitude);this.save()},holdInput:()=>this.holdInput(),
-   },!!this.observation||this.profile.size>0);
+   },!!this.observation||this.profile.size>0||this.disabledEffects.size>0);
   const regions=this.exploration.campaign.fixed.map(p=>p.site);
   this.details=new LandscapeDetails(this.scene,this.assets,this.terrain,this.sc,
    [{latitude:0,longitude:0},...regions.slice(0,-1),regions[0]!,regions.at(-1)!,regions[0]!]);
-  if(!this.reference&&this.artOptions.get('post')==='1'){
+  if(!this.reference&&!this.disabledEffects.has('post-processing')&&this.artOptions.get('post')==='1'){
    const {cinematicPass}=await import('./art/post');this.post=cinematicPass(this.scene,this.camera);
   }
   const pose=this.observation?{
@@ -246,6 +263,38 @@ class Game{
   await Promise.all([this.refresh(true),this.terrain.prepare(this.lat,this.lon)]);
   this.lastFrame=performance.now();
   this.monitor.markReady();
+  const perfLink=get<HTMLAnchorElement>('#restart-performance');
+  const perfUrl=new URL(location.href);
+  perfUrl.searchParams.set('diagnostics','1');perfUrl.searchParams.set('run',this.id);
+  perfUrl.searchParams.set('enter','1');perfLink.href=perfUrl.href;
+  if(this.detailedMetrics)perfLink.href='#render-diagnostics';
+  perfLink.addEventListener('click',()=>{
+   if(!this.detailedMetrics)return;
+   get<HTMLDetailsElement>('#science-hud').open=true;
+   get<HTMLDetailsElement>('#render-diagnostics').open=true;
+  },{signal:this.lifetime.signal});
+  if(this.detailedMetrics){
+   window.__P239_PERFORMANCE_REPORT__=()=>this.performanceReport();
+   get('#export-performance').addEventListener('click',()=>this.downloadPerformance(),{signal:this.lifetime.signal});
+   const form=get<HTMLFormElement>('#performance-effects');
+   for(const input of form.querySelectorAll<HTMLInputElement>('input')){
+    input.checked=this.artOptions.getAll('perf-off').includes(input.value);
+   }
+   form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const params=new URLSearchParams(this.artOptions);
+    params.delete('perf-off');
+    for(const value of new FormData(form).getAll('perf-off'))params.append('perf-off',String(value));
+    params.set('run',this.id);params.set('enter','1');
+    if(!this.observation){
+     params.set('mode','observation');params.set('t_s',String(this.t));
+     params.set('latitude_deg',String(this.lat));params.set('longitude_deg',String(this.lon));
+     params.set('view_elevation_deg',String(-this.camera.rotation.x*180/Math.PI));
+     params.set('view_azimuth_deg',String(((this.camera.rotation.y*180/Math.PI+180)%360+360)%360-180));
+    }
+    location.search=params.toString();
+   },{signal:this.lifetime.signal});
+  }
   this.engine.runRenderLoop(()=>this.frame());
   this.saveTimer=window.setInterval(()=>this.save(),5000);
   this.availabilityTimer=window.setInterval(()=>void this.checkAvailability(),7000);
@@ -584,7 +633,9 @@ class Game{
   return this.worldElevation+this.camera.position.y-this.groundReference;
  }
  private async refreshSpectral(height:number){
-  if(this.reference||this.profile.has('sky')||this.retired)return;
+  if(this.reference||this.profile.has('sky')||this.retired||
+   this.disabledEffects.has('spectral-sky')||this.disabledEffects.has('atmosphere')||
+   (this.disabledEffects.has('science-requests')&&this.spectralQuery))return;
   const caps=this.engine.getCaps();
   if(!caps.textureFloat||!caps.textureFloatLinearFiltering){
    this.optics.setSpectral(null,'FLOAT_LINEAR_TEXTURE_UNAVAILABLE');return;
@@ -753,23 +804,23 @@ class Game{
   this.updatePosition(dt);
   const eyeHeight=this.observerHeight();
   const stars=this.optics.render(dt,this.t,this.lat,this.lon,eyeHeight,this.camera.position,
-    !this.post,this.artOptions.get('exposure')==='auto');
+    !this.post&&!this.disabledEffects.has('hdr'),this.artOptions.get('exposure')==='auto');
   void this.refreshSpectral(eyeHeight);
   this.weather.setClearance(this.flight.active?this.flightClearance:0);
   this.terrain.setHaze(this.weather.heightHaze);
   this.weather.tick(this.feet);
   this.updateClouds();
   this.terrain.tickMaterials(dt,this.optics.skyLighting,this.optics.waterGlints,this.optics.skyReflection);
-  if(!this.profile.has('shadows'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
+  if(!this.profile.has('shadows')&&!this.disabledEffects.has('terrain-shadow'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
   if(!this.flight.active&&!this.profile.has('devices'))this.exploration.tick(this.feet,started,this.camera.rotation.y,this.quality);
-  if(!this.profile.has('rocks'))this.details.tick(this.motion.site,this.quality,this.flight.active?this.flightClearance:0,{
+  if(!this.profile.has('rocks')&&!this.disabledEffects.has('rock-instances'))this.details.tick(this.motion.site,this.quality,this.flight.active?this.flightClearance:0,{
    yaw:this.camera.rotation.y,fov:this.camera.fov,pixels:this.engine.getRenderHeight(),
    velocity:[this.flight.velocity[0],this.flight.velocity[1]],
   });
-  this.lighting.update(this.quality,this.optics.starLights,this.feet,
+  if(!this.disabledEffects.has('terrain-shadow'))this.lighting.update(this.quality,this.optics.starLights,this.feet,
    ()=>[...this.astronaut.root.getChildMeshes(),...this.exploration.shadowCasters]);
-  void this.refresh(false,eyeHeight);
+  if(!this.disabledEffects.has('science-requests'))void this.refresh(false,eyeHeight);
   if(this.monitor.publish){
    get('#stars').textContent=stars.join('　');
    if(this.optics.actualModel)get('#optics-status').textContent=this.optics.actualModel+
@@ -793,7 +844,8 @@ class Game{
   const requested=Math.min(this.endT,Math.max(this.startT,Math.floor(this.t/300)*300));
   const key=[requested,Math.floor(this.lat/3),Math.floor(this.lon/3)].join('/');
   const now=performance.now();
-  if(key!==this.cloudQuery&&now-this.cloudUpdatedAt>=900){
+  if(key!==this.cloudQuery&&now-this.cloudUpdatedAt>=900&&
+   (!this.disabledEffects.has('science-requests')||!this.cloudQuery)){
    this.cloudQuery=key;this.cloudUpdatedAt=now;
    this.cloudAbort?.abort();
    const abort=new AbortController();this.cloudAbort=abort;
@@ -831,7 +883,7 @@ class Game{
   const camera=this.scene.activeCamera as FreeCamera;
   clouds.update(camera,frame,this.t,this.quality,this.systemView,vectors,powers,
    this.optics.cloudLightColors(!frame),this.optics.skyLighting);
-  this.terrain.cloudShadow=this.artOptions.get('cloud-shadow')==='0'?null:clouds.shadow;
+  this.terrain.cloudShadow=this.artOptions.get('cloud-shadow')==='0'||this.disabledEffects.has('cloud-ground-shadow')?null:clouds.shadow;
  }
  private holdInput(){this.keys.clear();this.jumpQueued=false;this.motion.stopHorizontal()}
  private pose():SavedPose{
@@ -862,7 +914,7 @@ class Game{
   this.metrics();
  }
  private save(){
-  if(this.retired||this.observation||this.profile.size||this.flight.active)return;
+  if(this.retired||this.observation||this.profile.size||this.disabledEffects.size||this.flight.active)return;
   this.exploration?.save();
   const {latitudeDeg,longitudeDeg,heightM,camera,cameraDistanceM}=this.pose();
   try{storePlayer({schema:'p1-player-save-v1',runId:this.id,sourceHash:this.hash,
@@ -907,7 +959,32 @@ class Game{
   this.engine.stopRenderLoop();
   this.post?.dispose();this.lighting.dispose();this.astronaut.dispose();this.details?.dispose();this.exploration?.dispose();
   this.clouds?.dispose();this.weather?.dispose();this.flightVisual?.dispose();this.jetpack?.dispose();this.terrain?.dispose();this.assets.dispose();
+  this.monitor.dispose();
+  delete window.__P239_PERFORMANCE_REPORT__;
   this.scene.dispose();this.engine.dispose();
+ }
+ private performanceReport(){
+  const width=this.engine.getRenderWidth(),height=this.engine.getRenderHeight();
+  const optics=this.optics.diagnostics(),clouds=this.clouds?.stats??null;
+  return {
+   schema_version:'p239-performance-report-v1',gameVersion:buildVersion.version,gitCommit:__GAME_GIT_COMMIT__,
+   world:{worldId:this.world.world_id,revisionId:this.world.revision_id,runId:this.world.run_id,
+    initialStateSha256:this.hash,environmentSha256:this.sc.integrated_environment_result_sha256,
+    terrainSha256:this.sc.terrain_contract_sha256},
+   observation:{t_s:this.t,latitude_deg:this.lat,longitude_deg:this.lon,altitude_m:this.observerHeight(),
+    camera:window.__P1_DIAGNOSTICS__?.renderCamera},quality:this.quality,
+   graphics:this.graphics,internalSize:[width,height],viewport:[innerWidth,innerHeight],
+   adaptiveResolution:this.adaptiveEnabled,disabledEffects:[...this.disabledEffects],legacyProfile:[...this.profile],
+   optics,clouds,art:window.__P1_DIAGNOSTICS__?.art,postProcessing:!!this.post,
+   knownTextureBytesEstimate:{weather:clouds?.weatherBytesEstimate??0,detail:clouds?.noiseBytesEstimate??0,
+    hdrColor:optics.output.target==='rgba16f'?width*height*8:0},
+   statistics:this.monitor.snapshot(this.terrain),trace:this.monitor.report(),
+  };
+ }
+ private downloadPerformance(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(this.performanceReport(),null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='threebody-performance.json';link.click();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  private metrics(){
   const m=this.monitor.snapshot(this.terrain);
@@ -915,7 +992,7 @@ class Game{
   if(this.artOptions.get('diagnostics')==='1')get('#render-diagnostic-values').textContent=
     JSON.stringify({optics:this.optics.diagnostics(),clouds:this.clouds?.stats,
      water:this.terrain.waterDiagnostics,viewport:[this.engine.getRenderWidth(),this.engine.getRenderHeight()],
-     renderer:this.engine.getGlInfo().renderer,orbit:this.flightVisual?.sampling,
+     graphics:this.graphics,orbit:this.flightVisual?.sampling,
      draws:m.drawCalls,triangles:m.activeTriangles,p95Ms:m.frameP95Ms,gpuMs:m.gpuMs},null,2);
  }
 
