@@ -11,6 +11,7 @@ import type { MaterialProfile, SurfaceStyle } from '../surface-material';
 import { artURL, qualityName, type ArtQuality, type AssetManager, type MapKind } from './asset-manager';
 
 import { surfaceDefinitions, surfaceFragment } from './surface-shader';
+import {CloudGroundShadow,type CloudShadowSource} from '../clouds/ground-shadow';
 
 const maps=['color','normal','orm'] as const;
 const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View','p236Radial'] as const;
@@ -68,6 +69,7 @@ export class SurfaceLibrary {
   private readonly fast:StandardMaterial|null;
   private readonly placeholder:Texture;
   private readonly plugins:GroundPlugin[];
+  private readonly cloudShadows:CloudGroundShadow[];
   private request=0;
   private disposed=false;
   private wanted:ArtQuality|null=null;
@@ -82,11 +84,13 @@ export class SurfaceLibrary {
     this.material.maxSimultaneousLights=5;this.material.directIntensity=.88;
     this.placeholder=RawTexture.CreateRGBTexture(new Uint8Array([220,220,220]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
+    this.cloudShadows=landscape?[new CloudGroundShadow(this.material,true)]:[];
     this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene):null;
     if(this.fast){
       this.fast.backFaceCulling=false;this.fast.transparencyMode=Material.MATERIAL_OPAQUE;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;
       this.plugins.push(new GroundPlugin(this.fast,this.placeholder,false));
+      this.cloudShadows.push(new CloudGroundShadow(this.fast,false));
     }
     for(const plugin of this.plugins)plugin.normalDetail=this.normalDetail;
   }
@@ -146,7 +150,9 @@ export class SurfaceLibrary {
     for(const plugin of this.plugins){
       plugin.basis=[frame.east,frame.up,frame.north];plugin.anchor=anchor;plugin.radial=frame.originEcef;
     }
+    for(const plugin of this.cloudShadows)plugin.frame=frame;
   }
+  set cloudShadow(source:CloudShadowSource|null){for(const plugin of this.cloudShadows)plugin.source=source;}
   style(style:SurfaceStyle,profile?:MaterialProfile){
     const iron=profile?.components?.find(entry=>entry.material_id==='iron_nickel')?.mass_fraction??0;
     const index=iron>.2?2:style.temperatureK!==null&&style.temperatureK>500?1:this.seed%3===0?4:3;

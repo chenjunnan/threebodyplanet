@@ -1,0 +1,392 @@
+[
+  {
+    "id": "A01",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:33.475454+00:00",
+      "environment_result_sha256": "59d9b851f7e3822f91c45192662810f9006a5c636d6f294d216e41f832b492aa",
+      "initial_state_sha256": "e9aa55c0d140bd5b898ca7cf2f26eb949a10db66fb76c9c887b26a572ea92c9a",
+      "issues": [],
+      "legacy": false,
+      "name": "A01 硫化学云 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a01-r-e5cb75a074d0f1e3",
+      "orbit_world_id": "candidate-000010",
+      "read_only": true,
+      "revision_id": "e5cb75a074d0f1e3",
+      "run_id": "p238-a01-r-e5cb75a074d0f1e3",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "7415651228274804a300b0c8bd494c62e23354a08b9797c8fbb8a9fc6a0e4c79",
+      "world_config_sha256": "e5cb75a074d0f1e36aefc6baa753a20afe67e006d394f2e74252d557dbca200e",
+      "world_id": "p238-a01"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 0.0,
+        "valid_layers": 0
+      },
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 86400.0,
+        "valid_layers": 0
+      },
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 172800.0,
+        "valid_layers": 0
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:35.155508+00:00",
+      "environment_result_sha256": "7b18bde9b58beb69a5c16dce764f501987b53c3828b79623975bc31c48efae39",
+      "initial_state_sha256": "8ba7e7721734de3e8a3590e702a338a7466c7ef223ff72338040f0a9fe47a865",
+      "issues": [],
+      "legacy": false,
+      "name": "A02 甲烷海洋 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a02-r-99351f5b0c6496c7",
+      "orbit_world_id": "candidate-000002",
+      "read_only": true,
+      "revision_id": "99351f5b0c6496c7",
+      "run_id": "p238-a02-r-99351f5b0c6496c7",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "849587e375b9ce76254c4f0dc27c8dfe638e151d70638b0393d292e4b9450e58",
+      "world_config_sha256": "99351f5b0c6496c7c3568a9e675e6e5e8f9d797002a1e6204fe762395461f5e9",
+      "world_id": "p238-a02"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 0.0,
+        "valid_layers": 0
+      },
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 1.0106531506598885e-19,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 86400.0,
+        "valid_layers": 0
+      },
+      {
+        "max_saturation_ratio": null,
+        "maximum_archived_water_cloud_kg_m2": 3.9553415386317496e-19,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "OUT_OF_DOMAIN": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 172800.0,
+        "valid_layers": 0
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:36.825562+00:00",
+      "environment_result_sha256": "a2e48e98a16d80fab93f9da4019a617875d4f4704db2d4ba84243fd907669dbe",
+      "initial_state_sha256": "14c56ebd1793481e994f80e8133ecb63f54184382513bf5058c6147234b4a339",
+      "issues": [],
+      "legacy": false,
+      "name": "A03 CO2冰云 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a03-r-cb5cfa54f118f286",
+      "orbit_world_id": "candidate-000006",
+      "read_only": true,
+      "revision_id": "cb5cfa54f118f286",
+      "run_id": "p238-a03-r-cb5cfa54f118f286",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "92ca7b853eca157a5db396ebd8e721867016a654bfd29cd3d72b115acc98e23e",
+      "world_config_sha256": "cb5cfa54f118f286fd5f318c5dfb2cbcea43af8a221cf91d83395bd8666c318a",
+      "world_id": "p238-a03"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": 1.8793918723917495,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 113,
+        "supersaturated_species": [
+          "CO2"
+        ],
+        "t_s": 0.0,
+        "valid_layers": 2816
+      },
+      {
+        "max_saturation_ratio": 1.8729669910103828,
+        "maximum_archived_water_cloud_kg_m2": 2.1358998459260915e-07,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 113,
+        "supersaturated_species": [
+          "CO2"
+        ],
+        "t_s": 86400.0,
+        "valid_layers": 2816
+      },
+      {
+        "max_saturation_ratio": 1.8624346732445494,
+        "maximum_archived_water_cloud_kg_m2": 6.416670601560612e-07,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 113,
+        "supersaturated_species": [
+          "CO2"
+        ],
+        "t_s": 172800.0,
+        "valid_layers": 2816
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:38.525618+00:00",
+      "environment_result_sha256": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+      "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+      "issues": [],
+      "legacy": false,
+      "name": "A04 水云与晚霞 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a04-r-588567c2637f39db",
+      "orbit_world_id": "candidate-000011",
+      "read_only": true,
+      "revision_id": "588567c2637f39db",
+      "run_id": "p238-a04-r-588567c2637f39db",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+      "world_config_sha256": "588567c2637f39dbd981fcd994dc54b293288f2afb176131af9dde19b371ad13",
+      "world_id": "p238-a04"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": 0.0002236348101584035,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 0.0,
+        "valid_layers": 4096
+      },
+      {
+        "max_saturation_ratio": 0.00022328370025220446,
+        "maximum_archived_water_cloud_kg_m2": 0.013119770058753151,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 86400.0,
+        "valid_layers": 4096
+      },
+      {
+        "max_saturation_ratio": 0.00022330072700378907,
+        "maximum_archived_water_cloud_kg_m2": 0.05183320024145182,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 172800.0,
+        "valid_layers": 4096
+      }
+    ]
+  },
+  {
+    "id": "A05",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:40.115670+00:00",
+      "environment_result_sha256": "a31d9ffc77bc0d264cd0cdab5a4a52deeec8b06dc6fc64e506f77919fa9b2272",
+      "initial_state_sha256": "6283f7d95e95af3c8f041c30b19dc9d330f6ecab6b0ca8b3afeb441131dacbb7",
+      "issues": [],
+      "legacy": false,
+      "name": "A05 粉尘蓝色落日 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a05-r-672098987d96b34d",
+      "orbit_world_id": "candidate-000009",
+      "read_only": true,
+      "revision_id": "672098987d96b34d",
+      "run_id": "p238-a05-r-672098987d96b34d",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "a5a4420b6f969a09fd82f3f88a647cdf88bc2c72bcde7ad303af7dd79e4ebabb",
+      "world_config_sha256": "672098987d96b34d6b3d240855807f5adf964a7d67f406573539715f893b4094",
+      "world_id": "p238-a05"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": 0.29965319654925204,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 0.0,
+        "valid_layers": 2886
+      },
+      {
+        "max_saturation_ratio": 0.29894054707115175,
+        "maximum_archived_water_cloud_kg_m2": 0.0002251891225140429,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 86400.0,
+        "valid_layers": 2884
+      },
+      {
+        "max_saturation_ratio": 0.29755789647227665,
+        "maximum_archived_water_cloud_kg_m2": 0.0008085942593932484,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 172800.0,
+        "valid_layers": 2884
+      }
+    ]
+  },
+  {
+    "id": "A06",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:41.715722+00:00",
+      "environment_result_sha256": "ac06bde369a2aad0aa8b07aa6677553c307ae3b4736304ce945daa56119ce090",
+      "initial_state_sha256": "dabb502c175ad96cb2de477ef1d998ad03ca3e78c3718e5431852f19f9b1f4ae",
+      "issues": [],
+      "legacy": false,
+      "name": "A06 假设性酸性海洋 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a06-r-dd0572c8fda636d1",
+      "orbit_world_id": "candidate-000007",
+      "read_only": true,
+      "revision_id": "dd0572c8fda636d1",
+      "run_id": "p238-a06-r-dd0572c8fda636d1",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "4b42f47f41e1640de2bbe8ff9131e022a1dd06b9edaae0c96cc37f8cd8e6c61d",
+      "world_config_sha256": "dd0572c8fda636d1e68b0b968a73e84d9873d2b017b48f98ec0a0ad67e4069dd",
+      "world_id": "p238-a06"
+    },
+    "samples": [
+      {
+        "max_saturation_ratio": 0.05811639759790102,
+        "maximum_archived_water_cloud_kg_m2": 0.0,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 0.0,
+        "valid_layers": 4096
+      },
+      {
+        "max_saturation_ratio": 0.057539402682707595,
+        "maximum_archived_water_cloud_kg_m2": 0.00597969091024591,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 86400.0,
+        "valid_layers": 4096
+      },
+      {
+        "max_saturation_ratio": 0.056915582545070065,
+        "maximum_archived_water_cloud_kg_m2": 0.00597969091024591,
+        "nonwater_production_cloud": "UNAVAILABLE",
+        "status_count": {
+          "PARAMETERIZED": 128
+        },
+        "supersaturated_layers": 0,
+        "supersaturated_species": [],
+        "t_s": 172800.0,
+        "valid_layers": 4096
+      }
+    ]
+  }
+]

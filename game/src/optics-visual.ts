@@ -6,9 +6,11 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import type { Scene } from '@babylonjs/core/scene';
 
 import {SkyPresentation} from './sky-presentation';
+import {mapSpectralRadiance, SKY_WHITE, SpectralSkyView} from './spectral-sky-view';
+import {LinearSceneOutput} from './linear-scene-output';
 
-import type { OpticalFrame, OpticalOrbitBracket, OpticalStar } from './api';
-import { dot, normalize, planetSurfaceBasis, stellarAngularRadius, type Vec3 } from './physics';
+import type { OpticalFrame, OpticalOrbitBracket, OpticalStar, SpectralLightingFrame } from './api';
+import { dot, normalize, planetSurfaceBasis, stellarAngularRadius, wrapLongitudeDeg, type Vec3 } from './physics';
 
 const DISK_RANGE_M = 100_000;
 const BLACK: Vec3 = [0, 0, 0];
@@ -80,11 +82,20 @@ export class OpticalSkyVisual {
   private readonly discs;
   private readonly ambient;
   private readonly presentation:SkyPresentation;
+  private readonly spectralView:SpectralSkyView;
+  private readonly output:LinearSceneOutput;
   private target: OpticalFrame | null = null;
+  private spectral:SpectralLightingFrame|null=null;
+  private applied:SpectralLightingFrame|null=null;
+  private spectralAmbient:Vec3=[0,0,0];
+  private spectralReason='PENDING';
+  private orbitalView=false;
   private skyColor: Vec3 = [...BLACK];
 
   constructor(private readonly scene: Scene,private readonly reference=false) {
     this.presentation=new SkyPresentation(scene,reference);
+    this.spectralView=new SpectralSkyView(scene);
+    this.output=new LinearSceneOutput(scene,scene.activeCamera!);
     this.ambient = new HemisphericLight('molecular-sky', Vector3.Up(), scene);
     this.ambient.intensity = 0;
     this.lights = Array.from({length: 3}, (_, index) => {
@@ -131,17 +142,65 @@ export class OpticalSkyVisual {
     }
   }
 
+  setSpectral(frame:SpectralLightingFrame|null,reason='PENDING'){
+    this.spectral=frame;
+    this.spectralReason=reason;
+    if(!frame)return;
+    this.spectralView.setLut(frame.sky_view);
+    const [w,h]=frame.sky_view.size;
+    const sum:Vec3=[0,0,0];
+    let total=0;
+    for(let y=h/2;y<h;y++){
+      const s=2*(y+.5)/h-1, elevation=s*s*Math.PI/2;
+      const weight=s*Math.cos(elevation)*Math.sin(elevation);
+      total+=weight*w;
+      for(let x=0;x<w;x++)for(let c=0;c<3;c++){
+        sum[c]=(sum[c]??0)+frame.sky_view.linear_srgb[3*(y*w+x)+c]!*weight;
+      }
+    }
+    this.spectralAmbient=sum.map(value=>Math.max(0,value/total)) as Vec3;
+  }
+
   render(
     dt: number, time: number, latitude: number, longitude: number, heightM: number, eye: Vector3,
+    allowHdr=true,autoExposure=false,
   ): string[] {
     const target = this.target;
+    this.orbitalView=false;
+    const frame=this.spectral, source=frame?.source;
+    const usable=!this.reference&&source&&Math.abs(time-source.t_s)<90&&
+      Math.abs(latitude-source.latitude_deg)<.025&&
+      Math.abs(wrapLongitudeDeg(longitude-source.longitude_deg))<.025&&
+      Math.abs(heightM-source.height_m)<Math.max(60,Math.abs(heightM)*.035);
+    const previous=this.applied;
+    this.applied=usable?frame:null;
+    if(previous&&!this.applied&&target)this.setFrame(target);
+    const spectral=this.applied;
+    const hdr=this.output.update(!!spectral&&allowHdr,dt,
+      Math.max(...this.spectralAmbient)/SKY_WHITE,autoExposure);
     // Pure display easing. Wavelength integration and color mapping are server-side.
     const fadeFraction = -Math.expm1(-dt / 0.12);
-    this.skyColor = fade(this.skyColor, target?.sky.display_srgb ?? BLACK, fadeFraction);
-    this.scene.clearColor.set(...this.skyColor, 1);
-    this.scene.fogColor.set(...this.skyColor);
+    const sky=spectral?mapSpectralRadiance(this.spectralAmbient):target?.sky.display_srgb??BLACK;
+    this.skyColor = fade(this.skyColor, sky, fadeFraction);
+    const frameSky=hdr?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor;
+    this.scene.clearColor.set(...frameSky, 1);
+    let fog=frameSky;
+    if(spectral){
+      const view=this.scene.activeCamera?.getDirection(Vector3.Forward());
+      const [columns,rows]=spectral.sky_view.size;
+      const azimuth=Math.atan2(view?.x??0,view?.z??1)/(2*Math.PI);
+      const column=Math.floor((azimuth-Math.floor(azimuth))*columns);
+      const index=3*(columns*(rows/2)+column);
+      const horizon=spectral.sky_view.linear_srgb.slice(index,index+3);
+      if(hdr){
+        const scale=Math.min(1/SKY_WHITE,Math.max(...frameSky,0)/Math.max(.001,...horizon));
+        fog=frameSky.map((value,i)=>.7*value+.3*Math.max(0,horizon[i]!)*scale) as Vec3;
+      }else fog=fade(frameSky,mapSpectralRadiance(horizon),.28);
+    }
+    this.scene.fogColor.set(...fog);
     const radius = target?.planet_radius_m ?? 1;
-    const horizon = -Math.acos(radius / (radius + Math.max(0, heightM)));
+    const base=radius+(spectral?.source.optical_surface_altitude_m??0);
+    const horizon = -Math.acos(Math.min(1,base / (radius + heightM)));
     const geometries = target ? displayStarGeometry(
       target.source.display_orbit, time, latitude, longitude, radius + heightM, target.stars,
     ) : [];
@@ -149,6 +208,7 @@ export class OpticalSkyVisual {
     for (const [index, disk] of this.discs.entries()) {
       const light = this.lights[index]!;
       const star = target?.stars[index];
+      const spectralStar=spectral?.stars[index];
       if (!star || !target) {
         light.intensity = 0;
         disk.mesh.isVisible = false;
@@ -158,13 +218,25 @@ export class OpticalSkyVisual {
       const direction = new Vector3(...geometry.direction);
       light.direction.copyFrom(direction).negateInPlace();
       const aboveLimb = geometry.altitude + geometry.angle > horizon;
-      light.intensity = aboveLimb && star.display_disk ? Math.min(
+      const diskVisible=aboveLimb&&(spectralStar?spectralStar.visible_disk_fraction>0:star.display_disk);
+      if(spectralStar){
+        const linear=spectralStar.direct_color.linear_srgb;
+        const peak=Math.max(0,...linear);
+        light.diffuse.set(...linear.map(x=>Math.max(0,x)/(peak||1)) as Vec3);
+        light.intensity=diskVisible?peak/170:0;
+      }else light.intensity = aboveLimb && star.display_disk ? Math.min(
         this.reference?4:2.4, Math.max(0, Math.sin(geometry.altitude) + geometry.angle * .25)
           * star.geometric_visible_disk_fraction * star.direct.xyz[1] / 150,
       ) : 0;
-      disk.mesh.isVisible = aboveLimb && star.display_disk;
+      disk.mesh.isVisible = diskVisible;
+      const area=spectralStar?Math.PI*spectralStar.angular_radius_rad**2*
+        Math.max(.001,spectralStar.visible_disk_fraction):1;
+      const physical=spectralStar?.direct_color.linear_srgb.map(value=>value/area);
+      const diskColor=physical?(hdr?physical.map(value=>Math.max(0,value)/
+        Math.max(SKY_WHITE,Math.max(...physical)/24)) as Vec3:mapSpectralRadiance(physical)):
+        star.composited_display_srgb;
       disk.color = disk.mesh.isVisible
-        ? fade(disk.color, star.composited_display_srgb, fadeFraction) : [...BLACK];
+        ? fade(disk.color, diskColor, fadeFraction) : [...BLACK];
       if (disk.mesh.isVisible) {
         disk.mesh.position.copyFrom(eye).addInPlace(direction.scale(DISK_RANGE_M));
         disk.mesh.lookAt(eye);
@@ -172,7 +244,7 @@ export class OpticalSkyVisual {
         disk.material.setVector3('eye', eye);
         disk.material.setVector3('starDirection', direction);
         disk.material.setColor3('displayColor', new Color3(...disk.color));
-        disk.material.setColor3('skyColor',new Color3(...this.skyColor));
+        disk.material.setColor3('skyColor',new Color3(...frameSky));
         disk.material.setFloat('horizonSin', Math.sin(horizon));
         disk.material.setFloat('radiusCos', Math.cos(geometry.angle));
       }
@@ -182,7 +254,12 @@ export class OpticalSkyVisual {
         + ' 直径 ' + (2 * geometry.angle * degrees).toFixed(3) + '°'
         + ' 透过率 ' + (star.disk_averaged_transmission?.toFixed(3) ?? '不可用'));
     }
-    if(!this.reference){
+    if(spectral){
+      const peak=Math.max(...this.spectralAmbient,0);
+      this.ambient.diffuse.set(...this.spectralAmbient.map(value=>value/(peak||1)) as Vec3);
+      this.ambient.intensity=peak*.09;
+      this.ambient.groundColor.set(.16,.16,.16);
+    }else if(!this.reference){
       // Local indirect light represents illuminated ground in shadow, including on airless worlds.
       const key=Math.max(...this.lights.map(light=>light.intensity));
       const sky=this.target?.sky.linear_srgb??BLACK;
@@ -197,17 +274,54 @@ export class OpticalSkyVisual {
       this.ambient.diffuse.set(...color);
       this.ambient.groundColor.set(.40,.33,.25);
     }
-    this.presentation.update(this.skyColor,eye,this.lights);
+    this.presentation.update(this.skyColor,eye,this.lights,!!spectral);
+    this.spectralView.update(!!spectral,hdr);
     return text;
   }
 
   setQuality(quality:number){this.presentation.setQuality(quality)}
   get starLights(){return this.lights}
-  get displaySky(){return this.skyColor}
+  cloudLightColors(atOrbit:boolean):Vec3[]{
+    return this.target?.stars.map(star=>{
+      const source=this.applied?.stars.find(entry=>entry.id===star.id);
+      const channels=(source?(atOrbit?source.incident_color:source.direct_color):
+        (atOrbit?star.intrinsic:star.direct)).linear_srgb;
+      const peak=Math.max(0,...channels);
+      return channels.map(channel=>peak?Math.max(0,channel)/peak:0) as Vec3;
+    })??[];
+  }
+  get waterGlints(){
+    return this.target?.stars.map((star,i)=>{
+      const ray=this.lights[i]!.direction;
+      const direction:Vec3=[-ray.x,-ray.y,-ray.z];
+      const spectral=this.applied?.stars[i];
+      const color=spectral?(spectral.visible_disk_fraction>0?
+        spectral.direct_color.linear_srgb.map(x=>Math.max(0,x)/170) as Vec3:BLACK):
+        star.display_disk?star.direct.display_srgb:BLACK;
+      return {direction,color};
+    })??[];
+  }
+  get skyLighting(){return this.applied?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor}
+  get skyReflection(){return this.applied?this.spectralView.reflectionTexture:null}
+  disableLocalRendering(){
+    this.output.update(false);this.spectralView.update(false);this.applied=null;this.orbitalView=true;
+  }
+  get actualModel(){return this.orbitalView?'orbital_atmosphere_proxy':
+    this.applied?.model??this.target?.model_id??null}
+  get fallbackReason(){
+    if(this.orbitalView)return 'V4_LOCAL_VIEW_ONLY';
+    if(this.applied)return null;
+    if(this.reference)return 'REFERENCE_MODE';
+    return this.spectral?'V4_CONTEXT_STALE':this.spectralReason;
+  }
 
   diagnostics() {
     return {
       opticsHash: this.target?.optics_sha256 ?? null,
+      actualOpticsHash:this.applied?.optics_sha256??this.target?.optics_sha256??null,
+      actualModel:this.actualModel,fallbackReason:this.fallbackReason,
+      skyViewTexture:this.applied?this.spectralView.textureSize:null,
+      exposureWhite:this.applied?SKY_WHITE:null, output:this.output.state,
       sky: this.skyColor,
       stars: this.discs.map(d => ({color: d.color, visible: d.mesh.isVisible})),
     };

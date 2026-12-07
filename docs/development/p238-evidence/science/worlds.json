@@ -1,0 +1,4318 @@
+[
+  {
+    "archive": "integrated_environments/p238-a01-r-e5cb75a074d0f1e3",
+    "candidate_index": 10,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A01",
+    "mean_pressure_pa": 1038553.4068600202,
+    "mean_top_of_atmosphere_flux_w_m2": 8818.177881210058,
+    "parsed_inputs": {
+      "config_sha256": "e5cb75a074d0f1e36aefc6baa753a20afe67e006d394f2e74252d557dbca200e",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 101829.85921660854,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.0,
+            "carbon_dioxide": 0.965,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.0,
+            "nitrogen": 0.034,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.0,
+            "sulfur_dioxide": 0.0008,
+            "water_vapor": 0.0002
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.5,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 425.82200559075244,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 425.82200559075244,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 0.0,
+        "initial_surface_temperature_k": 425.82200559075244,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.5499182953802738,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.2109477455922734,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.20810190711294685,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.011402611950123504,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.019629439964382458,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23801,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          0.717278973307867,
+          0.656749415499191,
+          0.2327897757460223
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 12.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23801
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 10,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23801
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 61234154172.07524,
+                    "min": 49458355292.829994
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "573969c25151f7a61b73f08b3813667038edba77c536f21d0dbb2e5c434800c6",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23801,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 2.0501301551078924e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              1034854542609.0076,
+              -1121371134457.2134,
+              147571451069.2755
+            ],
+            "properties": {
+              "luminosity_w": 4.325352344942995e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.6207882348387206,
+              "prime_meridian_inertial_unit": [
+                0.4510118032731297,
+                -0.8925179848654703,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.8463771266221946,
+                0.42769566619382327,
+                -0.3173675734062625
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 652970.9295842064,
+              "rotation_rate_rad_s": 9.622457941857446e-06
+            },
+            "radius_m": 712905418.7084461,
+            "velocity_mps": [
+              -4466.499512706171,
+              -6302.684306117806,
+              7046.982847248385
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 2.096006922867391e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              1110116517920.64,
+              -1805447589329.2925,
+              -719070404384.9132
+            ],
+            "properties": {
+              "luminosity_w": 4.725704998139607e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.067086871407452,
+              "prime_meridian_inertial_unit": [
+                0.6352908147000658,
+                -0.77227299626345,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.7096599793504107,
+                0.5837838026486639,
+                0.3944352741242096
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 298349.454337985,
+              "rotation_rate_rad_s": 2.1059818329889362e-05
+            },
+            "radius_m": 725639539.4310304,
+            "velocity_mps": [
+              5159.887134585763,
+              7562.938857293915,
+              -3918.165711595027
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 2.08529740940611e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -2133223145076.836,
+              2917182889844.989,
+              577680037212.2743
+            ],
+            "properties": {
+              "luminosity_w": 4.629859065861043e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.59634207755245,
+              "prime_meridian_inertial_unit": [
+                -0.996019030103562,
+                0.08914085298873763,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.036506412269356366,
+                -0.4079059165574632,
+                0.9122938370397092
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1760647.875957297,
+              "rotation_rate_rad_s": 3.5686779809752144e-06
+            },
+            "radius_m": 722671906.003979,
+            "velocity_mps": [
+              -795.1088667916086,
+              -1405.4328459286528,
+              -2989.8691920110464
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              1052779489097.5278,
+              -1088213868251.1646,
+              197361994140.54956
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 2.61972730526794e+19,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.012650348514988224,
+                  "carbon_dioxide": 0.3274674195215761,
+                  "nitrogen": 0.6089763383073384,
+                  "oxygen": 0.03688430502602388,
+                  "water_vapor": 0.014021588630073235
+                },
+                "equilibrium_temperature_proxy_k": 428.0131118686038,
+                "is_observation": false,
+                "jeans_parameter_proxy": 234.54384887216602,
+                "mass_fraction": 4.386536461049429e-06,
+                "mean_molar_mass_kg_mol": 0.033409387622332656,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.6718395643370111,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.1403891500988776,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "PRESENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 8855.195087928485,
+                "upper_atmosphere_temperature_proxy_k": 1070.0327796715096,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 2.2443407508214115,
+              "prime_meridian_inertial_unit": [
+                0.6753019318034134,
+                -0.7375413892810206,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.7172789733078669,
+                0.6567494154991909,
+                0.23278977574602228
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              -36059.8131584188,
+              16145.590538333518,
+              6178.516559450775
+            ]
+          }
+        ],
+        "candidate_index": 10,
+        "config_sha256": "573969c25151f7a61b73f08b3813667038edba77c536f21d0dbb2e5c434800c6",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23801,
+        "units": "SI",
+        "world_id": "candidate-000010"
+      },
+      "initial_state_sha256": "e9aa55c0d140bd5b898ca7cf2f26eb949a10db66fb76c9c887b26a572ea92c9a",
+      "name": "A01 硫化学云 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "e5cb75a074d0f1e3",
+      "run_id": "p238-a01-r-e5cb75a074d0f1e3",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a01"
+    },
+    "profile": {
+      "condensed_ice_fraction": 0.0,
+      "condensed_water_column_kg_m2": 0.0,
+      "indices": {
+        "crustStrengthPrior": 0.4540509535564734,
+        "erosionPrior": 0.0,
+        "fracture": 0.3508051390936169,
+        "glacialPrior": 0.0,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.45747649153123143,
+        "thermalCycle": 0.006047471393293494,
+        "tidalStress": 0.4201355213179463,
+        "tidalVariation": 0.40700499784588384,
+        "volcanicPrior": 0.4240948649225624
+      },
+      "iron_mass_fraction_prior": 0.20810190711294685,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "59d9b851f7e3822f91c45192662810f9006a5c636d6f294d216e41f832b492aa",
+        "initial_sha256": "e9aa55c0d140bd5b898ca7cf2f26eb949a10db66fb76c9c887b26a572ea92c9a",
+        "orbit_forcing_sha256": "85de388a9e639d8ce3a0446c83fe1f0a608bf6575b6230c44459e2f624eaaee2",
+        "world_config_sha256": "e5cb75a074d0f1e36aefc6baa753a20afe67e006d394f2e74252d557dbca200e"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 426.54752998945503,
+        "max_local_p95_minus_p05_k": 3.845655123281574,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 3.729544312245518e-05,
+        "median_local_p95_minus_p05_k": 1.0885448507928288,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 7.291073289949689e-07,
+        "eta_max_step_rate_s_inv": 7.516450870997158e-14,
+        "eta_p95": 7.284437455992168e-07,
+        "eta_rms": 7.245408828505105e-07,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          0.35006675403230536,
+          0.5741063805390494,
+          -0.7401723661051104
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            -3.5532605018453736e-13,
+            3.388019564535384e-13,
+            -4.367932922849689e-13
+          ],
+          [
+            3.388019564535384e-13,
+            -6.307626258364336e-15,
+            -7.163573922878878e-13
+          ],
+          [
+            -4.36793292284969e-13,
+            -7.16357392287888e-13,
+            3.616336764429016e-13
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 6.863548535272569e-07
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:33.475454+00:00",
+      "environment_result_sha256": "59d9b851f7e3822f91c45192662810f9006a5c636d6f294d216e41f832b492aa",
+      "initial_state_sha256": "e9aa55c0d140bd5b898ca7cf2f26eb949a10db66fb76c9c887b26a572ea92c9a",
+      "issues": [],
+      "legacy": false,
+      "name": "A01 硫化学云 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a01-r-e5cb75a074d0f1e3",
+      "orbit_world_id": "candidate-000010",
+      "read_only": true,
+      "revision_id": "e5cb75a074d0f1e3",
+      "run_id": "p238-a01-r-e5cb75a074d0f1e3",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "7415651228274804a300b0c8bd494c62e23354a08b9797c8fbb8a9fc6a0e4c79",
+      "world_config_sha256": "e5cb75a074d0f1e36aefc6baa753a20afe67e006d394f2e74252d557dbca200e",
+      "world_id": "p238-a01"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A01",
+      "initial_gas_mole_fraction_prior": {
+        "CO2": 0.965,
+        "H2O": 0.0002,
+        "N2": 0.034,
+        "SO2": 0.0008
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "硫化学云",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A01.jpg",
+      "required_evidence": "H2SO4 cloud; finite sulfur and water; validated photochemistry and EOS",
+      "seed": 23801,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        100000.0,
+        10000000.0
+      ],
+      "target_surface_temperature_K": [
+        350,
+        500
+      ]
+    },
+    "target_blocker": "NO_VALIDATED_PHOTOCHEMISTRY_EOS_AND_ACID_SOLUTION",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -6311.038553923949,
+        912.4139358746663,
+        6668.1839153861565
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": 0.2984168674869386,
+        "longitude": 0.4687500000000154
+      },
+      "sampled_relief_m": 24032.57142119366,
+      "sea_coverage": 0.0,
+      "slope_percentiles_deg": [
+        0.11787620051453263,
+        0.4644887242799179,
+        1.307605022225933
+      ]
+    }
+  },
+  {
+    "archive": "integrated_environments/p238-a02-r-99351f5b0c6496c7",
+    "candidate_index": 2,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A02",
+    "mean_pressure_pa": 141421.35623730952,
+    "mean_top_of_atmosphere_flux_w_m2": 28.769436297524194,
+    "parsed_inputs": {
+      "config_sha256": "99351f5b0c6496c7c3568a9e675e6e5e8f9d797002a1e6204fe762395461f5e9",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 14400.916795867073,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.0,
+            "carbon_dioxide": 0.0,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.05,
+            "nitrogen": 0.95,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.0,
+            "sulfur_dioxide": 0.0,
+            "water_vapor": 0.0
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.5,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 102.02890529167911,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 102.02890529167911,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 0.0,
+        "initial_surface_temperature_k": 102.02890529167911,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.45461184499589075,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.28813481867260116,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.23043406718921494,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.011095613698634906,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.015723655443658065,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23802,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          -0.5813719644103863,
+          -0.22426407457473274,
+          0.7821203640442738
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 12.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23802
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 2,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23802
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1149059096111.162,
+                    "min": 928086193012.8616
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "95d2e8a6439362c64acf7a33423975fc9f7a8a690ebb0f3e353976838f6d4268",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23802,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 1.842922875700791e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              791580160851.884,
+              553667883958.4998,
+              215364532472.33023
+            ],
+            "properties": {
+              "luminosity_w": 2.8243882741411602e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 1.7406225676587088,
+              "prime_meridian_inertial_unit": [
+                -0.8425545440970936,
+                -0.5386110286852089,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.447108987460191,
+                -0.6994169985913984,
+                -0.5575925173580816
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1773598.8462628191,
+              "rotation_rate_rad_s": 3.54261918946271e-06
+            },
+            "radius_m": 654655012.505555,
+            "velocity_mps": [
+              397.568911426521,
+              3632.5685915350327,
+              14067.285095822906
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 1.9071309756472353e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              1885366238983.0127,
+              259672283194.62772,
+              -89024035152.28802
+            ],
+            "properties": {
+              "luminosity_w": 3.2390513751091224e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.084846699638129,
+              "prime_meridian_inertial_unit": [
+                0.6361587798646027,
+                -0.7715581681255018,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.5605771720100399,
+                0.46220246832750683,
+                0.687111426548261
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 2441603.9744510227,
+              "rotation_rate_rad_s": 2.5733842887408946e-06
+            },
+            "radius_m": 672839043.6142532,
+            "velocity_mps": [
+              -2031.310553611457,
+              -2897.1415214842323,
+              -3817.237667811503
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 1.8831880460787424e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -2683993536757.554,
+              -804807766418.0033,
+              -120606434043.3011
+            ],
+            "properties": {
+              "luminosity_w": 3.079431240434594e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.1717143274687363,
+              "prime_meridian_inertial_unit": [
+                0.11436271242211948,
+                -0.9934390620503382,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.8309357954480807,
+                0.0956556622808323,
+                0.5480836597789437
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1814627.0239505523,
+              "rotation_rate_rad_s": 3.4625216224878615e-06
+            },
+            "radius_m": 666072831.8935212,
+            "velocity_mps": [
+              1668.0925117824772,
+              -620.9587277160185,
+              -9900.751929426664
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              502827358717.6181,
+              1356522593136.5598,
+              814838535637.4938
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 0.0,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.0,
+                  "carbon_dioxide": 0.0,
+                  "nitrogen": 0.0,
+                  "oxygen": 0.0,
+                  "water_vapor": 0.0
+                },
+                "equilibrium_temperature_proxy_k": 101.0941191973255,
+                "is_observation": false,
+                "jeans_parameter_proxy": 1151.9801083280654,
+                "mass_fraction": 0.0,
+                "mean_molar_mass_kg_mol": null,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.7460045409832301,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.1770565879470227,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "ABSENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 28.787591144670508,
+                "upper_atmosphere_temperature_proxy_k": 252.73529799331374,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 0.6243438886698391,
+              "prime_meridian_inertial_unit": [
+                -0.3599008493128074,
+                0.9329905565781038,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.5813719644103863,
+                -0.22426407457473274,
+                0.7821203640442738
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              -7608.841980982618,
+              11157.480877500991,
+              4751.3950036066
+            ]
+          }
+        ],
+        "candidate_index": 2,
+        "config_sha256": "95d2e8a6439362c64acf7a33423975fc9f7a8a690ebb0f3e353976838f6d4268",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23802,
+        "units": "SI",
+        "world_id": "candidate-000002"
+      },
+      "initial_state_sha256": "8ba7e7721734de3e8a3590e702a338a7466c7ef223ff72338040f0a9fe47a865",
+      "name": "A02 甲烷海洋 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "99351f5b0c6496c7",
+      "run_id": "p238-a02-r-99351f5b0c6496c7",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a02"
+    },
+    "profile": {
+      "condensed_ice_fraction": 1.0,
+      "condensed_water_column_kg_m2": 3144.731088731613,
+      "indices": {
+        "crustStrengthPrior": 0.4652170335946074,
+        "erosionPrior": 0.002515784870985291,
+        "fracture": 0.12523263598779802,
+        "glacialPrior": 0.006289462177463226,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.28684413526175095,
+        "thermalCycle": 1.800214974222077e-05,
+        "tidalStress": 0.00015447691983261347,
+        "tidalVariation": 0.00015095358908800982,
+        "volcanicPrior": 0.13010813384388284
+      },
+      "iron_mass_fraction_prior": 0.23043406718921494,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "7b18bde9b58beb69a5c16dce764f501987b53c3828b79623975bc31c48efae39",
+        "initial_sha256": "8ba7e7721734de3e8a3590e702a338a7466c7ef223ff72338040f0a9fe47a865",
+        "orbit_forcing_sha256": "1dab75f8ca6b33f6f5afc01d4413e34e336988dcd9237a16a7ee93e6d492122e",
+        "world_config_sha256": "99351f5b0c6496c7c3568a9e675e6e5e8f9d797002a1e6204fe762395461f5e9"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 102.02943762049124,
+        "max_local_p95_minus_p05_k": 0.005009943419295837,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 9.651539468080727e-08,
+        "median_local_p95_minus_p05_k": 0.0032403869535997387,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 1.5460319652666106e-10,
+        "eta_max_step_rate_s_inv": 1.1896270978512174e-18,
+        "eta_p95": 1.5459254522571e-10,
+        "eta_rms": 1.545007866382323e-10,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          -0.06982086683849067,
+          0.8823694323223595,
+          0.4653485053774624
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            -1.1574538567949382e-16,
+            -1.8439044126629585e-17,
+            -1.8158765193648188e-17
+          ],
+          [
+            -1.8439044126629572e-17,
+            1.5922935453262133e-16,
+            1.4717516860652722e-16
+          ],
+          [
+            -1.8158765193648182e-17,
+            1.4717516860652722e-16,
+            -4.348396885312757e-17
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 1.5097637951434097e-10
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:35.155508+00:00",
+      "environment_result_sha256": "7b18bde9b58beb69a5c16dce764f501987b53c3828b79623975bc31c48efae39",
+      "initial_state_sha256": "8ba7e7721734de3e8a3590e702a338a7466c7ef223ff72338040f0a9fe47a865",
+      "issues": [],
+      "legacy": false,
+      "name": "A02 甲烷海洋 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a02-r-99351f5b0c6496c7",
+      "orbit_world_id": "candidate-000002",
+      "read_only": true,
+      "revision_id": "99351f5b0c6496c7",
+      "run_id": "p238-a02-r-99351f5b0c6496c7",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "849587e375b9ce76254c4f0dc27c8dfe638e151d70638b0393d292e4b9450e58",
+      "world_config_sha256": "99351f5b0c6496c7c3568a9e675e6e5e8f9d797002a1e6204fe762395461f5e9",
+      "world_id": "p238-a02"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A02",
+      "initial_gas_mole_fraction_prior": {
+        "CH4": 0.05,
+        "N2": 0.95
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "甲烷海洋",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A02.jpg",
+      "required_evidence": "CH4 condensation and stable hydrocarbon liquid; organic haze conditional",
+      "seed": 23802,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        100000.0,
+        200000.0
+      ],
+      "target_surface_temperature_K": [
+        92,
+        105
+      ]
+    },
+    "target_blocker": "NO_VERIFIED_HYDROCARBON_RESERVOIR_AND_MIXTURE_VLE",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -6955.19437684936,
+        953.0295749309782,
+        7360.271291019455
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": 0.2984168674869386,
+        "longitude": 0.4687500000000154
+      },
+      "sampled_relief_m": 20775.276435975775,
+      "sea_coverage": 0.00537109375,
+      "slope_percentiles_deg": [
+        0.09258303485228163,
+        0.37587606848155963,
+        1.0057661224683854
+      ]
+    }
+  },
+  {
+    "archive": "integrated_environments/p238-a03-r-cb5cfa54f118f286",
+    "candidate_index": 6,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A03",
+    "mean_pressure_pa": 670.8222571013047,
+    "mean_top_of_atmosphere_flux_w_m2": 249.66678905298994,
+    "parsed_inputs": {
+      "config_sha256": "cb5cfa54f118f286fd5f318c5dfb2cbcea43af8a221cf91d83395bd8666c318a",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 68.30954620427106,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.02,
+            "carbon_dioxide": 0.95,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.0,
+            "nitrogen": 0.03,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.0,
+            "sulfur_dioxide": 0.0,
+            "water_vapor": 0.0
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.1,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 174.66061560971087,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 174.66061560971087,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 0.0,
+        "initial_surface_temperature_k": 174.66061560971087,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.3482562421511855,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.21818805523466211,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.3958965499443192,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.018435536425553328,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.019223616244279765,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23803,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          -0.19880744943200615,
+          -0.7214088783422397,
+          -0.663358747812473
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 1.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23803
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 6,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23803
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 361434590914.67834,
+                    "min": 291927938815.7017
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "da849a9297e0a532df4ec6dfc9db793c91265d4ecda8652f3235537c07d0687b",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23803,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 1.9195387267159902e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              537098391154.8241,
+              -1224367033488.3086,
+              -597230912323.0942
+            ],
+            "properties": {
+              "luminosity_w": 3.324170339688564e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.07006554180739699,
+              "prime_meridian_inertial_unit": [
+                0.28496106595754067,
+                -0.9585390919979958,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.8039371827128081,
+                0.23899995155254758,
+                -0.5445769269898173
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 417893.8936745542,
+              "rotation_rate_rad_s": 1.503536041632803e-05
+            },
+            "radius_m": 676338751.6429819,
+            "velocity_mps": [
+              5046.076192352617,
+              4390.25708475662,
+              -5581.327480752991
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 2.0719081887712136e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              1450632688264.4229,
+              -1254614087558.7761,
+              -303722289964.6999
+            ],
+            "properties": {
+              "luminosity_w": 4.512090313504424e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.8265126867620154,
+              "prime_meridian_inertial_unit": [
+                -0.5208051584635277,
+                -0.8536755747459217,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.8464736466580153,
+                -0.5164114503500193,
+                -0.12962090672754467
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 974893.2343223998,
+              "rotation_rate_rad_s": 6.444998371074673e-06
+            },
+            "radius_m": 718957426.78824,
+            "velocity_mps": [
+              1238.325280031379,
+              -2347.79407876123,
+              9022.205650296093
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 1.9685740384971523e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -2050499959106.772,
+              2514344060652.4395,
+              902022377618.9429
+            ],
+            "properties": {
+              "luminosity_w": 3.677077384618143e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 1.344785979702608,
+              "prime_meridian_inertial_unit": [
+                0.9848086660800905,
+                -0.1736429993220363,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.1715884575655947,
+                0.9731564224856647,
+                0.1533752868136275
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 850360.9137961449,
+              "rotation_rate_rad_s": 7.38884537758263e-06
+            },
+            "radius_m": 690125653.6479903,
+            "velocity_mps": [
+              -6223.709899853782,
+              -1809.9326553459432,
+              -4053.472144585574
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              347919404758.3393,
+              -1222898423847.0938,
+              -882428220354.0981
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 8.30816486450513e+16,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.002176700736200529,
+                  "carbon_dioxide": 0.09380811099346836,
+                  "nitrogen": 0.9040149074582843,
+                  "oxygen": 2.6910731845728417e-27,
+                  "water_vapor": 2.808120467458902e-07
+                },
+                "equilibrium_temperature_proxy_k": 159.5355310887234,
+                "is_observation": false,
+                "jeans_parameter_proxy": 553.628690695021,
+                "mass_fraction": 1.3911397582976339e-08,
+                "mean_molar_mass_kg_mol": 0.029539939169276337,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.31318766169456835,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.4129031909682739,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "PRESENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 250.26014837952707,
+                "upper_atmosphere_temperature_proxy_k": 398.83882772180846,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 1.4966543463173745,
+              "prime_meridian_inertial_unit": [
+                -0.9640617513634893,
+                0.2656782632395086,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.19880744943200612,
+                -0.7214088783422395,
+                -0.6633587478124728
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              -205.15889755031063,
+              22055.464756619538,
+              -7952.217656851664
+            ]
+          }
+        ],
+        "candidate_index": 6,
+        "config_sha256": "da849a9297e0a532df4ec6dfc9db793c91265d4ecda8652f3235537c07d0687b",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23803,
+        "units": "SI",
+        "world_id": "candidate-000006"
+      },
+      "initial_state_sha256": "14c56ebd1793481e994f80e8133ecb63f54184382513bf5058c6147234b4a339",
+      "name": "A03 CO2冰云 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "cb5cfa54f118f286",
+      "run_id": "p238-a03-r-cb5cfa54f118f286",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a03"
+    },
+    "profile": {
+      "condensed_ice_fraction": 1.0,
+      "condensed_water_column_kg_m2": 3844.723059060239,
+      "indices": {
+        "crustStrengthPrior": 0.5479482749721596,
+        "erosionPrior": 0.003075778447248191,
+        "fracture": 0.12741665525938078,
+        "glacialPrior": 0.007689446118120478,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.2958969513194214,
+        "thermalCycle": 0.00013515049254861664,
+        "tidalStress": 0.004174334057561624,
+        "tidalVariation": 0.004121023127238499,
+        "volcanicPrior": 0.13292203384029314
+      },
+      "iron_mass_fraction_prior": 0.3958965499443192,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "a2e48e98a16d80fab93f9da4019a617875d4f4704db2d4ba84243fd907669dbe",
+        "initial_sha256": "14c56ebd1793481e994f80e8133ecb63f54184382513bf5058c6147234b4a339",
+        "orbit_forcing_sha256": "6e051b9c3f6d165a68d6090e5cd920024f6931936d129dfd0321b72a245fff07",
+        "world_config_sha256": "cb5cfa54f118f286fd5f318c5dfb2cbcea43af8a221cf91d83395bd8666c318a"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 174.67484496989542,
+        "max_local_p95_minus_p05_k": 0.0937597090336908,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 1.0856751273043605e-06,
+        "median_local_p95_minus_p05_k": 0.024327088658750995,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 4.207214273710032e-09,
+        "eta_max_step_rate_s_inv": 1.7895700466971242e-16,
+        "eta_p95": 4.205604127894095e-09,
+        "eta_rms": 4.191832165332974e-09,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          -0.43856392152156926,
+          -0.6127791931538439,
+          0.6573913196699112
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            -1.3521831990453072e-15,
+            2.6052439249170558e-15,
+            -2.799974581924983e-15
+          ],
+          [
+            2.6052439249170566e-15,
+            4.011637122678195e-16,
+            -3.932969038821814e-15
+          ],
+          [
+            -2.799974581924984e-15,
+            -3.932969038821814e-15,
+            9.510194867774885e-16
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 4.138076235105598e-09
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:36.825562+00:00",
+      "environment_result_sha256": "a2e48e98a16d80fab93f9da4019a617875d4f4704db2d4ba84243fd907669dbe",
+      "initial_state_sha256": "14c56ebd1793481e994f80e8133ecb63f54184382513bf5058c6147234b4a339",
+      "issues": [],
+      "legacy": false,
+      "name": "A03 CO2冰云 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a03-r-cb5cfa54f118f286",
+      "orbit_world_id": "candidate-000006",
+      "read_only": true,
+      "revision_id": "cb5cfa54f118f286",
+      "run_id": "p238-a03-r-cb5cfa54f118f286",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "92ca7b853eca157a5db396ebd8e721867016a654bfd29cd3d72b115acc98e23e",
+      "world_config_sha256": "cb5cfa54f118f286fd5f318c5dfb2cbcea43af8a221cf91d83395bd8666c318a",
+      "world_id": "p238-a03"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A03",
+      "initial_gas_mole_fraction_prior": {
+        "Ar": 0.02,
+        "CO2": 0.95,
+        "N2": 0.03
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "CO2冰云",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A03.jpg",
+      "required_evidence": "CO2 solid cloud and deposition; resolved pressure change",
+      "seed": 23803,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        300,
+        1500
+      ],
+      "target_surface_temperature_K": [
+        140,
+        210
+      ]
+    },
+    "target_blocker": "NO_VALIDATED_CO2_ICE_MICROPHYSICS_AND_PRODUCTION_FIELD",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -6114.364021390316,
+        1382.2368407033086,
+        7862.221465771032
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": 0.2984168674869386,
+        "longitude": 0.4687500000000154
+      },
+      "sampled_relief_m": 26009.67084078631,
+      "sea_coverage": 0.004706488715277778,
+      "slope_percentiles_deg": [
+        0.11789566589712448,
+        0.47422673714857816,
+        1.253522679462823
+      ]
+    }
+  },
+  {
+    "archive": "integrated_environments/p238-a04-r-588567c2637f39db",
+    "candidate_index": 11,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A04",
+    "mean_pressure_pa": 99995.04240386166,
+    "mean_top_of_atmosphere_flux_w_m2": 1933.378941387355,
+    "parsed_inputs": {
+      "config_sha256": "588567c2637f39dbd981fcd994dc54b293288f2afb176131af9dde19b371ad13",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 9977.247826405508,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.0096,
+            "carbon_dioxide": 0.0004,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.0,
+            "nitrogen": 0.78,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.21,
+            "sulfur_dioxide": 0.0,
+            "water_vapor": 0.0
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.5,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 290.78313424578954,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 290.78313424578954,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 2744751.0601122817,
+        "initial_surface_temperature_k": 290.78313424578954,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.5194021335830724,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.11063767623407636,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.3257295621150878,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.004921578904944181,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.03930904916281915,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23804,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          0.528872940912701,
+          0.0662217039224377,
+          -0.8461135256571425
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 12.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23804
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 11,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23804
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 131525906186.33862,
+                    "min": 106232462688.9658
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "6776640b36e25e9c2007791968f223d665d15250a7c5a572422cf98ff5d1b40c",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23804,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 1.9493539065567162e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -891853824558.4867,
+              -516912827667.2884,
+              -1606887894867.6948
+            ],
+            "properties": {
+              "luminosity_w": 3.535562568749394e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 1.610775383279236,
+              "prime_meridian_inertial_unit": [
+                0.7302931403647748,
+                0.6831339027863829,
+                -0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.3156729761944874,
+                0.33746503895218816,
+                -0.8868302653752366
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1280631.758071843,
+              "rotation_rate_rad_s": 4.906316954562907e-06
+            },
+            "radius_m": 684729948.01043,
+            "velocity_mps": [
+              -4180.636577487404,
+              5087.494579555103,
+              -7809.443844047819
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 2.0405326471462696e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -47501625968.48773,
+              -589975355208.2617,
+              -2404303926480.9077
+            ],
+            "properties": {
+              "luminosity_w": 4.244924269386353e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.6857485675937655,
+              "prime_meridian_inertial_unit": [
+                0.8048354786554839,
+                -0.5934979800280689,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.5497715997312851,
+                0.7455386597945852,
+                0.37672708275434263
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 720122.1039591677,
+              "rotation_rate_rad_s": 8.72516656916263e-06
+            },
+            "radius_m": 710234242.146967,
+            "velocity_mps": [
+              5176.830927392211,
+              -1541.6276938763287,
+              4240.529209112221
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 2.1069325643395115e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              871158821114.2927,
+              1049636139063.2744,
+              3815244560827.8647
+            ],
+            "properties": {
+              "luminosity_w": 4.825010898194274e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.666795617980733,
+              "prime_meridian_inertial_unit": [
+                0.013003468833268713,
+                0.9999154513249119,
+                -0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.9712966321722013,
+                0.012631293443435377,
+                0.23753589782785534
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1655945.6907539207,
+              "rotation_rate_rad_s": 3.794318462412237e-06
+            },
+            "radius_m": 728663939.1554013,
+            "velocity_mps": [
+              -1145.74564728384,
+              -3213.908580646903,
+              3118.426961829975
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              -926518780019.9495,
+              -426781307856.4229,
+              -1532973130603.8079
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 6816877604581499.0,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.10343644101152727,
+                  "carbon_dioxide": 0.3384203101081565,
+                  "nitrogen": 0.5427670180092335,
+                  "oxygen": 1.2863222160844483e-10,
+                  "water_vapor": 0.015376230742450559
+                },
+                "equilibrium_temperature_proxy_k": 286.9016593339723,
+                "is_observation": false,
+                "jeans_parameter_proxy": 361.40453645621665,
+                "mass_fraction": 1.1414349158737984e-09,
+                "mean_molar_mass_kg_mol": 0.03450754427181919,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.14943970630432146,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.2017995110829685,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "PRESENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 1925.271485518963,
+                "upper_atmosphere_temperature_proxy_k": 717.2541483349307,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 0.9350611861346336,
+              "prime_meridian_inertial_unit": [
+                0.12424271243722124,
+                -0.9922518573458263,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.5288729409127009,
+                0.06622170392243769,
+                -0.8461135256571424
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              9467.672087160114,
+              -16266.495973873658,
+              19466.47218402479
+            ]
+          }
+        ],
+        "candidate_index": 11,
+        "config_sha256": "6776640b36e25e9c2007791968f223d665d15250a7c5a572422cf98ff5d1b40c",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23804,
+        "units": "SI",
+        "world_id": "candidate-000011"
+      },
+      "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+      "name": "A04 水云与晚霞 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "588567c2637f39db",
+      "run_id": "p238-a04-r-588567c2637f39db",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a04"
+    },
+    "profile": {
+      "condensed_ice_fraction": 0.0,
+      "condensed_water_column_kg_m2": 2752407.6366809066,
+      "indices": {
+        "crustStrengthPrior": 0.5128647810575439,
+        "erosionPrior": 1.0,
+        "fracture": 0.17188663037538535,
+        "glacialPrior": 0.0,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.23529000195393968,
+        "thermalCycle": 0.001058476137760383,
+        "tidalStress": 0.08633773596561412,
+        "tidalVariation": 0.08587501510787976,
+        "volcanicPrior": 0.19043641517592988
+      },
+      "iron_mass_fraction_prior": 0.3257295621150878,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+        "initial_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+        "orbit_forcing_sha256": "f41e78f37b89666beecf3d8c5b8225ad37e8be69443d4a83770cb7b6f81b9319",
+        "world_config_sha256": "588567c2637f39dbd981fcd994dc54b293288f2afb176131af9dde19b371ad13"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 290.8923773323164,
+        "max_local_p95_minus_p05_k": 0.6735096118030697,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 7.902506576000531e-06,
+        "median_local_p95_minus_p05_k": 0.19052570479686892,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 9.507229963311888e-08,
+        "eta_max_step_rate_s_inv": 7.276757646835625e-15,
+        "eta_p95": 9.50148377476641e-08,
+        "eta_rms": 9.449633564199028e-08,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          -0.0861992540475524,
+          0.7611486099202599,
+          0.6428238345130816
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            -7.166855365991584e-14,
+            -1.4448563795838425e-14,
+            -1.2153171697321337e-14
+          ],
+          [
+            -1.4448563795838428e-14,
+            5.408714536530183e-14,
+            1.0753922206154453e-13
+          ],
+          [
+            -1.2153171697321348e-14,
+            1.0753922206154452e-13,
+            1.758140829461402e-14
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 9.394231262371004e-08
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:38.525618+00:00",
+      "environment_result_sha256": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+      "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+      "issues": [],
+      "legacy": false,
+      "name": "A04 水云与晚霞 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a04-r-588567c2637f39db",
+      "orbit_world_id": "candidate-000011",
+      "read_only": true,
+      "revision_id": "588567c2637f39db",
+      "run_id": "p238-a04-r-588567c2637f39db",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+      "world_config_sha256": "588567c2637f39dbd981fcd994dc54b293288f2afb176131af9dde19b371ad13",
+      "world_id": "p238-a04"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A04",
+      "initial_gas_mole_fraction_prior": {
+        "Ar": 0.0096,
+        "CO2": 0.0004,
+        "N2": 0.78,
+        "O2": 0.21
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "水云与晚霞",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A04.jpg",
+      "required_evidence": "water clouds, ocean, angle-dependent sunset",
+      "seed": 23804,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        80000.0,
+        120000.0
+      ],
+      "target_surface_temperature_K": [
+        275,
+        305
+      ]
+    },
+    "target_blocker": "WATER_ARCHIVE_AVAILABLE; V4_SUNSET_RENDER_ACCEPTANCE_PENDING",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -7143.733109412089,
+        -1175.0981567512144,
+        6720.531739234969
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": -9.291553238770266,
+        "longitude": -4.2187500000000115
+      },
+      "sampled_relief_m": 23938.95759211708,
+      "sea_coverage": 0.6020236545138888,
+      "slope_percentiles_deg": [
+        0.0864009235744557,
+        0.34387399376616307,
+        0.9556858538780728
+      ]
+    }
+  },
+  {
+    "archive": "integrated_environments/p238-a05-r-672098987d96b34d",
+    "candidate_index": 9,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A05",
+    "mean_pressure_pa": 698.6491352484412,
+    "mean_top_of_atmosphere_flux_w_m2": 708.5093886090018,
+    "parsed_inputs": {
+      "config_sha256": "672098987d96b34d6b3d240855807f5adf964a7d67f406573539715f893b4094",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 70.54979595630076,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.02,
+            "carbon_dioxide": 0.95,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.0,
+            "nitrogen": 0.03,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.0,
+            "sulfur_dioxide": 0.0,
+            "water_vapor": 0.0
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.1,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 226.3578396381692,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 226.3578396381692,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 0.0,
+        "initial_surface_temperature_k": 226.3578396381692,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.5705392442610301,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.1531579197749656,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.07988847926985869,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.01994887607856914,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.1764654806155764,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23805,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          0.44819149645732465,
+          -0.872556599746005,
+          0.19434341445758907
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 1.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23805
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 9,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23805
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 218535767408.67377,
+                    "min": 176509658291.62112
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "d5e6c4bcc18d86fb7ad94c4c8c0411e2a6d14611d15e25cd75fa6eb1f428bc62",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23805,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 1.9450620062620794e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              457326361088.38635,
+              -1250906161041.8262,
+              1325754835684.2466
+            ],
+            "properties": {
+              "luminosity_w": 3.504528200735818e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.8762490540775696,
+              "prime_meridian_inertial_unit": [
+                -0.12557502797925008,
+                0.9920841256405681,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.9900562642837916,
+                -0.1253183473812707,
+                -0.06390544078597957
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1933367.7573295168,
+              "rotation_rate_rad_s": 3.2498655692170526e-06
+            },
+            "radius_m": 683523624.105302,
+            "velocity_mps": [
+              3227.998938148906,
+              -5735.546270289708,
+              3565.5283998687883
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 1.8353645047518296e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -288048886125.4866,
+              -440446699401.272,
+              1583257952007.0542
+            ],
+            "properties": {
+              "luminosity_w": 2.778337941846832e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.2191158287106125,
+              "prime_meridian_inertial_unit": [
+                -0.07336160742345388,
+                -0.997305406862034,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.8239322099190697,
+                -0.06060830605321633,
+                -0.5634379705834863
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 2025125.3875177547,
+              "rotation_rate_rad_s": 3.1026154458914956e-06
+            },
+            "radius_m": 652506183.2940906,
+            "velocity_mps": [
+              -4825.21737316731,
+              -580.2755381550274,
+              -6114.147041829416
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 1.9475583900043123e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -185286105230.97726,
+              1664380234113.0505,
+              -2816109516351.0234
+            ],
+            "properties": {
+              "luminosity_w": 3.5225543700771286e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 1.9849789111074223,
+              "prime_meridian_inertial_unit": [
+                0.9998297136648581,
+                0.018453825425853356,
+                -0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.014704101989027475,
+                0.7966694027999004,
+                0.6042364206394268
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 264075.5464827114,
+              "rotation_rate_rad_s": 2.3793135679796602e-05
+            },
+            "radius_m": 684225347.0818176,
+            "velocity_mps": [
+              1323.314837182668,
+              6275.120487754237,
+              2200.990124218224
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              348381956164.84357,
+              -1239668197659.6958,
+              1156735029817.087
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 2.0634992673654456e+18,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.0030416962805492726,
+                  "carbon_dioxide": 0.1554471313217015,
+                  "nitrogen": 0.8414011125715543,
+                  "oxygen": 7.459042180384365e-05,
+                  "water_vapor": 3.5469404391030965e-05
+                },
+                "equilibrium_temperature_proxy_k": 209.1189354667842,
+                "is_observation": false,
+                "jeans_parameter_proxy": 438.67280777192286,
+                "mass_fraction": 3.4551744204237057e-07,
+                "mean_molar_mass_kg_mol": 0.030536191931070534,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.43429233158459324,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.38623318962691666,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "PRESENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 706.7108606966126,
+                "upper_atmosphere_temperature_proxy_k": 522.7973386669605,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 1.0859207247257014,
+              "prime_meridian_inertial_unit": [
+                -0.8895165184594279,
+                -0.4569030131087101,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                0.44819149645732465,
+                -0.872556599746005,
+                0.19434341445758907
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              23724.89251467915,
+              -25667.762219118995,
+              -7057.39324372965
+            ]
+          }
+        ],
+        "candidate_index": 9,
+        "config_sha256": "d5e6c4bcc18d86fb7ad94c4c8c0411e2a6d14611d15e25cd75fa6eb1f428bc62",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23805,
+        "units": "SI",
+        "world_id": "candidate-000009"
+      },
+      "initial_state_sha256": "6283f7d95e95af3c8f041c30b19dc9d330f6ecab6b0ca8b3afeb441131dacbb7",
+      "name": "A05 粉尘蓝色落日 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "672098987d96b34d",
+      "run_id": "p238-a05-r-672098987d96b34d",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a05"
+    },
+    "profile": {
+      "condensed_ice_fraction": 1.0,
+      "condensed_water_column_kg_m2": 35292.50257598745,
+      "indices": {
+        "crustStrengthPrior": 0.3899442396349293,
+        "erosionPrior": 0.02823400206078996,
+        "fracture": 0.1360378860079484,
+        "glacialPrior": 0.0705850051519749,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.2862031605143133,
+        "thermalCycle": 0.0003973907889324045,
+        "tidalStress": 0.02022887780511262,
+        "tidalVariation": 0.019630852811329258,
+        "volcanicPrior": 0.14416021446357885
+      },
+      "iron_mass_fraction_prior": 0.07988847926985869,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "a31d9ffc77bc0d264cd0cdab5a4a52deeec8b06dc6fc64e506f77919fa9b2272",
+        "initial_sha256": "6283f7d95e95af3c8f041c30b19dc9d330f6ecab6b0ca8b3afeb441131dacbb7",
+        "orbit_forcing_sha256": "61a19bcee21458c817426a55a6a8a90aec676a016022edf92827d7ea35d63bc6",
+        "world_config_sha256": "672098987d96b34d6b3d240855807f5adf964a7d67f406573539715f893b4094"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 226.38665588529466,
+        "max_local_p95_minus_p05_k": 0.12061426169822198,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 2.1431010506805453e-06,
+        "median_local_p95_minus_p05_k": 0.07153034200783281,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 2.0730514306826653e-08,
+        "eta_max_step_rate_s_inv": 1.0126165942471047e-15,
+        "eta_p95": 2.0721930560953792e-08,
+        "eta_rms": 2.0646534018879676e-08,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          -0.36914146212089427,
+          -0.8216537786747503,
+          -0.4343036367942973
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            -9.545770109982601e-15,
+            1.45449373751997e-14,
+            7.75595630042914e-15
+          ],
+          [
+            1.4544937375199704e-14,
+            1.6414674869962588e-14,
+            1.7036312697072e-14
+          ],
+          [
+            7.75595630042914e-15,
+            1.7036312697072e-14,
+            -6.868904759979971e-15
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 2.0023939826771553e-08
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:40.115670+00:00",
+      "environment_result_sha256": "a31d9ffc77bc0d264cd0cdab5a4a52deeec8b06dc6fc64e506f77919fa9b2272",
+      "initial_state_sha256": "6283f7d95e95af3c8f041c30b19dc9d330f6ecab6b0ca8b3afeb441131dacbb7",
+      "issues": [],
+      "legacy": false,
+      "name": "A05 粉尘蓝色落日 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a05-r-672098987d96b34d",
+      "orbit_world_id": "candidate-000009",
+      "read_only": true,
+      "revision_id": "672098987d96b34d",
+      "run_id": "p238-a05-r-672098987d96b34d",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "a5a4420b6f969a09fd82f3f88a647cdf88bc2c72bcde7ad303af7dd79e4ebabb",
+      "world_config_sha256": "672098987d96b34d6b3d240855807f5adf964a7d67f406573539715f893b4094",
+      "world_id": "p238-a05"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A05",
+      "initial_gas_mole_fraction_prior": {
+        "Ar": 0.02,
+        "CO2": 0.95,
+        "N2": 0.03
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "粉尘蓝色落日",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A05.jpg",
+      "required_evidence": "finite dust source, measured wavelength phase function, blue aureole conditional",
+      "seed": 23805,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        400,
+        1200
+      ],
+      "target_surface_temperature_K": [
+        190,
+        260
+      ]
+    },
+    "target_blocker": "NO_VERIFIED_ERODIBLE_SOURCE_OR_WAVELENGTH_PHASE_FUNCTION",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -7142.424190209141,
+        1083.836647596946,
+        7529.807140026621
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": 0.2984168674869386,
+        "longitude": 0.4687500000000154
+      },
+      "sampled_relief_m": 25332.699153198217,
+      "sea_coverage": 0.0455322265625,
+      "slope_percentiles_deg": [
+        0.11987073865570501,
+        0.45799223389086047,
+        1.2213731549104168
+      ]
+    }
+  },
+  {
+    "archive": "integrated_environments/p238-a06-r-dd0572c8fda636d1",
+    "candidate_index": 7,
+    "grid": [
+      8,
+      16
+    ],
+    "id": "A06",
+    "mean_pressure_pa": 159841.6200124918,
+    "mean_top_of_atmosphere_flux_w_m2": 2369.7129718203314,
+    "parsed_inputs": {
+      "config_sha256": "dd0572c8fda636d1e68b0b968a73e84d9873d2b017b48f98ec0a0ad67e4069dd",
+      "environment": {
+        "atmosphere": {
+          "column_mass_kg_m2": 15775.413955702828,
+          "mole_fractions": {
+            "ammonia": 0.0,
+            "argon": 0.0,
+            "carbon_dioxide": 0.2,
+            "helium": 0.0,
+            "hydrogen": 0.0,
+            "methane": 0.0,
+            "nitrogen": 0.79,
+            "nitrogen_dioxide": 0.0,
+            "oxygen": 0.0,
+            "sulfur_dioxide": 0.005,
+            "water_vapor": 0.005
+          }
+        },
+        "bond_albedo": 0.2,
+        "cloud_threshold_kg_m2": 0.1,
+        "emissivity": 0.95,
+        "evaporation_coefficient_kg_m2_s_pa": 2e-10,
+        "fidelity_mode": "CUSTOM",
+        "horizontal_air_exchange_w_m2_k": 0.5,
+        "horizontal_surface_exchange_w_m2_k": 0.2,
+        "initial_air_temperature_k": 307.28827241092085,
+        "initial_ocean_temperature_k": null,
+        "initial_rock_temperature_k": 307.28827241092085,
+        "initial_surface_ice_kg_m2": 0.0,
+        "initial_surface_liquid_water_kg_m2": 0.0,
+        "initial_surface_temperature_k": 307.28827241092085,
+        "internal_heat_flux_w_m2": 0.08,
+        "latitude_count": 8,
+        "longitude_count": 16,
+        "longitude_phase_rad": 0.0,
+        "material_profile": {
+          "components": [
+            {
+              "mass_fraction": 0.41248856106887893,
+              "material_id": "basaltic_silicate"
+            },
+            {
+              "mass_fraction": 0.08675492871975102,
+              "material_id": "granitic_silicate"
+            },
+            {
+              "mass_fraction": 0.42095128481622446,
+              "material_id": "iron_nickel"
+            },
+            {
+              "mass_fraction": 0.07391009517155062,
+              "material_id": "sulfur_compounds"
+            },
+            {
+              "mass_fraction": 0.005895130223595041,
+              "material_id": "water_ice"
+            }
+          ],
+          "model_id": "seeded_planet_material_prior_v1",
+          "seed": 23806,
+          "semantics": "RANDOM_PRIOR_NOT_COMPOSITION_OBSERVATION"
+        },
+        "max_internal_step_s": 300.0,
+        "max_orbit_sample_interval_s": 1800.0,
+        "model_id": "integrated_environment_v1",
+        "moisture_exchange_s_inv": 2e-06,
+        "ocean_mixed_layer_column_mass_kg_m2": 0.0,
+        "output_interval_s": 3600.0,
+        "planet_radius_m": 6370999.999999994,
+        "precipitation_timescale_s": 10800.0,
+        "rotation_axis": [
+          -0.7150828476179203,
+          -0.0410527956359318,
+          -0.6978332100245163
+        ],
+        "rotation_rate_rad_s": 7.27220521664304e-05,
+        "schema_version": "1.0.0",
+        "segment_output_count": 32,
+        "shallow_rock_column_mass_kg_m2": 10000000.0,
+        "shallow_rock_specific_heat_j_kg_k": 850.0,
+        "surface_air_exchange_w_m2_k": 12.0,
+        "surface_drag_s": 43200.0,
+        "surface_gravity_m_s2": 9.820302293385662,
+        "surface_material_column_mass_kg_m2": 200000.0,
+        "surface_ocean_exchange_w_m2_k": 0.0,
+        "surface_rock_exchange_w_m2_k": 0.8,
+        "wind_relaxation_s": 21600.0,
+        "world_seed": 23806
+      },
+      "gameplay_generator": "p231-dressing-v1",
+      "generation_provenance": {
+        "algorithm": "PCG64",
+        "candidate_index": 7,
+        "generator_config": {
+          "experiment": {
+            "candidate_count": 6,
+            "id": "web-worldset",
+            "seed": 23806
+          },
+          "output": {
+            "format": "json",
+            "max_candidates": 10000
+          },
+          "runtime": {
+            "simulation_enabled": false
+          },
+          "schema_version": "0.4.3",
+          "screening": {
+            "default_rule_state": "disabled",
+            "exploration": {
+              "enabled": false
+            },
+            "fail_fast": false,
+            "initial_physics": {
+              "enabled": true,
+              "rules": {
+                "body.density.bounds": {
+                  "enabled": false,
+                  "failure_action": "report",
+                  "params": {
+                    "kinds": [
+                      "PLANET"
+                    ],
+                    "max_kg_m3": 7000.0,
+                    "min_kg_m3": 3500.0
+                  },
+                  "severity": "warning"
+                },
+                "body.mass.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "body.radius.positive": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {},
+                  "severity": "error"
+                },
+                "system.barycenter": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "max_relative_position_error": 1e-10,
+                    "max_relative_velocity_error": 1e-10
+                  },
+                  "severity": "warning"
+                },
+                "system.initial_overlap": {
+                  "enabled": true,
+                  "failure_action": "report",
+                  "params": {
+                    "minimum_surface_gap_m": 0.0
+                  },
+                  "severity": "error"
+                }
+              }
+            },
+            "preset": "research"
+          },
+          "world_generation": {
+            "body_count": {
+              "planets": 1,
+              "stars": 3
+            },
+            "generator": {
+              "atmosphere_prior": {
+                "albedo": {
+                  "distribution": "uniform",
+                  "max": 0.55,
+                  "min": 0.08
+                },
+                "composition_dirichlet_alpha": {
+                  "argon": 0.5,
+                  "carbon_dioxide": 1.5,
+                  "nitrogen": 5.0,
+                  "oxygen": 0.05,
+                  "water_vapor": 0.3
+                },
+                "jeans_transition": [
+                  8.0,
+                  28.0
+                ],
+                "mass_fraction": {
+                  "distribution": "log_uniform",
+                  "max": 0.0002,
+                  "min": 1e-09
+                },
+                "model": "retention_weighted_prior_v1",
+                "occurrence_probability": 0.72
+              },
+              "geometry": {
+                "anomaly": {
+                  "distribution": "true_anomaly_uniform_on_valid_domain"
+                },
+                "inner": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 1144000000000.0,
+                    "min": 924000000000.0
+                  }
+                },
+                "orientation": {
+                  "node": "uniform",
+                  "normal": "isotropic",
+                  "periapsis_argument": "uniform"
+                },
+                "outer": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 5200000000000.0,
+                    "min": 4200000000000.0
+                  }
+                },
+                "planet": {
+                  "eccentricity": {
+                    "distribution": "uniform",
+                    "max": 0.12,
+                    "min": 0.0
+                  },
+                  "host_weights": {
+                    "barycenter": 0.0,
+                    "star-1": 1.0,
+                    "star-2": 0.0,
+                    "star-3": 0.0
+                  },
+                  "periapsis_m": {
+                    "distribution": "uniform",
+                    "max": 120878609948.75539,
+                    "min": 97632723420.14857
+                  }
+                },
+                "velocity_kick": {
+                  "distribution": "isotropic_speed_fraction",
+                  "speed_scale_fraction": {
+                    "distribution": "uniform",
+                    "max": 0.6,
+                    "min": 0.0
+                  }
+                }
+              },
+              "initial_constraints": {
+                "allow_initial_contact": false,
+                "max_attempts": 256,
+                "mode": "bounded",
+                "planet_speed": {
+                  "absolute_max_mps": 200000.0,
+                  "escape_mode": "combined_potential",
+                  "escape_speed_fraction_max": 0.98
+                },
+                "planet_star_distance_m": {
+                  "max_each": null,
+                  "max_nearest": 1500000000000.0,
+                  "min": null
+                },
+                "stellar_pair_max_distance_m": null
+              },
+              "planet": {
+                "density_kg_m3": {
+                  "distribution": "uniform",
+                  "max": 5513.443375519388,
+                  "min": 5513.443375519388
+                },
+                "mass_earth": {
+                  "distribution": "uniform",
+                  "max": 1.0,
+                  "min": 1.0
+                }
+              },
+              "planet_rotation": {
+                "axis": "isotropic",
+                "period_s": {
+                  "distribution": "uniform",
+                  "max": 86400.0,
+                  "min": 86400.0
+                }
+              },
+              "stars": {
+                "mass_solar": {
+                  "distribution": "uniform",
+                  "max": 1.09,
+                  "min": 0.91
+                }
+              },
+              "type": "stochastic_conics",
+              "version": "0.4.3"
+            }
+          }
+        },
+        "generator_config_sha256": "2f88edcbf1fb520d65ca5116f81a4ada0bad91037d5c1876239c2971af049163",
+        "generator_version": "0.4.3",
+        "mode": "quick",
+        "profile": "random",
+        "seed": 23806,
+        "strategy": "GENERATOR_0_4_3_WITH_EXPLICIT_OVERRIDES"
+      },
+      "initial_state": {
+        "bodies": [
+          {
+            "id": "star-1",
+            "kind": "STAR",
+            "mass_kg": 2.0488364264695435e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              199289878758.61337,
+              -323676740741.18427,
+              1088788425158.3408
+            ],
+            "properties": {
+              "luminosity_w": 4.31444467146991e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 2.0683213386043655,
+              "prime_meridian_inertial_unit": [
+                0.8640962743935776,
+                0.5033265625606691,
+                -0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.44392996393325784,
+                0.7621259366381362,
+                0.47126451577183276
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 433039.4849877326,
+              "rotation_rate_rad_s": 1.4509497459238803e-05
+            },
+            "radius_m": 712545494.4876834,
+            "velocity_mps": [
+              4850.1137007814,
+              11483.99138273352,
+              2413.0678968491025
+            ]
+          },
+          {
+            "id": "star-2",
+            "kind": "STAR",
+            "mass_kg": 1.9557198631225565e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              -568542078645.8792,
+              -89230112713.14238,
+              1961237325448.4587
+            ],
+            "properties": {
+              "luminosity_w": 3.581973289531378e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 0.8999994875500299,
+              "prime_meridian_inertial_unit": [
+                -0.8627910501322913,
+                0.5055606826204131,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.40977714690629374,
+                -0.6993266427819717,
+                -0.5856833074013927
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 1174313.184301997,
+              "rotation_rate_rad_s": 5.3505192577006315e-06
+            },
+            "radius_m": 686518249.0284264,
+            "velocity_mps": [
+              -5457.829440295916,
+              -5614.086855776469,
+              -2511.2819745702463
+            ]
+          },
+          {
+            "id": "star-3",
+            "kind": "STAR",
+            "mass_kg": 1.9340669033210178e+30,
+            "physical_profile_id": "approx_main_sequence_v1",
+            "position_m": [
+              363790393256.68195,
+              433114279133.1804,
+              -3136595872860.6006
+            ],
+            "properties": {
+              "luminosity_w": 3.425955589588546e+26,
+              "mass_luminosity_model": "piecewise_main_sequence_0p3_8_v1",
+              "obliquity_to_planet_reference_orbit_rad": 1.0293708001646842,
+              "prime_meridian_inertial_unit": [
+                -0.9786258695710963,
+                0.20564874764076604,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.1456156801709619,
+                -0.6929450009558221,
+                -0.7061326357977542
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 379330.1148198627,
+              "rotation_rate_rad_s": 1.6563897939301135e-05
+            },
+            "radius_m": 680430799.072172,
+            "velocity_mps": [
+              380.9182398130854,
+              -6488.550152863215,
+              -16.92207552232675
+            ]
+          },
+          {
+            "id": "planet-1",
+            "kind": "PLANET",
+            "mass_kg": 5.9722e+24,
+            "physical_profile_id": "rocky_density_v1",
+            "position_m": [
+              286972556244.84106,
+              -367029568871.9814,
+              1019211222221.874
+            ],
+            "properties": {
+              "atmosphere_hypothesis": {
+                "atmosphere_mass_kg": 4.2253014412044494e+20,
+                "base_occurrence_probability": 0.72,
+                "composition_mole_fraction": {
+                  "argon": 0.0014150610362243256,
+                  "carbon_dioxide": 0.19040594207640354,
+                  "nitrogen": 0.8079812259056552,
+                  "oxygen": 5.125620231590323e-13,
+                  "water_vapor": 0.00019777098120429132
+                },
+                "equilibrium_temperature_proxy_k": 287.1641417518867,
+                "is_observation": false,
+                "jeans_parameter_proxy": 319.3235509357361,
+                "mass_fraction": 7.074949668806218e-05,
+                "mean_molar_mass_kg_mol": 0.031074063339490726,
+                "model": "retention_weighted_prior_v1",
+                "occurrence_draw": 0.245702904533459,
+                "retention_weight": 1.0,
+                "rotation_adjusted_escape_speed_proxy_mps": 11176.566272021315,
+                "sampled_albedo": 0.3576442521470646,
+                "scientific_claim": "seeded retention-weighted atmosphere prior; not proof of atmosphere or composition",
+                "status": "PRESENT_PRIOR_SAMPLE",
+                "total_initial_stellar_flux_w_m2": 2401.1370409918204,
+                "upper_atmosphere_temperature_proxy_k": 717.9103543797168,
+                "weighted_occurrence_probability": 0.72
+              },
+              "composition_profile_id": "rocky_mean_v1",
+              "mean_density_kg_m3": 5513.443375519388,
+              "obliquity_to_planet_reference_orbit_rad": 1.5074358248086592,
+              "prime_meridian_inertial_unit": [
+                -0.05731547021490001,
+                0.998356117261794,
+                0.0
+              ],
+              "rotation_axis_inertial_unit": [
+                -0.7150828476179203,
+                -0.0410527956359318,
+                -0.6978332100245163
+              ],
+              "rotation_epoch_s": 0.0,
+              "rotation_model": "kinematic_fixed_axis_v1",
+              "rotation_period_s": 86400.0,
+              "rotation_rate_rad_s": 7.27220521664304e-05
+            },
+            "radius_m": 6370999.999999994,
+            "velocity_mps": [
+              29212.475815534308,
+              8608.573355482966,
+              18596.02210308384
+            ]
+          }
+        ],
+        "candidate_index": 7,
+        "config_sha256": "2f88edcbf1fb520d65ca5116f81a4ada0bad91037d5c1876239c2971af049163",
+        "coordinate_frame": "BARYCENTRIC_INERTIAL",
+        "generator_id": "stochastic_conics",
+        "generator_version": "0.4.3",
+        "reference_epoch_s": 0.0,
+        "schema_version": "0.1.0",
+        "seed": 23806,
+        "units": "SI",
+        "world_id": "candidate-000007"
+      },
+      "initial_state_sha256": "dabb502c175ad96cb2de477ef1d998ad03ca3e78c3718e5431852f19f9b1f4ae",
+      "name": "A06 假设性酸性海洋 · 轨道与热力基准 · 候选归档",
+      "orbit_source_run_id": null,
+      "parent_revision_id": null,
+      "revision_id": "dd0572c8fda636d1",
+      "run_id": "p238-a06-r-dd0572c8fda636d1",
+      "schema_version": "world-definition-v1",
+      "simulation": {
+        "backend": "rebound_ias15",
+        "checkpoint": {
+          "retain_count": 3,
+          "simulation_interval_s": 172800.0,
+          "wall_interval_s": null
+        },
+        "collision": {
+          "mode": "terminate"
+        },
+        "encounter": {
+          "distance_m": null,
+          "enabled": true,
+          "radius_multiplier": 5.0,
+          "threshold_mode": "radius_multiple"
+        },
+        "epsilon": 1e-09,
+        "escape": {
+          "boundary_radius_m": 100000000000000.0,
+          "enabled": true,
+          "minimum_duration_s": 86400.0,
+          "require_outward_velocity": true,
+          "require_positive_specific_energy": true
+        },
+        "require_positive_radius": false,
+        "resources": {
+          "max_checkpoint_bytes": 1073741824,
+          "max_samples": 50000,
+          "max_segments": 200,
+          "max_wall_seconds_per_invocation": 300.0
+        },
+        "resume": {
+          "require_same_platform": true,
+          "require_same_rebound_version": true,
+          "verify_all_committed_hashes": true
+        },
+        "schema_version": "0.6.0",
+        "segmentation": {
+          "simulated_duration_s": 172800.0
+        },
+        "softening_m": 0.0,
+        "time": {
+          "end_time_s": 172800.0,
+          "output_interval_s": 1800.0,
+          "start_time_s": 0.0
+        }
+      },
+      "terrain": {
+        "model": "planetary_terrain_v3",
+        "relief_m": 18000.0,
+        "terrain_shape_exponent": 0.72
+      },
+      "world_id": "p238-a06"
+    },
+    "profile": {
+      "condensed_ice_fraction": 0.0,
+      "condensed_water_column_kg_m2": 677.7903375951597,
+      "indices": {
+        "crustStrengthPrior": 0.5604756424081122,
+        "erosionPrior": 0.0013555806751903193,
+        "fracture": 0.1716120865961771,
+        "glacialPrior": 0.0,
+        "rotationalStress": 0.034309548281142827,
+        "ruggedness": 0.33074240851752773,
+        "thermalCycle": 0.0022173109680292354,
+        "tidalStress": 0.091440125740053,
+        "tidalVariation": 0.07292177779811693,
+        "volcanicPrior": 0.1940080880180371
+      },
+      "iron_mass_fraction_prior": 0.42095128481622446,
+      "magma_fraction": 0.0,
+      "model": "geological_profile_v1",
+      "rotation_parameter_q": 0.003430954828114283,
+      "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+      "source": {
+        "environment_result_sha256": "ac06bde369a2aad0aa8b07aa6677553c307ae3b4736304ce945daa56119ce090",
+        "initial_sha256": "dabb502c175ad96cb2de477ef1d998ad03ca3e78c3718e5431852f19f9b1f4ae",
+        "orbit_forcing_sha256": "7210ce88cb95dca23c720df42ebc754db792b3bd196e21c7c0b87729cbef3b2e",
+        "world_config_sha256": "dd0572c8fda636d1e68b0b968a73e84d9873d2b017b48f98ec0a0ad67e4069dd"
+      },
+      "surface_gravity_m_s2": 9.820302293385662,
+      "thermal": {
+        "area_time_mean_k": 307.4853848877182,
+        "max_local_p95_minus_p05_k": 0.5680012811003508,
+        "max_sample_gap_s": 3600.0,
+        "max_step_rate_k_s": 1.1645820829168466e-05,
+        "median_local_p95_minus_p05_k": 0.39911597424526235,
+        "sample_count": 49,
+        "water_supported_freezing_crossings": 0
+      },
+      "thermal_window_s": [
+        0.0,
+        172800.0
+      ],
+      "tide": {
+        "eta_max": 1.0265701586431943e-07,
+        "eta_max_step_rate_s_inv": 2.4234397555466323e-14,
+        "eta_p95": 1.024394036111833e-07,
+        "eta_rms": 1.006429277041693e-07,
+        "max_sample_gap_s": 1800.0,
+        "peak_body_fixed_principal_axis": [
+          -0.9396164103525078,
+          -0.3263879768120184,
+          0.10291690817754592
+        ],
+        "peak_body_fixed_tensor_s_inv2": [
+          [
+            1.3043738338400623e-13,
+            7.279132896664178e-14,
+            -2.2950788198409268e-14
+          ],
+          [
+            7.279132896664179e-14,
+            -5.383361782249607e-14,
+            -7.978441978460326e-15
+          ],
+          [
+            -2.295078819840926e-14,
+            -7.97844197846033e-15,
+            -7.66037655615101e-14
+          ]
+        ],
+        "sample_count": 97,
+        "tensor_variation_rms_eta": 7.865763217360665e-08
+      },
+      "window_s": [
+        0.0,
+        172800.0
+      ]
+    },
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        172800.0
+      ],
+      "created_at": "2026-12-05T09:04:41.715722+00:00",
+      "environment_result_sha256": "ac06bde369a2aad0aa8b07aa6677553c307ae3b4736304ce945daa56119ce090",
+      "initial_state_sha256": "dabb502c175ad96cb2de477ef1d998ad03ca3e78c3718e5431852f19f9b1f4ae",
+      "issues": [],
+      "legacy": false,
+      "name": "A06 假设性酸性海洋 · 轨道与热力基准 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p238-a06-r-dd0572c8fda636d1",
+      "orbit_world_id": "candidate-000007",
+      "read_only": true,
+      "revision_id": "dd0572c8fda636d1",
+      "run_id": "p238-a06-r-dd0572c8fda636d1",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "4b42f47f41e1640de2bbe8ff9131e022a1dd06b9edaae0c96cc37f8cd8e6c61d",
+      "world_config_sha256": "dd0572c8fda636d1e68b0b968a73e84d9873d2b017b48f98ec0a0ad67e4069dd",
+      "world_id": "p238-a06"
+    },
+    "rejected_candidates": [],
+    "science_status": "BASE_ARCHIVE_ONLY",
+    "target": {
+      "architecture": "three main sequence stars + one solid planet",
+      "id": "A06",
+      "initial_gas_mole_fraction_prior": {
+        "CO2": 0.2,
+        "H2O": 0.005,
+        "N2": 0.79,
+        "SO2": 0.005
+      },
+      "inventory_kg": null,
+      "mass_radius_rotation_prior": {
+        "mass_earth": 1,
+        "radius_earth": 1,
+        "rotation_hours": 24
+      },
+      "name": "假设性酸性海洋",
+      "note": "筛选目标而非可直接提交现有 API 的配置；补齐库存、初态、反应速率及归档，禁止强制实现目标。A02 可调整重力及旋转以获得合适冷世界。",
+      "orbit_initial_state": null,
+      "reference_image": "references/A06.jpg",
+      "required_evidence": "solution inventory, activity, mineral compatibility and persistent surface liquid; may fail",
+      "seed": 23806,
+      "source_fluxes_kg_m2_s": null,
+      "status": "CANDIDATE_NOT_ARCHIVED",
+      "target_surface_pressure_Pa": [
+        80000.0,
+        300000.0
+      ],
+      "target_surface_temperature_K": [
+        275,
+        330
+      ]
+    },
+    "target_blocker": "NO_VERIFIED_ACID_SOLUTION_INVENTORY_OR_MINERAL_COMPATIBILITY",
+    "terrain_statistics": {
+      "elevation_percentiles_m": [
+        -7074.618437064811,
+        -1042.9387869194798,
+        7006.091510886897
+      ],
+      "grid": [
+        192,
+        384
+      ],
+      "landing_site": {
+        "latitude": 0.2984168674869386,
+        "longitude": 0.4687500000000154
+      },
+      "sampled_relief_m": 29989.70153069988,
+      "sea_coverage": 0.0007595486111111111,
+      "slope_percentiles_deg": [
+        0.10235195846400287,
+        0.3977491536826723,
+        1.0893801992596808
+      ]
+    }
+  }
+]
