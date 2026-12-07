@@ -1,0 +1,1879 @@
+{
+  "atmosphere": {
+    "gas_mole_fractions": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 0.0,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 0.0,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "layers": [],
+    "quality": "VACUUM",
+    "scale_height_m": null,
+    "stellar_incident_w_m2": [
+      5805.539785398655,
+      12.181889548651199,
+      1.0340264847111214
+    ]
+  },
+  "clouds": {
+    "cell_id": 72,
+    "cells": [
+      {
+        "cell_id": 0,
+        "ground_m": 1077.7654315733985,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 1,
+        "ground_m": -2228.8816362510006,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 2,
+        "ground_m": -5433.719070666943,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 3,
+        "ground_m": -2911.133818719411,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 4,
+        "ground_m": -1691.5417554004284,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 5,
+        "ground_m": 1855.5318462090302,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 6,
+        "ground_m": 3390.0426784276538,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 7,
+        "ground_m": -1365.6135012175855,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 8,
+        "ground_m": -4857.026061391311,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 9,
+        "ground_m": -8272.108806031525,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 10,
+        "ground_m": -5742.26623425248,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 11,
+        "ground_m": -6623.281434908387,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 12,
+        "ground_m": -6994.901174149727,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 13,
+        "ground_m": -5527.256253276768,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 14,
+        "ground_m": -6433.183106604934,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 15,
+        "ground_m": -2114.6411506528757,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 16,
+        "ground_m": -2260.306681898471,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 17,
+        "ground_m": -7146.975455256767,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 18,
+        "ground_m": -8549.49684262675,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 19,
+        "ground_m": -8229.699079673062,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 20,
+        "ground_m": -5320.641076494796,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 21,
+        "ground_m": -5542.676767985644,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 22,
+        "ground_m": 3967.1501619991177,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 23,
+        "ground_m": -4504.012991721775,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 24,
+        "ground_m": -3333.373799280521,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 25,
+        "ground_m": -6822.663740466494,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 26,
+        "ground_m": -6140.612128903034,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 27,
+        "ground_m": -9034.644947571176,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 28,
+        "ground_m": -6222.306718134369,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 29,
+        "ground_m": -3186.025329058894,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 30,
+        "ground_m": -4038.0821582875033,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 31,
+        "ground_m": 2134.6724840667475,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 32,
+        "ground_m": -5979.557797835003,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 33,
+        "ground_m": -8890.973564147153,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 34,
+        "ground_m": -7110.885803126325,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 35,
+        "ground_m": -7535.0713535721325,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 36,
+        "ground_m": -8589.739059163785,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 37,
+        "ground_m": -7630.3745588041365,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 38,
+        "ground_m": -3669.524561928699,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 39,
+        "ground_m": -3245.0794604560765,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 40,
+        "ground_m": -3073.111928815368,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 41,
+        "ground_m": -6753.873513047301,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 42,
+        "ground_m": -9620.597257572877,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 43,
+        "ground_m": -8754.203038531346,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 44,
+        "ground_m": -5177.842491746715,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 45,
+        "ground_m": -138.05855941209745,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 46,
+        "ground_m": 6610.807195559661,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 47,
+        "ground_m": 2739.0014740310075,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 48,
+        "ground_m": -3782.148248833026,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 49,
+        "ground_m": -5260.793127709533,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 50,
+        "ground_m": -4977.298626152027,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 51,
+        "ground_m": -5821.0618075927905,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 52,
+        "ground_m": -5410.144627509251,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 53,
+        "ground_m": -8839.056420046276,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 54,
+        "ground_m": -4410.490966084028,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 55,
+        "ground_m": -2828.1396002377264,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 56,
+        "ground_m": -1823.7748573567537,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 57,
+        "ground_m": -4975.908657783947,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 58,
+        "ground_m": -5858.1805281314855,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 59,
+        "ground_m": -4563.782823662686,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 60,
+        "ground_m": -617.0765483609997,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 61,
+        "ground_m": 3870.2983326156273,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 62,
+        "ground_m": 2040.9842053867906,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 63,
+        "ground_m": 2299.4100129982053,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 64,
+        "ground_m": 5858.957169153828,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 65,
+        "ground_m": -2823.3197731825203,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 66,
+        "ground_m": -3188.388834118413,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 67,
+        "ground_m": -2868.737669846683,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 68,
+        "ground_m": -5892.060831666965,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 69,
+        "ground_m": -6964.933572497903,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 70,
+        "ground_m": -4574.617620485239,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 71,
+        "ground_m": -5769.923828830199,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 72,
+        "ground_m": 1159.2146650259695,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 73,
+        "ground_m": -1935.9380814587325,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 74,
+        "ground_m": -944.6415609467939,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 75,
+        "ground_m": 159.04362691026876,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 76,
+        "ground_m": 2522.339484108796,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 77,
+        "ground_m": 4599.412932055458,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 78,
+        "ground_m": 4053.965304110601,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 79,
+        "ground_m": 1424.3259294662187,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 80,
+        "ground_m": 7133.486936540792,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 81,
+        "ground_m": 1222.1705835653147,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 82,
+        "ground_m": 4197.680041757089,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 83,
+        "ground_m": 2844.1837454421798,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 84,
+        "ground_m": -5180.446650650969,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 85,
+        "ground_m": -3366.3368500596216,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 86,
+        "ground_m": -5513.068811929686,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 87,
+        "ground_m": -6331.796567154509,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 88,
+        "ground_m": 4387.141147960115,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 89,
+        "ground_m": 3658.419346147991,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 90,
+        "ground_m": 2192.0533441429966,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 91,
+        "ground_m": 3018.4855912735347,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 92,
+        "ground_m": 7926.830999870312,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 93,
+        "ground_m": 4387.841026521837,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 94,
+        "ground_m": 3750.6575691758926,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 95,
+        "ground_m": 1899.9119697217984,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 96,
+        "ground_m": 7567.511456517546,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 97,
+        "ground_m": 7456.116943096224,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 98,
+        "ground_m": 5930.501212032381,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 99,
+        "ground_m": 4692.850813286088,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 100,
+        "ground_m": 2235.6038953869092,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 101,
+        "ground_m": 3120.1859733818055,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 102,
+        "ground_m": -4184.225102768553,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 103,
+        "ground_m": -5057.04832937851,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 104,
+        "ground_m": 2961.4876738829594,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 105,
+        "ground_m": 5026.890961085558,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 106,
+        "ground_m": 5649.763923947269,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 107,
+        "ground_m": 7483.206902193161,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 108,
+        "ground_m": 5116.347875088099,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 109,
+        "ground_m": 5560.349134300962,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 110,
+        "ground_m": 2032.224892037567,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 111,
+        "ground_m": 4489.871655721244,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 112,
+        "ground_m": 2148.4613485677073,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 113,
+        "ground_m": 6205.797319125998,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 114,
+        "ground_m": 7112.80141587046,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 115,
+        "ground_m": 7282.563744625417,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -101.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 116,
+        "ground_m": 5482.663129447402,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -78.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 117,
+        "ground_m": 2608.5735957600346,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 118,
+        "ground_m": 2398.1186390524035,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 119,
+        "ground_m": -2242.237781452982,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 120,
+        "ground_m": 3460.5677672263987,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 11.250000000000012,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 121,
+        "ground_m": 6132.82816006287,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 33.749999999999986,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 122,
+        "ground_m": 7254.911991688341,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 56.250000000000014,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 123,
+        "ground_m": 6382.115447609597,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 78.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 124,
+        "ground_m": 4069.8759476325627,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 101.25000000000001,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 125,
+        "ground_m": 3820.204516010078,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 123.74999999999999,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 126,
+        "ground_m": 2152.1081011239276,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 146.25,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      },
+      {
+        "cell_id": 127,
+        "ground_m": 3893.533776419598,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 168.75,
+        "quality": "VACUUM",
+        "wind_east_m_s": null,
+        "wind_north_m_s": null
+      }
+    ],
+    "grid": [
+      8,
+      16
+    ],
+    "sha256": "f668ba116770d5eb39a2d57afae72a9ab0256410c7550b0a825d03fc7a93d77e"
+  },
+  "identity": {
+    "revision_id": "ea1a55c700b71fc4",
+    "run_id": "p236-s01-r-ea1a55c700b71fc4",
+    "world_id": "p236-s01"
+  },
+  "latitude_deg": 0.2984,
+  "lighting": {
+    "optics_resource": "/api/v1/environment/p236-s01-r-ea1a55c700b71fc4/spectrum",
+    "stellar_incident_w_m2": [
+      8183.002190330429,
+      37.694112636958465,
+      1.3256914163453033
+    ]
+  },
+  "liquids": {
+    "nonwater": "UNAVAILABLE",
+    "water": {
+      "ice": {
+        "quality": "COMPUTED",
+        "unit": "kg/m2",
+        "value": 0.0
+      },
+      "liquid_water": {
+        "quality": "COMPUTED",
+        "unit": "kg/m2",
+        "value": 0.0
+      }
+    }
+  },
+  "longitude_deg": 0.46875,
+  "orbit": {
+    "body_ids": [
+      "star-1",
+      "star-2",
+      "star-3"
+    ],
+    "frame": "PLANET_CENTRED_INERTIAL",
+    "interpolation": "EXACT_SAMPLE",
+    "relative_positions_m": [
+      [
+        50714335449.456055,
+        26604390902.67627,
+        -38345181776.773476
+      ],
+      [
+        50288660327.704834,
+        -1005471438489.0015,
+        158792503119.74765
+      ],
+      [
+        4842828153315.709,
+        1199894941673.4434,
+        -391506864210.1352
+      ]
+    ],
+    "source_bracket_s": [
+      3600.0,
+      3600.0
+    ]
+  },
+  "planet": {
+    "gravity_m_s2": 3.7021366075453983,
+    "mass_kg": 3.3026266e+23,
+    "radius_m": 2440092.999999998
+  },
+  "provenance": {
+    "environment_sha256": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+    "initial_state_sha256": "efcb332218ab16ed706b3d3afdeb69c1a48b62da6762115ee5ab0934a88dfc0c",
+    "orbit_sha256": "191aa21db8f5dd2e06a81030e3d354011cfcbdf16a7fb17af9055e83ca866f9b",
+    "terrain_contract_sha256": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337"
+  },
+  "rotation": {
+    "axis_inertial_unit": [
+      -0.36227070706426395,
+      -0.3128862321990007,
+      -0.8779875514513126
+    ],
+    "longitude_phase_rad": 0.0,
+    "rate_rad_s": 1.2399326882596827e-06
+  },
+  "schema_version": "1.0.0",
+  "snapshot_sha256": "90e8715a8ac46f03e0dd77a026c6954f8fb1dbb072f4fed22717cedaf66292e4",
+  "surface": {
+    "pressure": {
+      "quality": "UNAVAILABLE",
+      "unit": "Pa",
+      "value": 0.0
+    },
+    "temperature": {
+      "quality": "COMPUTED",
+      "unit": "K",
+      "value": 427.8960403017651
+    }
+  },
+  "t_s": 3600,
+  "terrain": {
+    "descriptor": {
+      "model": {
+        "base_scale": 0.6041401879795766,
+        "basins": [
+          {
+            "amplitude": 0.13096755079331668,
+            "center_unit": [
+              -0.21666202070262144,
+              -0.9341077419677232,
+              0.2837257393699388
+            ],
+            "kind": "crater",
+            "width_rad": 0.05641792251078157
+          },
+          {
+            "amplitude": 0.24253064087704007,
+            "center_unit": [
+              0.7817056470817868,
+              -0.13450985796383846,
+              -0.6089691120500227
+            ],
+            "kind": "crater",
+            "width_rad": 0.06296180448466188
+          },
+          {
+            "amplitude": 0.20892550201796364,
+            "center_unit": [
+              -0.14395144660172615,
+              0.9743156807020926,
+              -0.17316736228079535
+            ],
+            "kind": "crater",
+            "width_rad": 0.037720907737962404
+          },
+          {
+            "amplitude": 0.15667536683993932,
+            "center_unit": [
+              0.576316408870937,
+              -0.8105973132488924,
+              -0.10388162792228454
+            ],
+            "kind": "crater",
+            "width_rad": 0.021126984511712306
+          },
+          {
+            "amplitude": 0.2974109221520013,
+            "center_unit": [
+              -0.949855766912256,
+              0.0900986123211983,
+              -0.2994265554711611
+            ],
+            "kind": "crater",
+            "width_rad": 0.04426670278354684
+          },
+          {
+            "amplitude": 0.26295479714525294,
+            "center_unit": [
+              0.1017180118657223,
+              0.7641561532929155,
+              0.6369606105927264
+            ],
+            "kind": "crater",
+            "width_rad": 0.04308387583663314
+          },
+          {
+            "amplitude": 0.215175625969799,
+            "center_unit": [
+              -0.44696413995484335,
+              -0.8816648145966913,
+              -0.15129511656563505
+            ],
+            "kind": "crater",
+            "width_rad": 0.03284334387881738
+          },
+          {
+            "amplitude": 0.2852552923902024,
+            "center_unit": [
+              -0.4487710482920667,
+              0.8811710868341258,
+              0.1488020898455562
+            ],
+            "kind": "crater",
+            "width_rad": 0.04289184037866816
+          },
+          {
+            "amplitude": 0.0652820987190194,
+            "center_unit": [
+              0.6206567515629317,
+              0.14628499996719443,
+              0.7703154519571495
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.013628842171828985
+          },
+          {
+            "amplitude": 0.060441933718689,
+            "center_unit": [
+              -0.41072285270196374,
+              0.9105891181460832,
+              -0.04619736120493858
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.048286509312532484
+          },
+          {
+            "amplitude": 0.05523718119722367,
+            "center_unit": [
+              -0.41882316601775654,
+              -0.9037753167919588,
+              -0.08818918507650282
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.04302271271848874
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.3984780738088512,
+              0.5768103695764081,
+              0.7130953808872381
+            ],
+            "kind": "glacial",
+            "width_rad": 0.022730798322600745
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              -0.5324590052656913,
+              -0.8092230075133529,
+              -0.24828518244654635
+            ],
+            "kind": "glacial",
+            "width_rad": 0.0565410555504285
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              -0.862170017527172,
+              -0.026679557911596926,
+              -0.5059160622740076
+            ],
+            "kind": "glacial",
+            "width_rad": 0.033123643816998644
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.7715054483369148,
+              -0.32514257028371973,
+              -0.546865296188881
+            ],
+            "kind": "glacial",
+            "width_rad": 0.02970685445878098
+          }
+        ],
+        "drivers": {
+          "erosion_index": 0.08,
+          "fracture_index": 0.32156377171561545,
+          "reference_pressure_pa": 0.0,
+          "reference_temperature_k": 398.39298086241996,
+          "rotation_parameter_q": 1.0133282677581343e-06,
+          "surface_water_mass_fraction": 0.0
+        },
+        "faults": [
+          {
+            "canyon_depth_fraction": 0.41519453282679714,
+            "center_unit": [
+              -0.9394932605576202,
+              0.15239095136906883,
+              -0.30680516831963867
+            ],
+            "extent_rad": 0.5191785760146158,
+            "great_circle_normal_unit": [
+              0.3375868233119383,
+              0.25969230843789887,
+              -0.9047624227742603
+            ],
+            "half_width_rad": 0.009794561154060275,
+            "scarp_height_fraction": 0.20614441375416892
+          },
+          {
+            "canyon_depth_fraction": 0.41519453282679714,
+            "center_unit": [
+              -0.8753377709433052,
+              0.2487178590654566,
+              0.414636242195375
+            ],
+            "extent_rad": 0.7241223959922214,
+            "great_circle_normal_unit": [
+              -0.2661570366491704,
+              -0.9637928086301274,
+              0.016243579500304705
+            ],
+            "half_width_rad": 0.01607406599773096,
+            "scarp_height_fraction": 0.20614441375416892
+          }
+        ],
+        "geology_profile": {
+          "condensed_ice_fraction": 0.0,
+          "condensed_water_column_kg_m2": 0.0,
+          "indices": {
+            "crustStrengthPrior": 0.5075055003091912,
+            "erosionPrior": 0.0,
+            "fracture": 0.3924967115383141,
+            "glacialPrior": 0.0,
+            "rotationalStress": 1.0133282677581342e-05,
+            "ruggedness": 0.49397299579694587,
+            "thermalCycle": 0.6429638241467558,
+            "tidalStress": 0.36383489467732466,
+            "tidalVariation": 0.10750834930106679,
+            "volcanicPrior": 0.38468442627412724
+          },
+          "iron_mass_fraction_prior": 0.31501100061838244,
+          "magma_fraction": 0.0,
+          "model": "geological_profile_v1",
+          "rotation_parameter_q": 1.0133282677581343e-06,
+          "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+          "source": {
+            "environment_result_sha256": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+            "initial_sha256": "efcb332218ab16ed706b3d3afdeb69c1a48b62da6762115ee5ab0934a88dfc0c",
+            "orbit_forcing_sha256": "191aa21db8f5dd2e06a81030e3d354011cfcbdf16a7fb17af9055e83ca866f9b",
+            "world_config_sha256": "ea1a55c700b71fc44c20377988a377bd94fcb196650054f0f48130eeb73abc9d"
+          },
+          "surface_gravity_m_s2": 3.7021366075453983,
+          "thermal": {
+            "area_time_mean_k": 398.39298086241996,
+            "max_local_p95_minus_p05_k": 123.55676820914664,
+            "max_sample_gap_s": 3600.0,
+            "max_step_rate_k_s": 0.0044582218683313435,
+            "median_local_p95_minus_p05_k": 115.73348834641604,
+            "sample_count": 73,
+            "water_supported_freezing_crossings": 0
+          },
+          "thermal_window_s": [
+            0.0,
+            259200.0
+          ],
+          "tide": {
+            "eta_max": 5.7584390150872e-07,
+            "eta_max_step_rate_s_inv": 3.297423861035078e-14,
+            "eta_p95": 5.754792121308871e-07,
+            "eta_rms": 5.719189745447928e-07,
+            "max_sample_gap_s": 1800.0,
+            "peak_body_fixed_principal_axis": [
+              0.4721597681005991,
+              -0.8780003344294017,
+              0.07861657668105425
+            ],
+            "peak_body_fixed_tensor_s_inv2": [
+              [
+                -1.4459112734211675e-13,
+                -5.43229827514821e-13,
+                4.870736231967239e-14
+              ],
+              [
+                -5.43229827514821e-13,
+                5.73447975522594e-13,
+                -9.043628010388626e-14
+              ],
+              [
+                4.870736231967239e-14,
+                -9.043628010388625e-14,
+                -4.288568481804771e-13
+              ]
+            ],
+            "sample_count": 145,
+            "tensor_variation_rms_eta": 1.2045866111674453e-07
+          },
+          "window_s": [
+            0.0,
+            259200.0
+          ]
+        },
+        "model": "planetary_terrain_v3",
+        "plains": [
+          {
+            "angular_radius_rad": 0.32104208728958356,
+            "center_unit": [
+              -0.8357018135943316,
+              -0.4969691926846278,
+              0.23371799305473737
+            ],
+            "inner_fraction": 0.6107167508427949,
+            "strength": 0.5062673626725886,
+            "target_normalized_height": -0.14322540414101195
+          },
+          {
+            "angular_radius_rad": 0.2983663007299818,
+            "center_unit": [
+              0.41886314453943746,
+              0.8526868378289638,
+              0.3122159873225216
+            ],
+            "inner_fraction": 0.5464345680298257,
+            "strength": 0.4658798378551595,
+            "target_normalized_height": 0.006877003476369992
+          }
+        ],
+        "ridges": [
+          {
+            "amplitude_fraction": 0.5540222823953279,
+            "center_unit": [
+              -0.4324534444344986,
+              0.900447111499826,
+              0.04667995060363497
+            ],
+            "crest_frequency": 61.9147792093653,
+            "crest_phase_rad": 2.72565725951502,
+            "extent_rad": 0.43467971432098035,
+            "great_circle_normal_unit": [
+              -0.786995145572482,
+              -0.4022187736584856,
+              0.4678233629929269
+            ],
+            "gully_depth_fraction": 0.0505788358848679,
+            "gully_frequency": 759.123719541925,
+            "gully_phase_rad": 1.0739935714657385,
+            "half_width_rad": 0.022721646199994602,
+            "profile_exponent": 1.1
+          },
+          {
+            "amplitude_fraction": 0.5540222823953279,
+            "center_unit": [
+              -0.21852022115396025,
+              -0.2736011076274168,
+              -0.9366917032043547
+            ],
+            "crest_frequency": 119.7186531686504,
+            "crest_phase_rad": 0.1486719223297519,
+            "extent_rad": 0.9344629056883668,
+            "great_circle_normal_unit": [
+              0.796686537901281,
+              0.5042798949800213,
+              -0.33315514080651604
+            ],
+            "gully_depth_fraction": 0.051508126372342776,
+            "gully_frequency": 823.2318254447016,
+            "gully_phase_rad": -2.686649685790753,
+            "half_width_rad": 0.009089695814626859,
+            "profile_exponent": 0.94
+          },
+          {
+            "amplitude_fraction": 0.5540222823953279,
+            "center_unit": [
+              0.7761447911746658,
+              -0.616138851179919,
+              0.13406035655302428
+            ],
+            "crest_frequency": 172.3167983332631,
+            "crest_phase_rad": -2.3511578759835703,
+            "extent_rad": 1.0094129170275692,
+            "great_circle_normal_unit": [
+              0.10319678147280531,
+              0.3338604241891358,
+              0.9369565846152661
+            ],
+            "gully_depth_fraction": 0.051982617695345346,
+            "gully_frequency": 1028.1309732618906,
+            "gully_phase_rad": 0.11322508487072724,
+            "half_width_rad": 0.006435639442665317,
+            "profile_exponent": 1.1
+          },
+          {
+            "amplitude_fraction": 0.5540222823953279,
+            "center_unit": [
+              -0.7355732574186592,
+              0.5081819491718097,
+              0.4479766617876909
+            ],
+            "crest_frequency": 153.62452443623053,
+            "crest_phase_rad": 2.8784372506764893,
+            "extent_rad": 0.7385102887228794,
+            "great_circle_normal_unit": [
+              -0.6299838768206892,
+              -0.7562852293943626,
+              -0.17650203042993867
+            ],
+            "gully_depth_fraction": 0.05035523974922786,
+            "gully_frequency": 1179.4549299203022,
+            "gully_phase_rad": -1.6423290274605953,
+            "half_width_rad": 0.006350378957568938,
+            "profile_exponent": 0.94
+          }
+        ],
+        "rugged_modes": [
+          {
+            "amplitude_fraction": 0.027461261692204208,
+            "direction": [
+              0.14080823428560393,
+              0.2358779303824638,
+              0.9615272451240559
+            ],
+            "frequency": 839.7679135975104,
+            "phase": 0.3238927802191989
+          },
+          {
+            "amplitude_fraction": 0.018124432716854776,
+            "direction": [
+              -0.762791704884582,
+              -0.45129477263280426,
+              -0.4631218448244242
+            ],
+            "frequency": 1569.1430468234196,
+            "phase": -3.0485418860033078
+          },
+          {
+            "amplitude_fraction": 0.011962125593124153,
+            "direction": [
+              -0.9002027411049565,
+              0.2669182097066309,
+              0.34407803509397344
+            ],
+            "frequency": 2236.606955093571,
+            "phase": 1.2977021016802954
+          },
+          {
+            "amplitude_fraction": 0.00789500289146194,
+            "direction": [
+              0.19771260029387006,
+              -0.608127297908452,
+              -0.7688243734583349
+            ],
+            "frequency": 3907.6520187037568,
+            "phase": -1.254674881241891
+          },
+          {
+            "amplitude_fraction": 0.0052107019083648815,
+            "direction": [
+              0.4556797993475892,
+              -0.3233077336813318,
+              -0.8293539834162381
+            ],
+            "frequency": 6828.205599851837,
+            "phase": 1.0832191516650118
+          },
+          {
+            "amplitude_fraction": 0.003439063259520822,
+            "direction": [
+              -0.36529343571752243,
+              -0.017515376789246473,
+              -0.9307276279329088
+            ],
+            "frequency": 9156.779145515668,
+            "phase": 0.7156709993990549
+          },
+          {
+            "amplitude_fraction": 0.0022697817512837425,
+            "direction": [
+              -0.16283298148031977,
+              0.9683599289864938,
+              0.1891149599463318
+            ],
+            "frequency": 17865.515034011125,
+            "phase": 1.4353064044361368
+          }
+        ],
+        "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE"
+      },
+      "modes": [
+        {
+          "amplitude": 0.3812299495149507,
+          "direction": [
+            -0.3769678557699186,
+            0.33454699832698287,
+            0.8636975984837723
+          ],
+          "frequency": 2.4,
+          "phase": -0.4047420058186568
+        },
+        {
+          "amplitude": 0.23636256869926944,
+          "direction": [
+            0.22840709462286216,
+            0.8191889236384466,
+            -0.5260795629123279
+          ],
+          "frequency": 4.368,
+          "phase": 0.15578514656014741
+        },
+        {
+          "amplitude": 0.14654479259354705,
+          "direction": [
+            0.22588140595757725,
+            0.9531280774122682,
+            0.20130687641265874
+          ],
+          "frequency": 7.94976,
+          "phase": -2.0579426677423243
+        },
+        {
+          "amplitude": 0.09085777140799917,
+          "direction": [
+            0.3789934816362286,
+            0.7027758217184416,
+            -0.6020548856086285
+          ],
+          "frequency": 14.468563200000002,
+          "phase": -2.7420775856292057
+        },
+        {
+          "amplitude": 0.05633181827295948,
+          "direction": [
+            -0.9820551854372755,
+            -0.14290957271362706,
+            -0.12306285703885915
+          ],
+          "frequency": 26.332785024000003,
+          "phase": 0.9667350270860773
+        },
+        {
+          "amplitude": 0.03492572732923488,
+          "direction": [
+            0.5002915283239244,
+            0.8513598612181001,
+            -0.1577807763766201
+          ],
+          "frequency": 47.92566874368001,
+          "phase": -2.606886047882935
+        },
+        {
+          "amplitude": 0.021653950944125627,
+          "direction": [
+            0.3885805976559652,
+            -0.9088091703515163,
+            -0.1518914448226808
+          ],
+          "frequency": 87.22471711349762,
+          "phase": 2.192933521156114
+        },
+        {
+          "amplitude": 0.013425449585357888,
+          "direction": [
+            -0.6285145402078307,
+            -0.26492626782931705,
+            -0.7312889616022987
+          ],
+          "frequency": 158.74898514656567,
+          "phase": -2.2547955587160367
+        },
+        {
+          "amplitude": 0.008323778742921891,
+          "direction": [
+            -0.022596114949704062,
+            0.2344848699051313,
+            0.9718571198353971
+          ],
+          "frequency": 288.9231529667495,
+          "phase": -2.4901546785016073
+        },
+        {
+          "amplitude": 0.005160742820611572,
+          "direction": [
+            -0.6773608316502963,
+            0.3545714661209099,
+            -0.6445629365383085
+          ],
+          "frequency": 525.8401383994841,
+          "phase": 0.781820676259795
+        },
+        {
+          "amplitude": 0.0031996605487791745,
+          "direction": [
+            -0.9638505655928413,
+            -0.09528393297017226,
+            0.24882334963603284
+          ],
+          "frequency": 957.0290518870612,
+          "phase": 2.5152541195125018
+        },
+        {
+          "amplitude": 0.0019837895402430882,
+          "direction": [
+            0.8326760026227609,
+            -0.2856661425991012,
+            0.4743896390402406
+          ],
+          "frequency": 1741.7928744344515,
+          "phase": -2.3926233797321497
+        }
+      ],
+      "relief_m": 18000.0,
+      "shape_exponent": 0.72,
+      "source_semantics": "SAME_DETERMINISTIC_HEIGHT_CONTRACT_AS_SCIENTIFIC_SURFACE_VIEW"
+    },
+    "height_above_reference_radius_m": -3061.8771587168053
+  },
+  "valid_time_range": {
+    "end_s": 259200.0,
+    "interpolation": "ARCHIVE_MODEL_SPECIFIC",
+    "start_s": 0.0,
+    "time_origin": "M5A_RUN_T0"
+  },
+  "wind": {
+    "levels": [],
+    "quality": "VACUUM"
+  }
+}

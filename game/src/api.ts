@@ -1,3 +1,4 @@
+import type {WorldManifest} from './world-contract';
 import {scienceJson as request} from './performance-requests';
 import type{TerrainMode,TerrainModel,Vec3}from'./physics';
 import type{MaterialProfile}from'./surface-material';
@@ -75,6 +76,8 @@ export interface EnvironmentPoint{atmospheric_optics_v3?:OpticalFrame;grid_sourc
 export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v1/worlds/catalog')).worlds;
 export const worldReadiness=(run:string,signal?:AbortSignal)=>request<WorldReadiness&{trashed?:boolean}>(
   '/api/v1/worlds/'+encodeURIComponent(run)+'/readiness',{signal});
+export const worldManifest=(run:string, signal?:AbortSignal)=>request<WorldManifest>(
+  '/api/v1/worlds/'+encodeURIComponent(run)+'/manifest',{signal});
 export const bodies=(run:string)=>request<{initial_state_sha256:string;bodies:Body[]}>('/api/v1/runs/'+encodeURIComponent(run)+'/bodies');
 export const trajectory=(run:string,maxPoints=2)=>request<{samples:TrajectoryPoint[];range_start_s:number;range_end_s:number;data_status:string}>('/api/v1/runs/'+encodeURIComponent(run)+'/trajectory?max_points='+maxPoints);
 export const scenario=(run:string,t:number)=>request<Scenario>('/api/v1/game/worlds/'+encodeURIComponent(run)+'/scenario?t_s='+encodeURIComponent(String(t)));
