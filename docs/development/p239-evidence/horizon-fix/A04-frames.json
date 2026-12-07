@@ -1,0 +1,172 @@
+{
+  "before": {
+    "frames": [
+      {
+        "yaw": 0.8,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8130000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8260000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8390000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8520000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.865,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.878,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.891,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.904,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.917,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.93,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.9430000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.9560000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "frames": [
+      {
+        "yaw": 0.8,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8260000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.8520000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.878,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.904,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.93,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      },
+      {
+        "yaw": 0.9560000000000001,
+        "pitch": -0.0,
+        "clearance": 9,
+        "optics": "atmospheric_optics_v4",
+        "cloud": "3d749755382e53624f625413bc2da67caf906a2818308e3cd9152f909d68f4e5",
+        "glError": 0
+      }
+    ],
+    "errors": []
+  }
+}
