@@ -1,0 +1,2151 @@
+{
+  "schema_version": "p239-performance-report-v1",
+  "gameVersion": "1.0.0",
+  "gitCommit": "53ae1e617768147c0bc66966a445cfe3a6f47833",
+  "world": {
+    "worldId": "p236-s01",
+    "revisionId": "ea1a55c700b71fc4",
+    "runId": "p236-s01-r-ea1a55c700b71fc4",
+    "orbitSha256": "191aa21db8f5dd2e06a81030e3d354011cfcbdf16a7fb17af9055e83ca866f9b",
+    "initialStateSha256": "efcb332218ab16ed706b3d3afdeb69c1a48b62da6762115ee5ab0934a88dfc0c",
+    "environmentSha256": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+    "terrainSha256": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337"
+  },
+  "observation": {
+    "t_s": 3600,
+    "latitude_deg": 0.2984,
+    "longitude_deg": 0.46875,
+    "altitude_m": -3060.6766245013932,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        2.4986662044979013e-12,
+        1.2293227826456359,
+        -6.284653516635632
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        2436916.5152248503,
+        19937.421441587252,
+        12692.152995844495
+      ]
+    }
+  },
+  "quality": 1.5,
+  "graphics": {
+    "backendRequested": "webgpu",
+    "backendActive": "webgl2",
+    "fallbackReason": "WEBGPU_DEVICE_LOST",
+    "deviceCreated": true,
+    "browserExposesWebGPU": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "adapterName": null,
+    "hardwareAccelerationKnown": false,
+    "maxTextureSize": 8192,
+    "max3DTextureSize": 2048,
+    "maxTextureArrayLayers": 2048,
+    "floatTextures": true,
+    "halfFloatRenderTargets": true,
+    "floatLinearFiltering": true,
+    "gpuTimestampQuery": false,
+    "computeShader": false,
+    "supportedTextureCompression": [
+      "ASTC",
+      "BPTC",
+      "S3TC",
+      "ETC2",
+      "ETC1"
+    ],
+    "defaultFramebufferAntialias": false,
+    "defaultFramebufferSamples": 0
+  },
+  "internalSize": [
+    426,
+    266
+  ],
+  "viewport": [
+    640,
+    400
+  ],
+  "adaptiveResolution": false,
+  "disabledEffects": [],
+  "legacyProfile": [],
+  "optics": {
+    "opticsHash": "371f9a70b801fead3deb0b39771792fa5d88abdca271a6f3338bfbd0bc1f6591",
+    "actualOpticsHash": "9d3ed90690bd41bf7a477fc7959645a5158e40ea95f30c8da4be15fe512d05f0",
+    "actualModel": "atmospheric_optics_v4",
+    "fallbackReason": null,
+    "skyViewTexture": [
+      64,
+      32
+    ],
+    "exposureWhite": 12,
+    "output": {
+      "target": "rgba16f",
+      "exposure": 1,
+      "toneMapping": "KHR_PBR_NEUTRAL"
+    },
+    "sky": [
+      0,
+      0,
+      0
+    ],
+    "stars": [
+      {
+        "color": [
+          24,
+          21.537815034441998,
+          20.920611723295405
+        ],
+        "visible": true
+      },
+      {
+        "color": [
+          24,
+          21.552590884993897,
+          20.958056411990203
+        ],
+        "visible": true
+      },
+      {
+        "color": [
+          24,
+          21.215453449163277,
+          20.113896380954852
+        ],
+        "visible": true
+      }
+    ]
+  },
+  "clouds": null,
+  "art": {
+    "assets": {
+      "cachedModels": 30,
+      "activeAssets": 30,
+      "failed": 0,
+      "cacheHits": 0,
+      "loadMs": 20524,
+      "modelFileBytes": 2286536,
+      "uniqueModels": 19
+    },
+    "surface": {
+      "quality": "medium",
+      "format": "ktx2-basis",
+      "textureBytes": 1602331,
+      "normalDetail": true
+    },
+    "landscape": {
+      "instances": 217,
+      "triangles": 49238,
+      "colliders": 84,
+      "regionalDistanceBins": [
+        13,
+        14,
+        1,
+        0
+      ],
+      "radiiM": [
+        650,
+        195,
+        78,
+        26
+      ]
+    },
+    "devices": {
+      "loaded": [],
+      "animated": 0
+    },
+    "equipment": {
+      "slots": [
+        {
+          "slot": "BACK",
+          "id": "life-support"
+        },
+        {
+          "slot": "WRIST",
+          "id": "wrist"
+        },
+        {
+          "slot": "HEAD",
+          "id": "lamp"
+        },
+        {
+          "slot": "BELT",
+          "id": "scanner"
+        }
+      ],
+      "scannerOnHand": false,
+      "handErrorM": null,
+      "sockets": [
+        "socket_head",
+        "socket_chest",
+        "socket_back",
+        "socket_hand_l",
+        "socket_hand_r",
+        "socket_wrist",
+        "socket_belt",
+        "socket_legs",
+        "socket_feet"
+      ]
+    },
+    "suit": {
+      "tier": "medium",
+      "clip": "idle",
+      "triangles": 10372,
+      "feet": [
+        [
+          -0.1114343018271029,
+          -0.86579529941082,
+          -0.01092052925504098
+        ],
+        [
+          0.0969482003711164,
+          -0.8659201711416245,
+          -0.01035965699828515
+        ]
+      ],
+      "hands": [
+        [
+          -0.2819059179164469,
+          -0.033374786376953125,
+          0.2238604128348147
+        ],
+        [
+          0.2872480764053762,
+          -0.06808936595916748,
+          0.22176037728660455
+        ]
+      ],
+      "wrist": [
+        -0.2815434322692454,
+        -0.023032784461975098,
+        0.10542663186662546
+      ],
+      "viewArms": false
+    },
+    "reference": false,
+    "haze": 0
+  },
+  "postProcessing": false,
+  "knownTextureBytesEstimate": {
+    "weather": 0,
+    "detail": 0,
+    "hdrColor": 906528
+  },
+  "statistics": {
+    "firstFrameMs": 3.5,
+    "frameP50Ms": 59.19999998807907,
+    "frameP95Ms": 68.80000001192093,
+    "frameP99Ms": 75.80000001192093,
+    "mainP50Ms": 0.5,
+    "mainP95Ms": 0.800000011920929,
+    "renderSubmitP50Ms": 2,
+    "renderSubmitP95Ms": 3.399999976158142,
+    "hardwareScalingLevel": 1.5,
+    "gpuMs": null,
+    "drawCalls": 103,
+    "activeMeshes": 130,
+    "activeTriangles": 84995,
+    "terrainTriangles": 55424,
+    "terrainCache": 171,
+    "tileBuildP95Ms": 7,
+    "rebaseP95Ms": null,
+    "readyMs": 6969.399999976158,
+    "samples": 162,
+    "shaderCompiles": 19,
+    "materials": 66,
+    "opticsRequests": 1,
+    "heapUsedMiB": 51.021575927734375,
+    "transferMiB": 7.9464006423950195
+  },
+  "trace": {
+    "recordingEnabled": true,
+    "fromMs": 0,
+    "toMs": 17997.5,
+    "frames": [
+      {
+        "atMs": 7029.699999988079,
+        "intervalMs": 3.5,
+        "updateMs": 16.80000001192093,
+        "renderSubmitMs": 40.19999998807907,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 7153.899999976158,
+        "intervalMs": 176.39999997615814,
+        "updateMs": 1.4000000357627869,
+        "renderSubmitMs": 3.399999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 7163.799999952316,
+        "intervalMs": 11.199999988079071,
+        "updateMs": 0.9000000357627869,
+        "renderSubmitMs": 2.599999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 7278.5,
+        "intervalMs": 107,
+        "updateMs": 1,
+        "renderSubmitMs": 10.200000047683716,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 7757.199999988079,
+        "intervalMs": 484.5,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 4.600000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 7975.5,
+        "intervalMs": 97.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 125.70000004768372,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8414.699999988079,
+        "intervalMs": 324.30000001192093,
+        "updateMs": 6.600000023841858,
+        "renderSubmitMs": 234.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8714.699999988079,
+        "intervalMs": 536.5,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 3.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8771.299999952316,
+        "intervalMs": 54.60000002384186,
+        "updateMs": 1,
+        "renderSubmitMs": 5.599999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8841.299999952316,
+        "intervalMs": 69.5,
+        "updateMs": 1.0999999642372131,
+        "renderSubmitMs": 6,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8928.899999976158,
+        "intervalMs": 90.89999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 3.300000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 8987.399999976158,
+        "intervalMs": 59.30000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9040.5,
+        "intervalMs": 53,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9090.699999988079,
+        "intervalMs": 50.10000002384186,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9139.399999976158,
+        "intervalMs": 49,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9189.5,
+        "intervalMs": 50,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.600000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9246.199999988079,
+        "intervalMs": 57,
+        "updateMs": 0.2999999523162842,
+        "renderSubmitMs": 2.400000035762787,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9298.799999952316,
+        "intervalMs": 52.09999996423721,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.599999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9350,
+        "intervalMs": 51,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 2.700000047683716,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9400.399999976158,
+        "intervalMs": 51,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.300000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9447,
+        "intervalMs": 46.60000002384186,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 2.200000047683716,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9499.5,
+        "intervalMs": 52.69999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9550.5,
+        "intervalMs": 50.69999998807907,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9600.899999976158,
+        "intervalMs": 50.69999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9652.199999988079,
+        "intervalMs": 51.200000047683716,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9702.099999964237,
+        "intervalMs": 50.19999998807907,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9752,
+        "intervalMs": 49.39999997615814,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.300000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9804.5,
+        "intervalMs": 52.90000003576279,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9861.299999952316,
+        "intervalMs": 56.89999997615814,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9920.799999952316,
+        "intervalMs": 59.5,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 9983.799999952316,
+        "intervalMs": 62.80000001192093,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10047.599999964237,
+        "intervalMs": 63.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10100.699999988079,
+        "intervalMs": 53.299999952316284,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10157.099999964237,
+        "intervalMs": 56.30000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10213.399999976158,
+        "intervalMs": 56.10000002384186,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10271.5,
+        "intervalMs": 58,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10332.299999952316,
+        "intervalMs": 60.69999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.299999952316284,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10395.799999952316,
+        "intervalMs": 63.80000001192093,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10464.099999964237,
+        "intervalMs": 68.19999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10531.799999952316,
+        "intervalMs": 67.10000002384186,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 2.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10604.5,
+        "intervalMs": 72.69999998807907,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 2.600000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10680,
+        "intervalMs": 75.80000001192093,
+        "updateMs": 0.7999999523162842,
+        "renderSubmitMs": 2.200000047683716,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10747.899999976158,
+        "intervalMs": 68,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10811.399999976158,
+        "intervalMs": 63.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.5,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10873.799999952316,
+        "intervalMs": 62.69999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 10941.199999988079,
+        "intervalMs": 67.30000001192093,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11007.899999976158,
+        "intervalMs": 66.5,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11082.5,
+        "intervalMs": 75,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11149.099999964237,
+        "intervalMs": 66.39999997615814,
+        "updateMs": 0.7000000476837158,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11209.599999964237,
+        "intervalMs": 60.700000047683716,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11270.5,
+        "intervalMs": 61,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11332.799999952316,
+        "intervalMs": 61.799999952316284,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.399999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11399.799999952316,
+        "intervalMs": 67.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11468.599999964237,
+        "intervalMs": 68.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11535.099999964237,
+        "intervalMs": 66.40000003576279,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11605.599999964237,
+        "intervalMs": 70.79999995231628,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11668.299999952316,
+        "intervalMs": 62.30000001192093,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11732,
+        "intervalMs": 64,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11796,
+        "intervalMs": 64,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11858.399999976158,
+        "intervalMs": 62.40000003576279,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11916.5,
+        "intervalMs": 57.89999997615814,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 11976.799999952316,
+        "intervalMs": 60.69999998807907,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12038.299999952316,
+        "intervalMs": 61.19999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12097.799999952316,
+        "intervalMs": 59.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12156.699999988079,
+        "intervalMs": 59,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12216.5,
+        "intervalMs": 59.700000047683716,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12273.399999976158,
+        "intervalMs": 56.89999997615814,
+        "updateMs": 0.30000001192092896,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12331.199999988079,
+        "intervalMs": 57.69999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12386.799999952316,
+        "intervalMs": 55.69999998807907,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12443.199999988079,
+        "intervalMs": 56.40000003576279,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12500.799999952316,
+        "intervalMs": 57.59999996423721,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12557.299999952316,
+        "intervalMs": 56.80000001192093,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12616,
+        "intervalMs": 58.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12676.199999988079,
+        "intervalMs": 60.10000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12732.5,
+        "intervalMs": 56.39999997615814,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12791,
+        "intervalMs": 58.5,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12847.699999988079,
+        "intervalMs": 56.40000003576279,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12904.199999988079,
+        "intervalMs": 56.799999952316284,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 12959.399999976158,
+        "intervalMs": 55.200000047683716,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13015.5,
+        "intervalMs": 56,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13074.399999976158,
+        "intervalMs": 58.89999997615814,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13133.699999988079,
+        "intervalMs": 59.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13190.599999964237,
+        "intervalMs": 57,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13249.199999988079,
+        "intervalMs": 58.60000002384186,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13308.599999964237,
+        "intervalMs": 59.19999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13368.799999952316,
+        "intervalMs": 60.40000003576279,
+        "updateMs": 0.2999999523162842,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13428.799999952316,
+        "intervalMs": 60,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13492,
+        "intervalMs": 63.19999998807907,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13553.299999952316,
+        "intervalMs": 59.19999998807907,
+        "updateMs": 2.300000011920929,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13617.299999952316,
+        "intervalMs": 65.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13682,
+        "intervalMs": 64.89999997615814,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13744.199999988079,
+        "intervalMs": 62.10000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13804.5,
+        "intervalMs": 60.39999997615814,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13863.099999964237,
+        "intervalMs": 58.5,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13920.199999988079,
+        "intervalMs": 57.30000001192093,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 13979,
+        "intervalMs": 58.60000002384186,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14036.899999976158,
+        "intervalMs": 58.19999998807907,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14101.899999976158,
+        "intervalMs": 64.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14166.599999964237,
+        "intervalMs": 64.69999998807907,
+        "updateMs": 0.30000001192092896,
+        "renderSubmitMs": 2.099999964237213,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14234.399999976158,
+        "intervalMs": 67.80000001192093,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14298.899999976158,
+        "intervalMs": 64.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14356.699999988079,
+        "intervalMs": 57.799999952316284,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14415.699999988079,
+        "intervalMs": 58.90000003576279,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14475.5,
+        "intervalMs": 59.80000001192093,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14535.599999964237,
+        "intervalMs": 60,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14595.199999988079,
+        "intervalMs": 59.5,
+        "updateMs": 0.699999988079071,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14658.599999964237,
+        "intervalMs": 63.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14721.199999988079,
+        "intervalMs": 62.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14782.099999964237,
+        "intervalMs": 61,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14841.799999952316,
+        "intervalMs": 59.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14900,
+        "intervalMs": 58,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 14959.799999952316,
+        "intervalMs": 59.69999998807907,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15019,
+        "intervalMs": 59.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15076.899999976158,
+        "intervalMs": 57.90000003576279,
+        "updateMs": 0.5999999642372131,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15136.299999952316,
+        "intervalMs": 59.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15196.399999976158,
+        "intervalMs": 60,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15254.799999952316,
+        "intervalMs": 58.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15312.799999952316,
+        "intervalMs": 58,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15370.399999976158,
+        "intervalMs": 57.69999998807907,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15428.299999952316,
+        "intervalMs": 57.90000003576279,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15484.299999952316,
+        "intervalMs": 55.89999997615814,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15542.699999988079,
+        "intervalMs": 58.19999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15600.5,
+        "intervalMs": 58.19999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7000000476837158,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15659.399999976158,
+        "intervalMs": 58.90000003576279,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15716.699999988079,
+        "intervalMs": 57.09999996423721,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15779,
+        "intervalMs": 62.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7000000476837158,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15837.299999952316,
+        "intervalMs": 58.30000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15899.5,
+        "intervalMs": 62,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 15960.599999964237,
+        "intervalMs": 61.19999998807907,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16020.5,
+        "intervalMs": 60,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7000000476837158,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16077.399999976158,
+        "intervalMs": 56.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16135,
+        "intervalMs": 57.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.9000000357627869,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16193,
+        "intervalMs": 58.10000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16254.299999952316,
+        "intervalMs": 61.30000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16311.299999952316,
+        "intervalMs": 56.799999952316284,
+        "updateMs": 0.6000000238418579,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16368.5,
+        "intervalMs": 57.40000003576279,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16426.299999952316,
+        "intervalMs": 57.80000001192093,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16482.399999976158,
+        "intervalMs": 56.19999998807907,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16539,
+        "intervalMs": 56.59999996423721,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16598.399999976158,
+        "intervalMs": 59.200000047683716,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16661.299999952316,
+        "intervalMs": 62.89999997615814,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 2,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16718.599999964237,
+        "intervalMs": 57.5,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16777.299999952316,
+        "intervalMs": 58.60000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16838.099999964237,
+        "intervalMs": 60.89999997615814,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16895.599999964237,
+        "intervalMs": 57.5,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 16953.69999998808,
+        "intervalMs": 58,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17011.099999964237,
+        "intervalMs": 57.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17091,
+        "intervalMs": 76,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 5.199999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17181,
+        "intervalMs": 93.10000002384186,
+        "updateMs": 0.8999999761581421,
+        "renderSubmitMs": 2.100000023841858,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17254.5,
+        "intervalMs": 73.29999995231628,
+        "updateMs": 0.800000011920929,
+        "renderSubmitMs": 2.400000035762787,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17316.69999998808,
+        "intervalMs": 63.10000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17375.5,
+        "intervalMs": 58.80000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17432,
+        "intervalMs": 56.59999996423721,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7000000476837158,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17488.399999976158,
+        "intervalMs": 56.200000047683716,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17544.69999998808,
+        "intervalMs": 56.39999997615814,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.800000011920929,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17600.299999952316,
+        "intervalMs": 55.60000002384186,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17657.299999952316,
+        "intervalMs": 57.09999996423721,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17713.799999952316,
+        "intervalMs": 56.5,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17769.099999964237,
+        "intervalMs": 55.30000001192093,
+        "updateMs": 0.5,
+        "renderSubmitMs": 1.699999988079071,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17825.5,
+        "intervalMs": 56.5,
+        "updateMs": 0.3999999761581421,
+        "renderSubmitMs": 1.7000000476837158,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17883.599999964237,
+        "intervalMs": 57.89999997615814,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.899999976158142,
+        "inputToSubmitMs": null
+      },
+      {
+        "atMs": 17940.299999952316,
+        "intervalMs": 56.80000001192093,
+        "updateMs": 0.40000003576278687,
+        "renderSubmitMs": 1.7999999523162842,
+        "inputToSubmitMs": null
+      }
+    ],
+    "gpu": [],
+    "requests": [
+      {
+        "completedMs": 5872.199999988079,
+        "route": "catalog",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 5697.699999988079,
+        "bytes": 28507,
+        "jsonParseMs": 0.19999998807907104,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 5941.699999988079,
+        "route": "bodies",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 23.80000001192093,
+        "bytes": 2794,
+        "jsonParseMs": 0.09999996423721313,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 5943.5,
+        "route": "trajectory",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 25.30000001192093,
+        "bytes": 1600,
+        "jsonParseMs": 0,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 6098.699999988079,
+        "route": "manifest",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 180.4000000357628,
+        "bytes": 2191,
+        "jsonParseMs": 0.10000002384185791,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 6237.599999964237,
+        "route": "scenario",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 138.5999999642372,
+        "bytes": 546518,
+        "jsonParseMs": 0.699999988079071,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 6363,
+        "route": "point",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 55.60000002384186,
+        "bytes": 13129,
+        "jsonParseMs": 0.10000002384185791,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 8168.599999964237,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1191.699999988079,
+        "bytes": 52786,
+        "jsonParseMs": 0.30000001192092896,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 14231.799999952316,
+        "route": "readiness",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 197.69999998807907,
+        "bytes": 1266,
+        "jsonParseMs": 0,
+        "serverTiming": []
+      }
+    ],
+    "longTasks": [
+      {
+        "atMs": 6236.799999952316,
+        "durationMs": 75
+      },
+      {
+        "atMs": 6972.099999964237,
+        "durationMs": 146
+      },
+      {
+        "atMs": 7267.199999988079,
+        "durationMs": 479
+      },
+      {
+        "atMs": 7849.299999952316,
+        "durationMs": 318
+      },
+      {
+        "atMs": 8173.5,
+        "durationMs": 535
+      },
+      {
+        "atMs": 8710.099999964237,
+        "durationMs": 54
+      },
+      {
+        "atMs": 8764.599999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 8834,
+        "durationMs": 90
+      },
+      {
+        "atMs": 8925.099999964237,
+        "durationMs": 58
+      },
+      {
+        "atMs": 8984.299999952316,
+        "durationMs": 52
+      },
+      {
+        "atMs": 9186.299999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 9243.399999976158,
+        "durationMs": 51
+      },
+      {
+        "atMs": 9295.5,
+        "durationMs": 50
+      },
+      {
+        "atMs": 9346.5,
+        "durationMs": 51
+      },
+      {
+        "atMs": 9443.899999976158,
+        "durationMs": 52
+      },
+      {
+        "atMs": 9496.899999976158,
+        "durationMs": 50
+      },
+      {
+        "atMs": 9547.5,
+        "durationMs": 50
+      },
+      {
+        "atMs": 9598.299999952316,
+        "durationMs": 51
+      },
+      {
+        "atMs": 9649.399999976158,
+        "durationMs": 50
+      },
+      {
+        "atMs": 9749,
+        "durationMs": 52
+      },
+      {
+        "atMs": 9801.799999952316,
+        "durationMs": 56
+      },
+      {
+        "atMs": 9858.799999952316,
+        "durationMs": 59
+      },
+      {
+        "atMs": 9918.099999964237,
+        "durationMs": 62
+      },
+      {
+        "atMs": 9981.199999988079,
+        "durationMs": 63
+      },
+      {
+        "atMs": 10045,
+        "durationMs": 53
+      },
+      {
+        "atMs": 10098.199999988079,
+        "durationMs": 56
+      },
+      {
+        "atMs": 10154.5,
+        "durationMs": 56
+      },
+      {
+        "atMs": 10210.599999964237,
+        "durationMs": 58
+      },
+      {
+        "atMs": 10268.699999988079,
+        "durationMs": 60
+      },
+      {
+        "atMs": 10329.399999976158,
+        "durationMs": 63
+      },
+      {
+        "atMs": 10393.099999964237,
+        "durationMs": 68
+      },
+      {
+        "atMs": 10461.299999952316,
+        "durationMs": 67
+      },
+      {
+        "atMs": 10528.5,
+        "durationMs": 72
+      },
+      {
+        "atMs": 10601.099999964237,
+        "durationMs": 75
+      },
+      {
+        "atMs": 10677,
+        "durationMs": 67
+      },
+      {
+        "atMs": 10744.599999964237,
+        "durationMs": 63
+      },
+      {
+        "atMs": 10808.299999952316,
+        "durationMs": 62
+      },
+      {
+        "atMs": 10870.799999952316,
+        "durationMs": 67
+      },
+      {
+        "atMs": 10938.399999976158,
+        "durationMs": 66
+      },
+      {
+        "atMs": 11004.5,
+        "durationMs": 75
+      },
+      {
+        "atMs": 11079.799999952316,
+        "durationMs": 66
+      },
+      {
+        "atMs": 11146.199999988079,
+        "durationMs": 60
+      },
+      {
+        "atMs": 11207,
+        "durationMs": 60
+      },
+      {
+        "atMs": 11267.699999988079,
+        "durationMs": 61
+      },
+      {
+        "atMs": 11329.799999952316,
+        "durationMs": 67
+      },
+      {
+        "atMs": 11397.199999988079,
+        "durationMs": 68
+      },
+      {
+        "atMs": 11466,
+        "durationMs": 66
+      },
+      {
+        "atMs": 11532.399999976158,
+        "durationMs": 70
+      },
+      {
+        "atMs": 11603.199999988079,
+        "durationMs": 62
+      },
+      {
+        "atMs": 11665.599999964237,
+        "durationMs": 63
+      },
+      {
+        "atMs": 11729.5,
+        "durationMs": 63
+      },
+      {
+        "atMs": 11793.5,
+        "durationMs": 62
+      },
+      {
+        "atMs": 11855.899999976158,
+        "durationMs": 57
+      },
+      {
+        "atMs": 11913.899999976158,
+        "durationMs": 60
+      },
+      {
+        "atMs": 11974.5,
+        "durationMs": 61
+      },
+      {
+        "atMs": 12035.599999964237,
+        "durationMs": 59
+      },
+      {
+        "atMs": 12095.299999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 12154.199999988079,
+        "durationMs": 59
+      },
+      {
+        "atMs": 12214,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12270.699999988079,
+        "durationMs": 57
+      },
+      {
+        "atMs": 12328.5,
+        "durationMs": 55
+      },
+      {
+        "atMs": 12384,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12440.599999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 12498.199999988079,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12554.899999976158,
+        "durationMs": 58
+      },
+      {
+        "atMs": 12613.599999964237,
+        "durationMs": 60
+      },
+      {
+        "atMs": 12673.599999964237,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12730.099999964237,
+        "durationMs": 58
+      },
+      {
+        "atMs": 12788.5,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12844.899999976158,
+        "durationMs": 56
+      },
+      {
+        "atMs": 12901.5,
+        "durationMs": 55
+      },
+      {
+        "atMs": 12956.899999976158,
+        "durationMs": 55
+      },
+      {
+        "atMs": 13012.899999976158,
+        "durationMs": 58
+      },
+      {
+        "atMs": 13071.799999952316,
+        "durationMs": 59
+      },
+      {
+        "atMs": 13131.199999988079,
+        "durationMs": 57
+      },
+      {
+        "atMs": 13188.199999988079,
+        "durationMs": 58
+      },
+      {
+        "atMs": 13246.799999952316,
+        "durationMs": 59
+      },
+      {
+        "atMs": 13306,
+        "durationMs": 60
+      },
+      {
+        "atMs": 13366.299999952316,
+        "durationMs": 59
+      },
+      {
+        "atMs": 13426.299999952316,
+        "durationMs": 63
+      },
+      {
+        "atMs": 13489.599999964237,
+        "durationMs": 59
+      },
+      {
+        "atMs": 13548.799999952316,
+        "durationMs": 65
+      },
+      {
+        "atMs": 13614.599999964237,
+        "durationMs": 64
+      },
+      {
+        "atMs": 13679.599999964237,
+        "durationMs": 61
+      },
+      {
+        "atMs": 13741.599999964237,
+        "durationMs": 60
+      },
+      {
+        "atMs": 13802.099999964237,
+        "durationMs": 58
+      },
+      {
+        "atMs": 13860.599999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 13917.899999976158,
+        "durationMs": 58
+      },
+      {
+        "atMs": 13976.5,
+        "durationMs": 57
+      },
+      {
+        "atMs": 14034.599999964237,
+        "durationMs": 64
+      },
+      {
+        "atMs": 14099.5,
+        "durationMs": 64
+      },
+      {
+        "atMs": 14164,
+        "durationMs": 67
+      },
+      {
+        "atMs": 14231.899999976158,
+        "durationMs": 64
+      },
+      {
+        "atMs": 14296.399999976158,
+        "durationMs": 57
+      },
+      {
+        "atMs": 14354.299999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 14413.099999964237,
+        "durationMs": 59
+      },
+      {
+        "atMs": 14472.899999976158,
+        "durationMs": 60
+      },
+      {
+        "atMs": 14532.899999976158,
+        "durationMs": 59
+      },
+      {
+        "atMs": 14592.5,
+        "durationMs": 63
+      },
+      {
+        "atMs": 14655.799999952316,
+        "durationMs": 62
+      },
+      {
+        "atMs": 14718.699999988079,
+        "durationMs": 60
+      },
+      {
+        "atMs": 14779.399999976158,
+        "durationMs": 60
+      },
+      {
+        "atMs": 14839.399999976158,
+        "durationMs": 57
+      },
+      {
+        "atMs": 14897.399999976158,
+        "durationMs": 59
+      },
+      {
+        "atMs": 14957.099999964237,
+        "durationMs": 59
+      },
+      {
+        "atMs": 15016.5,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15074.399999976158,
+        "durationMs": 59
+      },
+      {
+        "atMs": 15134,
+        "durationMs": 59
+      },
+      {
+        "atMs": 15194,
+        "durationMs": 58
+      },
+      {
+        "atMs": 15252.299999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15310.299999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15368.099999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15426,
+        "durationMs": 55
+      },
+      {
+        "atMs": 15481.799999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 15540.099999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15598.199999988079,
+        "durationMs": 58
+      },
+      {
+        "atMs": 15657.099999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 15714.199999988079,
+        "durationMs": 62
+      },
+      {
+        "atMs": 15776.799999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 15835,
+        "durationMs": 61
+      },
+      {
+        "atMs": 15897,
+        "durationMs": 61
+      },
+      {
+        "atMs": 15958.299999952316,
+        "durationMs": 59
+      },
+      {
+        "atMs": 16018.299999952316,
+        "durationMs": 56
+      },
+      {
+        "atMs": 16075.099999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 16132.599999964237,
+        "durationMs": 58
+      },
+      {
+        "atMs": 16190.599999964237,
+        "durationMs": 61
+      },
+      {
+        "atMs": 16251.899999976158,
+        "durationMs": 56
+      },
+      {
+        "atMs": 16308.799999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 16366.099999964237,
+        "durationMs": 57
+      },
+      {
+        "atMs": 16424,
+        "durationMs": 56
+      },
+      {
+        "atMs": 16480.099999964237,
+        "durationMs": 56
+      },
+      {
+        "atMs": 16536.69999998808,
+        "durationMs": 59
+      },
+      {
+        "atMs": 16596,
+        "durationMs": 62
+      },
+      {
+        "atMs": 16658.799999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 16716.299999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 16774.899999976158,
+        "durationMs": 60
+      },
+      {
+        "atMs": 16835.799999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 16893.299999952316,
+        "durationMs": 58
+      },
+      {
+        "atMs": 16951.399999976158,
+        "durationMs": 57
+      },
+      {
+        "atMs": 17008.899999976158,
+        "durationMs": 75
+      },
+      {
+        "atMs": 17084.69999998808,
+        "durationMs": 93
+      },
+      {
+        "atMs": 17177.899999976158,
+        "durationMs": 73
+      },
+      {
+        "atMs": 17251.299999952316,
+        "durationMs": 62
+      },
+      {
+        "atMs": 17314.19999998808,
+        "durationMs": 59
+      },
+      {
+        "atMs": 17373.19999998808,
+        "durationMs": 56
+      },
+      {
+        "atMs": 17429.799999952316,
+        "durationMs": 56
+      },
+      {
+        "atMs": 17485.899999976158,
+        "durationMs": 56
+      },
+      {
+        "atMs": 17542.399999976158,
+        "durationMs": 55
+      },
+      {
+        "atMs": 17597.899999976158,
+        "durationMs": 57
+      },
+      {
+        "atMs": 17655,
+        "durationMs": 56
+      },
+      {
+        "atMs": 17711.5,
+        "durationMs": 55
+      },
+      {
+        "atMs": 17766.899999976158,
+        "durationMs": 56
+      },
+      {
+        "atMs": 17823.299999952316,
+        "durationMs": 57
+      },
+      {
+        "atMs": 17881.19999998808,
+        "durationMs": 56
+      }
+    ],
+    "longFrames": [
+      {
+        "thresholdMs": 50,
+        "count": 156
+      },
+      {
+        "thresholdMs": 100,
+        "count": 5
+      },
+      {
+        "thresholdMs": 250,
+        "count": 3
+      },
+      {
+        "thresholdMs": 500,
+        "count": 1
+      }
+    ],
+    "frameIntervalMs": [
+      58.89999997615814,
+      75.80000001192093,
+      324.30000001192093
+    ],
+    "gpuFrameMs": [
+      null,
+      null,
+      null
+    ],
+    "gpuTimingStatus": "UNAVAILABLE",
+    "gpuPasses": "SHARED_SCENE_USE_CONTROLLED_AB",
+    "shaderCompileCpuTotalMs": 328.7999999523163,
+    "inputMeasurement": "EVENT_TO_JS_RENDER_SUBMISSION"
+  },
+  "measurement": {
+    "startMs": 11974.199999988079,
+    "endMs": 17997.5,
+    "errors": []
+  },
+  "browserVersion": "159.0.8154.6"
+}

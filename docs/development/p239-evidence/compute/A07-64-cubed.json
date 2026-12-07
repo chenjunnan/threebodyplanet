@@ -1,0 +1,20 @@
+{
+  "edge": 64,
+  "seed": 23807,
+  "source_sha256": "e180152bb41519d47c834cd75ce6be862f1b70752e212af9fa592d756dca34ec",
+  "gpu": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "isFallbackAdapter": true,
+    "pipelineMs": 55.09999996423721,
+    "dispatchAndReadbackMs": 54.69999998807907,
+    "browserVersion": "159.0.8154.6"
+  },
+  "cpu_reference_ms": 92.651601,
+  "cpu_sha256": "077d2b1cad4a9a7d8e297a20ec5fb02d35269c1531b7081233edd8d4021b2fac",
+  "gpu_sha256": "a663495ec28249722cce0fa2db1308766662034369078e59ceabaddc4e816910",
+  "max_r8_code_difference": 1,
+  "mean_r8_code_difference": 2.288818359375e-05,
+  "different_voxels": 6
+}

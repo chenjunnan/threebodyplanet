@@ -77,7 +77,7 @@ def write_run(report, target):
     if not frames:
         raise RuntimeError("Game returned no frame timing")
     with target.with_suffix(".csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(frames[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(frames[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(
             frame for frame in frames
