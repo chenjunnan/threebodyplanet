@@ -205,7 +205,7 @@ class Game{
   this.astronaut=new Astronaut(this.scene,this.assets);
   this.cameraArm=new ThirdPersonCamera(this.camera);
   this.shadows=new ShadowProxies(this.scene);
-  this.monitor=new PerformanceMonitor(this.scene,this.detailedMetrics);
+  this.monitor=new PerformanceMonitor(this.scene,ui.canvas,this.detailedMetrics);
   this.optics=new OpticalSkyVisual(this.scene,this.reference||this.profile.has('sky'));this.controls();
   this.engine.onContextLostObservable.add(()=>{
    get('#graphics-backend-state').textContent=this.engine.isWebGPU?'WEBGPU_DEVICE_LOST':'WEBGL_CONTEXT_LOST';

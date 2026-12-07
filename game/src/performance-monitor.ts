@@ -4,6 +4,7 @@ import { EngineInstrumentation } from '@babylonjs/core/Instrumentation/engineIns
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
 import type { Scene } from '@babylonjs/core/scene';
 import { recentScienceRequests } from './performance-requests';
+import { WebGLFrameTimer } from './webgl-frame-timer';
 
 function percentile(values:readonly number[],q:number){
   const ordered=[...values].sort((a,b)=>a-b);
@@ -35,6 +36,10 @@ export class PerformanceMonitor {
   private readonly historyCapacity = 32_768;
   private lastInput: number | null = null;
   private gpuCount = 0;
+  private readonly glTimer: WebGLFrameTimer | null;
+  private lastGpuMs: number | null = null;
+  private readonly gpuStart;
+  private readonly gpuEnd;
   private readonly lifetime = new AbortController();
   private taskObserver: PerformanceObserver | null = null;
   private readonly shaderObserver;
@@ -43,11 +48,19 @@ export class PerformanceMonitor {
   private firstFrame:number|null=null;
   private total=0;
   private ready:number|null=null;
-  constructor(private readonly scene:Scene, private readonly record = false){
+  constructor(private readonly scene:Scene, canvas:HTMLCanvasElement, private readonly record = false){
     const engine=scene.getEngine();
     this.sceneCounter=new SceneInstrumentation(scene);
     this.engineCounter=new EngineInstrumentation(engine);
-    if(engine.getCaps().timerQuery&&typeof engine.captureGPUFrameTime==='function'&&
+    this.glTimer=!engine.isWebGPU?WebGLFrameTimer.create(canvas):null;
+    this.gpuStart=this.glTimer?engine.onBeginFrameObservable.add(()=>this.glTimer?.begin()):null;
+    this.gpuEnd=this.glTimer?engine.onEndFrameObservable.add(()=>{
+      for(const value of this.glTimer?.end()??[]){
+        this.lastGpuMs=value;
+        if(this.record)this.gpuHistory.push({atMs:performance.now(),durationMs:value});
+      }
+    }):null;
+    if(engine.isWebGPU&&engine.getCaps().timerQuery&&typeof engine.captureGPUFrameTime==='function'&&
       typeof engine.getGPUFrameTimeCounter==='function'){
       this.engineCounter.captureGPUFrameTime=true;
     }
@@ -89,11 +102,11 @@ export class PerformanceMonitor {
         this.gpuCount = gpu.count;
         if (gpu.current > 0) this.gpuHistory.push({atMs, durationMs: gpu.current / 1e6});
       }
-      // Each GPU query is logged once when its asynchronous result is observed.
-      if (this.total % 240 === 0) {
-        const keep = this.gpuHistory.findIndex(sample => sample.atMs >= atMs - 120_000);
-        if (keep !== -1) this.gpuHistory.splice(0, keep);
-      }
+    }
+    // Each GPU query is logged once when its asynchronous result is observed.
+    if (this.total % 240 === 0) {
+      const keep = this.gpuHistory.findIndex(sample => sample.atMs >= atMs - 120_000);
+      if (keep !== -1) this.gpuHistory.splice(0, keep);
     }
   }
   rebase(duration:number){track(this.rebases,duration)}
@@ -114,7 +127,7 @@ export class PerformanceMonitor {
       frameIntervalMs: [.5,.95,.99].map(q => percentile(frameIntervals,q)),
       gpuFrameMs: [.5,.95,.99].map(q => percentile(gpuTimes,q)),
       gpuTimingStatus: gpu.length ? 'ASYNC_SAMPLES' :
-        this.engineCounter.captureGPUFrameTime ? 'NO_VALID_SAMPLES' : 'UNAVAILABLE',
+        this.glTimer || this.engineCounter.captureGPUFrameTime ? 'NO_VALID_SAMPLES' : 'UNAVAILABLE',
       gpuPasses: 'SHARED_SCENE_USE_CONTROLLED_AB',
       shaderCompileCpuTotalMs: this.record ? this.engineCounter.shaderCompilationTimeCounter.total : null,
       inputMeasurement: 'EVENT_TO_JS_RENDER_SUBMISSION',
@@ -123,7 +136,11 @@ export class PerformanceMonitor {
   dispose() {
     this.lifetime.abort();
     this.taskObserver?.disconnect();
-    this.scene.getEngine().onBeforeShaderCompilationObservable.remove(this.shaderObserver);
+    const engine=this.scene.getEngine();
+    engine.onBeforeShaderCompilationObservable.remove(this.shaderObserver);
+    if(this.gpuStart)engine.onBeginFrameObservable.remove(this.gpuStart);
+    if(this.gpuEnd)engine.onEndFrameObservable.remove(this.gpuEnd);
+    this.glTimer?.dispose();
     this.engineCounter.captureGPUFrameTime = false;
     this.engineCounter.captureShaderCompilationTime = false;
     this.engineCounter.dispose();
@@ -142,7 +159,7 @@ export class PerformanceMonitor {
       renderSubmitP50Ms:percentile(this.submitTimes,.5),renderSubmitP95Ms:percentile(this.submitTimes,.95),
       hardwareScalingLevel:this.scene.getEngine().getHardwareScalingLevel(),
       gpuMs:this.engineCounter.captureGPUFrameTime&&this.engineCounter.gpuFrameTimeCounter.current>0?
-        this.engineCounter.gpuFrameTimeCounter.current/1e6:null,
+        this.engineCounter.gpuFrameTimeCounter.current/1e6:this.lastGpuMs,
       drawCalls:this.sceneCounter.drawCallsCounter.current,
       activeMeshes:this.scene.getActiveMeshes().length,
       activeTriangles:this.scene.getActiveIndices()/3,
