@@ -1,0 +1,323 @@
+{
+  "state": {
+    "d": {
+      "runId": "p236-t04-r-9cb5fef3cf4f48cb",
+      "latitudeDeg": -6.9998991848,
+      "longitudeDeg": 7.4996291526,
+      "terrainMeshes": 177,
+      "simulationTimeS": 234000,
+      "terrainHash": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+      "observation": true,
+      "uniqueTileKeys": 177,
+      "environmentHash": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+      "webGlVersion": 2,
+      "firstPerson": false,
+      "elevationM": -14780.285049581287,
+      "observerHeightM": -14776.698242516724,
+      "viewPitchDeg": -18,
+      "fovDeg": 60.16056848873644,
+      "optics": {
+        "opticsHash": "11e89464f3261f72ee1d14be8438a922148b6efc67e045ae7d1553a76f8914b0",
+        "actualOpticsHash": "47eff4012aa1d4e6e79f25f452188663ea9c8bac17c506b456b556dc999c149a",
+        "actualModel": "atmospheric_optics_v4",
+        "fallbackReason": null,
+        "skyViewTexture": [
+          64,
+          32
+        ],
+        "exposureWhite": 12,
+        "output": {
+          "target": "rgba16f",
+          "exposure": 1,
+          "toneMapping": "KHR_PBR_NEUTRAL"
+        },
+        "sky": [
+          0.3601789554422407,
+          0.45232091707623917,
+          0.5861629366207195
+        ],
+        "stars": [
+          {
+            "color": [
+              23.999943081915244,
+              19.555357935078177,
+              14.498088152213537
+            ],
+            "visible": true
+          },
+          {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          {
+            "color": [
+              23.999941936908833,
+              18.99620633263755,
+              13.309504364383065
+            ],
+            "visible": true
+          }
+        ]
+      },
+      "movement": "Idle",
+      "feetM": 0,
+      "speedMps": 0,
+      "cameraDistance": 6.3,
+      "scans": 0,
+      "markers": 1,
+      "pendingTiles": 0,
+      "quality": 1.5,
+      "art": {
+        "assets": {
+          "cachedModels": 22,
+          "activeAssets": 22,
+          "failed": 0,
+          "cacheHits": 0,
+          "loadMs": 57534,
+          "modelFileBytes": 2148132,
+          "uniqueModels": 16
+        },
+        "surface": {
+          "quality": "medium",
+          "format": "ktx2-basis",
+          "textureBytes": 1602331,
+          "normalDetail": true
+        },
+        "landscape": {
+          "instances": 167,
+          "triangles": 37550,
+          "colliders": 72,
+          "regionalDistanceBins": [
+            16,
+            0,
+            1,
+            0
+          ],
+          "radiiM": [
+            650,
+            195,
+            78,
+            26
+          ]
+        },
+        "devices": {
+          "loaded": [],
+          "animated": 0
+        },
+        "equipment": {
+          "slots": [
+            {
+              "slot": "BACK",
+              "id": "life-support"
+            },
+            {
+              "slot": "WRIST",
+              "id": "wrist"
+            },
+            {
+              "slot": "HEAD",
+              "id": "lamp"
+            },
+            {
+              "slot": "BELT",
+              "id": "scanner"
+            }
+          ],
+          "scannerOnHand": false,
+          "handErrorM": null,
+          "sockets": [
+            "socket_head",
+            "socket_chest",
+            "socket_back",
+            "socket_hand_l",
+            "socket_hand_r",
+            "socket_wrist",
+            "socket_belt",
+            "socket_legs",
+            "socket_feet"
+          ]
+        },
+        "suit": {
+          "tier": "medium",
+          "clip": "idle",
+          "triangles": 10372,
+          "feet": [
+            [
+              0.014386982657015324,
+              -0.8647759705781937,
+              0.09016531240195036
+            ],
+            [
+              -0.042227000929415226,
+              -0.8646995574235916,
+              -0.11001717019826174
+            ]
+          ],
+          "hands": [
+            [
+              0.2932640044018626,
+              -0.019208967685699463,
+              0.22428565006703138
+            ],
+            [
+              0.16156165581196547,
+              -0.04767090082168579,
+              -0.36214856524020433
+            ]
+          ],
+          "wrist": [
+            0.17770305555313826,
+            -0.014964461326599121,
+            0.2518770871683955
+          ],
+          "viewArms": false
+        },
+        "reference": false,
+        "haze": 2.5067304298880387e-05,
+        "groundFog": {
+          "rangeM": 0,
+          "heightM": 0,
+          "opacity": 0
+        }
+      },
+      "lamp": false,
+      "viewYaw": 1.8441148876572084,
+      "clouds": {
+        "enabled": true,
+        "topM": 20303.716216350065,
+        "raySteps": 24,
+        "grazingStepsMax": 48,
+        "textureSize": [
+          16,
+          8
+        ],
+        "weatherTexture": [
+          2048,
+          1024
+        ],
+        "weatherVersion": "p238-bis-weather-v1",
+        "noiseTextureEdge": 64,
+        "weatherQuality": "READY",
+        "weatherLimit": null,
+        "weatherFormat": "R8 mipmapped",
+        "weatherBytesEstimate": 2796203,
+        "noiseBytesEstimate": 299594,
+        "atlasAndUploadMs": 2917.900000035763,
+        "atlasUploadCpuMs": 0.6000000238418579,
+        "atlasMipmapCpuMs": 0,
+        "lastAtlasUploadBytes": 524288,
+        "uploadBudgetBytes": 524288,
+        "uploadRowsRemaining": 0,
+        "noiseAndUploadMs": 2456.5,
+        "computeMode": "CPU_WORKER",
+        "computeAndReadbackMs": null,
+        "lightSamplesPerStarMax": 2,
+        "groundShadow": true,
+        "sceneDepthClipping": true,
+        "localBottomM": 0,
+        "localTopM": 4276.262291902695,
+        "field": "430825a6cec20cf4a212487c866c1d78ddeac2f7616ef047c852a9215a50d28c",
+        "quality": "PARAMETERIZED",
+        "wind": "PARAMETERIZED",
+        "local": "PARAMETERIZED"
+      },
+      "orbitRendering": null,
+      "renderCamera": {
+        "frame": "local-ENU-metres",
+        "position": [
+          -5.769248335708151,
+          3.5864703547318735,
+          1.6173174992261452
+        ],
+        "rotation": [
+          0.3141592653589793,
+          1.8441148876572084,
+          0
+        ],
+        "fovDeg": 60.16056848873644,
+        "near": 0.05,
+        "far": 500000,
+        "planetAngularDiameterDeg": null,
+        "originFixedM": [
+          6254875.085279853,
+          823428.7406826522,
+          -774617.2224314734
+        ]
+      },
+      "flight": {
+        "mode": "Grounded",
+        "heightM": 0,
+        "clearanceM": 0,
+        "speedMps": 0,
+        "system": false,
+        "stars": 0
+      },
+      "expedition": {
+        "target": {
+          "key": "landing-beacon",
+          "latitude": 2.8778291389398885e-05,
+          "longitude": 1.8885753775066405e-05
+        },
+        "tracked": null,
+        "models": 0,
+        "activeScan": false,
+        "status": [
+          "AVAILABLE",
+          "LOCKED",
+          "LOCKED",
+          "LOCKED",
+          "LOCKED"
+        ],
+        "progress": {
+          "exp": 0,
+          "data": 0,
+          "level": 1
+        }
+      }
+    },
+    "nearby": {
+      "contacts": 482,
+      "eligible": 0,
+      "transparent": 0,
+      "steep": 482,
+      "radiusM": 140
+    },
+    "water": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 3,
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": -14784.285050150622
+    },
+    "glError": 0
+  },
+  "errors": [],
+  "source": {
+    "run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+    "world_id": "p236-t04",
+    "revision_id": "9cb5fef3cf4f48cb",
+    "name": "T04 \u5267\u70c8\u51b7\u70ed\u5faa\u73af \u00b7 \u5019\u9009\u5f52\u6863",
+    "state": "GAME_READY",
+    "can_enter_game": true,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "issues": [],
+    "next_action": null,
+    "legacy": false,
+    "read_only": true,
+    "created_at": "2026-12-04T09:11:58.756663+00:00",
+    "world_config_sha256": "9cb5fef3cf4f48cb833c3697a4dcfc9aaff903e96a266e795dd37adb351daeb6",
+    "orbit_world_id": "candidate-000006",
+    "initial_state_sha256": "a54d8b252705d481b56a03057d8fcb3ca5246698b47f872f4b1bee67544425c5",
+    "orbit_run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+    "environment_result_sha256": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain_contract_sha256": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893"
+  }
+}

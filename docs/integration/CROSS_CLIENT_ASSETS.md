@@ -1,0 +1,3 @@
+# Cross-client assets
+
+The manifest links to the published art inventory with a content hash. The current inventory records author, source, licence and the formats and channels of published browser resources. Each future native import must resolve its permitted original asset, preserve denomination and scale in metres, and identify source hashes and generated assets independently. Where authoring originals, native LOD, bone metadata or collision metadata are missing, obtain these from the corresponding sources before comparisons. This revision exports the same asset inventory without reorganizing the source and Web pipelines.

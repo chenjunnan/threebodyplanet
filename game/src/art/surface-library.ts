@@ -12,6 +12,8 @@ import { artURL, qualityName, type ArtQuality, type AssetManager, type MapKind }
 
 import { surfaceDefinitions, surfaceFragment } from './surface-shader';
 import {CloudGroundShadow,type CloudShadowSource} from '../clouds/ground-shadow';
+import {SurfaceFogMaterial} from './surface-fog-material';
+import type {SurfaceFogState} from '../surface-fog';
 
 const maps=['color','normal','orm'] as const;
 const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View','p236Radial'] as const;
@@ -22,6 +24,7 @@ class GroundPlugin extends MaterialPluginBase {
   style:[number,number,number,number]=[0,0,0,0];
   preview=-1;
   haze=0;
+  reflectedLight=0;
   fracture=0;
   active=false;
   normalDetail=true;
@@ -44,7 +47,7 @@ class GroundPlugin extends MaterialPluginBase {
     buffer.updateFloat4('p231Origin',...this.anchor,0);
     buffer.updateFloat4('p236Radial',...this.radial,0);
     buffer.updateFloat4('p231Style',...this.style);
-    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,0);
+    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,this.reflectedLight);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
     buffer.setTexture('p231Normal',this.loaded.normal??this.placeholder);
     buffer.setTexture('p231ORM',this.loaded.orm??this.placeholder);
@@ -56,7 +59,16 @@ class GroundPlugin extends MaterialPluginBase {
        float nearAir=min(.32,p231View.z*5600.0)*coldLayer*smoothstep(400.0,14000.0,length(vPositionW-vEyePosition.xyz));
        ART_FOG_COLOR.rgb=mix(ART_FOG_COLOR.rgb,vFogColor,nearAir);
        #endif`;
-    return {CUSTOM_FRAGMENT_DEFINITIONS:`#ifdef P231_ACTIVE\n${surfaceDefinitions}\n#endif`,
+    const reflected=`#ifdef P231_ACTIVE
+       // A bounded diffuse bounce retains the terrain colour in shadow at any LOD.
+       float diffuseBounce=p231View.w*mix(.53,1.0,smoothstep(18.0,185.0,length(vPositionW-vEyePosition.xyz)));
+       ART_COLOR.rgb=max(ART_COLOR.rgb,ART_ALBEDO*ART_BOUNCE);
+       #endif`;
+    return {[this.pbr?'CUSTOM_FRAGMENT_BEFORE_FINALCOLORCOMPOSITION':'CUSTOM_FRAGMENT_BEFORE_FOG']:
+      reflected.replaceAll('ART_COLOR',this.pbr?'finalDiffuse':'color')
+       .replace('ART_ALBEDO',this.pbr?'surfaceAlbedo':'baseColor.rgb')
+       .replace('ART_BOUNCE',this.pbr?'diffuseBounce':'toGammaSpace(vec3(diffuseBounce))'),
+      CUSTOM_FRAGMENT_DEFINITIONS:`#ifdef P231_ACTIVE\n${surfaceDefinitions}\n#endif`,
       CUSTOM_FRAGMENT_BEFORE_LIGHTS:`#ifdef P231_ACTIVE\n${surfaceFragment(this.pbr)}\n#endif`,
       CUSTOM_FRAGMENT_BEFORE_FRAGCOLOR:fog.replaceAll('ART_FOG_COLOR',this.pbr?'finalColor':'color'),
       ...(this.pbr?{CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS:
@@ -70,6 +82,7 @@ export class SurfaceLibrary {
   private readonly placeholder:Texture;
   private readonly plugins:GroundPlugin[];
   private readonly cloudShadows:CloudGroundShadow[];
+  private readonly fogMaterials:SurfaceFogMaterial[];
   private request=0;
   private disposed=false;
   private wanted:ArtQuality|null=null;
@@ -77,20 +90,22 @@ export class SurfaceLibrary {
   private pending:Promise<void>=Promise.resolve();
   private marker={quality:'base',format:'fallback',textureBytes:0,normalDetail:false};
   constructor(private readonly scene:Scene,private readonly assets:AssetManager,private readonly seed:number,landscape=false,private readonly textures=true,private readonly normalDetail=true){
-    this.material=new PBRMaterial('multi-scale-regolith',scene);
+    this.material=new PBRMaterial('multi-scale-regolith',scene,true);
     this.material.roughness=.87;this.material.metallic=0.;this.material.albedoColor.set(.59,.53,.47);
     this.material.backFaceCulling=false;
     this.material.transparencyMode=Material.MATERIAL_OPAQUE;
     this.material.maxSimultaneousLights=5;this.material.directIntensity=.88;
-    this.placeholder=RawTexture.CreateRGBTexture(new Uint8Array([220,220,220]),1,1,scene);
+    this.placeholder=RawTexture.CreateRGBATexture(new Uint8Array([220,220,220,255]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
     this.cloudShadows=landscape?[new CloudGroundShadow(this.material,true)]:[];
-    this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene):null;
+    this.fogMaterials=landscape?[new SurfaceFogMaterial(this.material,true)]:[];
+    this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene,true):null;
     if(this.fast){
       this.fast.backFaceCulling=false;this.fast.transparencyMode=Material.MATERIAL_OPAQUE;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;
       this.plugins.push(new GroundPlugin(this.fast,this.placeholder,false));
       this.cloudShadows.push(new CloudGroundShadow(this.fast,false));
+      this.fogMaterials.push(new SurfaceFogMaterial(this.fast,false));
     }
     for(const plugin of this.plugins)plugin.normalDetail=this.normalDetail;
   }
@@ -173,6 +188,10 @@ export class SurfaceLibrary {
       plugin.markAllDefinesAsDirty();
     }
   }
+  setGroundFog(state:SurfaceFogState,groundY:number){
+    for(const material of this.fogMaterials){material.state=state;material.groundY=groundY;}
+  }
+  reflectedLight(strength:number){for(const plugin of this.plugins)plugin.reflectedLight=strength;}
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}
   sample(slot:number){for(const plugin of this.plugins)plugin.preview=slot;this.material.albedoColor.set(.92,.92,.92)}
   stats(){return this.marker}

@@ -1,0 +1,198 @@
+{
+  "/tmp/p239-profiler/A07-webgl-1.json": {
+    "requested_backend": "webgl",
+    "actual_backend": "webgl2",
+    "fallback_reason": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 51,
+    "p50_p95_p99_ms": [
+      243.4,
+      253.7,
+      256.2
+    ],
+    "gpu_result_observed_p50_p95_p99_ms": [
+      null,
+      null,
+      null
+    ],
+    "cpu_update_p95_ms": 0.6,
+    "cpu_render_submission_p95_ms": 2.2,
+    "longer_than_ms": {
+      "50": 51,
+      "100": 51,
+      "250": 11,
+      "500": 0
+    },
+    "disabled_effects": [],
+    "clouds": {
+      "enabled": true,
+      "topM": 13943.990763270616,
+      "raySteps": 24,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 1698.9000000357628,
+      "noiseAndUploadMs": 1709.6000000238419,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "localBottomM": 0,
+      "localTopM": 3786.1860111652773,
+      "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "internal_size": [
+      473,
+      298
+    ]
+  },
+  "/tmp/p239-webgl-final/A07-webgl-1.json": {
+    "requested_backend": "webgl",
+    "actual_backend": "webgl2",
+    "fallback_reason": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 52,
+    "p50_p95_p99_ms": [
+      224.2,
+      244.1,
+      263.9
+    ],
+    "gpu_result_observed_p50_p95_p99_ms": [
+      null,
+      null,
+      null
+    ],
+    "cpu_update_p95_ms": 0.8,
+    "cpu_render_submission_p95_ms": 3.1,
+    "longer_than_ms": {
+      "50": 52,
+      "100": 52,
+      "250": 3,
+      "500": 0
+    },
+    "disabled_effects": [],
+    "clouds": {
+      "enabled": true,
+      "topM": 13943.990763270616,
+      "raySteps": 24,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 2392.5,
+      "atlasUploadCpuMs": 0.6000000238418579,
+      "atlasMipmapCpuMs": 0.09999996423721313,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 1704.199999988079,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "localBottomM": 0,
+      "localTopM": 3786.1860111652773,
+      "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "internal_size": [
+      473,
+      298
+    ]
+  },
+  "/tmp/p239-control/A07-webgl-1.json": {
+    "requested_backend": "webgl",
+    "actual_backend": "webgl2",
+    "fallback_reason": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 54,
+    "p50_p95_p99_ms": [
+      215.7,
+      233.9,
+      303.3
+    ],
+    "gpu_result_observed_p50_p95_p99_ms": [
+      null,
+      null,
+      null
+    ],
+    "cpu_update_p95_ms": 0.9,
+    "cpu_render_submission_p95_ms": 2.8,
+    "longer_than_ms": {
+      "50": 54,
+      "100": 54,
+      "250": 2,
+      "500": 0
+    },
+    "disabled_effects": [
+      "cloud-self-shadow"
+    ],
+    "clouds": {
+      "enabled": true,
+      "topM": 13943.990763270616,
+      "raySteps": 24,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 2239.300000011921,
+      "atlasUploadCpuMs": 1.1000000834465027,
+      "atlasMipmapCpuMs": 0.10000002384185791,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 1706.1000000238419,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "localBottomM": 0,
+      "localTopM": 3786.1860111652773,
+      "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "internal_size": [
+      473,
+      298
+    ]
+  }
+}

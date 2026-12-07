@@ -1,0 +1,590 @@
+[
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 19,
+      "instances": 45,
+      "radiiM": [
+        350,
+        105,
+        42,
+        14
+      ],
+      "regionalDistanceBins": [
+        7,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2652
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.05,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -1.3425181084436258e-11,
+        3.2703862606518728,
+        -6.085332705737947
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "atlasAndUploadMs": 1458.699999988079,
+      "atlasMipmapCpuMs": 0,
+      "atlasUploadCpuMs": 0.30000001192092896,
+      "computeAndReadbackMs": null,
+      "computeMode": "CPU_WORKER",
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "groundShadow": false,
+      "lastAtlasUploadBytes": 524288,
+      "lightSamplesPerStarMax": 0,
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "noiseAndUploadMs": 1845.1000000238419,
+      "noiseBytesEstimate": 37450,
+      "noiseTextureEdge": 32,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "weatherBytesEstimate": 699051,
+      "weatherFormat": "R8 mipmapped",
+      "weatherLimit": null,
+      "weatherQuality": "READY",
+      "weatherTexture": [
+        1024,
+        512
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 0,
+      "heightM": 0,
+      "mode": "Grounded",
+      "speedMps": 0,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": null,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 165,
+      "activeTriangles": 79861,
+      "drawCalls": 154,
+      "firstFrameMs": 13.399999976158142,
+      "frameP50Ms": 56.09999996423721,
+      "frameP95Ms": 424.39999997615814,
+      "frameP99Ms": 443.0999999642372,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 0.699999988079071,
+      "mainP95Ms": 8.400000035762787,
+      "materials": 55,
+      "opticsRequests": 1,
+      "readyMs": 2519.2999999523163,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 3.800000011920929,
+      "renderSubmitP95Ms": 90.39999997615814,
+      "samples": 27,
+      "shaderCompiles": 23,
+      "terrainCache": 171,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 7.799999952316284,
+      "transferMiB": 8.655116081237793
+    },
+    "near": 0.05,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-ground.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 79861,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 20,
+      "instances": 46,
+      "radiiM": [
+        385,
+        119,
+        48,
+        15
+      ],
+      "regionalDistanceBins": [
+        8,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2684
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.06102962504132923,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -2.2958224231799937e-11,
+        17.350806844257992,
+        -6.085332705683936
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "atlasAndUploadMs": 1458.699999988079,
+      "atlasMipmapCpuMs": 0,
+      "atlasUploadCpuMs": 0.30000001192092896,
+      "computeAndReadbackMs": null,
+      "computeMode": "CPU_WORKER",
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "groundShadow": false,
+      "lastAtlasUploadBytes": 524288,
+      "lightSamplesPerStarMax": 0,
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "noiseAndUploadMs": 1845.1000000238419,
+      "noiseBytesEstimate": 37450,
+      "noiseTextureEdge": 32,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "weatherBytesEstimate": 699051,
+      "weatherFormat": "R8 mipmapped",
+      "weatherLimit": null,
+      "weatherQuality": "READY",
+      "weatherTexture": [
+        1024,
+        512
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 14.282651598426014,
+      "heightM": 957.7291106715976,
+      "mode": "Hover",
+      "speedMps": 3.2293733570759704,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 164,
+      "activeTriangles": 80273,
+      "drawCalls": 161,
+      "firstFrameMs": 13.399999976158142,
+      "frameP50Ms": 102.19999998807907,
+      "frameP95Ms": 118.5,
+      "frameP99Ms": 132.39999997615814,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 0.6000000238418579,
+      "mainP95Ms": 4.5,
+      "materials": 67,
+      "opticsRequests": 3,
+      "readyMs": 2519.2999999523163,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 2.800000011920929,
+      "renderSubmitP95Ms": 40.89999997615814,
+      "samples": 72,
+      "shaderCompiles": 30,
+      "terrainCache": 171,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 7.799999952316284,
+      "transferMiB": 8.806902885437012
+    },
+    "near": 0.06102962504132923,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-hover.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 80273,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 186,
+    "art": {
+      "colliders": 13,
+      "instances": 37,
+      "radiiM": [
+        2800,
+        1050,
+        280,
+        0
+      ],
+      "regionalDistanceBins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 2110
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 1.0521889061874088,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        7.845526496928397e-12,
+        2060.8375030685447,
+        -6.085332705620731
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "atlasAndUploadMs": 1458.699999988079,
+      "atlasMipmapCpuMs": 0,
+      "atlasUploadCpuMs": 0.30000001192092896,
+      "computeAndReadbackMs": null,
+      "computeMode": "CPU_WORKER",
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "groundShadow": false,
+      "lastAtlasUploadBytes": 524288,
+      "lightSamplesPerStarMax": 0,
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "noiseAndUploadMs": 1845.1000000238419,
+      "noiseBytesEstimate": 37450,
+      "noiseTextureEdge": 32,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "weatherBytesEstimate": 699051,
+      "weatherFormat": "R8 mipmapped",
+      "weatherLimit": null,
+      "weatherQuality": "READY",
+      "weatherTexture": [
+        1024,
+        512
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 2080.1594034294567,
+      "heightM": 3023.6058625026285,
+      "mode": "AtmosphericFlight",
+      "speedMps": 359.62409664868284,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 131,
+      "activeTriangles": 66418,
+      "drawCalls": 131,
+      "firstFrameMs": 13.399999976158142,
+      "frameP50Ms": 105.90000003576279,
+      "frameP95Ms": 138.5,
+      "frameP99Ms": 413.60000002384186,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 1.100000023841858,
+      "mainP95Ms": 10.5,
+      "materials": 67,
+      "opticsRequests": 22,
+      "readyMs": 2519.2999999523163,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 2.799999952316284,
+      "renderSubmitP95Ms": 13.5,
+      "samples": 187,
+      "shaderCompiles": 38,
+      "terrainCache": 204,
+      "terrainTriangles": 80258,
+      "tileBuildP95Ms": 7.5,
+      "transferMiB": 10.538453102111816
+    },
+    "near": 1.0521889061874088,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-ascent.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 66418,
+    "world_id": "p238-a04"
+  },
+  {
+    "activeTiles": 171,
+    "art": {
+      "colliders": 20,
+      "instances": 46,
+      "radiiM": [
+        384,
+        118,
+        47,
+        15
+      ],
+      "regionalDistanceBins": [
+        8,
+        1,
+        0,
+        0
+      ],
+      "triangles": 2684
+    },
+    "buffer": [
+      480,
+      300
+    ],
+    "camera": {
+      "far": 500000,
+      "fovDeg": 60.16056848873644,
+      "frame": "local-ENU-metres",
+      "near": 0.05,
+      "originFixedM": [
+        6271302.0222126655,
+        -462599.02857410524,
+        -1028803.3689875861
+      ],
+      "planetAngularDiameterDeg": null,
+      "position": [
+        -1.3365828693079149e-11,
+        3.270672487032091,
+        -6.085332705737713
+      ],
+      "rotation": [
+        0.2617993877991494,
+        0,
+        0
+      ]
+    },
+    "clouds": {
+      "atlasAndUploadMs": 1458.699999988079,
+      "atlasMipmapCpuMs": 0,
+      "atlasUploadCpuMs": 0.30000001192092896,
+      "computeAndReadbackMs": null,
+      "computeMode": "CPU_WORKER",
+      "enabled": true,
+      "field": "37376e3f71286a66099ea7dd1b083267ce1aacb300a4fa9d9b78a1f8a68f1e10",
+      "groundShadow": false,
+      "lastAtlasUploadBytes": 524288,
+      "lightSamplesPerStarMax": 0,
+      "local": "PARAMETERIZED",
+      "localBottomM": 0,
+      "localTopM": 3786.5924448347632,
+      "noiseAndUploadMs": 1845.1000000238419,
+      "noiseBytesEstimate": 37450,
+      "noiseTextureEdge": 32,
+      "quality": "PARAMETERIZED",
+      "raySteps": 16,
+      "textureSize": [
+        16,
+        8
+      ],
+      "topM": 10764.126818976198,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "weatherBytesEstimate": 699051,
+      "weatherFormat": "R8 mipmapped",
+      "weatherLimit": null,
+      "weatherQuality": "READY",
+      "weatherTexture": [
+        1024,
+        512
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "wind": "PARAMETERIZED"
+    },
+    "environment": "c6a2ca390726c3b6c405340c53bd686ca5a7158c0ebcfda060f86236ed9f5c3a",
+    "far": 500000,
+    "flight": {
+      "clearanceM": 0,
+      "heightM": 943.4464590731716,
+      "mode": "Grounded",
+      "speedMps": 0,
+      "stars": 0,
+      "system": false
+    },
+    "glError": 0,
+    "globeTriangles": 0,
+    "groundM": 943.4466327971646,
+    "initial_state_sha256": "fc11409e18cbac5d919348bb1268f7e9503d4684ba1dd9def50cf2504e6cb1df",
+    "latitude": -9.291553238770266,
+    "longitude": -4.2187500000000115,
+    "metrics": {
+      "activeMeshes": 167,
+      "activeTriangles": 79893,
+      "drawCalls": 155,
+      "firstFrameMs": 13.399999976158142,
+      "frameP50Ms": 105.80000001192093,
+      "frameP95Ms": 131.19999998807907,
+      "frameP99Ms": 227.5999999642372,
+      "gpuMs": null,
+      "hardwareScalingLevel": 2,
+      "heapUsedMiB": 48.065185546875,
+      "mainP50Ms": 1.899999976158142,
+      "mainP95Ms": 9.899999976158142,
+      "materials": 67,
+      "opticsRequests": 53,
+      "readyMs": 2519.2999999523163,
+      "rebaseP95Ms": null,
+      "renderSubmitP50Ms": 2.600000023841858,
+      "renderSubmitP95Ms": 5.199999988079071,
+      "samples": 425,
+      "shaderCompiles": 44,
+      "terrainCache": 204,
+      "terrainTriangles": 75471,
+      "tileBuildP95Ms": 7.100000023841858,
+      "transferMiB": 12.735530853271484
+    },
+    "near": 0.05,
+    "orbit": null,
+    "originFixedM": [
+      6271302.0222126655,
+      -462599.02857410524,
+      -1028803.3689875861
+    ],
+    "path": "A04-landing.jpg",
+    "quality": 2,
+    "radiusM": 6370999.999999994,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision_id": "588567c2637f39db",
+    "run": "p238-a04-r-588567c2637f39db",
+    "samples": 0,
+    "terrain": "538bc9c9c5073b19ad325a7b896480009ee8382ed8782031bf548fd3ba2ee7ff",
+    "time": 25200,
+    "viewport": [
+      960,
+      600
+    ],
+    "visibleTriangles": 79893,
+    "world_id": "p238-a04"
+  }
+]

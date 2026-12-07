@@ -1,0 +1,173 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Three-Body Planet World Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/worlds/{run_id}/manifest": {
+      "get": {
+        "operationId": "manifest",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./p239-world-service.schema.json#/$defs/WorldManifest"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, time or source hash"
+          },
+          "404": {
+            "description": "World unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/worlds/{run_id}/snapshot": {
+      "get": {
+        "operationId": "snapshot",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "t_s",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "latitude_deg",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "longitude_deg",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./p239-world-service.schema.json#/$defs/PlanetWorldSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, time or source hash"
+          },
+          "404": {
+            "description": "World unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/worlds/{run_id}/orbit-field": {
+      "get": {
+        "operationId": "orbitField",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            }
+          },
+          {
+            "name": "sha256",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified response",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "X-Threebody-Field": {
+                "description": "JSON-encoded OrbitField descriptor",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "./p239-world-service.schema.json#/$defs/OrbitField"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, time or source hash"
+          },
+          "404": {
+            "description": "World unavailable"
+          }
+        }
+      }
+    }
+  }
+}

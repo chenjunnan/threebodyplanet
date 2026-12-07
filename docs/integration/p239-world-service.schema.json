@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/WorldManifest"
+    },
+    {
+      "$ref": "#/$defs/PlanetWorldSnapshot"
+    },
+    {
+      "$ref": "#/$defs/OrbitField"
+    }
+  ],
+  "$defs": {
+    "WorldIdentity": {
+      "type": "object",
+      "required": [
+        "world_id",
+        "revision_id",
+        "run_id"
+      ],
+      "properties": {
+        "world_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ScientificProvenance": {
+      "type": "object",
+      "required": [
+        "initial_state_sha256",
+        "orbit_sha256",
+        "environment_sha256",
+        "terrain_contract_sha256"
+      ],
+      "properties": {
+        "initial_state_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "orbit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "terrain_contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "ScientificTimeRange": {
+      "type": "object",
+      "required": [
+        "time_origin",
+        "start_s",
+        "end_s"
+      ],
+      "properties": {
+        "time_origin": {
+          "const": "M5A_RUN_T0"
+        },
+        "start_s": {
+          "type": "number"
+        },
+        "end_s": {
+          "type": "number"
+        }
+      }
+    },
+    "PlanetGeometry": {
+      "type": "object",
+      "required": [
+        "mass_kg",
+        "radius_m",
+        "gravity_m_s2"
+      ],
+      "properties": {
+        "mass_kg": {
+          "type": "number"
+        },
+        "radius_m": {
+          "type": "number"
+        },
+        "gravity_m_s2": {
+          "type": "number"
+        }
+      }
+    },
+    "WorldManifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "world_id",
+        "revision_id",
+        "run_id",
+        "initial_state_sha256",
+        "orbit_sha256",
+        "environment_sha256",
+        "terrain_contract_sha256",
+        "terrain_resources",
+        "atmosphere_resources",
+        "cloud_resources",
+        "liquid_resources",
+        "optics_resources",
+        "orbit_resources",
+        "available_capabilities",
+        "unavailable_features",
+        "scientific_model_versions",
+        "planet_parameters",
+        "scientific_time_range",
+        "stellar_body_ids",
+        "asset_manifest"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "world_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "initial_state_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "orbit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "terrain_contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "terrain_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "atmosphere_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "cloud_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "liquid_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "optics_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "orbit_resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "available_capabilities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "unavailable_features": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scientific_model_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "planet_parameters": {
+          "$ref": "#/$defs/PlanetGeometry"
+        },
+        "scientific_time_range": {
+          "$ref": "#/$defs/ScientificTimeRange"
+        },
+        "stellar_body_ids": {
+          "const": [
+            "star-1",
+            "star-2",
+            "star-3"
+          ]
+        },
+        "asset_manifest": {
+          "type": "object",
+          "required": [
+            "uri",
+            "sha256"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "PlanetWorldSnapshot": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "identity",
+        "provenance",
+        "valid_time_range",
+        "planet",
+        "snapshot_sha256",
+        "t_s",
+        "latitude_deg",
+        "longitude_deg",
+        "orbit",
+        "rotation",
+        "terrain",
+        "surface",
+        "atmosphere",
+        "clouds",
+        "wind",
+        "liquids",
+        "lighting"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "identity": {
+          "$ref": "#/$defs/WorldIdentity"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ScientificProvenance"
+        },
+        "valid_time_range": {
+          "$ref": "#/$defs/ScientificTimeRange"
+        },
+        "planet": {
+          "$ref": "#/$defs/PlanetGeometry"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "t_s": {
+          "type": "number"
+        },
+        "latitude_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude_deg": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "orbit": {
+          "type": "object"
+        },
+        "rotation": {
+          "type": "object"
+        },
+        "terrain": {
+          "type": "object"
+        },
+        "surface": {
+          "type": "object"
+        },
+        "atmosphere": {
+          "type": "object"
+        },
+        "clouds": {
+          "type": "object"
+        },
+        "wind": {
+          "type": "object"
+        },
+        "liquids": {
+          "type": "object"
+        },
+        "lighting": {
+          "type": "object"
+        }
+      }
+    },
+    "OrbitField": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "data_type",
+        "shape",
+        "byte_order",
+        "compression",
+        "axis_order",
+        "source_sha256",
+        "payload_sha256",
+        "units",
+        "offset",
+        "total_samples",
+        "frame",
+        "body_ids"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "data_type": {
+          "const": "float64"
+        },
+        "shape": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            },
+            {
+              "const": 10
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "byte_order": {
+          "const": "little"
+        },
+        "compression": {
+          "const": "none"
+        },
+        "axis_order": {
+          "const": [
+            "sample",
+            "field"
+          ]
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "units": {
+          "const": [
+            "s",
+            "m",
+            "m",
+            "m",
+            "m",
+            "m",
+            "m",
+            "m",
+            "m",
+            "m"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame": {
+          "const": "PLANET_CENTRED_INERTIAL"
+        },
+        "body_ids": {
+          "const": [
+            "star-1",
+            "star-2",
+            "star-3"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ import type { SurfaceStyle } from '../surface-material';
 import { QuestManager } from './quests';
 
 interface Hooks {
-  site():Site; pose():SavedPose; archiveTime():number; apply(save:GameSave):void;
+  site():Site; heading():number; pose():SavedPose; archiveTime():number; apply(save:GameSave):void;
   teleport(site:Site):void; holdInput():void;
 }
 
@@ -56,7 +56,7 @@ export class ExpeditionGame {
     this.renderer=new PoiRenderer(scene,assets);
     this.ui=new ExpeditionUi(this.campaign,{holdInput:hooks.holdInput,exportSave:()=>this.export(),
       importSave:file=>void this.import(file),restart:()=>this.restart()},host);
-    this.map=new ExpeditionMap(canvas,this.campaign,scenario,height,hooks.site,hooks.teleport,life);
+    this.map=new ExpeditionMap(canvas,this.campaign,scenario,height,hooks.site,hooks.heading,hooks.teleport,life);
     this.project=(site:Site)=>terrain.project(site.latitude,site.longitude);
     this.distance=(poi:Poi)=>{
       if(!this.feet)return Infinity;

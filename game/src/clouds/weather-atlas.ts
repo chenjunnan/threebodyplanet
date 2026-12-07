@@ -47,14 +47,19 @@ export function buildWeatherAtlas({grid,targetWidth,seed,active}:WeatherAtlasInp
   return {width,height,texture};
 }
 
-/** Repeatable cellular erosion texture with periodic neighbor search. */
-export function buildCloudDetail(size:number,seed:number){
+export function cloudGrain(seed:number){
   const cells=6,grain=new Float32Array(cells**3*3);
   let state=seed|0;
   for(let i=0;i<grain.length;i++){
     state=(Math.imul(state,1664525)+1013904223)|0;
     grain[i]=(state>>>0)/4294967296;
   }
+  return grain;
+}
+
+/** Repeatable cellular erosion texture with periodic neighbor search. */
+export function buildCloudDetail(size:number,seed:number){
+  const cells=6,grain=cloudGrain(seed);
   const result=new Uint8Array(size**3);
   for(let z=0;z<size;z++)for(let y=0;y<size;y++)for(let x=0;x<size;x++){
     const u=cells*x/size,v=cells*y/size,w=cells*z/size;

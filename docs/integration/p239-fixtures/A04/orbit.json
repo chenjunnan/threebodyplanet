@@ -1,0 +1,36 @@
+{
+  "axis_order": [
+    "sample",
+    "field"
+  ],
+  "body_ids": [
+    "star-1",
+    "star-2",
+    "star-3"
+  ],
+  "byte_order": "little",
+  "compression": "none",
+  "data_type": "float64",
+  "frame": "PLANET_CENTRED_INERTIAL",
+  "offset": 0,
+  "payload_sha256": "07593d6fe199b6cb4a0166b168e31c3660c3f86e2a8ac068e3591ef32f7a5b1b",
+  "schema_version": "1.0.0",
+  "shape": [
+    16,
+    10
+  ],
+  "source_sha256": "f41e78f37b89666beecf3d8c5b8225ad37e8be69443d4a83770cb7b6f81b9319",
+  "total_samples": 97,
+  "units": [
+    "s",
+    "m",
+    "m",
+    "m",
+    "m",
+    "m",
+    "m",
+    "m",
+    "m",
+    "m"
+  ]
+}

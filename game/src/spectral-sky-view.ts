@@ -22,12 +22,12 @@ const vertexSource = `
   precision highp float;
   attribute vec3 position;
   varying vec2 screen;
-  void main(){screen=position.xy*2.0;gl_Position=vec4(screen,0.999999,1.0);}
+  void main(){screen=position.xy*2.0;gl_Position=vec4(screen,1.0,1.0);}
 `;
 const fragmentSource = `
   precision highp float;
   varying vec2 screen;
-  uniform sampler2D radiance;
+  uniform highp sampler2D radiance;
   uniform vec3 east,up,forward;
   uniform vec2 rayScale;
   uniform float whitePoint;
@@ -41,8 +41,8 @@ const fragmentSource = `
     vec3 ray=normalize(forward+east*screen.x*rayScale.x+up*screen.y*rayScale.y);
     float azimuth=atan(ray.x,ray.z)/6.283185307;
     float elevation=asin(clamp(ray.y,-1.,1.))/1.570796327;
-    vec2 uv=vec2(fract(azimuth),.5+.5*sign(elevation)*sqrt(abs(elevation)));
-    vec3 linear=max(vec3(0.),texture2D(radiance,uv).rgb);
+    vec2 uv=vec2(azimuth,.5+.5*sign(elevation)*sqrt(abs(elevation)));
+    vec3 linear=max(vec3(0.),textureLod(radiance,uv,0.).rgb);
     vec3 mapped=linear/(whitePoint+max(linear.r,max(linear.g,linear.b)));
     gl_FragColor=vec4(linearOutput>.5?linear/whitePoint:srgb(mapped),1.);
   }
@@ -53,6 +53,8 @@ export class SpectralSkyView {
   private readonly material;
   private texture: RawTexture | null = null;
   private size: [number, number] | null = null;
+  private current:Float32Array|null=null;
+  private transition:{from:Float32Array;to:Float32Array;seconds:number;lastUpload:number}|null=null;
 
   constructor(private readonly scene: Scene) {
     this.mesh = MeshBuilder.CreatePlane('v4-sky-view', {size:1}, scene);
@@ -62,6 +64,9 @@ export class SpectralSkyView {
     });
     this.material.backFaceCulling=false;
     this.material.disableDepthWrite=true;
+    this.material.depthFunction=Constants.ALWAYS;
+    this.mesh.metadata={skyBackground:true};
+    this.mesh.layerMask=0x0fffffff;
     this.mesh.material=this.material;
     this.mesh.isPickable=false;
     this.mesh.alwaysSelectAsActiveMesh=true;
@@ -69,14 +74,19 @@ export class SpectralSkyView {
     this.material.setFloat('whitePoint',SKY_WHITE);
   }
 
-  setLut(lut: SpectralSkyLut) {
+  setLut(lut: SpectralSkyLut, smooth=false) {
     const [width,height]=lut.size;
     const values=new Float32Array(width*height*4);
     for(let p=0;p<width*height;p++){
-      values.set(lut.linear_srgb.slice(p*3,p*3+3),p*4);
+      for(let c=0;c<3;c++)values[p*4+c]=lut.linear_srgb[p*3+c]!;
       values[p*4+3]=1;
     }
+    this.transition=null;
     if(this.texture && this.size?.[0]===width && this.size[1]===height){
+      if(smooth&&this.current){
+        this.transition={from:this.current.slice(),to:values,seconds:0,lastUpload:0};
+        return;
+      }
       this.texture.update(values);
     }else{
       this.texture?.dispose();
@@ -87,12 +97,23 @@ export class SpectralSkyView {
       this.material.setTexture('radiance',this.texture);
       this.size=lut.size;
     }
+    this.current=values;
   }
 
-  update(show: boolean, linearOutput=false) {
+  update(show: boolean, linearOutput=false, dt=0) {
     this.mesh.setEnabled(show && !!this.texture);
     const camera=this.scene.activeCamera;
     if(!show || !camera)return;
+    const blend=this.transition, current=this.current;
+    if(blend&&current&&this.texture){
+      blend.seconds+=dt;
+      const alpha=Math.min(1,blend.seconds/.38);
+      if(alpha===1||blend.seconds-blend.lastUpload>=.045){
+        for(let i=0;i<current.length;i++)current[i]=blend.from[i]!+(blend.to[i]!-blend.from[i]!)*alpha;
+        this.texture.update(current);blend.lastUpload=blend.seconds;
+        if(alpha===1)this.transition=null;
+      }
+    }
     const engine=this.scene.getEngine();
     this.material.setFloat('linearOutput',Number(linearOutput));
     const v=Math.tan(camera.fov*.5);

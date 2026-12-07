@@ -1,0 +1,66 @@
+{
+  "asset_manifest": {
+    "sha256": "db79b71db4cc60992e3a8da72a4291a5249c2f9927ec55f5c31b2667da229dff",
+    "uri": "/game/art/manifest.json"
+  },
+  "atmosphere_resources": {
+    "column": "/api/v1/environment/p236-s03-r-3028225a3840e351/atmosphere"
+  },
+  "available_capabilities": {
+    "molecular_optics": "PARAMETERIZED_WITHIN_VALID_DOMAIN",
+    "surface_meteorology": "ARCHIVED",
+    "water_phase_cloud_diagnostics": "PARAMETERIZED_WHERE_SUPPORTED"
+  },
+  "cloud_resources": {
+    "field": "/api/v1/environment/p236-s03-r-3028225a3840e351/atmosphere"
+  },
+  "environment_sha256": "21e3a818e7949a27437fcc0580c43a09d167d65660a80ce386ed3a3f31f98e28",
+  "initial_state_sha256": "24a5a86a45c26ac15e8db6410077caf34acfa11952a6e01aa37c8315042797af",
+  "liquid_resources": {
+    "local_water_state": "/api/v1/worlds/p236-s03-r-3028225a3840e351/snapshot"
+  },
+  "optics_resources": {
+    "local_visible_spectrum": "/api/v1/environment/p236-s03-r-3028225a3840e351/spectrum"
+  },
+  "orbit_resources": {
+    "relative_positions_binary": "/api/v1/worlds/p236-s03-r-3028225a3840e351/orbit-field"
+  },
+  "orbit_sha256": "475f54b0d6ce9084862af3b3da78e1af39dc848b3b3e7235f61a1f5d30de00a3",
+  "planet_parameters": {
+    "gravity_m_s2": 9.820302293385662,
+    "mass_kg": 5.9722e+24,
+    "radius_m": 6370999.999999994
+  },
+  "revision_id": "3028225a3840e351",
+  "run_id": "p236-s03-r-3028225a3840e351",
+  "schema_version": "1.0.0",
+  "scientific_model_versions": {
+    "atmosphere_diagnostics": "p237-atmosphere-column-v1",
+    "environment": "integrated_environment_v1",
+    "environment_schema": "1.0.0",
+    "optics": "atmospheric_optics_v4",
+    "orbit": "M5A_THREE_STAR_CARTESIAN_LINEAR_V1"
+  },
+  "scientific_time_range": {
+    "end_s": 259200.0,
+    "interpolation": "ARCHIVE_MODEL_SPECIFIC",
+    "start_s": 0.0,
+    "time_origin": "M5A_RUN_T0"
+  },
+  "stellar_body_ids": [
+    "star-1",
+    "star-2",
+    "star-3"
+  ],
+  "terrain_contract_sha256": "63dfeb0e0dae4e1f85247d96c2f329cd60247b5589ed986d33385e9892ed6d62",
+  "terrain_resources": {
+    "descriptor": "/api/v1/worlds/p236-s03-r-3028225a3840e351/snapshot"
+  },
+  "unavailable_features": {
+    "global_spectral_optics": "LOCAL_VISIBLE_LIGHT_ONLY",
+    "integrated_environment_v2": "NO_V2_CHEMISTRY_ARCHIVE",
+    "nonwater_clouds": "NO_VERIFIED_PRODUCTION_SOURCE",
+    "nonwater_liquids": "NO_VERIFIED_PRODUCTION_RESERVOIR"
+  },
+  "world_id": "p236-s03"
+}

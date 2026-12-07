@@ -1,3 +1,4 @@
+import { Material } from '@babylonjs/core/Materials/material';
 import { FresnelParameters } from '@babylonjs/core/Materials/fresnelParameters';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
@@ -10,73 +11,85 @@ import { SurfaceLibrary } from './art/surface-library';
 
 import { OceanWaves } from './ocean-waves';
 import { CloudGroundShadow,type CloudShadowSource } from './clouds/ground-shadow';
+import {SurfaceFogMaterial} from './art/surface-fog-material';
+import type {SurfaceFogState} from './surface-fog';
+
+import {SHORE_DEPTH_M} from './coast-contact';
 
 export class TerrainAppearance {
   readonly surface:SurfaceLibrary;
   get ground(){return this.surface.ground}
   readonly water:StandardMaterial;
+  readonly shore:StandardMaterial;
   readonly waves:OceanWaves;
-  private readonly oceanShadow:CloudGroundShadow;
+  private readonly shoreWaves:OceanWaves;
+  private readonly oceanShadows:CloudGroundShadow[];
+  private readonly fogMaterials:SurfaceFogMaterial[];
   private liquid=false;
 
   constructor(scene:Scene,assets:AssetManager,seed:number,gravity:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
     this.surface=new SurfaceLibrary(scene,assets,seed,true,textures,normalDetail);
-    this.water=new StandardMaterial('coast-surface',scene);
-    this.water.backFaceCulling=false;
-    this.water.twoSidedLighting=true;
-    this.water.maxSimultaneousLights=5;
-    this.water.diffuseColor.set(.05,.24,.32);
-    this.water.specularColor.set(.6,.78,.84);
-    this.water.specularPower=56;
-    // Glossy grazing term from the active optical sky, without a reflection pass.
-    this.water.emissiveFresnelParameters = new FresnelParameters({
-      leftColor:new Color3(.15,.32,.42),rightColor:new Color3(0,0,0),power:3,bias:.03,
-    });
+    const waterMaterial=(name:string)=>{
+      const material=new StandardMaterial(name,scene,true);
+      material.backFaceCulling=false;material.twoSidedLighting=true;
+      material.maxSimultaneousLights=5;
+      material.diffuseColor.set(.05,.24,.32);
+      material.specularColor.set(.6,.78,.84);material.specularPower=56;
+      material.emissiveFresnelParameters=new FresnelParameters({
+        leftColor:new Color3(.15,.32,.42),rightColor:new Color3(0,0,0),power:3,bias:.03,
+      });
+      return material;
+    };
+    this.water=waterMaterial('ocean-surface');
+    this.shore=waterMaterial('coast-surface');
+    this.shore.transparencyMode=Material.MATERIAL_ALPHABLEND;
     this.waves=new OceanWaves(this.water,seed,gravity);
-    this.oceanShadow=new CloudGroundShadow(this.water,false);
+    this.shoreWaves=new OceanWaves(this.shore,seed,gravity,SHORE_DEPTH_M);
+    this.oceanShadows=[new CloudGroundShadow(this.water,false),new CloudGroundShadow(this.shore,false)];
+    this.fogMaterials=[new SurfaceFogMaterial(this.water,false),new SurfaceFogMaterial(this.shore,false)];
     this.setQuality(1.5);
   }
 
   setQuality(quality:number){
     void this.surface.quality(quality);
-    this.waves.quality=quality;
+    this.waves.quality=this.shoreWaves.quality=quality;
   }
-  frame(frame:LocalFrame){this.surface.frame(frame);this.waves.frame(frame);this.oceanShadow.frame=frame;}
-  set cloudShadow(source:CloudShadowSource|null){this.surface.cloudShadow=source;this.oceanShadow.source=source;}
+  frame(frame:LocalFrame){
+    this.surface.frame(frame);this.waves.frame(frame);this.shoreWaves.frame(frame);
+    for(const shadow of this.oceanShadows)shadow.frame=frame;
+  }
+  set cloudShadow(source:CloudShadowSource|null){
+    this.surface.cloudShadow=source;
+    for(const shadow of this.oceanShadows)shadow.source=source;
+  }
+  setOceanEffects(geometry:boolean,reflection:boolean){
+    this.waves.geometry=this.shoreWaves.geometry=geometry;
+    this.waves.reflection=this.shoreWaves.reflection=reflection;
+  }
 
   update(style:SurfaceStyle){
     this.surface.style(style,this.profile);
     this.liquid=style.liquidWater>=style.ice;
-    this.waves.liquid=this.liquid;
-    this.water.diffuseColor.copyFrom(this.liquid?new Color3(.05,.22,.31):new Color3(.52,.70,.78));
-    this.water.specularPower=this.liquid?72:120;
+    this.waves.liquid=this.shoreWaves.liquid=this.liquid;
+    for(const material of [this.water,this.shore]){
+      material.diffuseColor.set(...(this.liquid?[.05,.22,.31]:[.52,.70,.78]) as [number,number,number]);
+      material.specularPower=this.liquid?72:120;
+    }
   }
 
-  tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null){
-    this.waves.timeS+=dt;
-    this.waves.sky=sky;this.waves.suns=suns;this.waves.skyLut=skyLut;
-    this.water.emissiveColor.set(
-      (sky[0]??0)*.17,(sky[1]??0)*.22,(sky[2]??0)*.28,
-    );
+  tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null,bounce:number,fog:SurfaceFogState,groundY:number){
+    this.surface.reflectedLight(bounce);
+    this.surface.setGroundFog(fog,groundY);
+    for(const material of this.fogMaterials){material.state=fog;material.groundY=groundY;}
+    for(const waves of [this.waves,this.shoreWaves]){
+      waves.timeS+=dt;waves.sky=sky;waves.suns=suns;waves.skyLut=skyLut;
+    }
+    for(const material of [this.water,this.shore]){
+      material.emissiveColor.set(sky[0]*.17,sky[1]*.22,sky[2]*.28);
+    }
   }
 
   dispose(){
-    this.surface.dispose();this.water.dispose(false,false);
+    this.surface.dispose();this.water.dispose(false,false);this.shore.dispose(false,false);
   }
-}
-
-/** Clip the displayed sea surface to the interpolated height contour. */
-export function coastPolygon(points:readonly { xyz:[number,number,number]; depth:number }[]){
-  const polygon: {xyz:[number,number,number];depth:number}[]=[];
-  let a=points.at(-1)!;
-  for(const b of points){
-    if((a.depth>0)!==(b.depth>0)){
-      const fraction=a.depth/(a.depth-b.depth);
-      polygon.push({xyz:a.xyz.map((value,i)=>value+fraction*(b.xyz[i]!-value)) as
-        [number,number,number],depth:0});
-    }
-    if(b.depth>0)polygon.push(b);
-    a=b;
-  }
-  return polygon;
 }

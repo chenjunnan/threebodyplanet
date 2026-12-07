@@ -1,0 +1,1532 @@
+{
+  "before": {
+    "frames": [
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.32647096749233856,
+          0.4100114263017951,
+          0.5337424466698095
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864639167,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.34412242200727194,
+          0.43262547536152934,
+          0.5663480046318216
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864334532,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3557589780056511,
+          0.4475335753150523,
+          0.5878429132107355
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864183254,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3634302685153853,
+          0.45736160052350394,
+          0.6020132302883996
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.2568641081325,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.36848749490547317,
+          0.4638406340555495,
+          0.611354879048819
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864070828,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.371821424017941,
+          0.468111876204305,
+          0.6175132734647492
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864052303,
+        "weather": "READY"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3740192855470879,
+          0.47092765257018926,
+          0.6215731372805298
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864043104,
+        "weather": "READY"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.375468205166656,
+          0.47278392675613834,
+          0.624249564460973
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864038535,
+        "weather": "READY"
+      },
+      {
+        "t": 234025.08,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3764233918497699,
+          0.4740076581203082,
+          0.626013974002094
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864036267,
+        "weather": "READY"
+      },
+      {
+        "t": 234049.24199999927,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.37705308972070495,
+          0.4748143915560196,
+          0.6271771444599142
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.25686403514,
+        "weather": "READY"
+      },
+      {
+        "t": 234075.79199999926,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.37746821214197607,
+          0.4753462230145818,
+          0.6279439536855582
+        ],
+        "hash": "ecca84df1075fe8e77c6e643e9b432703f38a67687f96aea16414fce7bf45fb3",
+        "playerHeight": 5637.256864034581,
+        "weather": "READY"
+      },
+      {
+        "t": 234100.9679999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.32682813736038785,
+          0.4100224372724823,
+          0.5306480156718782
+        ],
+        "hash": "fc488c408703b863b941c92a3f4061d8e1002a3ae097817224c6bde7b5b7ae4d",
+        "playerHeight": 5637.256864034303,
+        "weather": "READY"
+      },
+      {
+        "t": 234162.4079999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.293444142547976,
+          0.36695834359278184,
+          0.46650658017979657
+        ],
+        "hash": "fc488c408703b863b941c92a3f4061d8e1002a3ae097817224c6bde7b5b7ae4d",
+        "playerHeight": 5637.256864034165,
+        "weather": "READY"
+      },
+      {
+        "t": 234186.0179999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.27143605676923327,
+          0.33856874333636516,
+          0.42422193982403555
+        ],
+        "hash": "fc488c408703b863b941c92a3f4061d8e1002a3ae097817224c6bde7b5b7ae4d",
+        "playerHeight": 5637.256864034097,
+        "weather": "READY"
+      },
+      {
+        "t": 234212.95199999923,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.2569274324309495,
+          0.3198531653721864,
+          0.3963461868681045
+        ],
+        "hash": "fc488c408703b863b941c92a3f4061d8e1002a3ae097817224c6bde7b5b7ae4d",
+        "playerHeight": 5637.256864034062,
+        "weather": "READY"
+      },
+      {
+        "t": 234236.89799999708,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.24736275777883782,
+          0.3075150959605156,
+          0.37796935792212466
+        ],
+        "hash": "fc488c408703b863b941c92a3f4061d8e1002a3ae097817224c6bde7b5b7ae4d",
+        "playerHeight": 5637.256864034046,
+        "weather": "READY"
+      },
+      {
+        "t": 234260.31599999778,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.24100363806398747,
+          0.2993161246154929,
+          0.3657748402124394
+        ],
+        "hash": "4e26c58ac2255f81ae193d0dcd079990b17b3a6134cd8fd5fcd04877ca3ead5e",
+        "playerHeight": 5637.256864034038,
+        "weather": "READY"
+      },
+      {
+        "t": 234284.64599999777,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.23681144797564946,
+          0.2939110295790047,
+          0.35773571867251597
+        ],
+        "hash": "4e26c58ac2255f81ae193d0dcd079990b17b3a6134cd8fd5fcd04877ca3ead5e",
+        "playerHeight": 5637.256864034033,
+        "weather": "READY"
+      },
+      {
+        "t": 234313.22999999992,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.23404778593989345,
+          0.290347771320857,
+          0.3524360031222789
+        ],
+        "hash": "4e26c58ac2255f81ae193d0dcd079990b17b3a6134cd8fd5fcd04877ca3ead5e",
+        "playerHeight": 5637.256864034031,
+        "weather": "READY"
+      },
+      {
+        "t": 234345.49799999705,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.2322258676377806,
+          0.2879987267011887,
+          0.3489422153030575
+        ],
+        "hash": "4e26c58ac2255f81ae193d0dcd079990b17b3a6134cd8fd5fcd04877ca3ead5e",
+        "playerHeight": 5637.2568640340305,
+        "weather": "READY"
+      },
+      {
+        "t": 234374.09999999992,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.23102478506812202,
+          0.2864501410457497,
+          0.3466389684193274
+        ],
+        "hash": "4e26c58ac2255f81ae193d0dcd079990b17b3a6134cd8fd5fcd04877ca3ead5e",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234404.03999999992,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.230197152926485,
+          0.2853855758530159,
+          0.3450667022359411
+        ],
+        "hash": "0d6975d4386358628a7b08fbb33e9357ade0573092982febe2c8e6d8cbad4a94",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234429.98999999993,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22965154419185804,
+          0.28468377122446864,
+          0.3440302004863627
+        ],
+        "hash": "0d6975d4386358628a7b08fbb33e9357ade0573092982febe2c8e6d8cbad4a94",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234456.92399999851,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22929185674579972,
+          0.28422111309886755,
+          0.34334689641976673
+        ],
+        "hash": "0d6975d4386358628a7b08fbb33e9357ade0573092982febe2c8e6d8cbad4a94",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234483.47999999995,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22905473616718505,
+          0.28391611006457895,
+          0.3428964346162855
+        ],
+        "hash": "0d6975d4386358628a7b08fbb33e9357ade0573092982febe2c8e6d8cbad4a94",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234509.2079999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22889841664750563,
+          0.2837150396720415,
+          0.34259947189307727
+        ],
+        "hash": "0d6975d4386358628a7b08fbb33e9357ade0573092982febe2c8e6d8cbad4a94",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234535.76999999996,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22875791641584275,
+          0.28353663519971484,
+          0.342346572240166
+        ],
+        "hash": "7fa261d05a9a9134cf22ca2fdb70b12f6b5cfd27e76e28d57158c9b4b0b5bb47",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234564.85199999926,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22866529295457802,
+          0.28341902372294764,
+          0.34217985051360333
+        ],
+        "hash": "7fa261d05a9a9134cf22ca2fdb70b12f6b5cfd27e76e28d57158c9b4b0b5bb47",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234594.42599999782,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22860423180560252,
+          0.2833414894588848,
+          0.34206994077751607
+        ],
+        "hash": "7fa261d05a9a9134cf22ca2fdb70b12f6b5cfd27e76e28d57158c9b4b0b5bb47",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234624.0179999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22856397781527113,
+          0.2832903757217819,
+          0.3419974838138327
+        ],
+        "hash": "7fa261d05a9a9134cf22ca2fdb70b12f6b5cfd27e76e28d57158c9b4b0b5bb47",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234653.2979999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22853744074931698,
+          0.28325667946952227,
+          0.3419497172394317
+        ],
+        "hash": "7fa261d05a9a9134cf22ca2fdb70b12f6b5cfd27e76e28d57158c9b4b0b5bb47",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234680.56199999925,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22849023377910563,
+          0.2831978595837263,
+          0.34187198180397865
+        ],
+        "hash": "8d8730b2ad8277feec02ea77e5fea46ee4454cbc4aac72037c008f9b18433240",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234706.98599999782,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22845911302631364,
+          0.2831590831251458,
+          0.3418207354465217
+        ],
+        "hash": "8d8730b2ad8277feec02ea77e5fea46ee4454cbc4aac72037c008f9b18433240",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234731.0279999971,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22843859696163074,
+          0.2831335201081543,
+          0.3417869517655363
+        ],
+        "hash": "8d8730b2ad8277feec02ea77e5fea46ee4454cbc4aac72037c008f9b18433240",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234757.77599999783,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22842507193821995,
+          0.283116667928723,
+          0.34176468019039297
+        ],
+        "hash": "8d8730b2ad8277feec02ea77e5fea46ee4454cbc4aac72037c008f9b18433240",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234783.34199999925,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22841615569326315,
+          0.2831055582873344,
+          0.34174999786315996
+        ],
+        "hash": "8d8730b2ad8277feec02ea77e5fea46ee4454cbc4aac72037c008f9b18433240",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234814.91399999853,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22838423799909324,
+          0.2830658757710329,
+          0.34169866473588545
+        ],
+        "hash": "04c4a65a22f8cec5928bb58bd4c2ae1df22d32e1de446e9dc7f9dd4389b9eec8",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234844.12199999925,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22836319655827414,
+          0.2830397154439784,
+          0.34166482385271085
+        ],
+        "hash": "04c4a65a22f8cec5928bb58bd4c2ae1df22d32e1de446e9dc7f9dd4389b9eec8",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234878.87399999853,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22834932518556822,
+          0.2830224694934847,
+          0.3416425145675603
+        ],
+        "hash": "04c4a65a22f8cec5928bb58bd4c2ae1df22d32e1de446e9dc7f9dd4389b9eec8",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234920.82599999782,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.2283401806130838,
+          0.2830111002622129,
+          0.3416278073803583
+        ],
+        "hash": "04c4a65a22f8cec5928bb58bd4c2ae1df22d32e1de446e9dc7f9dd4389b9eec8",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234957.80999999997,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.2283341521393563,
+          0.2830036052030243,
+          0.3416181118049988
+        ],
+        "hash": "04c4a65a22f8cec5928bb58bd4c2ae1df22d32e1de446e9dc7f9dd4389b9eec8",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234957.80999999997,
+        "model": "atmospheric_optics_v3",
+        "reason": "V4_CONTEXT_STALE",
+        "target": "default",
+        "sky": [
+          0.22831021430936507,
+          0.2829735290783147,
+          0.341578460924793
+        ],
+        "hash": "9ee435a95a185d515bb071b27985ea992244810cee25dc5b03b83f8c4d611b2d",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      }
+    ],
+    "spectrum_requests": [
+      {
+        "completedMs": 9308.199999988079,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1169.7999999523163,
+        "bytes": 174966,
+        "jsonParseMs": 0.2999999523162842,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 17694.19999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 2287.699999988079,
+        "bytes": 175143,
+        "jsonParseMs": 0.3999999761581421,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 19325.69999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1630.5,
+        "bytes": 175049,
+        "jsonParseMs": 0.2999999523162842,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 21221.80000001192,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1894.8999999761581,
+        "bytes": 175113,
+        "jsonParseMs": 0.3999999761581421,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 23054.80000001192,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": true,
+        "durationMs": 1831.300000011921,
+        "bytes": null,
+        "jsonParseMs": null,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 24909.900000035763,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": true,
+        "durationMs": 1863.4000000357628,
+        "bytes": null,
+        "jsonParseMs": null,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 26770.19999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1874.5,
+        "bytes": 175070,
+        "jsonParseMs": 0.2999999523162842,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 28580.30000001192,
+        "route": "spectrum",
+        "status": null,
+        "aborted": true,
+        "durationMs": 1808.800000011921,
+        "bytes": null,
+        "jsonParseMs": null,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 30347.80000001192,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": true,
+        "durationMs": 1777.3999999761581,
+        "bytes": null,
+        "jsonParseMs": null,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 32016.600000023842,
+        "route": "spectrum",
+        "status": null,
+        "aborted": true,
+        "durationMs": 1681.1000000238419,
+        "bytes": null,
+        "jsonParseMs": null,
+        "serverTiming": []
+      }
+    ],
+    "source": {
+      "worldId": "p236-t03",
+      "revisionId": "ce2c109a20469aee",
+      "runId": "p236-t03-r-ce2c109a20469aee",
+      "orbitSha256": "ef7c58ba3d773a055e37e0f746f7f58a1517a4b3fe3dfcce9db583c48a59e71b",
+      "initialStateSha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+      "environmentSha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+      "terrainSha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec"
+    },
+    "graphics": {
+      "backendRequested": "webgl",
+      "backendActive": "webgl2",
+      "fallbackReason": null,
+      "deviceCreated": true,
+      "browserExposesWebGPU": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "adapterName": null,
+      "hardwareAccelerationKnown": false,
+      "maxTextureSize": 8192,
+      "max3DTextureSize": 2048,
+      "maxTextureArrayLayers": 2048,
+      "floatTextures": true,
+      "halfFloatRenderTargets": true,
+      "floatLinearFiltering": true,
+      "gpuTimestampQuery": false,
+      "computeShader": false,
+      "supportedTextureCompression": [
+        "ASTC",
+        "BPTC",
+        "S3TC",
+        "ETC2",
+        "ETC1"
+      ],
+      "defaultFramebufferAntialias": false,
+      "defaultFramebufferSamples": 0
+    },
+    "size": [
+      640,
+      400
+    ],
+    "statistics": {
+      "mainP95Ms": 2,
+      "renderSubmitP95Ms": 172.69999998807907,
+      "drawCalls": 335,
+      "activeTriangles": 174411,
+      "frameP50Ms": 484.69999998807907,
+      "frameP95Ms": 579.1999999880791
+    }
+  },
+  "after": {
+    "frames": [
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.2996955326950337,
+          0.37570824773852396,
+          0.48428318026051626
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256865252627,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.32647096750242105,
+          0.4100114263129071,
+          0.533742446679568
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864639167,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.344122422018734,
+          0.4326254753741618,
+          0.5663480046429153
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864334532,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3557589780180226,
+          0.4475335753286871,
+          0.5878429132227095
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864183254,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.36343026852835636,
+          0.45736160053779956,
+          0.602013230300954
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.2568641081325,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3684874949188395,
+          0.4638406340702807,
+          0.611354879061756
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864070828,
+        "weather": "PENDING"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.37182142403156787,
+          0.4681118762193234,
+          0.6175132734779383
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864052303,
+        "weather": "READY"
+      },
+      {
+        "t": 234000,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3740192855608866,
+          0.470927652585397,
+          0.6215731372938852
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864043104,
+        "weather": "READY"
+      },
+      {
+        "t": 234023.29799999713,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.37546820518056795,
+          0.47278392677147085,
+          0.624249564474438
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864038535,
+        "weather": "READY"
+      },
+      {
+        "t": 234049.13999999998,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.37642339186375645,
+          0.47400765813572304,
+          0.6260139740156313
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864036267,
+        "weather": "READY"
+      },
+      {
+        "t": 234075.61799999714,
+        "model": "atmospheric_optics_v4",
+        "reason": null,
+        "target": "rgba16f",
+        "sky": [
+          0.3770530897347407,
+          0.4748143915714887,
+          0.6271771444734991
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.25686403514,
+        "weather": "READY"
+      },
+      {
+        "t": 234105.36,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37746821215604426,
+          0.4753462230300866,
+          0.6279439536991746
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864034581,
+        "weather": "READY"
+      },
+      {
+        "t": 234131.59799999712,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37774187772267476,
+          0.4756968279360131,
+          0.6284494654963523
+        ],
+        "hash": "540d39049a5a38df3a775f19ce86c89bfcf575478c11da6ff629b644eadc64cf",
+        "playerHeight": 5637.256864034303,
+        "weather": "READY"
+      },
+      {
+        "t": 234156.12599999784,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3779222662535542,
+          0.4759276330847771,
+          0.6287809345769386
+        ],
+        "hash": "7f42e5741030aafd85116c92fca5eb5b5ef0461878bce507e9c5c2a69644826c",
+        "playerHeight": 5637.256864034165,
+        "weather": "READY"
+      },
+      {
+        "t": 234181.56599999784,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3780411689262876,
+          0.47607954935134045,
+          0.6289981466143492
+        ],
+        "hash": "7f42e5741030aafd85116c92fca5eb5b5ef0461878bce507e9c5c2a69644826c",
+        "playerHeight": 5637.256864034097,
+        "weather": "READY"
+      },
+      {
+        "t": 234208.16399999856,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3781195421254183,
+          0.4761795232350272,
+          0.6291403862171854
+        ],
+        "hash": "7f42e5741030aafd85116c92fca5eb5b5ef0461878bce507e9c5c2a69644826c",
+        "playerHeight": 5637.256864034062,
+        "weather": "READY"
+      },
+      {
+        "t": 234233.41799999712,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37817119994283416,
+          0.47624530168735196,
+          0.6292334573487964
+        ],
+        "hash": "7f42e5741030aafd85116c92fca5eb5b5ef0461878bce507e9c5c2a69644826c",
+        "playerHeight": 5637.256864034046,
+        "weather": "READY"
+      },
+      {
+        "t": 234257.34,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782052710079029,
+          0.47628785779448735,
+          0.6292902379051786
+        ],
+        "hash": "a2f0c8ab263fb977017c8e3957f7776672b740ecf2c1b49fb1e9877120e977bd",
+        "playerHeight": 5637.256864034038,
+        "weather": "READY"
+      },
+      {
+        "t": 234280.91999999998,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37822774384196245,
+          0.4763153215383039,
+          0.6293243220611126
+        ],
+        "hash": "a2f0c8ab263fb977017c8e3957f7776672b740ecf2c1b49fb1e9877120e977bd",
+        "playerHeight": 5637.256864034033,
+        "weather": "READY"
+      },
+      {
+        "t": 234306.46199999927,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37824256748326796,
+          0.47633299437457155,
+          0.6293443422274125
+        ],
+        "hash": "a2f0c8ab263fb977017c8e3957f7776672b740ecf2c1b49fb1e9877120e977bd",
+        "playerHeight": 5637.256864034031,
+        "weather": "READY"
+      },
+      {
+        "t": 234331.41599999784,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37825234614830017,
+          0.4763443286822,
+          0.6293557481805955
+        ],
+        "hash": "a2f0c8ab263fb977017c8e3957f7776672b740ecf2c1b49fb1e9877120e977bd",
+        "playerHeight": 5637.2568640340305,
+        "weather": "READY"
+      },
+      {
+        "t": 234357.69,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782588903498939,
+          0.4763508842480935,
+          0.6293620127164408
+        ],
+        "hash": "f6bb41d62c2dfbfd85132ea8aa7d825f847256b255b8617a876a82f874b74c02",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234383.24399999858,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37826327604209287,
+          0.4763545354001966,
+          0.6293580729646476
+        ],
+        "hash": "f6bb41d62c2dfbfd85132ea8aa7d825f847256b255b8617a876a82f874b74c02",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234410.2319999993,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827191419241113,
+          0.4763601592713656,
+          0.6293525931663272
+        ],
+        "hash": "f6bb41d62c2dfbfd85132ea8aa7d825f847256b255b8617a876a82f874b74c02",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234434.07599999785,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782720264933823,
+          0.47635910591030767,
+          0.6293468716482322
+        ],
+        "hash": "f6bb41d62c2dfbfd85132ea8aa7d825f847256b255b8617a876a82f874b74c02",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234458.47799999712,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827253443592096,
+          0.4763562860321116,
+          0.6293372957172998
+        ],
+        "hash": "092035998a63532771a6eb542a73ab8977064327ea27d364df6f113fc365d351",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234482.90399999855,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827290607514485,
+          0.47635422283500667,
+          0.6293267361548169
+        ],
+        "hash": "092035998a63532771a6eb542a73ab8977064327ea27d364df6f113fc365d351",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234508.00799999712,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827317798319604,
+          0.47635271329809176,
+          0.6293166676982913
+        ],
+        "hash": "092035998a63532771a6eb542a73ab8977064327ea27d364df6f113fc365d351",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234531.87,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827337692125684,
+          0.4763516088599998,
+          0.6293077568073434
+        ],
+        "hash": "092035998a63532771a6eb542a73ab8977064327ea27d364df6f113fc365d351",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234556.16399999856,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782740569833753,
+          0.4763486636022242,
+          0.6292957142126319
+        ],
+        "hash": "6ea80d7c426c084cfeeec22f496f89a7ffce29c60b93d81548c45ff848fec22d",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234581.76599999785,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827455455645176,
+          0.47634650866142175,
+          0.6292832620965307
+        ],
+        "hash": "6ea80d7c426c084cfeeec22f496f89a7ffce29c60b93d81548c45ff848fec22d",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234609.19199999928,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827491860421586,
+          0.47634493199586897,
+          0.6292717510428921
+        ],
+        "hash": "6ea80d7c426c084cfeeec22f496f89a7ffce29c60b93d81548c45ff848fec22d",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234633.95399999857,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827518495556006,
+          0.4763437784413935,
+          0.62926174649201
+        ],
+        "hash": "6ea80d7c426c084cfeeec22f496f89a7ffce29c60b93d81548c45ff848fec22d",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234658.59599999787,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782759667845511,
+          0.47634077271476033,
+          0.6292488002381718
+        ],
+        "hash": "9328b4e5d21c2ebfe3418003774ef75126551104dad5d9f09f48f7a23b06d4f5",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234683.4719999993,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782765388170521,
+          0.47633857352683845,
+          0.6292356187210765
+        ],
+        "hash": "9328b4e5d21c2ebfe3418003774ef75126551104dad5d9f09f48f7a23b06d4f5",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234709.65000000002,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782769573432731,
+          0.4763369644855698,
+          0.6292235290066346
+        ],
+        "hash": "9328b4e5d21c2ebfe3418003774ef75126551104dad5d9f09f48f7a23b06d4f5",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234735.76799999716,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782772635533951,
+          0.47633578724246334,
+          0.6292130714125314
+        ],
+        "hash": "9328b4e5d21c2ebfe3418003774ef75126551104dad5d9f09f48f7a23b06d4f5",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234760.17,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782781531565439,
+          0.4763325541435108,
+          0.6291993210249252
+        ],
+        "hash": "fd5e1693bb0576f86cf02ae6cc450602369d0ad736f4694f9de521f9958ecfe6",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234783.51,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827880404602143,
+          0.4763301885821362,
+          0.6291852395079635
+        ],
+        "hash": "fd5e1693bb0576f86cf02ae6cc450602369d0ad736f4694f9de521f9958ecfe6",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234808.56,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782792802693708,
+          0.476328457806435,
+          0.6291722858263524
+        ],
+        "hash": "fd5e1693bb0576f86cf02ae6cc450602369d0ad736f4694f9de521f9958ecfe6",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234832.23,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37827962869382525,
+          0.47632719149354846,
+          0.6291610606367916
+        ],
+        "hash": "fd5e1693bb0576f86cf02ae6cc450602369d0ad736f4694f9de521f9958ecfe6",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234856.98,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37828058107640183,
+          0.4763238015210954,
+          0.6291464678154999
+        ],
+        "hash": "79875456181718d7c7f6aab12cbd8ff69bfb74a761c4664695d33ebcabc64c29",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234881.73,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.3782812779014014,
+          0.47632132117110343,
+          0.6291315847622654
+        ],
+        "hash": "79875456181718d7c7f6aab12cbd8ff69bfb74a761c4664695d33ebcabc64c29",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234907.2839999986,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37828178773463284,
+          0.47631950640488024,
+          0.6291179225460822
+        ],
+        "hash": "79875456181718d7c7f6aab12cbd8ff69bfb74a761c4664695d33ebcabc64c29",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      },
+      {
+        "t": 234907.2839999986,
+        "model": "atmospheric_optics_v4",
+        "reason": "V4_REFRESH_PENDING",
+        "target": "rgba16f",
+        "sky": [
+          0.37828216075006715,
+          0.4763181786381963,
+          0.6291060984615333
+        ],
+        "hash": "79875456181718d7c7f6aab12cbd8ff69bfb74a761c4664695d33ebcabc64c29",
+        "playerHeight": 5637.25686403403,
+        "weather": "READY"
+      }
+    ],
+    "spectrum_requests": [
+      {
+        "completedMs": 12160.899999976158,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1417.7999999523163,
+        "bytes": 174975,
+        "jsonParseMs": 0.5999999642372131,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 20858.69999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1782.0999999642372,
+        "bytes": 175053,
+        "jsonParseMs": 0.3999999761581421,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 22545.600000023842,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1685.5,
+        "bytes": 175097,
+        "jsonParseMs": 0.20000004768371582,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 24217.5,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1670.3999999761581,
+        "bytes": 175080,
+        "jsonParseMs": 0.30000001192092896,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 25897.600000023842,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1678.5,
+        "bytes": 175080,
+        "jsonParseMs": 0.40000003576278687,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 27525.80000001192,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1626.800000011921,
+        "bytes": 175078,
+        "jsonParseMs": 0.40000003576278687,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 29233.19999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1706.0999999642372,
+        "bytes": 175118,
+        "jsonParseMs": 0.20000004768371582,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 30926.19999998808,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1692,
+        "bytes": 175016,
+        "jsonParseMs": 0.5,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 32538.899999976158,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1611.699999988079,
+        "bytes": 175038,
+        "jsonParseMs": 0.30000001192092896,
+        "serverTiming": []
+      },
+      {
+        "completedMs": 34203.30000001192,
+        "route": "spectrum",
+        "status": 200,
+        "aborted": false,
+        "durationMs": 1662.6000000238419,
+        "bytes": 175039,
+        "jsonParseMs": 0.40000003576278687,
+        "serverTiming": []
+      }
+    ],
+    "source": {
+      "worldId": "p236-t03",
+      "revisionId": "ce2c109a20469aee",
+      "runId": "p236-t03-r-ce2c109a20469aee",
+      "orbitSha256": "ef7c58ba3d773a055e37e0f746f7f58a1517a4b3fe3dfcce9db583c48a59e71b",
+      "initialStateSha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+      "environmentSha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+      "terrainSha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec"
+    },
+    "graphics": {
+      "backendRequested": "webgl",
+      "backendActive": "webgl2",
+      "fallbackReason": null,
+      "deviceCreated": true,
+      "browserExposesWebGPU": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "adapterName": null,
+      "hardwareAccelerationKnown": false,
+      "maxTextureSize": 8192,
+      "max3DTextureSize": 2048,
+      "maxTextureArrayLayers": 2048,
+      "floatTextures": true,
+      "halfFloatRenderTargets": true,
+      "floatLinearFiltering": true,
+      "gpuTimestampQuery": false,
+      "computeShader": false,
+      "supportedTextureCompression": [
+        "ASTC",
+        "BPTC",
+        "S3TC",
+        "ETC2",
+        "ETC1"
+      ],
+      "defaultFramebufferAntialias": false,
+      "defaultFramebufferSamples": 0
+    },
+    "size": [
+      640,
+      400
+    ],
+    "statistics": {
+      "mainP95Ms": 2.599999964237213,
+      "renderSubmitP95Ms": 43.5,
+      "drawCalls": 343,
+      "activeTriangles": 174646,
+      "frameP50Ms": 412.5,
+      "frameP95Ms": 436.30000001192093
+    }
+  }
+}

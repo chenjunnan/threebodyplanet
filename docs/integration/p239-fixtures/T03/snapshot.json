@@ -1,0 +1,3530 @@
+{
+  "atmosphere": {
+    "gas_mole_fractions": {
+      "ammonia": 0.0,
+      "argon": 0.00932569402983824,
+      "carbon_dioxide": 0.0003885705845765934,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 0.757712639924357,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.20399955690271146,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.028573538558516787
+    },
+    "layers": [
+      {
+        "N2_s_inv2": 0.00011740714202844605,
+        "P_Pa": 103178.31948707362,
+        "T_K": 289.4884583845212,
+        "gravity_m_s2": 9.787135733155614,
+        "rho_kg_m3": 1.2284930725573022,
+        "saturation": {
+          "C01": {
+            "S": 1.5862135483161581,
+            "p_i_Pa": 2948.1696902668623,
+            "p_sat_Pa": 1858.6209236432799,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C06": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 754090.1583051821,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 289.4884583845212,
+        "z_m": 0.0
+      },
+      {
+        "N2_s_inv2": 0.00011874275719892641,
+        "P_Pa": 79215.00534843451,
+        "T_K": 275.64652944900797,
+        "gravity_m_s2": 9.780300671821225,
+        "rho_kg_m3": 0.9905364064939693,
+        "saturation": {
+          "C01": {
+            "S": 3.094460659826811,
+            "p_i_Pa": 2263.453009736607,
+            "p_sat_Pa": 731.4531540573169,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C06": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 466791.02321579633,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 297.1790292526801,
+        "z_m": 2214.564939426316
+      },
+      {
+        "N2_s_inv2": 0.00012469648991509806,
+        "P_Pa": 60006.51714027814,
+        "T_K": 261.8046005134948,
+        "gravity_m_s2": 9.773472719905412,
+        "rho_kg_m3": 0.7900174096121038,
+        "saturation": {
+          "C02": {
+            "S": 7.438976022387229,
+            "p_i_Pa": 1714.598531270036,
+            "p_sat_Pa": 230.4885142941766,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C06": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 274083.8791865536,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C07": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 91324.0642545578,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 305.46900013264883,
+        "z_m": 4429.129878852632
+      },
+      {
+        "N2_s_inv2": 0.00013131798314491085,
+        "P_Pa": 44784.55324614472,
+        "T_K": 247.96267157798158,
+        "gravity_m_s2": 9.766651867535229,
+        "rho_kg_m3": 0.622525942811101,
+        "saturation": {
+          "C02": {
+            "S": 20.603156200768307,
+            "p_i_Pa": 1279.6531590046643,
+            "p_sat_Pa": 62.109569356026384,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C06": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 151250.39777677532,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C07": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 48180.94071390035,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 314.44102012379795,
+        "z_m": 6643.694818278947
+      },
+      {
+        "N2_s_inv2": 0.00013872626777457195,
+        "P_Pa": 32874.16782540537,
+        "T_K": 234.12074264246837,
+        "gravity_m_s2": 9.759838104854857,
+        "rho_kg_m3": 0.4839833153601536,
+        "saturation": {
+          "C02": {
+            "S": 65.55487550090702,
+            "p_i_Pa": 939.3313019383723,
+            "p_sat_Pa": 14.328931216189645,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C07": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 22786.075641267085,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 324.19461593413615,
+        "z_m": 8858.259757705264
+      },
+      {
+        "N2_s_inv2": 0.00014707049606543543,
+        "P_Pa": 23686.460777396253,
+        "T_K": 220.27881370695513,
+        "gravity_m_s2": 9.753031422025582,
+        "rho_kg_m3": 0.3706320398153334,
+        "saturation": {
+          "C02": {
+            "S": 246.06316149831466,
+            "p_i_Pa": 676.8060003377274,
+            "p_sat_Pa": 2.75053769209725,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C07": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 9367.939415542553,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 334.85089312380046,
+        "z_m": 11072.82469713158
+      },
+      {
+        "N2_s_inv2": 0.00015654012927817631,
+        "P_Pa": 16711.514201236925,
+        "T_K": 206.43688477144195,
+        "gravity_m_s2": 9.746231809225746,
+        "rho_kg_m3": 0.27902558088132595,
+        "saturation": {
+          "C02": {
+            "S": 1126.911295612169,
+            "p_i_Pa": 477.50709540024417,
+            "p_sat_Pa": 0.42373086263267007,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C07": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 3206.1009863083655,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 346.5589417738946,
+        "z_m": 13287.389636557895
+      },
+      {
+        "N2_s_inv2": 0.00016737956780837486,
+        "P_Pa": 11511.574643247288,
+        "T_K": 192.59495583592874,
+        "gravity_m_s2": 9.739439256650716,
+        "rho_kg_m3": 0.20601808249907946,
+        "saturation": {
+          "C02": {
+            "S": 6576.576219517524,
+            "p_i_Pa": 328.9264219380705,
+            "p_sat_Pa": 0.05001484221560523,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 5.2703353227783164e-05,
+            "p_i_Pa": 4.473059288523688,
+            "p_sat_Pa": 84872.38504903449,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 359.50472760627576,
+        "z_m": 15501.954575984211
+      },
+      {
+        "N2_s_inv2": 0.0002215073266674109,
+        "P_Pa": 7714.48079221372,
+        "T_K": 178.75302690041553,
+        "gravity_m_s2": 9.732653754512857,
+        "rho_kg_m3": 0.14875405480547096,
+        "saturation": {
+          "C02": {
+            "S": 51775.314510656164,
+            "p_i_Pa": 220.43001437525587,
+            "p_sat_Pa": 0.00425743457975302,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 0.00012350057519182849,
+            "p_i_Pa": 2.9976203111353863,
+            "p_sat_Pa": 24272.11619443313,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 3193383.3191990447,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 373.92369337877307,
+        "z_m": 17716.519515410528
+      },
+      {
+        "N2_s_inv2": 0.00042301184460739595,
+        "P_Pa": 5007.3367129430835,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.725875293041474,
+        "rho_kg_m3": 0.10279288715038126,
+        "saturation": {
+          "C02": {
+            "S": 306655.67561371153,
+            "p_i_Pa": 143.0773286427559,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 0.0002478015576544745,
+            "p_i_Pa": 1.9457037537201316,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 397.19751221280785,
+        "z_m": 19931.084454836844
+      },
+      {
+        "N2_s_inv2": 0.0005532924556441954,
+        "P_Pa": 3218.4641576053946,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.7191038624828,
+        "rho_kg_m3": 0.06607009712271344,
+        "saturation": {
+          "C02": {
+            "S": 197102.84274230624,
+            "p_i_Pa": 91.96290970654199,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 0.00015927437622643016,
+            "p_i_Pa": 1.2506004991595414,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 450.4390781875364,
+        "z_m": 22145.64939426316
+      },
+      {
+        "N2_s_inv2": 0.000552520551480294,
+        "P_Pa": 2069.303450047458,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.712339453099961,
+        "rho_kg_m3": 0.04247960307338748,
+        "saturation": {
+          "C02": {
+            "S": 126726.77790647715,
+            "p_i_Pa": 59.12732191920286,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 0.00010240506032999558,
+            "p_i_Pa": 0.8040704512513024,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 510.77257927790237,
+        "z_m": 24360.214333689477
+      },
+      {
+        "N2_s_inv2": 0.0005517499895711277,
+        "P_Pa": 1330.8624511296048,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.70558205517292,
+        "rho_kg_m3": 0.02732055014355897,
+        "saturation": {
+          "C02": {
+            "S": 81503.710953801,
+            "p_i_Pa": 38.027449563433926,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 6.586131656801098e-05,
+            "p_i_Pa": 0.5171340006264684,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 579.136715366314,
+        "z_m": 26574.77927311579
+      },
+      {
+        "N2_s_inv2": 0.0005509807671129887,
+        "P_Pa": 856.2005636118344,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.69883165899846,
+        "rho_kg_m3": 0.01757647487255058,
+        "saturation": {
+          "C02": {
+            "S": 52434.81262535421,
+            "p_i_Pa": 24.464679818186553,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 4.237139331557932e-05,
+            "p_i_Pa": 0.3326943535174592,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 656.5936430960741,
+        "z_m": 28789.344212542106
+      },
+      {
+        "N2_s_inv2": 0.0005502128813090172,
+        "P_Pa": 550.9993107620302,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.692088254890145,
+        "rho_kg_m3": 0.011311164640615814,
+        "saturation": {
+          "C02": {
+            "S": 33743.899320305274,
+            "p_i_Pa": 15.744000051775043,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 2.7267686457043117e-05,
+            "p_i_Pa": 0.2141021242841021,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 744.3451085579304,
+        "z_m": 31003.909151968423
+      },
+      {
+        "N2_s_inv2": 0.0005494463293691792,
+        "P_Pa": 354.698762090801,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.685351833178279,
+        "rho_kg_m3": 0.007281417630601042,
+        "saturation": {
+          "C02": {
+            "S": 21722.203790919313,
+            "p_i_Pa": 10.134998755259675,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.7553224554885933e-05,
+            "p_i_Pa": 0.13782550533421656,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 843.7506744718299,
+        "z_m": 33218.47409139474
+      },
+      {
+        "N2_s_inv2": 0.0005486811085102488,
+        "P_Pa": 228.40269455507155,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.67862238420988,
+        "rho_kg_m3": 0.0046887544721239795,
+        "saturation": {
+          "C02": {
+            "S": 13987.67181558493,
+            "p_i_Pa": 6.526273199738469,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.1303123142673554e-05,
+            "p_i_Pa": 0.08875056854213326,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 956.3483120167523,
+        "z_m": 35433.039030821055
+      },
+      {
+        "N2_s_inv2": 0.0005479172159557913,
+        "P_Pa": 147.12130520234356,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.67189989834864,
+        "rho_kg_m3": 0.0030201731159781903,
+        "saturation": {
+          "C02": {
+            "S": 9009.896044613874,
+            "p_i_Pa": 4.2037762869784805,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 7.280694445625244e-06,
+            "p_i_Pa": 0.05716701156614605,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 1083.8776620772405,
+        "z_m": 37647.60397024737
+      },
+      {
+        "N2_s_inv2": 0.0005471546489361402,
+        "P_Pa": 94.79437627713793,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.665184365974893,
+        "rho_kg_m3": 0.001945982102214059,
+        "saturation": {
+          "C02": {
+            "S": 5805.328294881243,
+            "p_i_Pa": 2.7086107656853495,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 4.691155287728331e-06,
+            "p_i_Pa": 0.036834306204581044,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 1228.3063096970097,
+        "z_m": 39862.16890967369
+      },
+      {
+        "N2_s_inv2": 0.0005463934046883821,
+        "P_Pa": 61.09731128813493,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.65847577748558,
+        "rho_kg_m3": 0.0012542334147810194,
+        "saturation": {
+          "C02": {
+            "S": 3741.6771320401563,
+            "p_i_Pa": 1.7457663799132264,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 3.023565175189015e-06,
+            "p_i_Pa": 0.023740617963288687,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 1391.8594595148697,
+        "z_m": 42076.733849100005
+      },
+      {
+        "N2_s_inv2": 0.0005456334804563349,
+        "P_Pa": 39.39072806083094,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.651774123294208,
+        "rho_kg_m3": 0.0008086307944624885,
+        "saturation": {
+          "C02": {
+            "S": 2412.3383384997856,
+            "p_i_Pa": 1.125532487094202,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.9493563804860657e-06,
+            "p_i_Pa": 0.015306078229494698,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 1577.0534495331715,
+        "z_m": 44291.29878852632
+      },
+      {
+        "N2_s_inv2": 0.000544874873490532,
+        "P_Pa": 25.40376955782857,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.645079393830834,
+        "rho_kg_m3": 0.0005215001440990264,
+        "saturation": {
+          "C02": {
+            "S": 1555.759191658639,
+            "p_i_Pa": 0.7258755889922897,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.2571740283519443e-06,
+            "p_i_Pa": 0.009871157587534514,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 1786.733596439755,
+        "z_m": 46505.86372795264
+      },
+      {
+        "N2_s_inv2": 0.0005441175810481999,
+        "P_Pa": 16.388319857877164,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.638391579542004,
+        "rho_kg_m3": 0.00033642688924447967,
+        "saturation": {
+          "C02": {
+            "S": 1003.6415736135159,
+            "p_i_Pa": 0.4682722893683595,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 8.110201931546993e-07,
+            "p_i_Pa": 0.006368019027403523,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 2024.1169286651736,
+        "z_m": 48720.428667378954
+      },
+      {
+        "N2_s_inv2": 0.0005433616003932441,
+        "P_Pa": 10.575542941023265,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.631710670890746,
+        "rho_kg_m3": 0.0002170995589892483,
+        "saturation": {
+          "C02": {
+            "S": 647.6597144303465,
+            "p_i_Pa": 0.3021806840025783,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 5.233592554408144e-07,
+            "p_i_Pa": 0.004109344902808276,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 2292.8404343014195,
+        "z_m": 50934.99360680527
+      },
+      {
+        "N2_s_inv2": 0.0005426069287962239,
+        "P_Pa": 6.826573212459831,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.625036658356516,
+        "rho_kg_m3": 0.0001401390020444138,
+        "saturation": {
+          "C02": {
+            "S": 418.06803508584613,
+            "p_i_Pa": 0.19505935290875878,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 3.378313807252618e-07,
+            "p_i_Pa": 0.0026526055438204294,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 2597.015530942156,
+        "z_m": 53149.55854623158
+      },
+      {
+        "N2_s_inv2": 0.0005418535635343403,
+        "P_Pa": 4.407928418987118,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.618369532435171,
+        "rho_kg_m3": 9.048796086923974e-05,
+        "saturation": {
+          "C02": {
+            "S": 269.94714852856316,
+            "p_i_Pa": 0.12595011264311035,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 2.1813822214732465e-07,
+            "p_i_Pa": 0.0017127913225376034,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 2941.2895545588453,
+        "z_m": 55364.123485657896
+      },
+      {
+        "N2_s_inv2": 0.0005411015018914171,
+        "P_Pa": 2.8470682645023837,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.611709283638941,
+        "rho_kg_m3": 5.844591318693529e-05,
+        "saturation": {
+          "C02": {
+            "S": 174.35808538950545,
+            "p_i_Pa": 0.08135081483448833,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.4089484912582336e-07,
+            "p_i_Pa": 0.0011062869798671585,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 3330.915165975087,
+        "z_m": 57578.68842508421
+      },
+      {
+        "N2_s_inv2": 0.0005403507411578757,
+        "P_Pa": 1.839469781779629,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.605055902496382,
+        "rho_kg_m3": 3.7761472921575246e-05,
+        "saturation": {
+          "C02": {
+            "S": 112.65147143881522,
+            "p_i_Pa": 0.05256016073690669,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 9.103112159505968e-08,
+            "p_i_Pa": 0.0007147638484170891,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 3771.8286877746377,
+        "z_m": 59793.25336451053
+      },
+      {
+        "N2_s_inv2": 0.0005396012786307245,
+        "P_Pa": 1.188827191483212,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.598409379552358,
+        "rho_kg_m3": 2.4404785685685032e-05,
+        "saturation": {
+          "C02": {
+            "S": 72.80529081455829,
+            "p_i_Pa": 0.03396899959525878,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 5.883231879934547e-08,
+            "p_i_Pa": 0.0004619432767551814,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 4270.738513187625,
+        "z_m": 62007.818303936845
+      },
+      {
+        "N2_s_inv2": 0.0005388531116135363,
+        "P_Pa": 0.7685567860998609,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.591769705367996,
+        "rho_kg_m3": 1.5777283516408235e-05,
+        "saturation": {
+          "C02": {
+            "S": 47.067396102953964,
+            "p_i_Pa": 0.021960386962034114,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 3.80341046866658e-08,
+            "p_i_Pa": 0.0002986385596551308,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 4835.224873455666,
+        "z_m": 64222.38324336316
+      },
+      {
+        "N2_s_inv2": 0.0005381062374164317,
+        "P_Pa": 0.4970089593164539,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.585136870520653,
+        "rho_kg_m3": 1.0202826132240847e-05,
+        "saturation": {
+          "C02": {
+            "S": 30.4374614575649,
+            "p_i_Pa": 0.014201304662956996,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 2.4595828350927698e-08,
+            "p_i_Pa": 0.0001931230618613988,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 5473.852413417227,
+        "z_m": 66436.94818278948
+      },
+      {
+        "N2_s_inv2": 0.000504291911265407,
+        "P_Pa": 0.3215017661384715,
+        "T_K": 167.9033058630223,
+        "gravity_m_s2": 9.578510865603887,
+        "rho_kg_m3": 6.599934587961034e-06,
+        "saturation": {
+          "C02": {
+            "S": 19.68917749256921,
+            "p_i_Pa": 0.009186443111388862,
+            "p_sat_Pa": 0.0004665732286102794,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C03": {
+            "S": 1.5910381706875915e-08,
+            "p_i_Pa": 0.0001249261292108331,
+            "p_sat_Pa": 7851.8624827740205,
+            "quality": "VALID_DIAGNOSTIC"
+          },
+          "C04": {
+            "S": 0.0,
+            "p_i_Pa": 0.0,
+            "p_sat_Pa": 2203875.4436334413,
+            "quality": "VALID_DIAGNOSTIC"
+          }
+        },
+        "theta_K": 6196.297208870398,
+        "z_m": 68651.5131222158
+      }
+    ],
+    "quality": "PARAMETERIZED",
+    "scale_height_m": 8581.439140276974,
+    "stellar_incident_w_m2": [
+      1885.072112348582,
+      10.066379047475813,
+      0.0
+    ]
+  },
+  "clouds": {
+    "cell_id": 58,
+    "cells": [
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 0,
+        "coverage": 0.31951252332129565,
+        "ground_m": 7552.974905688255,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 0.03849458601772161,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.811823252215201,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6618194955877,
+        "wind_east_m_s": 0.012486911897038773,
+        "wind_north_m_s": -0.002478850023207531
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 1,
+        "coverage": 0.3085758837355339,
+        "ground_m": 4485.344009428732,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 0.03690018717666926,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.612523397083657,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.664238832838,
+        "wind_east_m_s": 0.013677350193809744,
+        "wind_north_m_s": -0.00267764672670193
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 2,
+        "coverage": 0.2954198769812353,
+        "ground_m": 5691.135752113391,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.03501532237783895,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.376915297229869,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.665782449892,
+        "wind_east_m_s": 0.014632401577371059,
+        "wind_north_m_s": -0.00274956645975298
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 3,
+        "coverage": 0.29246114714522353,
+        "ground_m": 4583.647743424236,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.034596273527675886,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.324534190959485,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6660221911748,
+        "wind_east_m_s": 0.014024500810058464,
+        "wind_north_m_s": -0.0023825108620578856
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 4,
+        "coverage": 0.31594278061785785,
+        "ground_m": -1450.304465082458,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.037971371079093375,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.746421384886672,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6624121110826,
+        "wind_east_m_s": 0.012108637101997735,
+        "wind_north_m_s": -0.0017554873883594297
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 5,
+        "coverage": 0.3523229150707369,
+        "ground_m": 3478.044470506428,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0434363032561838,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.429537907022975,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6566004826377,
+        "wind_east_m_s": 0.009469889376323972,
+        "wind_north_m_s": -0.0011557311680929017
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 6,
+        "coverage": 0.3870038115818617,
+        "ground_m": -509.70787677969577,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.048939656098020264,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 6.117457012252533,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6512315818177,
+        "wind_east_m_s": 0.006995038503318155,
+        "wind_north_m_s": -0.0007864571415736264
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 7,
+        "coverage": 0.4047637139617847,
+        "ground_m": 2243.4759273525888,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0518796832875585,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 6.484960410944813,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6474598676737,
+        "wind_east_m_s": 0.0056494780729605095,
+        "wind_north_m_s": -0.0008055933489851681
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 8,
+        "coverage": 0.3997532834513744,
+        "ground_m": 2451.2870417154168,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.051041451403546816,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 6.380181425443351,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.646895524355,
+        "wind_east_m_s": 0.005206807401689249,
+        "wind_north_m_s": -0.0009903937519465712
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 9,
+        "coverage": 0.3922432056000502,
+        "ground_m": 6726.3069291501715,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.04979804862516044,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 6.224756078145055,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.64832617005,
+        "wind_east_m_s": 0.005802135817466911,
+        "wind_north_m_s": -0.001211527852662073
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 10,
+        "coverage": 0.3851998296021357,
+        "ground_m": 4397.385513650512,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.048645799015790345,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 6.080724876973792,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6506563825374,
+        "wind_east_m_s": 0.0065422364153298425,
+        "wind_north_m_s": -0.0013734160371199787
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 11,
+        "coverage": 0.37482205743172015,
+        "ground_m": -645.882544522831,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.04697189616581504,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.87148702072688,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6520746968727,
+        "wind_east_m_s": 0.007351168116863052,
+        "wind_north_m_s": -0.0015315700373691433
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 12,
+        "coverage": 0.36580444692871494,
+        "ground_m": 4122.5542851452965,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.04553979287736733,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.692474109670917,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6546201012056,
+        "wind_east_m_s": 0.00824050706754165,
+        "wind_north_m_s": -0.0016999776765792886
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 13,
+        "coverage": 0.3544744278787074,
+        "ground_m": 2222.293126333326,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.04376904534905235,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.4711306686315435,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6563120131223,
+        "wind_east_m_s": 0.009208082871993692,
+        "wind_north_m_s": -0.0018824251414173532
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 14,
+        "coverage": 0.34339731158843345,
+        "ground_m": 1453.7494990195382,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.04206761794795812,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.258452243494765,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6582604023515,
+        "wind_east_m_s": 0.010245008979477723,
+        "wind_north_m_s": -0.0020728193703614312
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 15,
+        "coverage": 0.33166901519136693,
+        "ground_m": 4278.415854064795,
+        "latitude_deg": -61.04497562814016,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.04029717419177966,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 5.037146773972457,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3754.6600583082472,
+        "wind_east_m_s": 0.011341865167612208,
+        "wind_north_m_s": -0.0022721351543116505
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 16,
+        "coverage": 0.002387373134421389,
+        "ground_m": 3019.8769534808266,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 0.0002390227453450892,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.02987784316813615,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.7283784701654,
+        "wind_east_m_s": 0.01933980947776398,
+        "wind_north_m_s": -0.007252422890513437
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 17,
+        "coverage": 0.0005276954433006686,
+        "ground_m": 10871.633434725558,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 5.278347235415768e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.00659793404426971,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.7482179729386,
+        "wind_east_m_s": 0.020790225701578763,
+        "wind_north_m_s": -0.007415185472551502
+      },
+      {
+        "cell_id": 18,
+        "coverage": 0.0,
+        "ground_m": 10457.326966890405,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.02199942590649902,
+        "wind_north_m_s": -0.005940132292342763
+      },
+      {
+        "cell_id": 19,
+        "coverage": 0.0,
+        "ground_m": -4303.072422738398,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.021796367507277356,
+        "wind_north_m_s": -0.0029935776922764617
+      },
+      {
+        "cell_id": 20,
+        "coverage": 0.0,
+        "ground_m": -6518.788152015036,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.020157451764373627,
+        "wind_north_m_s": -0.0004866041036582312
+      },
+      {
+        "cell_id": 21,
+        "coverage": 0.0,
+        "ground_m": -7101.793273628467,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.017487824906569395,
+        "wind_north_m_s": 0.000753602614413186
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 22,
+        "coverage": 0.009486100613059545,
+        "ground_m": -7845.130869156242,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0009531380244421463,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.11914225305526828,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.623818301261,
+        "wind_east_m_s": 0.014368170085125281,
+        "wind_north_m_s": 0.00022483106889927066
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 23,
+        "coverage": 0.04167679721432782,
+        "ground_m": -7341.149294572666,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.004257018548092454,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.5321273185115567,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.597102823153,
+        "wind_east_m_s": 0.012035379077697623,
+        "wind_north_m_s": -0.0013113019186045132
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 24,
+        "coverage": 0.05184120231648681,
+        "ground_m": -3562.857218033526,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.0053233282650059655,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.6654160331257457,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.589208174881,
+        "wind_east_m_s": 0.01100189849040007,
+        "wind_north_m_s": -0.0030410888453262187
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 25,
+        "coverage": 0.04334272665782679,
+        "ground_m": 4633.055366571437,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.004431007775087543,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.5538759718859427,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.6008110846387,
+        "wind_east_m_s": 0.011360755242094817,
+        "wind_north_m_s": -0.00428090609063414
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 26,
+        "coverage": 0.03476278623614748,
+        "ground_m": 480.2428979242611,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.003538139047942304,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.44226738099278795,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.6156893252796,
+        "wind_east_m_s": 0.012264624083091813,
+        "wind_north_m_s": -0.004714924361677136
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 27,
+        "coverage": 0.0270070092282656,
+        "ground_m": 4701.326876851301,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.0027378400551026113,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.3422300068878264,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.632405755789,
+        "wind_east_m_s": 0.013254057547355107,
+        "wind_north_m_s": -0.005110520564335937
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 28,
+        "coverage": 0.0201920949231712,
+        "ground_m": 6191.504428053426,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.0020398741758740715,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.25498427198425894,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.650638083658,
+        "wind_east_m_s": 0.014322329448749407,
+        "wind_north_m_s": -0.005533663064253221
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 29,
+        "coverage": 0.01426648226981131,
+        "ground_m": 6886.369196810124,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.0014369226901660463,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.1796153362707558,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.669758223349,
+        "wind_east_m_s": 0.015473680588496987,
+        "wind_north_m_s": -0.005967568570217728
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 30,
+        "coverage": 0.009299856833513864,
+        "ground_m": 3219.935742785726,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.0009343370492729764,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.11679213115912204,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.6891442066667,
+        "wind_east_m_s": 0.016702217768982126,
+        "wind_north_m_s": -0.00639993196316193
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 31,
+        "coverage": 0.0053215365196583875,
+        "ground_m": 2772.0671981995806,
+        "latitude_deg": -38.68218745348944,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.0005335746329557705,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.06669682911947131,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.7086809167477,
+        "wind_east_m_s": 0.017995992355920105,
+        "wind_north_m_s": -0.006828242481076465
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 32,
+        "coverage": 0.0015467576095418156,
+        "ground_m": 2907.3383838983277,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 0.00015479550740440161,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.019349438425550203,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.1893935288685,
+        "wind_east_m_s": 0.03054954017015258,
+        "wind_north_m_s": -0.01780766872374768
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 33,
+        "coverage": 0.0001624144126546323,
+        "ground_m": 4248.419577718435,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 1.624276033036095e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.0020303450412951186,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.2186865129474,
+        "wind_east_m_s": 0.03240792848261252,
+        "wind_north_m_s": -0.017610917098012224
+      },
+      {
+        "cell_id": 34,
+        "coverage": 0.0,
+        "ground_m": 4760.922632507078,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.033726781541015036,
+        "wind_north_m_s": -0.014234562678374809
+      },
+      {
+        "cell_id": 35,
+        "coverage": 0.0,
+        "ground_m": -1552.703939360147,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.034359929189058454,
+        "wind_north_m_s": -0.009341058599337647
+      },
+      {
+        "cell_id": 36,
+        "coverage": 0.0,
+        "ground_m": -12577.032352793294,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.03379143392411021,
+        "wind_north_m_s": -0.005592518980658742
+      },
+      {
+        "cell_id": 37,
+        "coverage": 0.0,
+        "ground_m": -8051.924768012648,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.03206904317149544,
+        "wind_north_m_s": -0.0036122433257328845
+      },
+      {
+        "cell_id": 38,
+        "coverage": 0.0,
+        "ground_m": -5712.303197123321,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.028974089421978575,
+        "wind_north_m_s": -0.004024485509307999
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 39,
+        "coverage": 0.020750126755140208,
+        "ground_m": -6820.945311692306,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.002096843587724656,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.262105448465582,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3762.995828527039,
+        "wind_east_m_s": 0.024858924390460762,
+        "wind_north_m_s": -0.0063285445548849975
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 40,
+        "coverage": 0.0425804293575377,
+        "ground_m": -5588.194494229903,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.004351356078449831,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.5439195098062288,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3762.981988085698,
+        "wind_east_m_s": 0.022449387448839838,
+        "wind_north_m_s": -0.00970777063865409
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 41,
+        "coverage": 0.038490197972993245,
+        "ground_m": 1828.3524588421897,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.003925051948939874,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.4906314936174843,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3762.9967505348736,
+        "wind_east_m_s": 0.021803586771872108,
+        "wind_north_m_s": -0.012077071331734905
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 42,
+        "coverage": 0.030502235025647195,
+        "ground_m": -487.47037543203743,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.0030977109640558434,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.3872138705069804,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.0197990542574,
+        "wind_east_m_s": 0.022736934835349398,
+        "wind_north_m_s": -0.013154340883183263
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 43,
+        "coverage": 0.023401756854726896,
+        "ground_m": 5531.704197316472,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.0023679926306355973,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.2959990788294497,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.0453170262026,
+        "wind_east_m_s": 0.023885002300165166,
+        "wind_north_m_s": -0.01390699573329147
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 44,
+        "coverage": 0.017185349769421432,
+        "ground_m": 5426.927392597782,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.001733473182169533,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.21668414777119163,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.0728529813123,
+        "wind_east_m_s": 0.025087324797625907,
+        "wind_north_m_s": -0.014692999086829849
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 45,
+        "coverage": 0.011829204088834477,
+        "ground_m": -1436.9084522779774,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.001189972581919658,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.14874657273995723,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.1016590867794,
+        "wind_east_m_s": 0.026356186065291918,
+        "wind_north_m_s": -0.015492884940031487
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 46,
+        "coverage": 0.007429518359863385,
+        "ground_m": 1245.72805556816,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.000745725469519478,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.09321568368993476,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.1308548693473,
+        "wind_east_m_s": 0.02769919894241667,
+        "wind_north_m_s": -0.016284856442180494
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 47,
+        "coverage": 0.004006727258348275,
+        "ground_m": -34.12839807503858,
+        "latitude_deg": -22.024312837042164,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.0004014775695799149,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.05018469619748936,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.1601013666027,
+        "wind_east_m_s": 0.02910200593298174,
+        "wind_north_m_s": -0.017056448952201392
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 48,
+        "coverage": 0.0011209248741825828,
+        "ground_m": 5622.0707539852265,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 0.00011215535803349047,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.014019419754186309,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.9697249537803,
+        "wind_east_m_s": 0.024348059176298117,
+        "wind_north_m_s": -0.04765319297643421
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 49,
+        "coverage": 3.3848670693559235e-05,
+        "ground_m": 5764.301139164783,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 3.384924357273774e-06,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.00042311554465922175,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3765.005566434484,
+        "wind_east_m_s": 0.028025514005466927,
+        "wind_north_m_s": -0.047542431197134284
+      },
+      {
+        "cell_id": 50,
+        "coverage": 0.0,
+        "ground_m": 3332.304624854293,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.033997842462555605,
+        "wind_north_m_s": -0.04131971522888429
+      },
+      {
+        "cell_id": 51,
+        "coverage": 0.0,
+        "ground_m": 259.16333868021036,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.0404181287305584,
+        "wind_north_m_s": -0.03377680925638616
+      },
+      {
+        "cell_id": 52,
+        "coverage": 0.0,
+        "ground_m": -11515.189746707358,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.044047009840512547,
+        "wind_north_m_s": -0.027807899735947942
+      },
+      {
+        "cell_id": 53,
+        "coverage": 0.0,
+        "ground_m": -14200.48019030441,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.044203497296249235,
+        "wind_north_m_s": -0.024192734928142702
+      },
+      {
+        "cell_id": 54,
+        "coverage": 0.0,
+        "ground_m": -4396.406214508006,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.04052975806699936,
+        "wind_north_m_s": -0.023504642946172456
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 55,
+        "coverage": 0.006307513581930491,
+        "ground_m": -7717.815712225299,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0006327489991006897,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.07909362488758621,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.7351256967636,
+        "wind_east_m_s": 0.03197607270811395,
+        "wind_north_m_s": -0.025109968518552874
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 56,
+        "coverage": 0.03554136965967858,
+        "ground_m": -6245.868619131075,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.0036188339893921586,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.4523542486740198,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.716782690777,
+        "wind_east_m_s": 0.02346919472848486,
+        "wind_north_m_s": -0.029520994666331138
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 57,
+        "coverage": 0.03612081260651323,
+        "ground_m": -2735.163302706806,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.0036789316505950625,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.45986645632438283,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.731651766076,
+        "wind_east_m_s": 0.0186091038216187,
+        "wind_north_m_s": -0.03285868671166867
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 58,
+        "coverage": 0.028349105745608116,
+        "ground_m": 4755.632063814031,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.002875870132564124,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.3594837665705155,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.760397024737,
+        "wind_east_m_s": 0.018249150409727383,
+        "wind_north_m_s": -0.03554707846580966
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 59,
+        "coverage": 0.021570010841153064,
+        "ground_m": 8131.470440608096,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.002180604385359995,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.27257554816999935,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.792040221848,
+        "wind_east_m_s": 0.01906091900728182,
+        "wind_north_m_s": -0.037453398027828495
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 60,
+        "coverage": 0.015647892634002014,
+        "ground_m": 242.12143833199613,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.0015771613247709227,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.19714516559636536,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.826028575099,
+        "wind_east_m_s": 0.019915444377449555,
+        "wind_north_m_s": -0.03943397969374108
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 61,
+        "coverage": 0.01057085396624402,
+        "ground_m": -1625.0338128096353,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.0010627122330768358,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.13283902913460446,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.8615594779926,
+        "wind_east_m_s": 0.020846615109408925,
+        "wind_north_m_s": -0.041476309684997444
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 62,
+        "coverage": 0.006475870883106527,
+        "ground_m": 3302.054533948178,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.0006496930302911239,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.08121162878639047,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.8976406282663,
+        "wind_east_m_s": 0.021897323758127068,
+        "wind_north_m_s": -0.04354239541421793
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 63,
+        "coverage": 0.003291995183988039,
+        "ground_m": 2885.377930111461,
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.00032974257216115597,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.04121782152014449,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.9336948068317,
+        "wind_east_m_s": 0.023068912224790444,
+        "wind_north_m_s": -0.04560761914897967
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 64,
+        "coverage": 0.0008039417078083977,
+        "ground_m": 6689.518969260436,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 8.042650422494467e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.010053313028118084,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3765.076592301231,
+        "wind_east_m_s": -0.02824317517403281,
+        "wind_north_m_s": -0.017534152688960386
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 65,
+        "coverage": 1.6686676509447551e-06,
+        "ground_m": 10362.20235742027,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 1.6686690431771537e-07,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 2.0858363039714423e-05,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3765.115690887237,
+        "wind_east_m_s": -0.025439155930782973,
+        "wind_north_m_s": -0.020542682875448543
+      },
+      {
+        "cell_id": 66,
+        "coverage": 0.0,
+        "ground_m": 5257.799433959314,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.016933181193525382,
+        "wind_north_m_s": -0.025141430505219376
+      },
+      {
+        "cell_id": 67,
+        "coverage": 0.0,
+        "ground_m": -5446.758342900558,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.008547254302522598,
+        "wind_north_m_s": -0.0302556472299221
+      },
+      {
+        "cell_id": 68,
+        "coverage": 0.0,
+        "ground_m": -11970.63502174431,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.002879577118883898,
+        "wind_north_m_s": -0.03369644214680788
+      },
+      {
+        "cell_id": 69,
+        "coverage": 0.0,
+        "ground_m": -16010.62654662707,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.0006068083634709304,
+        "wind_north_m_s": -0.03468308672240921
+      },
+      {
+        "cell_id": 70,
+        "coverage": 0.0,
+        "ground_m": -13259.567785116677,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.001877481749063214,
+        "wind_north_m_s": -0.032813116526893005
+      },
+      {
+        "cell_id": 71,
+        "coverage": 0.0,
+        "ground_m": -8790.004102763753,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.0070679948549997335,
+        "wind_north_m_s": -0.026982455075306035
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 72,
+        "coverage": 0.02934847982468891,
+        "ground_m": -9050.676772581583,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.002978776267041259,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.37234703338015734,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.796300837403,
+        "wind_east_m_s": -0.013804924397970156,
+        "wind_north_m_s": -0.019362657264091993
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 73,
+        "coverage": 0.03453429783391404,
+        "ground_m": -4020.5044019156294,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.003514470113543856,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.439308764192982,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.809089625986,
+        "wind_east_m_s": -0.018556127585589506,
+        "wind_north_m_s": -0.014108117017707145
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 74,
+        "coverage": 0.02691869464140817,
+        "ground_m": 10127.020982567637,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.002728763876757971,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.34109548459474637,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.8415513697046,
+        "wind_east_m_s": -0.02133091926480338,
+        "wind_north_m_s": -0.013213797587502017
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 75,
+        "coverage": 0.02033170800940598,
+        "ground_m": 6797.701244893059,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.002054124217459677,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.25676552718245965,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.877148393137,
+        "wind_east_m_s": -0.02251478696936951,
+        "wind_north_m_s": -0.013772298007119406
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 76,
+        "coverage": 0.014556050685851751,
+        "ground_m": -7.354671897206663,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.0014663029385672906,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.18328786732091132,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.915266881386,
+        "wind_east_m_s": -0.02373391412664087,
+        "wind_north_m_s": -0.01436029552905442
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 77,
+        "coverage": 0.009681985144096017,
+        "ground_m": 5486.128065205418,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.0009729160308713195,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.12161450385891494,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.9551221872307,
+        "wind_east_m_s": -0.024964243488113193,
+        "wind_north_m_s": -0.014994641269706578
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 78,
+        "coverage": 0.005756326167246528,
+        "ground_m": 6675.274460719265,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.0005772957667656136,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.0721619708457017,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3764.9956756360248,
+        "wind_east_m_s": -0.026158717269967408,
+        "wind_north_m_s": -0.015716943937299898
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 79,
+        "coverage": 0.00277919846614616,
+        "ground_m": 736.3429738395104,
+        "latitude_deg": 7.180755781458282,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.00027830676086091917,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.034788345107614894,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3765.036186612388,
+        "wind_east_m_s": -0.027300385581049774,
+        "wind_north_m_s": -0.016544257433372178
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 80,
+        "coverage": 0.0005656561947839922,
+        "ground_m": 6793.623721477648,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 5.658162386053785e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.007072702982567231,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.5098090230263,
+        "wind_east_m_s": -0.005654630693947085,
+        "wind_north_m_s": 0.0042945409532694585
+      },
+      {
+        "cell_id": 81,
+        "coverage": 0.0,
+        "ground_m": 12192.32488810549,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.004074288621294315,
+        "wind_north_m_s": 0.0021226299972390648
+      },
+      {
+        "cell_id": 82,
+        "coverage": 0.0,
+        "ground_m": 7382.708256921221,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.0012246907387251566,
+        "wind_north_m_s": -0.0022777110035842314
+      },
+      {
+        "cell_id": 83,
+        "coverage": 0.0,
+        "ground_m": -6465.705263246332,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.0007763467540217796,
+        "wind_north_m_s": -0.006717396119973522
+      },
+      {
+        "cell_id": 84,
+        "coverage": 0.0,
+        "ground_m": -10887.987411954002,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.0016016315727056265,
+        "wind_north_m_s": -0.009944739291901993
+      },
+      {
+        "cell_id": 85,
+        "coverage": 0.0,
+        "ground_m": -12217.358480161616,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.0013220657467100559,
+        "wind_north_m_s": -0.011383010493425763
+      },
+      {
+        "cell_id": 86,
+        "coverage": 0.0,
+        "ground_m": -14608.018669580635,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.00017945685204701217,
+        "wind_north_m_s": -0.010728651133505891
+      },
+      {
+        "cell_id": 87,
+        "coverage": 0.0,
+        "ground_m": -13560.166623576044,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": -0.0016712743280068055,
+        "wind_north_m_s": -0.007488868795832147
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 88,
+        "coverage": 0.023374108271105642,
+        "ground_m": -12033.244014726111,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.0023651615593694286,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.2956451949211786,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.2204591341483,
+        "wind_east_m_s": -0.0031051311630474945,
+        "wind_north_m_s": -0.002591018257952562
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 89,
+        "coverage": 0.03290564103013671,
+        "ground_m": -3423.901831087861,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.0033459209209885116,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.41824011512356396,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.2294242905527,
+        "wind_east_m_s": -0.003956065581519344,
+        "wind_north_m_s": 0.0015198657282948344
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 90,
+        "coverage": 0.025788290957873383,
+        "ground_m": 15324.821894220679,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.0026126638546092994,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.3265829818261624,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.26312885036,
+        "wind_east_m_s": -0.004520788179759544,
+        "wind_north_m_s": 0.003297513244334052
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 91,
+        "coverage": 0.019290517095699067,
+        "ground_m": 5358.643017547951,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.0019479007104456266,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.24348758880570331,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.3005081260976,
+        "wind_east_m_s": -0.0047697937228361265,
+        "wind_north_m_s": 0.003580588244540211
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 92,
+        "coverage": 0.013690316697636096,
+        "ground_m": 5141.623473775483,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.001378489326407322,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.17231116580091524,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.3404706343485,
+        "wind_east_m_s": -0.0050049410502117945,
+        "wind_north_m_s": 0.0038325916231923413
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 93,
+        "coverage": 0.008942341365612338,
+        "ground_m": 2630.903891050356,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.0008982564069810545,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.11228205087263181,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.3822421092923,
+        "wind_east_m_s": -0.00522825839137047,
+        "wind_north_m_s": 0.004077604150436816
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 94,
+        "coverage": 0.005150301978713023,
+        "ground_m": 586.1905299425024,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.0005163610498880293,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.06454513123600365,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.4248576258083,
+        "wind_east_m_s": -0.005436244657711764,
+        "wind_north_m_s": 0.0042857936444664745
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 95,
+        "coverage": 0.0023408173220412776,
+        "ground_m": -3179.1012537433076,
+        "latitude_deg": 22.024312837042164,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.00023435613178738652,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.029294516473423314,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3763.467463575314,
+        "wind_east_m_s": -0.005616615483491186,
+        "wind_north_m_s": 0.004434618094466685
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 96,
+        "coverage": 0.00031764801359812633,
+        "ground_m": 9338.504160387456,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 3.176984744144962e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.003971230930181202,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.2619246584472,
+        "wind_east_m_s": 0.00494613307152138,
+        "wind_north_m_s": 0.005641481959117259
+      },
+      {
+        "cell_id": 97,
+        "coverage": 0.0,
+        "ground_m": 11488.450414767867,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.006574514503661248,
+        "wind_north_m_s": 0.0038030330981944256
+      },
+      {
+        "cell_id": 98,
+        "coverage": 0.0,
+        "ground_m": 8766.493125653256,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.007974874319896467,
+        "wind_north_m_s": 0.0005291827225144037
+      },
+      {
+        "cell_id": 99,
+        "coverage": 0.0,
+        "ground_m": -8274.612109309497,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.008432604660801566,
+        "wind_north_m_s": -0.0025470601131786243
+      },
+      {
+        "cell_id": 100,
+        "coverage": 0.0,
+        "ground_m": -11021.74637515073,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.008003355104697745,
+        "wind_north_m_s": -0.00482366530218541
+      },
+      {
+        "cell_id": 101,
+        "coverage": 0.0,
+        "ground_m": -10637.854128569557,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.006906533155666386,
+        "wind_north_m_s": -0.005916940754679161
+      },
+      {
+        "cell_id": 102,
+        "coverage": 0.0,
+        "ground_m": -9422.662535626563,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.005461957464298924,
+        "wind_north_m_s": -0.005621103189061679
+      },
+      {
+        "cell_id": 103,
+        "coverage": 0.0,
+        "ground_m": -11349.365221874139,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.0039687839794211015,
+        "wind_north_m_s": -0.00365161267607706
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 104,
+        "coverage": 0.016911612981245883,
+        "ground_m": -9367.70021514427,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.0017056247293457622,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.21320309116822028,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.9862843368346,
+        "wind_east_m_s": 0.003145814978219137,
+        "wind_north_m_s": -0.00048069964201755084
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 105,
+        "coverage": 0.029979170673928635,
+        "ground_m": 1521.6618067616378,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.003043773418322916,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.38047167729036446,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3759.9903666219707,
+        "wind_east_m_s": 0.002926929004337418,
+        "wind_north_m_s": 0.0025818520176970135
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 106,
+        "coverage": 0.02466514947346976,
+        "ground_m": 8467.887436626714,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.002497443050761708,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.31218038134521353,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.0208402605103,
+        "wind_east_m_s": 0.003288557364865657,
+        "wind_north_m_s": 0.004349572995588501
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 107,
+        "coverage": 0.01826703244092931,
+        "ground_m": 7465.703243343758,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.0018435934735812809,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.23044918419766008,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.0573721740047,
+        "wind_east_m_s": 0.003456020897587231,
+        "wind_north_m_s": 0.0048044735408323555
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 108,
+        "coverage": 0.012777580001692712,
+        "ground_m": 9699.285310399477,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.0012859915393691641,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.1607489424211455,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.0963605774914,
+        "wind_east_m_s": 0.0036614813682631186,
+        "wind_north_m_s": 0.005096770145947992
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 109,
+        "coverage": 0.00812963313013304,
+        "ground_m": 3819.605707095934,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.000816285879505289,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.10203573493816112,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.1371176006755,
+        "wind_east_m_s": 0.003890585622171281,
+        "wind_north_m_s": 0.005387452485506919
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 110,
+        "coverage": 0.004481963595963867,
+        "ground_m": -2367.326535311857,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.00044920377072713507,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.05615047134089188,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.1788408694347,
+        "wind_east_m_s": 0.0041491923620970384,
+        "wind_north_m_s": 0.005655151209610579
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 111,
+        "coverage": 0.0018573271841344496,
+        "ground_m": -1932.6931006766897,
+        "latitude_deg": 38.68218745348944,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 0.00018590541549667652,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.023238176937084565,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3760.22058941305,
+        "wind_east_m_s": 0.004435090470765416,
+        "wind_north_m_s": 0.005875233799147773
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 112,
+        "coverage": 3.403949571434417e-06,
+        "ground_m": 11620.971502477318,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -168.75,
+        "mass_kg_m2": 3.403955364843041e-07,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 4.254944206053802e-05,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.300394249043,
+        "wind_east_m_s": 0.006325012936269611,
+        "wind_north_m_s": 0.004582293747438618
+      },
+      {
+        "cell_id": 113,
+        "coverage": 0.0,
+        "ground_m": 11128.618719423566,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -146.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.007805031438760047,
+        "wind_north_m_s": 0.0023713340115869086
+      },
+      {
+        "cell_id": 114,
+        "coverage": 0.0,
+        "ground_m": 8206.12948407614,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -123.74999999999999,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.008652198167030943,
+        "wind_north_m_s": -0.00017728841065231164
+      },
+      {
+        "cell_id": 115,
+        "coverage": 0.0,
+        "ground_m": -3244.7419412608606,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -101.25,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.00871051111092604,
+        "wind_north_m_s": -0.0024912307372519796
+      },
+      {
+        "cell_id": 116,
+        "coverage": 0.0,
+        "ground_m": -7950.3143212643545,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -78.75,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.008086725649082799,
+        "wind_north_m_s": -0.004197855048662007
+      },
+      {
+        "cell_id": 117,
+        "coverage": 0.0,
+        "ground_m": -10405.644043128636,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -56.250000000000014,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.006993762722068515,
+        "wind_north_m_s": -0.005018706549578316
+      },
+      {
+        "cell_id": 118,
+        "coverage": 0.0,
+        "ground_m": -9161.986602378956,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -33.749999999999986,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.005713793810222335,
+        "wind_north_m_s": -0.0048072882068309845
+      },
+      {
+        "cell_id": 119,
+        "coverage": 0.0,
+        "ground_m": -9284.799906204853,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": -11.250000000000012,
+        "mass_kg_m2": 0.0,
+        "quality": "CLEAR_CONFIRMED",
+        "wind_east_m_s": 0.004536538600515848,
+        "wind_north_m_s": -0.0034500088982619146
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 120,
+        "coverage": 0.006127206635897053,
+        "ground_m": -5804.509400255189,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 11.250000000000012,
+        "mass_kg_m2": 0.0006146054997789639,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.0768256874723705,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.0813074449234,
+        "wind_east_m_s": 0.003959059257052483,
+        "wind_north_m_s": -0.001022577310066784
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 121,
+        "coverage": 0.02047999736402173,
+        "ground_m": -4031.208247616492,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 33.749999999999986,
+        "mass_kg_m2": 0.0020692620533997513,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.25865775667496893,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.079113971228,
+        "wind_east_m_s": 0.003882058100359206,
+        "wind_north_m_s": 0.0015750201375812854
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 122,
+        "coverage": 0.021874203396931025,
+        "ground_m": -458.8385010819092,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 56.250000000000014,
+        "mass_kg_m2": 0.0022116990835477604,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.27646238544347007,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.096027014504,
+        "wind_east_m_s": 0.004320446990136067,
+        "wind_north_m_s": 0.003665532731654117
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 123,
+        "coverage": 0.015951450812340284,
+        "ground_m": 10978.124624932832,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 78.74999999999999,
+        "mass_kg_m2": 0.001608004454164738,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.20100055677059223,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.1267875630397,
+        "wind_east_m_s": 0.00445102443442852,
+        "wind_north_m_s": 0.004688789318033187
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 124,
+        "coverage": 0.010690736529022749,
+        "ground_m": 11789.042526865645,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 101.25000000000001,
+        "mass_kg_m2": 0.0010748293034636557,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.13435366293295697,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.1600221311105,
+        "wind_east_m_s": 0.004702309922258965,
+        "wind_north_m_s": 0.004997844118846805
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 125,
+        "coverage": 0.006428513688888415,
+        "ground_m": 12854.426539760078,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 123.74999999999999,
+        "mass_kg_m2": 0.0006449265566640413,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.08061581958300516,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.1947864203603,
+        "wind_east_m_s": 0.004982631053378898,
+        "wind_north_m_s": 0.005267704135709826
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 126,
+        "coverage": 0.003112372156634624,
+        "ground_m": 12539.01145175833,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 146.25,
+        "mass_kg_m2": 0.0003117225660077662,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.038965320750970776,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.2304864210996,
+        "wind_east_m_s": 0.005292138522556768,
+        "wind_north_m_s": 0.0055176343715316375
+      },
+      {
+        "bottom_agl_m": 0.0,
+        "cell_id": 127,
+        "coverage": 0.0009008715760465691,
+        "ground_m": 11672.462698905232,
+        "latitude_deg": 61.04497562814016,
+        "longitude_deg": 168.75,
+        "mass_kg_m2": 9.012776047162206e-05,
+        "mass_profile": "uniform_within_diagnostic_band",
+        "optical_depth_visual": 0.011265970058952758,
+        "quality": "PARAMETERIZED",
+        "species_candidate": "C01",
+        "top_agl_m": 3755.2665314227274,
+        "wind_east_m_s": 0.005643154559760583,
+        "wind_north_m_s": 0.005606849707207421
+      }
+    ],
+    "grid": [
+      8,
+      16
+    ],
+    "sha256": "182e5d22a10fa9096d6c72b0a5d156ba9c9a9846607953d0dd451ef120e9f97c"
+  },
+  "identity": {
+    "revision_id": "ce2c109a20469aee",
+    "run_id": "p236-t03-r-ce2c109a20469aee",
+    "world_id": "p236-t03"
+  },
+  "latitude_deg": -0.89528,
+  "lighting": {
+    "optics_resource": "/api/v1/environment/p236-t03-r-ce2c109a20469aee/spectrum",
+    "stellar_incident_w_m2": [
+      2115.6212031794366,
+      18.17698248706455,
+      1.3364213130951912
+    ]
+  },
+  "liquids": {
+    "nonwater": "UNAVAILABLE",
+    "water": {
+      "ice": {
+        "quality": "COMPUTED",
+        "unit": "kg/m2",
+        "value": 0.0
+      },
+      "liquid_water": {
+        "quality": "COMPUTED",
+        "unit": "kg/m2",
+        "value": 9999.99995167343
+      }
+    }
+  },
+  "longitude_deg": 52.96875,
+  "orbit": {
+    "body_ids": [
+      "star-1",
+      "star-2",
+      "star-3"
+    ],
+    "frame": "PLANET_CENTRED_INERTIAL",
+    "interpolation": "EXACT_SAMPLE",
+    "relative_positions_m": [
+      [
+        78249078404.87598,
+        97507334980.53198,
+        -56550611733.49121
+      ],
+      [
+        438986490693.40283,
+        508201586079.0879,
+        -916174478466.8004
+      ],
+      [
+        -3716735772911.243,
+        2095059618435.181,
+        -1923142277654.7114
+      ]
+    ],
+    "source_bracket_s": [
+      234000.0,
+      234000.0
+    ]
+  },
+  "planet": {
+    "gravity_m_s2": 9.820302293385662,
+    "mass_kg": 5.9722e+24,
+    "radius_m": 6370999.999999994
+  },
+  "provenance": {
+    "environment_sha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+    "initial_state_sha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+    "orbit_sha256": "ef7c58ba3d773a055e37e0f746f7f58a1517a4b3fe3dfcce9db583c48a59e71b",
+    "terrain_contract_sha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec"
+  },
+  "rotation": {
+    "axis_inertial_unit": [
+      0.34486595751962407,
+      -0.3482097635359825,
+      -0.8716750724451676
+    ],
+    "longitude_phase_rad": 0.0,
+    "rate_rad_s": 7.27220521664304e-05
+  },
+  "schema_version": "1.0.0",
+  "snapshot_sha256": "7505f078dfd90039014652a9e4551b4083a735faab13acd2cdf1daf2fcb73c14",
+  "surface": {
+    "pressure": {
+      "quality": "PARAMETERIZED",
+      "unit": "Pa",
+      "value": 103178.31948707362
+    },
+    "temperature": {
+      "quality": "COMPUTED",
+      "unit": "K",
+      "value": 289.7263551583416
+    }
+  },
+  "t_s": 234000,
+  "terrain": {
+    "descriptor": {
+      "model": {
+        "base_scale": 0.5884039747294644,
+        "basins": [
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              -0.951329539816462,
+              -0.30816515180181925,
+              -0.002519104515587864
+            ],
+            "kind": "crater",
+            "width_rad": 0.010699031563928957
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.8014027928321809,
+              0.17433346883872736,
+              -0.5721550535330762
+            ],
+            "kind": "crater",
+            "width_rad": 0.028265296156433632
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.5171854016592996,
+              -0.10942246840108553,
+              0.8488498004473598
+            ],
+            "kind": "crater",
+            "width_rad": 0.016084463800845765
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.7178803729831829,
+              -0.04725839847505399,
+              -0.6945605904880433
+            ],
+            "kind": "crater",
+            "width_rad": 0.01890891674101984
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.7571033442505356,
+              -0.36930244927707806,
+              0.5388972323946432
+            ],
+            "kind": "crater",
+            "width_rad": 0.0507735157582675
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.0727902758601095,
+              -0.49341270954462063,
+              -0.8667441801362413
+            ],
+            "kind": "crater",
+            "width_rad": 0.021015464955754383
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              -0.49224837425898504,
+              -0.8698639262047722,
+              0.03206692886767718
+            ],
+            "kind": "crater",
+            "width_rad": 0.043493738866161535
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.2802365613562895,
+              0.2589928307350786,
+              -0.9243322905249138
+            ],
+            "kind": "crater",
+            "width_rad": 0.03856415532285919
+          },
+          {
+            "amplitude": 0.02595808108117315,
+            "center_unit": [
+              0.718531546510731,
+              -0.009517403326975454,
+              0.6954292456481888
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.029310865549975546
+          },
+          {
+            "amplitude": 0.02212460033672485,
+            "center_unit": [
+              -0.6137241958647595,
+              -0.10815583707017142,
+              -0.7820773147955415
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.059991043857356735
+          },
+          {
+            "amplitude": 0.028044207930570404,
+            "center_unit": [
+              0.2159897053042765,
+              -0.8041385423919587,
+              -0.5538137338874035
+            ],
+            "kind": "volcanic",
+            "width_rad": 0.0327426937335732
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.27371991651309296,
+              -0.7241677043420326,
+              -0.6329759421115909
+            ],
+            "kind": "glacial",
+            "width_rad": 0.01623115556692363
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              -0.19595244392541097,
+              -0.9392143882561712,
+              0.2819201529019251
+            ],
+            "kind": "glacial",
+            "width_rad": 0.0499262352208069
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.3141058521666016,
+              0.9493487032905272,
+              -0.00863441922119433
+            ],
+            "kind": "glacial",
+            "width_rad": 0.03641091606936436
+          },
+          {
+            "amplitude": 0.0,
+            "center_unit": [
+              0.5065114609669171,
+              -0.7505505966884437,
+              -0.42440539784477355
+            ],
+            "kind": "glacial",
+            "width_rad": 0.053538482369068344
+          }
+        ],
+        "drivers": {
+          "erosion_index": 0.6315553724273798,
+          "fracture_index": 0.22900975279518793,
+          "reference_pressure_pa": 101325.0,
+          "reference_temperature_k": 289.5887523623223,
+          "rotation_parameter_q": 0.003430954828114283,
+          "surface_water_mass_fraction": 0.0005047509343368863
+        },
+        "faults": [
+          {
+            "canyon_depth_fraction": 0.20537267803549317,
+            "center_unit": [
+              0.7980964130065777,
+              -0.6023922824625234,
+              0.012870647832391661
+            ],
+            "extent_rad": 0.885571003312875,
+            "great_circle_normal_unit": [
+              0.37760470254092504,
+              0.48340615221150435,
+              -0.789767801713293
+            ],
+            "half_width_rad": 0.018500869013978266,
+            "scarp_height_fraction": 0.11168939937692358
+          },
+          {
+            "canyon_depth_fraction": 0.20537267803549317,
+            "center_unit": [
+              -0.18071255698493277,
+              -0.981851031864646,
+              -0.05754583368322393
+            ],
+            "extent_rad": 0.39411791445413574,
+            "great_circle_normal_unit": [
+              0.2761912279187499,
+              0.00549505894488515,
+              -0.9610869939542025
+            ],
+            "half_width_rad": 0.01872546644629593,
+            "scarp_height_fraction": 0.11168939937692358
+          }
+        ],
+        "geology_profile": {
+          "condensed_ice_fraction": 0.0,
+          "condensed_water_column_kg_m2": 5909985.298054454,
+          "indices": {
+            "crustStrengthPrior": 0.3828071182759485,
+            "erosionPrior": 1.0,
+            "fracture": 0.1597567324273657,
+            "glacialPrior": 0.0,
+            "rotationalStress": 0.034309548281142827,
+            "ruggedness": 0.220224785248536,
+            "thermalCycle": 0.0016727057345456665,
+            "tidalStress": 0.06589403288080775,
+            "tidalVariation": 0.058725745880776614,
+            "volcanicPrior": 0.17612582301656543
+          },
+          "iron_mass_fraction_prior": 0.06561423655189702,
+          "magma_fraction": 0.0,
+          "model": "geological_profile_v1",
+          "rotation_parameter_q": 0.003430954828114283,
+          "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE",
+          "source": {
+            "environment_result_sha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+            "initial_sha256": "4457d3e5b11354f26936f0ec29b70ad716562a689a6ff97084a5e39f9272c8ca",
+            "orbit_forcing_sha256": "ef7c58ba3d773a055e37e0f746f7f58a1517a4b3fe3dfcce9db583c48a59e71b",
+            "world_config_sha256": "ce2c109a20469aeeaa2a56c76a3f1416555941abc13f3f5e76c655e2a340048b"
+          },
+          "surface_gravity_m_s2": 9.820302293385662,
+          "thermal": {
+            "area_time_mean_k": 289.5887523623223,
+            "max_local_p95_minus_p05_k": 0.4401043779907923,
+            "max_sample_gap_s": 3600.0,
+            "max_step_rate_k_s": 6.2580909988854374e-06,
+            "median_local_p95_minus_p05_k": 0.30108703221822,
+            "sample_count": 73,
+            "water_supported_freezing_crossings": 0
+          },
+          "thermal_window_s": [
+            0.0,
+            259200.0
+          ],
+          "tide": {
+            "eta_max": 7.155222695883276e-08,
+            "eta_max_step_rate_s_inv": 8.339764434384414e-15,
+            "eta_p95": 7.144757847731933e-08,
+            "eta_rms": 7.054235300950573e-08,
+            "max_sample_gap_s": 1800.0,
+            "peak_body_fixed_principal_axis": [
+              0.4933663103960828,
+              -0.8114648259765949,
+              0.3132323737561795
+            ],
+            "peak_body_fixed_tensor_s_inv2": [
+              [
+                -1.4879897873007605e-14,
+                -6.624322139952797e-14,
+                2.554366094170919e-14
+              ],
+              [
+                -6.624322139952796e-14,
+                5.378048034078895e-14,
+                -4.2058850983877006e-14
+              ],
+              [
+                2.5543660941709204e-14,
+                -4.205885098387702e-14,
+                -3.890058246778134e-14
+              ]
+            ],
+            "sample_count": 145,
+            "tensor_variation_rms_eta": 6.238962302833618e-08
+          },
+          "window_s": [
+            0.0,
+            259200.0
+          ]
+        },
+        "model": "planetary_terrain_v3",
+        "plains": [
+          {
+            "angular_radius_rad": 0.21874700564317057,
+            "center_unit": [
+              -0.9942931505322657,
+              0.06824235701289198,
+              0.08200067996026614
+            ],
+            "inner_fraction": 0.6067124330845219,
+            "strength": 0.5596022172480125,
+            "target_normalized_height": 0.03532689256969229
+          },
+          {
+            "angular_radius_rad": 0.35881285287422227,
+            "center_unit": [
+              -0.3578905355993789,
+              -0.8999469757479045,
+              -0.24901768083931397
+            ],
+            "inner_fraction": 0.42149957372517494,
+            "strength": 0.5653240138888102,
+            "target_normalized_height": 0.01172050919042511
+          },
+          {
+            "angular_radius_rad": 0.29720239899947665,
+            "center_unit": [
+              0.3256231723955936,
+              0.22826013459989944,
+              0.9175330296787496
+            ],
+            "inner_fraction": 0.5632990247749897,
+            "strength": 0.6480964146567925,
+            "target_normalized_height": -0.1811601205033653
+          }
+        ],
+        "ridges": [
+          {
+            "amplitude_fraction": 0.3145507469519082,
+            "center_unit": [
+              -0.5828910374497348,
+              0.250440353094322,
+              -0.772992670083464
+            ],
+            "crest_frequency": 71.54497494949517,
+            "crest_phase_rad": 0.4735645811813005,
+            "extent_rad": 1.0984633961777615,
+            "great_circle_normal_unit": [
+              0.8019872498705166,
+              0.024425039798235716,
+              -0.5968415773687186
+            ],
+            "gully_depth_fraction": 0.027896067954162326,
+            "gully_frequency": 1147.9391349574105,
+            "gully_phase_rad": 1.5386661971876316,
+            "half_width_rad": 0.020499307662313757,
+            "profile_exponent": 1.1
+          },
+          {
+            "amplitude_fraction": 0.3145507469519082,
+            "center_unit": [
+              -0.8375581204686356,
+              0.5362218088492217,
+              0.10470227577046733
+            ],
+            "crest_frequency": 109.75476041462024,
+            "crest_phase_rad": -0.4301289563047104,
+            "extent_rad": 1.0575335728935948,
+            "great_circle_normal_unit": [
+              0.0699134757993068,
+              -0.08487300612499811,
+              0.9939359530336781
+            ],
+            "gully_depth_fraction": 0.02383729375851159,
+            "gully_frequency": 1201.8896522160485,
+            "gully_phase_rad": 1.5821572724634665,
+            "half_width_rad": 0.02161262524053762,
+            "profile_exponent": 0.94
+          },
+          {
+            "amplitude_fraction": 0.3145507469519082,
+            "center_unit": [
+              0.5090301094303099,
+              0.5228971897505339,
+              0.6837154939332302
+            ],
+            "crest_frequency": 137.47141640809116,
+            "crest_phase_rad": 2.1126358017736973,
+            "extent_rad": 0.8909326839760667,
+            "great_circle_normal_unit": [
+              -0.8500472787650616,
+              0.4302522736854214,
+              0.3038134375774692
+            ],
+            "gully_depth_fraction": 0.01465112670602925,
+            "gully_frequency": 1051.7871221173073,
+            "gully_phase_rad": 0.04607717464994243,
+            "half_width_rad": 0.020652403299820387,
+            "profile_exponent": 1.1
+          },
+          {
+            "amplitude_fraction": 0.3145507469519082,
+            "center_unit": [
+              0.7798459767883779,
+              -0.20450618066399262,
+              -0.5916227468219992
+            ],
+            "crest_frequency": 75.67366182452359,
+            "crest_phase_rad": -3.061790377086268,
+            "extent_rad": 1.017094321224166,
+            "great_circle_normal_unit": [
+              0.06610602619819488,
+              -0.9129364310745497,
+              0.40271213803056316
+            ],
+            "gully_depth_fraction": 0.026641635740990207,
+            "gully_frequency": 1446.217479739736,
+            "gully_phase_rad": 1.3093597207010719,
+            "half_width_rad": 0.021845249465212043,
+            "profile_exponent": 0.94
+          }
+        ],
+        "rugged_modes": [
+          {
+            "amplitude_fraction": 0.009452130793306627,
+            "direction": [
+              -0.13164213770517805,
+              -0.7586388416851764,
+              0.6380732367581208
+            ],
+            "frequency": 876.5264268064659,
+            "phase": 0.9382013925951771
+          },
+          {
+            "amplitude_fraction": 0.006238406323582374,
+            "direction": [
+              -0.2880699634664618,
+              -0.9272911468927401,
+              0.23905402118094196
+            ],
+            "frequency": 1506.219096633804,
+            "phase": 2.4940666423926876
+          },
+          {
+            "amplitude_fraction": 0.004117348173564367,
+            "direction": [
+              0.253359817114864,
+              0.7686566457371424,
+              -0.5873463748382617
+            ],
+            "frequency": 2085.4632277705346,
+            "phase": -0.7274803650825725
+          },
+          {
+            "amplitude_fraction": 0.0027174497945524822,
+            "direction": [
+              -0.0691936975481768,
+              -0.7407373848350419,
+              -0.668221788725386
+            ],
+            "frequency": 3575.5132927461946,
+            "phase": 2.814454029280151
+          },
+          {
+            "amplitude_fraction": 0.0017935168644046381,
+            "direction": [
+              0.6250975901372702,
+              -0.46998100800325615,
+              -0.6231940748441217
+            ],
+            "frequency": 5944.271645007531,
+            "phase": 3.0871151964003127
+          },
+          {
+            "amplitude_fraction": 0.0011837211305070613,
+            "direction": [
+              -0.365792066730585,
+              0.9109268387423767,
+              -0.19081000596349115
+            ],
+            "frequency": 10741.295972522781,
+            "phase": -0.6837099380922216
+          },
+          {
+            "amplitude_fraction": 0.0007812559461346605,
+            "direction": [
+              0.5841817213297784,
+              0.08000899550063655,
+              -0.8076696584019709
+            ],
+            "frequency": 17263.24111855599,
+            "phase": -1.8319387268486378
+          }
+        ],
+        "semantics": "ARCHIVED_DIAGNOSTICS_AND_PROCEDURAL_PRIORS_NO_TECTONIC_INFERENCE"
+      },
+      "modes": [
+        {
+          "amplitude": 0.3812299495149507,
+          "direction": [
+            -0.8417876063489583,
+            0.5356585883650855,
+            0.06680944924196586
+          ],
+          "frequency": 2.4,
+          "phase": 0.4183616228377445
+        },
+        {
+          "amplitude": 0.23636256869926944,
+          "direction": [
+            -0.7407247095319189,
+            0.613942541841332,
+            -0.27276631024790926
+          ],
+          "frequency": 4.368,
+          "phase": 1.5002452179996153
+        },
+        {
+          "amplitude": 0.14654479259354705,
+          "direction": [
+            0.7555158698898676,
+            -0.18806322251296193,
+            -0.62755716447396
+          ],
+          "frequency": 7.94976,
+          "phase": 1.0693849792782126
+        },
+        {
+          "amplitude": 0.09085777140799917,
+          "direction": [
+            0.8131747079908342,
+            -0.5601968920202536,
+            -0.1578807665767735
+          ],
+          "frequency": 14.468563200000002,
+          "phase": -2.5602416086415403
+        },
+        {
+          "amplitude": 0.05633181827295948,
+          "direction": [
+            -0.5404352984448924,
+            0.37560042850728903,
+            -0.7528970755023032
+          ],
+          "frequency": 26.332785024000003,
+          "phase": -2.2804899601692976
+        },
+        {
+          "amplitude": 0.03492572732923488,
+          "direction": [
+            0.19777744579676537,
+            0.27926851202195213,
+            0.9396239567652328
+          ],
+          "frequency": 47.92566874368001,
+          "phase": -0.9585862407889403
+        },
+        {
+          "amplitude": 0.021653950944125627,
+          "direction": [
+            0.15060617713277308,
+            0.6821487140416472,
+            0.7155354018780474
+          ],
+          "frequency": 87.22471711349762,
+          "phase": -1.6037558979484727
+        },
+        {
+          "amplitude": 0.013425449585357888,
+          "direction": [
+            -0.22852583954036723,
+            -0.7286797130190911,
+            -0.6456019024885115
+          ],
+          "frequency": 158.74898514656567,
+          "phase": 0.25098345207162476
+        },
+        {
+          "amplitude": 0.008323778742921891,
+          "direction": [
+            -0.2445600797730392,
+            -0.6470744302215823,
+            -0.7221392172807258
+          ],
+          "frequency": 288.9231529667495,
+          "phase": 0.9573820668203901
+        },
+        {
+          "amplitude": 0.005160742820611572,
+          "direction": [
+            -0.4774138753873077,
+            -0.7641020791840782,
+            -0.4338479044253192
+          ],
+          "frequency": 525.8401383994841,
+          "phase": -0.8538217321283161
+        },
+        {
+          "amplitude": 0.0031996605487791745,
+          "direction": [
+            -0.2658214822696002,
+            -0.8898308688267755,
+            0.3708638084890171
+          ],
+          "frequency": 957.0290518870612,
+          "phase": -2.8575441908487953
+        },
+        {
+          "amplitude": 0.0019837895402430882,
+          "direction": [
+            -0.07079980843682135,
+            -0.8734056195598128,
+            -0.48181947952179044
+          ],
+          "frequency": 1741.7928744344515,
+          "phase": 1.582927056612446
+        }
+      ],
+      "relief_m": 27000.0,
+      "shape_exponent": 0.72,
+      "source_semantics": "SAME_DETERMINISTIC_HEIGHT_CONTRACT_AS_SCIENTIFIC_SURFACE_VIEW"
+    },
+    "height_above_reference_radius_m": 5636.056329818617
+  },
+  "valid_time_range": {
+    "end_s": 259200.0,
+    "interpolation": "ARCHIVE_MODEL_SPECIFIC",
+    "start_s": 0.0,
+    "time_origin": "M5A_RUN_T0"
+  },
+  "wind": {
+    "levels": [
+      {
+        "orographic_m_s": 8.486824173628422e-06,
+        "quality": "ARCHIVED",
+        "u_m_s": 0.018249150409727383,
+        "v_m_s": -0.03554707846580966,
+        "z_m": 0
+      },
+      {
+        "pressure_gradient_acceleration_m_s2": [
+          -0.013836018742491808,
+          -0.0031438003045965784
+        ],
+        "quality": "PARAMETERIZED",
+        "richardson": 23.033482089042952,
+        "shear_s_inv": 0.0022705118129535064,
+        "u_m_s": -4.88417550748711,
+        "v_m_s": -1.1531275163380725,
+        "z_m": 2214.564939426316
+      },
+      {
+        "pressure_gradient_acceleration_m_s2": [
+          -0.013174016072732364,
+          -0.012541094219954814
+        ],
+        "quality": "PARAMETERIZED",
+        "richardson": 24348.113232987005,
+        "shear_s_inv": 0.0001506404352753358,
+        "u_m_s": -4.637264864915597,
+        "v_m_s": -4.480007895655681,
+        "z_m": 24360.214333689477
+      },
+      {
+        "pressure_gradient_acceleration_m_s2": [
+          -0.01309071000429741,
+          -0.012492758950826662
+        ],
+        "quality": "PARAMETERIZED",
+        "richardson": 229720170.7215079,
+        "shear_s_inv": 1.5400996615209179e-06,
+        "u_m_s": -4.6078288147944075,
+        "v_m_s": -4.46278080123152,
+        "z_m": 46505.86372795264
+      },
+      {
+        "pressure_gradient_acceleration_m_s2": [
+          -0.012503336776463016,
+          -0.022053567099534793
+        ],
+        "quality": "PARAMETERIZED",
+        "richardson": 21494.58834730656,
+        "shear_s_inv": 0.0001531709602548276,
+        "u_m_s": -4.387128665806426,
+        "v_m_s": -7.847663801975341,
+        "z_m": 68651.5131222158
+      }
+    ],
+    "quality": "PARAMETERIZED"
+  }
+}

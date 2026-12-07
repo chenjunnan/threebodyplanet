@@ -85,20 +85,21 @@ const surfaceLayers=`
   #ifdef P236_GEOLOGY
     slope+=p231View.x*(patches-.34)*.10;
   #endif
-  float rock=smoothstep(.012,.19,slope);
+  // Mineral and sediment masks share a planet-fixed field at every mesh LOD.
+  // Warp the contour before blending so the boundary varies over several scales.
+  float ragged=(weathered-.5)*.065+(patches-.5)*.095;
+  float rock=smoothstep(.025,.205,slope+ragged);
   float primary=p231Style.x;
   float secondary=5.0;
-  float deposit=smoothstep(.38,.76,patches)*(1.0-rock);
-  float exposed=rock*.90;
-  if(deposit>exposed)secondary=10.0;
-  // The secondary material fades through the base colour wherever the masks meet.
-  float blend=max(exposed,deposit)*smoothstep(0.0,.18,abs(deposit-exposed));
+  float deposit=smoothstep(.33,.76,patches+(weathered-.5)*.18)*(1.0-rock);
+  float blend=rock*.92;
+  vec3 sedimentTint=mix(vec3(1.),vec3(1.09,1.04,.92),deposit*.78);
   if(p231Style.y>.12){
-    primary=8.0;secondary=7.0;
+    primary=8.0;secondary=7.0;sedimentTint=vec3(1.);
     blend=smoothstep(.14,.87,patches*.55+weathered*.45+p231Style.y*.21);
   }
   if(p231Style.z>.04){secondary=9.0;blend=max(blend,p231Style.z);}
-  if(p231View.y>=0.0){primary=p231View.y;secondary=primary;blend=0.0;}
+  if(p231View.y>=0.0){primary=p231View.y;secondary=primary;blend=0.0;sedimentTint=vec3(1.);}
   float farWeight=smoothstep(6000.0,55000.0,reach);
   float textureWeight=(1.0-.66*farWeight)*(1.0-smoothstep(220000.0,3100000.0,reach));
   vec3 warp=vec3(patches-.5,weathered-.5,broad-.5);
@@ -150,13 +151,14 @@ const fastSurfaceFragment=`
     #ifdef P235_NEAR_NORMAL
       float micro=1.0-smoothstep(64.0,576.0,reach);
       if(micro>0.0){
-        vec2 normalUV=blend>.5?secondaryUV:primaryUV;
-        vec3 offset=p235NormalOffset(textureLod(p231Normal,normalUV,mip).rgb,flatAxis,planetNormal);
-        normalW=normalize(normalW+micro*.72*abs(2.0*blend-1.0)*p235PlanetToWorld(offset));
+        vec3 sampleNormal=textureLod(p231Normal,primaryUV,mip).rgb;
+        if(blend>.002)sampleNormal=mix(sampleNormal,textureLod(p231Normal,secondaryUV,mip).rgb,blend);
+        vec3 offset=p235NormalOffset(sampleNormal,flatAxis,planetNormal);
+        normalW=normalize(normalW+micro*.72*p235PlanetToWorld(offset));
       }
     #endif
   }
-  baseColor.rgb*=tint*macro*1.46;
+  baseColor.rgb*=tint*sedimentTint*macro*1.46;
 `;
 
 export function surfaceFragment(pbr:boolean){
@@ -186,19 +188,24 @@ export function surfaceFragment(pbr:boolean){
           }
           texel+=w[axis]*color;
           if(micro>0.0){
-            float slot=blend>.5?secondary:primary;
-            bump+=w[axis]*p235NormalOffset(p235TileOnAxis(p231Normal,nearPoint,dx,dy,slot,axis),axis,planetNormal);
-            orm+=w[axis]*p235TileOnAxis(p231ORM,nearPoint,dx,dy,slot,axis);
+            vec3 normalTexel=p235TileOnAxis(p231Normal,nearPoint,dx,dy,primary,axis);
+            vec3 materialTexel=p235TileOnAxis(p231ORM,nearPoint,dx,dy,primary,axis);
+            if(blend>.002){
+              normalTexel=mix(normalTexel,p235TileOnAxis(p231Normal,nearPoint,dx,dy,secondary,axis),blend);
+              materialTexel=mix(materialTexel,p235TileOnAxis(p231ORM,nearPoint,dx,dy,secondary,axis),blend);
+            }
+            bump+=w[axis]*p235NormalOffset(normalTexel,axis,planetNormal);
+            orm+=w[axis]*materialTexel;
           }
         }
         if(micro>0.0){
-          normalW=normalize(normalW+micro*.77*abs(2.0*blend-1.0)*p235PlanetToWorld(bump));
-          p235SurfaceOrm=mix(p235SurfaceOrm,orm,micro*abs(2.0*blend-1.0));
+          normalW=normalize(normalW+micro*.77*p235PlanetToWorld(bump));
+          p235SurfaceOrm=mix(p235SurfaceOrm,orm,micro);
         }
       #else
         texel=p235TileOnAxis(p231Color,nearPoint,dx,dy,primary,flatAxis);
       #endif
     }
-    surfaceAlbedo*=toLinearSpace(mix(tint,texel,textureWeight)*macro)*1.57*mix(.72,1.0,p235SurfaceOrm.r);
+    surfaceAlbedo*=toLinearSpace(mix(tint,texel,textureWeight)*sedimentTint*macro)*1.57*mix(.72,1.0,p235SurfaceOrm.r);
   `;
 }

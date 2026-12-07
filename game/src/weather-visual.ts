@@ -5,6 +5,7 @@ import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 
 import type { EnvironmentPoint } from './api';
 import { environmentField, weatherState } from './environment';
+import { NO_SURFACE_FOG,surfaceFog } from './surface-fog';
 
 const PARTICLE_TEXTURE = (
   'data:image/svg+xml,' +
@@ -21,7 +22,8 @@ export class WeatherVisual {
   private weatherRate=0;
   private airHaze=0;
   private clearance=0;
-  private archiveFog=0;
+  private wantedFog=NO_SURFACE_FOG;
+  private currentFog=NO_SURFACE_FOG;
   private quality=1.5;
 
   constructor(private readonly scene: Scene, private readonly reference=false) {
@@ -58,12 +60,10 @@ export class WeatherVisual {
       playerPosition.y + 20,
       playerPosition.z,
     );
-    const fog=weather.events.includes('FOG');
-    const extinction=weather.quality==='UNAVAILABLE'?0:(fog ? .011 : 0)+
-      Math.min(.006,(precipitation??0)*3)+Math.max(0,cloud-.45)*.00022;
     const pressure=environmentField(environment,'surface_pressure').value??0;
     this.airHaze=this.reference||pressure<=0?0:Math.min(.00018,.000033*Math.sqrt(pressure/101325));
-    this.archiveFog=extinction;
+    this.wantedFog=this.reference?NO_SURFACE_FOG:surfaceFog(environment);
+    if(pressure<=0)this.currentFog=NO_SURFACE_FOG;
     this.applyFog();
     if (pressure <= 0 || precipitation === null || precipitation <= 0
         || weather.quality === 'UNAVAILABLE') {
@@ -106,15 +106,25 @@ export class WeatherVisual {
     this.applyFog();
   }
   private applyFog(){
-    // Archived weather is a surface column. Keep its haze close to the ground
-    // instead of filling the entire regional view with surface extinction.
-    const density=this.archiveFog*Math.exp(-this.clearance/65)+this.heightHaze*(this.quality===2?.64:1);
+    // Global fog describes molecular haze. Local ground mist uses a bounded shader path.
+    const density=this.heightHaze*(this.quality===2?.64:1);
     this.scene.fogMode=density>0?Scene.FOGMODE_EXP2:Scene.FOGMODE_NONE;
     this.scene.fogDensity=density;
   }
   get heightHaze(){return this.airHaze*Math.exp(-this.clearance/3200)}
 
-  tick(playerPosition:Vector3){
+  get groundFog(){return this.currentFog;}
+
+  tick(playerPosition:Vector3,dt:number){
+    const target=this.wantedFog,previous=this.currentFog;
+    const weight=1-Math.exp(-dt/.55);
+    const opacity=previous.opacity+(target.opacity-previous.opacity)*weight;
+    if(opacity<.0001&&!target.opacity)this.currentFog=NO_SURFACE_FOG;
+    else{
+      const from=previous.rangeM>0?previous:target,to=target.rangeM>0?target:previous;
+      this.currentFog={opacity,rangeM:from.rangeM+(to.rangeM-from.rangeM)*weight,
+        heightM:from.heightM+(to.heightM-from.heightM)*weight};
+    }
     const emitter=this.precipitation.emitter as Vector3;
     emitter.set(playerPosition.x,playerPosition.y+6,playerPosition.z);
   }

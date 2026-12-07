@@ -197,6 +197,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
 
     def _headers(
         self, status: HTTPStatus, content_type: str, length: int, *, game: bool = False,
+        metadata: dict[str, str] | None = None,
     ) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -210,13 +211,16 @@ class ConsoleHandler(BaseHTTPRequestHandler):
             + (" 'wasm-unsafe-eval'" if game else "") + "; style-src 'self'; "
             "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'",
         )
+        for name, value in (metadata or {}).items():
+            self.send_header(name, value)
         self.end_headers()
 
     def _respond(
         self, status: HTTPStatus, content_type: str, body: bytes, *, game: bool = False,
+        metadata: dict[str, str] | None = None,
     ) -> None:
         try:
-            self._headers(status, content_type, len(body), game=game)
+            self._headers(status, content_type, len(body), game=game, metadata=metadata)
             self.wfile.write(body)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             self.close_connection = True
@@ -334,6 +338,38 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                         "readiness": info, "scenario": scenario, "environment": point,
                         "bodies": query_body_metadata(source),
                     })
+                return
+            world_resource = re.fullmatch(
+                r"/api/v1/worlds/([^/]+)/(manifest|snapshot|orbit-field)", path,
+            )
+            if world_resource:
+                from threebody.web.world_service import orbit_field, world_manifest, world_snapshot
+
+                run_id, operation = unquote(world_resource[1]), world_resource[2]
+                require_available(self.artifact_root, run_id)
+                params = parse_qs(parts.query, keep_blank_values=True, strict_parsing=True)
+                if any(len(values) != 1 for values in params.values()):
+                    raise ValueError("INVALID_QUERY: repeated parameter")
+                coordinates = ("t_s", "latitude_deg", "longitude_deg")
+                if operation == "manifest" and not params:
+                    self._json(HTTPStatus.OK, world_manifest(self.artifact_root, run_id))
+                elif operation == "snapshot" and params.keys() == set(coordinates):
+                    self._json(HTTPStatus.OK, world_snapshot(
+                        self.artifact_root, run_id,
+                        *(float(params[key][0]) for key in coordinates),
+                    ))
+                elif operation == "orbit-field" and params.keys() <= {"offset", "limit", "sha256"}:
+                    descriptor, payload = orbit_field(
+                        self.artifact_root, run_id,
+                        int(params.get("offset", ["0"])[0]), int(params.get("limit", ["4096"])[0]),
+                    )
+                    if "sha256" in params and params["sha256"][0] != descriptor["payload_sha256"]:
+                        raise ValueError("PAYLOAD_HASH_MISMATCH")
+                    self._respond(HTTPStatus.OK, "application/octet-stream", payload, metadata={
+                        "X-Threebody-Field": json.dumps(descriptor, separators=(",", ":")),
+                    })
+                else:
+                    raise ValueError("INVALID_QUERY")
                 return
             if path == "/api/v1/game/worlds":
                 self._json(
