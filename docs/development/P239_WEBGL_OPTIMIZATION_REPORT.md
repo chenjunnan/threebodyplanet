@@ -7,3 +7,5 @@ Shader 跳过零消光和零透明度样点，从而避开这些点的三恒星�
 [性能证据](P239_PERFORMANCE_REPORT.md)
 
 [云带前后](p239-evidence/before-after/A07-comparison.jpg) · [落日前后](p239-evidence/before-after/A04-comparison.jpg) · [轨道前后](p239-evidence/before-after/T03-comparison.jpg) · [八景原始截图及来源](p239-evidence/webgl/)
+
+A04 用实际飞行控制完成了地面起飞、进入诊断云层和返地。Low，录屏 960×600、50.76 秒，峰值取证离地约 2080 m。该片段未包含轨道长航。[实机连续录屏](p239-evidence/flight/A04-continuous.webm) · [阶段画面及来源](p239-evidence/flight/)
