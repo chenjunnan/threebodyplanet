@@ -21,7 +21,7 @@ export class TerrainAppearance {
 
   constructor(scene:Scene,assets:AssetManager,seed:number,gravity:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
     this.surface=new SurfaceLibrary(scene,assets,seed,true,textures,normalDetail);
-    this.water=new StandardMaterial('coast-surface',scene);
+    this.water=new StandardMaterial('coast-surface',scene,true);
     this.water.backFaceCulling=false;
     this.water.twoSidedLighting=true;
     this.water.maxSimultaneousLights=5;

@@ -77,15 +77,15 @@ export class SurfaceLibrary {
   private pending:Promise<void>=Promise.resolve();
   private marker={quality:'base',format:'fallback',textureBytes:0,normalDetail:false};
   constructor(private readonly scene:Scene,private readonly assets:AssetManager,private readonly seed:number,landscape=false,private readonly textures=true,private readonly normalDetail=true){
-    this.material=new PBRMaterial('multi-scale-regolith',scene);
+    this.material=new PBRMaterial('multi-scale-regolith',scene,true);
     this.material.roughness=.87;this.material.metallic=0.;this.material.albedoColor.set(.59,.53,.47);
     this.material.backFaceCulling=false;
     this.material.transparencyMode=Material.MATERIAL_OPAQUE;
     this.material.maxSimultaneousLights=5;this.material.directIntensity=.88;
-    this.placeholder=RawTexture.CreateRGBTexture(new Uint8Array([220,220,220]),1,1,scene);
+    this.placeholder=RawTexture.CreateRGBATexture(new Uint8Array([220,220,220,255]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
     this.cloudShadows=landscape?[new CloudGroundShadow(this.material,true)]:[];
-    this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene):null;
+    this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene,true):null;
     if(this.fast){
       this.fast.backFaceCulling=false;this.fast.transparencyMode=Material.MATERIAL_OPAQUE;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;

@@ -1,13 +1,13 @@
-import {graphicsCapabilities} from './graphics-capabilities';
+import {createGraphics,requestedBackend} from './graphics-engine';
 import {PROFILE_EFFECTS,selectedProfile} from './graphics-profile';
 import buildVersion from '../package.json';
+import {validateManifest,type WorldManifest} from './world-contract';
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
-import {Engine} from '@babylonjs/core/Engines/engine';
 import {Light} from '@babylonjs/core/Lights/light';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
 import {Vector3} from '@babylonjs/core/Maths/math';
 import {Scene} from '@babylonjs/core/scene';
-import {bodies,environmentPoint,spectralLighting,worldReadiness,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness,type Body,type TrajectoryPoint} from './api';
+import {bodies,environmentPoint,spectralLighting,worldReadiness,worldManifest,listRuns,scenario,trajectory,type EnvironmentPoint,type OpticalView,type Scenario,type WorldReadiness,type Body,type TrajectoryPoint} from './api';
 import {environmentField,formatField,surfaceStyle,weatherState} from './environment';
 import {OpticalSkyVisual} from './optics-visual';
 import {length,localToEcef,normalize,sub,wrapLongitudeDeg,type Vec3} from './physics';
@@ -34,6 +34,7 @@ import type { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/Ren
 
 interface Ui{canvas:HTMLCanvasElement;chooser:HTMLElement;runs:HTMLSelectElement;state:HTMLElement;hud:HTMLElement;map:HTMLElement;crosshair:HTMLElement;time:HTMLInputElement;timeText:HTMLElement;play:HTMLButtonElement;speed:HTMLSelectElement;movementSpeed:HTMLSelectElement;quality:HTMLSelectElement}
 type Metrics=ReturnType<PerformanceMonitor['snapshot']>;
+type Graphics=Awaited<ReturnType<typeof createGraphics>>;
 declare const __GAME_GIT_COMMIT__:string;
 declare global {
  interface Window {
@@ -90,6 +91,9 @@ function makeUi(root:HTMLElement):Ui{
   '<option value="1.5" selected>中</option><option value="2">低</option></select></label> ',
   '<label><input id="adaptive-resolution" type="checkbox"> 自适应分辨率</label> ',
   '<a id="restart-performance">性能诊断</a> ',
+  '<label>渲染后端 <select id="graphics-backend"><option value="webgl">WebGL2</option>',
+  '<option value="webgpu">WebGPU</option><option value="auto">Auto</option></select></label> ',
+  '<small id="graphics-backend-state"></small> ',
   '<label>手持外观 <select id="hand-art"><option value="scanner">扫描仪</option>',
   '<option value="lamp">照明设备</option><option value="none">空手</option></select></label>',
   '<label>移动速度 <select id="movement-speed"><option value="1" selected>1×</option>',
@@ -127,7 +131,7 @@ interface Observation {
  elevation:number;azimuth:number;
 }
 class Game{
- private engine:Engine;private scene:Scene;private camera:FreeCamera;
+ private engine:Graphics['engine'];private scene:Scene;private camera:FreeCamera;
  private astronaut:Astronaut;private cameraArm:ThirdPersonCamera;private readonly motion=new PlayerMotion();
  private lamp:SpotLight;private assets:AssetManager;
  private readonly flight=new Flight();
@@ -158,7 +162,7 @@ class Game{
  private readonly reference=this.artOptions.get('mode')==='optics-reference';
  private readonly disabledEffects=selectedProfile(this.artOptions);
  private readonly detailedMetrics=this.artOptions.get('diagnostics')==='1';
- private graphics:ReturnType<typeof graphicsCapabilities>;
+ private graphics:Graphics['capabilities'];
  private readonly profile=new Set((this.artOptions.get('profile')??'').split(',').filter(Boolean));
  private post:DefaultRenderingPipeline|null=null;
  private clouds:CloudVisual|null=null;
@@ -179,6 +183,7 @@ class Game{
  private readonly lifetime=new AbortController();
  private terrain!:TerrainManager;private weather!:WeatherVisual;private sc!:Scenario;
  private optics:OpticalSkyVisual;private hash='';
+ private manifest!:WorldManifest;
  private t=0;private startT=0;private endT=0;private lat=0;private lon=0;
  private first=false;private playing=true;private hudVisible=true;private keys=new Set<string>();
  private env:EnvironmentPoint|null=null;private lastEnv=-Infinity;private serial=0;private pending=false;
@@ -187,11 +192,9 @@ class Game{
  private groundReference=0;
  private worldElevation=0;
  constructor(private readonly world:WorldReadiness,private ui:Ui,
-   private readonly observation:Observation|null){
+   private readonly observation:Observation|null,graphics:Graphics){
 
-  const multisample=this.artOptions.get('msaa')==='1';
-  this.engine=new Engine(ui.canvas,multisample,{preserveDrawingBuffer:false,stencil:false});
-  this.graphics=graphicsCapabilities(this.engine,ui.canvas,'webgl',null);
+  this.engine=graphics.engine;this.graphics=graphics.capabilities;ui.canvas=graphics.canvas;
   this.scene=new Scene(this.engine);this.scene.clearColor.set(0,0,0,1);
   this.assets=new AssetManager(this.scene);
   this.camera=new FreeCamera('camera',new Vector3(0,4,-8),this.scene);this.camera.minZ=.05;this.camera.maxZ=500000;this.camera.fov=1.05;
@@ -204,12 +207,25 @@ class Game{
   this.shadows=new ShadowProxies(this.scene);
   this.monitor=new PerformanceMonitor(this.scene,this.detailedMetrics);
   this.optics=new OpticalSkyVisual(this.scene,this.reference||this.profile.has('sky'));this.controls();
+  this.engine.onContextLostObservable.add(()=>{
+   get('#graphics-backend-state').textContent=this.engine.isWebGPU?'WEBGPU_DEVICE_LOST':'WEBGL_CONTEXT_LOST';
+   if(!this.engine.isWebGPU)return;
+   const fallback=new URL(location.href);
+   fallback.searchParams.set('backend','webgl');
+   fallback.searchParams.set('run',this.id);fallback.searchParams.set('enter','1');
+   fallback.searchParams.set('recovered','WEBGPU_DEVICE_LOST');
+   location.replace(fallback.href);
+  });
  }
  get id(){return this.world.run_id}
  async init(){
-  const [meta,track]=await Promise.all([bodies(this.id),trajectory(this.id)]);
-  const coverage=this.world.coverage_s;
-  if(!track.samples.length||!coverage)throw Error('缺少可玩科学归档');
+  const [meta,track,manifest]=await Promise.all([
+   bodies(this.id),trajectory(this.id),worldManifest(this.id,this.lifetime.signal),
+  ]);
+  this.manifest=validateManifest(manifest,this.world);
+  const range=this.manifest.scientific_time_range;
+  const coverage=[range.start_s,range.end_s] as const;
+  if(!track.samples.length)throw Error('缺少可玩科学归档');
   this.hash=meta.initial_state_sha256;this.starBodies=meta.bodies;
   this.startT=Math.max(coverage[0],track.range_start_s);
   this.endT=Math.min(coverage[1],track.range_end_s);
@@ -230,7 +246,8 @@ class Game{
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
   if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
-   this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed);
+   this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed,
+    this.artOptions.get('compute')!=='0');
    this.clouds.setVolumeVisible(!this.disabledEffects.has('cloud-volume'));
    this.clouds.setSelfShadow(!this.disabledEffects.has('cloud-self-shadow'));
   }
@@ -262,6 +279,25 @@ class Game{
   get('#name').textContent=this.world.name+' · '+this.id+(this.observation?' · 科学观察':'');
   await Promise.all([this.refresh(true),this.terrain.prepare(this.lat,this.lon)]);
   this.lastFrame=performance.now();
+  const backend=get<HTMLSelectElement>('#graphics-backend');
+  backend.value=this.graphics.backendRequested;
+  const backendState=get('#graphics-backend-state');
+  backendState.textContent=this.graphics.backendActive+
+   (this.graphics.fallbackReason?' · '+this.graphics.fallbackReason:'');
+  const backendUrl=(requested:string)=>{
+   const target=new URL(location.href);
+   target.searchParams.set('backend',requested);
+   target.searchParams.delete('recovered');
+   target.searchParams.set('run',this.id);
+   target.searchParams.set('enter','1');
+   return target;
+  };
+  backend.addEventListener('change',()=>{
+   this.save();location.href=backendUrl(backend.value).href;
+  },{signal:this.lifetime.signal});
+  this.engine.onContextRestoredObservable.add(()=>{
+   backendState.textContent=this.graphics.backendActive;
+  });
   this.monitor.markReady();
   const perfLink=get<HTMLAnchorElement>('#restart-performance');
   const perfUrl=new URL(location.href);
@@ -299,6 +335,9 @@ class Game{
   this.saveTimer=window.setInterval(()=>this.save(),5000);
   this.availabilityTimer=window.setInterval(()=>void this.checkAvailability(),7000);
   addEventListener('focus',()=>void this.checkAvailability(),{signal:this.lifetime.signal});
+  document.addEventListener('visibilitychange',()=>{
+   this.lastFrame=performance.now();this.holdInput();
+  },{signal:this.lifetime.signal});
   addEventListener('beforeunload',()=>this.save(),{signal:this.lifetime.signal});
   this.exploration.show(true);
   get<HTMLAnchorElement>('#science-link').onclick=()=>{
@@ -764,6 +803,7 @@ class Game{
  }
  private frame(){
   const started=performance.now(),interval=started-this.lastFrame;
+  if(document.hidden){this.lastFrame=started;return}
   const elapsed=interval/1000;
   const dt=Math.min(.05,elapsed);this.lastFrame=started;
   if(this.playing&&!document.hidden){
@@ -933,7 +973,7 @@ class Game{
    runId:this.id,latitudeDeg:this.lat,longitudeDeg:this.lon,terrainMeshes:this.terrain.meshCount,
    simulationTimeS:this.t,terrainHash:this.sc.terrain_contract_sha256,observation:!!this.observation,
    uniqueTileKeys:this.terrain.meshCount,environmentHash:this.env?String(this.env.result_sha256??''):null,
-   webGlVersion:this.engine.webGLVersion,firstPerson:this.first,elevationM:this.worldElevation,
+   webGlVersion:'webGLVersion' in this.engine?this.engine.webGLVersion:0,firstPerson:this.first,elevationM:this.worldElevation,
    observerHeightM:this.observerHeight(),viewPitchDeg:-this.camera.rotation.x*180/Math.PI,
    fovDeg:this.camera.fov*180/Math.PI,optics:this.optics.diagnostics(),
    movement:this.motion.state,feetM:this.motion.feetM,speedMps:this.motion.speed,
@@ -969,7 +1009,7 @@ class Game{
   return {
    schema_version:'p239-performance-report-v1',gameVersion:buildVersion.version,gitCommit:__GAME_GIT_COMMIT__,
    world:{worldId:this.world.world_id,revisionId:this.world.revision_id,runId:this.world.run_id,
-    initialStateSha256:this.hash,environmentSha256:this.sc.integrated_environment_result_sha256,
+    orbitSha256:this.manifest.orbit_sha256,initialStateSha256:this.hash,environmentSha256:this.sc.integrated_environment_result_sha256,
     terrainSha256:this.sc.terrain_contract_sha256},
    observation:{t_s:this.t,latitude_deg:this.lat,longitude_deg:this.lon,altitude_m:this.observerHeight(),
     camera:window.__P1_DIAGNOSTICS__?.renderCamera},quality:this.quality,
@@ -1065,7 +1105,31 @@ export async function start(root:HTMLElement){
      throw Error('链接中的世界版本已经变化，请返回管理页刷新');
    const observation=observationFromUrl(requested===world.run_id?url:new URLSearchParams(),
     world.coverage_s);
-   game=new Game(world,ui,observation);await game.init();
+   const requestedGraphics=requestedBackend(url.get('backend'));
+   let graphics=await createGraphics(ui.canvas,requestedGraphics,url.get('msaa')==='1');
+   if(url.get('recovered')==='WEBGPU_DEVICE_LOST'){
+    graphics.capabilities.backendRequested='webgpu';
+    graphics.capabilities.fallbackReason='WEBGPU_DEVICE_LOST';
+   }
+   const initialize=async()=>{
+    ui.canvas=graphics.canvas;
+    try{
+     game=new Game(world,ui,observation,graphics);await game.init();
+    }catch(error){
+     if(game)game.dispose();else graphics.engine.dispose();
+     game=undefined;
+     throw error;
+    }
+   };
+   try{await initialize()}catch(error){
+    if(!graphics.engine.isWebGPU)throw error;
+    const replacement=ui.canvas.cloneNode(false) as HTMLCanvasElement;
+    ui.canvas.replaceWith(replacement);
+    graphics=await createGraphics(replacement,'webgl',url.get('msaa')==='1');
+    graphics.capabilities.backendRequested=requestedGraphics;
+    graphics.capabilities.fallbackReason='WEBGPU_SCENE_INIT_FAILED: '+String(error);
+    await initialize();
+   }
    entered=true;window.clearInterval(timer);
    ui.chooser.hidden=true;ui.hud.hidden=false;ui.map.hidden=false;ui.crosshair.hidden=false;
    get('#settings').hidden=false;
