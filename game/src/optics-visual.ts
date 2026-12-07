@@ -1,3 +1,4 @@
+import { RenderingGroup } from '@babylonjs/core/Rendering/renderingGroup';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
@@ -95,6 +96,13 @@ export class OpticalSkyVisual {
   constructor(private readonly scene: Scene,private readonly reference=false) {
     this.presentation=new SkyPresentation(scene,reference);
     this.spectralView=new SpectralSkyView(scene);
+    // Draw the full-screen background before any opaque terrain or stars.
+    // A synthetic depth near the far plane can overlap real horizon geometry.
+    scene.setRenderingOrder(0,(first,second)=>{
+      const firstSky=first.getMesh().metadata?.skyBackground===true;
+      const secondSky=second.getMesh().metadata?.skyBackground===true;
+      return Number(secondSky)-Number(firstSky)||RenderingGroup.PainterSortCompare(first,second);
+    });
     this.output=new LinearSceneOutput(scene,scene.activeCamera!);
     this.ambient = new HemisphericLight('molecular-sky', Vector3.Up(), scene);
     this.ambient.intensity = 0;

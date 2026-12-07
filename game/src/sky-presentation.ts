@@ -1,3 +1,4 @@
+import { Constants } from '@babylonjs/core/Engines/constants';
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Vector2, Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -10,7 +11,7 @@ const vertexSource=`
   precision highp float;
   attribute vec3 position;
   varying vec2 screen;
-  void main(){ screen=position.xy*2.0; gl_Position=vec4(screen,0.999999,1.0); }
+  void main(){ screen=position.xy*2.0; gl_Position=vec4(screen,1.0,1.0); }
 `;
 const fragmentSource=`
   precision highp float;
@@ -49,6 +50,9 @@ export class SkyPresentation {
       attributes:['position'],uniforms:['sky','viewVertical','halo0','halo1','halo2'],
     });
     this.material.backFaceCulling=false;this.material.disableDepthWrite=true;
+    this.material.depthFunction=Constants.ALWAYS;
+    this.mesh.metadata={skyBackground:true};
+    this.mesh.layerMask=0x0fffffff;
     this.mesh.material=this.material;
     this.mesh.setEnabled(!this.reference);
   }

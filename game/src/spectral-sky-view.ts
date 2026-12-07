@@ -22,12 +22,12 @@ const vertexSource = `
   precision highp float;
   attribute vec3 position;
   varying vec2 screen;
-  void main(){screen=position.xy*2.0;gl_Position=vec4(screen,0.999999,1.0);}
+  void main(){screen=position.xy*2.0;gl_Position=vec4(screen,1.0,1.0);}
 `;
 const fragmentSource = `
   precision highp float;
   varying vec2 screen;
-  uniform sampler2D radiance;
+  uniform highp sampler2D radiance;
   uniform vec3 east,up,forward;
   uniform vec2 rayScale;
   uniform float whitePoint;
@@ -41,8 +41,8 @@ const fragmentSource = `
     vec3 ray=normalize(forward+east*screen.x*rayScale.x+up*screen.y*rayScale.y);
     float azimuth=atan(ray.x,ray.z)/6.283185307;
     float elevation=asin(clamp(ray.y,-1.,1.))/1.570796327;
-    vec2 uv=vec2(fract(azimuth),.5+.5*sign(elevation)*sqrt(abs(elevation)));
-    vec3 linear=max(vec3(0.),texture2D(radiance,uv).rgb);
+    vec2 uv=vec2(azimuth,.5+.5*sign(elevation)*sqrt(abs(elevation)));
+    vec3 linear=max(vec3(0.),textureLod(radiance,uv,0.).rgb);
     vec3 mapped=linear/(whitePoint+max(linear.r,max(linear.g,linear.b)));
     gl_FragColor=vec4(linearOutput>.5?linear/whitePoint:srgb(mapped),1.);
   }
@@ -62,6 +62,9 @@ export class SpectralSkyView {
     });
     this.material.backFaceCulling=false;
     this.material.disableDepthWrite=true;
+    this.material.depthFunction=Constants.ALWAYS;
+    this.mesh.metadata={skyBackground:true};
+    this.mesh.layerMask=0x0fffffff;
     this.mesh.material=this.material;
     this.mesh.isPickable=false;
     this.mesh.alwaysSelectAsActiveMesh=true;
