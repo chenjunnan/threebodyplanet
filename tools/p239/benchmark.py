@@ -13,11 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
 
 from p237.capture import diagnostic_hook  # noqa: E402
-from p238_bis.capture import SCENES  # noqa: E402
+from p239.scenes import SCENES  # noqa: E402
 from test_m5b_browser import _live_server, sync_playwright  # noqa: E402
 from test_p2_gameplay import wait_game  # noqa: E402
 
-SCENES = {key: value for key, value in SCENES.items() if key not in {"A03", "T04"}}
 QUALITIES = {"low": "2", "medium": "1.5", "high": "1", "ultra": "0.85"}
 
 

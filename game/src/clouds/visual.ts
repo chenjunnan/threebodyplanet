@@ -4,6 +4,8 @@ import {RawTexture3D} from '@babylonjs/core/Materials/Textures/rawTexture3D';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
 import {Vector2,Vector3} from '@babylonjs/core/Maths/math.vector';
+import type {Engine} from '@babylonjs/core/Engines/engine';
+import type {WebGPUEngine} from '@babylonjs/core/Engines/webgpuEngine';
 import type {Scene} from '@babylonjs/core/scene';
 import {Constants} from '@babylonjs/core/Engines/constants';
 import type {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
@@ -159,7 +161,9 @@ const shader={
    float footprint=smoothstep(threshold,threshold+.15,n);
    float bell=mix(6.*level*(1.-level),pow(sin(3.14159265*level),2.)*1.98,ice);
    float extinction=f.w*bell*regional*2.1*footprint/max(1.e-6,f.y-f.x);
+   if(extinction<=0.)continue;
    float alpha=1.-exp(-min(18.,extinction*stepSize));
+   if(alpha<=0.)continue;
    if(alpha>.002&&first<0.)first=t;
    float horizon=-sqrt(max(0.,1.-1./dot(p,p)));
    vec3 sunAngles=vec3(dot(radial,light0),dot(radial,light1),dot(radial,light2));
@@ -183,7 +187,11 @@ const shader={
   vec3 fixedP=(viewer+direction*first)/outer;
   vec3 local=vec3(dot(fixedP,east),dot(fixedP,up),dot(fixedP,north));
   vec4 clip=worldViewProjection*vec4(local,1.);
-  gl_FragDepth=clamp(.5*(clip.z/clip.w+1.),0.,1.);
+  #ifdef HALF_Z_RANGE
+   gl_FragDepth=clamp(clip.z/clip.w,0.,1.);
+  #else
+   gl_FragDepth=clamp(.5*(clip.z/clip.w+1.),0.,1.);
+  #endif
   {
    gl_FragColor=vec4((debugView==0?light:debugColor)/max(.001,1.-trans),1.-trans);
   }
@@ -199,12 +207,22 @@ export class CloudVisual {
  private weather:RawTexture;
  private detail:RawTexture3D;
  private detailEdge=1;
+ private detailTask=0;
+ private computeMode='CPU_WORKER';
+ private computeMs:number|null=null;
+ private disposed=false;
  private worker:Worker|null=null;
  private fieldMask:string|null=null;
  private atlasKey='';
  private workerId=0;
  private requestedAt=0;
  private atlasMs:number|null=null;
+ private atlasUploadCpuMs:number|null=null;
+ private atlasMipmapCpuMs:number|null=null;
+ private upload:{id:number;data:Uint8Array;width:number;height:number;row:number;
+  texture:RawTexture|null;cpuMs:number}|null=null;
+ private static readonly uploadBudget=512*1024;
+ private lastAtlasUploadBytes:number|null=null;
  private noiseMs:number|null=null;
  private ready=false;
  private atlasFailure:string|null=null;
@@ -214,10 +232,11 @@ export class CloudVisual {
  private cloudTop=0;
  private visible=true;
  private raySteps=24;
- constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number){
+ constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number,private readonly compute=true){
   this.mesh=MeshBuilder.CreateSphere('archived-cloud-volume',{diameter:2,segments:96},scene);
   this.material=new ShaderMaterial('p237-cloud-volume',scene,shader,{
    attributes:['position'],
+   defines:scene.getEngine().isNDCHalfZRange?['HALF_Z_RANGE']:[],
    uniforms:['worldViewProjection','east','up','north','viewer','light0','light1','light2','lightPower',
     'starColor0','starColor1','starColor2','skyFill',
     'radiusM','outer','phaseTime','pixelAngle','gridSize','raySteps','linearCloudMap','atlasReady','debugView','selfShadow'],
@@ -258,23 +277,88 @@ export class CloudVisual {
    winds.set([cell.wind_east_m_s??0,cell.wind_north_m_s??0,0,1],cell.cell_id*4);
    phases.set([255,cell.species_candidate==='C02'?255:0,0,255],cell.cell_id*4);
   }
-  this.map?.dispose();
   const sampling=this.scene.getEngine().getCaps().textureFloatLinearFiltering?
    Texture.BILINEAR_SAMPLINGMODE:Texture.NEAREST_SAMPLINGMODE;
-  this.map=RawTexture.CreateRGBATexture(field,w,h,this.scene,false,false,sampling,
-   Constants.TEXTURETYPE_FLOAT);
-  this.map.wrapU=Texture.WRAP_ADDRESSMODE;this.map.wrapV=Texture.CLAMP_ADDRESSMODE;
-  this.winds?.dispose();
-  this.winds=RawTexture.CreateRGBATexture(winds,w,h,this.scene,false,false,sampling,
-   Constants.TEXTURETYPE_FLOAT);
-  this.winds.wrapU=Texture.WRAP_ADDRESSMODE;this.winds.wrapV=Texture.CLAMP_ADDRESSMODE;
-  this.material.setTexture('windMap',this.winds);
-  this.phase?.dispose();
-  this.phase=RawTexture.CreateRGBATexture(phases,w,h,this.scene,false,false,Texture.NEAREST_SAMPLINGMODE);
-  this.phase.wrapU=Texture.WRAP_ADDRESSMODE;this.phase.wrapV=Texture.CLAMP_ADDRESSMODE;
-  this.material.setTexture('phaseMap',this.phase);
+  if(this.map?.getSize().width===w&&this.map.getSize().height===h&&this.winds&&this.phase){
+   this.map.update(field);this.winds.update(winds);this.phase.update(phases);
+  }else{
+   this.map?.dispose();this.winds?.dispose();this.phase?.dispose();
+   this.map=RawTexture.CreateRGBATexture(field,w,h,this.scene,false,false,sampling,
+    Constants.TEXTURETYPE_FLOAT);
+   this.map.wrapU=Texture.WRAP_ADDRESSMODE;this.map.wrapV=Texture.CLAMP_ADDRESSMODE;
+   this.winds=RawTexture.CreateRGBATexture(winds,w,h,this.scene,false,false,sampling,
+    Constants.TEXTURETYPE_FLOAT);
+   this.winds.wrapU=Texture.WRAP_ADDRESSMODE;this.winds.wrapV=Texture.CLAMP_ADDRESSMODE;
+   this.material.setTexture('windMap',this.winds);
+   this.phase=RawTexture.CreateRGBATexture(phases,w,h,this.scene,false,false,Texture.NEAREST_SAMPLINGMODE);
+   this.phase.wrapU=Texture.WRAP_ADDRESSMODE;this.phase.wrapV=Texture.CLAMP_ADDRESSMODE;
+   this.material.setTexture('phaseMap',this.phase);
+  }
   this.material.setTexture('cloudMap',this.map);this.material.setVector2('gridSize',new Vector2(w,h));
   this.fieldMask=Array.from({length:w*h},(_,i)=>phases[i*4]?'1':'0').join('');
+ }
+ private setDetail(data:Uint8Array,edge:number){
+  this.detail.dispose();
+  this.detail=new RawTexture3D(data,edge,edge,edge,Constants.TEXTUREFORMAT_RED,this.scene,true,
+   false,Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+  this.detail.wrapU=this.detail.wrapV=this.detail.wrapR=Texture.WRAP_ADDRESSMODE;
+  this.detailEdge=edge;this.material.setTexture('erosionMap',this.detail);
+  this.noiseMs=performance.now()-this.requestedAt;
+ }
+ private async gpuDetail(id:number,edge:number){
+  const task=++this.detailTask,start=performance.now();
+  try{
+   const {buildCloudDetailGPU}=await import('./cloud-detail-compute');
+   if(this.disposed||id!==this.workerId)return;
+   const result=await buildCloudDetailGPU(this.scene.getEngine() as WebGPUEngine,edge,this.seed);
+   if(this.disposed||task!==this.detailTask||id!==this.workerId)return;
+   this.setDetail(result,edge);
+   this.computeMs=performance.now()-start;
+   this.computeMode='WEBGPU_COMPUTE';
+  }catch{
+   if(!this.disposed&&task===this.detailTask&&id===this.workerId){
+    this.computeMode='CPU_WORKER_FALLBACK';
+    this.worker?.postMessage({id,edge,seed:this.seed,detailOnly:true});
+   }
+  }
+ }
+ private uploadWeather(){
+  const upload=this.upload;
+  if(!upload)return;
+  if(upload.id!==this.workerId){upload.texture?.dispose();this.upload=null;return}
+  const engine=this.scene.getEngine() as Engine|WebGPUEngine;
+  const start=performance.now();
+  try{
+   if(!upload.texture){
+    upload.texture=RawTexture.CreateRTexture(null,upload.width,upload.height,this.scene,true,false,
+     Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
+   }
+   const internal=upload.texture.getInternalTexture()!;
+   const rows=Math.min(upload.height-upload.row,
+    Math.max(1,Math.floor(CloudVisual.uploadBudget/upload.width)));
+   const end=upload.row+rows;
+   const batch=upload.data.subarray(upload.row*upload.width,end*upload.width);
+   engine.updateTextureData(internal,batch,0,upload.row,upload.width,rows);
+   upload.cpuMs+=performance.now()-start;
+   this.lastAtlasUploadBytes=batch.byteLength;
+   upload.row=end;
+   if(end<upload.height)return;
+   const mipStart=performance.now();
+   engine.generateMipmaps(internal);
+   this.atlasMipmapCpuMs=performance.now()-mipStart;
+   // Retain the CPU image for Babylon's WebGL context restoration.
+   if(!engine.isWebGPU)internal._bufferView=upload.data;
+   this.weather.dispose();this.weather=upload.texture;
+   this.weather.wrapU=Texture.WRAP_ADDRESSMODE;this.weather.wrapV=Texture.CLAMP_ADDRESSMODE;
+   this.material.setTexture('weatherMap',this.weather);
+   this.atlasMs=performance.now()-this.requestedAt;
+   this.atlasUploadCpuMs=upload.cpuMs;
+   this.ready=true;this.material.setFloat('atlasReady',1);
+   this.upload=null;
+  }catch{
+   upload.texture?.dispose();this.upload=null;
+   this.atlasFailure='WEATHER_TEXTURE_UPLOAD_FAILED';
+  }
  }
  private weatherAtlas(tier:keyof typeof qualityConfig.tiers){
   if(!this.response||!this.fieldMask||this.atlasFailure)return;
@@ -295,28 +379,20 @@ export class CloudVisual {
      if(data.id!==this.workerId)return;
      if(data.atlas){
       const {texture,width,height}=data.atlas;
-      this.weather.dispose();
-      this.weather=RawTexture.CreateRTexture(texture,width,height,this.scene,true,false,
-       Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
-      this.weather.wrapU=Texture.WRAP_ADDRESSMODE;this.weather.wrapV=Texture.CLAMP_ADDRESSMODE;
-      this.material.setTexture('weatherMap',this.weather);
-      this.atlasMs=performance.now()-this.requestedAt;
-      this.ready=true;this.material.setFloat('atlasReady',1);
+      this.upload?.texture?.dispose();
+      this.upload={id:data.id,data:texture,width,height,row:0,texture:null,cpuMs:0};
      }
-     if(data.detail){
-      const n=data.edge as number;
-      this.detail.dispose();
-      this.detail=new RawTexture3D(data.detail,n,n,n,Constants.TEXTUREFORMAT_RED,this.scene,true,
-       false,Texture.TRILINEAR_SAMPLINGMODE,Constants.TEXTURETYPE_UNSIGNED_BYTE);
-      this.detail.wrapU=this.detail.wrapV=this.detail.wrapR=Texture.WRAP_ADDRESSMODE;
-      this.detailEdge=n;this.material.setTexture('erosionMap',this.detail);
-      this.noiseMs=performance.now()-this.requestedAt;
-     }
+     if(data.detail)this.setDetail(data.detail,data.edge);
     };
    }
    this.requestedAt=performance.now();
-   this.worker.postMessage({id:++this.workerId,grid:this.response.grid,targetWidth,
-    edge:this.detailEdge===edge?0:edge,seed:this.seed,active:Array.from(this.fieldMask,x=>x==='1')});
+   const id=++this.workerId;
+   const requestedDetail=this.detailEdge===edge?0:edge;
+   const engine=this.scene.getEngine();
+   const gpu=!!requestedDetail&&this.compute&&engine.isWebGPU&&engine.getCaps().supportComputeShaders;
+   this.worker.postMessage({id,grid:this.response.grid,targetWidth,
+    edge:gpu?0:requestedDetail,seed:this.seed,active:Array.from(this.fieldMask,x=>x==='1')});
+   if(gpu)void this.gpuDetail(id,requestedDetail);
   }catch{this.atlasFailure='WEATHER_TEXTURE_UNAVAILABLE'}
  }
  update(camera:FreeCamera,frame:LocalFrame|null,time:number,quality:number,system:boolean,
@@ -340,6 +416,7 @@ export class CloudVisual {
   this.material.setVector3('north',vec(frame?.north??[0,1,0]));
   const tier=quality<1?'Ultra':quality===1?'High':quality<2?'Medium':'Low';
   this.weatherAtlas(tier);
+  this.uploadWeather();
   this.raySteps=tier==='Ultra'?256:tier==='High'?128:Math.max(16,qualityConfig.tiers[tier].ray_steps);
   this.material.setInt('raySteps',this.raySteps);
   this.material.setFloat('phaseTime',Math.max(0,time-this.response.coverage_s[0]));
@@ -367,7 +444,10 @@ export class CloudVisual {
    weatherFormat:'R8 mipmapped',
    weatherBytesEstimate:Math.ceil(this.weather.getSize().width*this.weather.getSize().height*4/3),
    noiseBytesEstimate:Math.ceil(this.detailEdge**3*8/7),atlasAndUploadMs:this.atlasMs,
-   noiseAndUploadMs:this.noiseMs,lightSamplesPerStarMax:this.raySteps<=16?0:this.raySteps<=48?2:4,
+   atlasUploadCpuMs:this.atlasUploadCpuMs,atlasMipmapCpuMs:this.atlasMipmapCpuMs,
+   lastAtlasUploadBytes:this.lastAtlasUploadBytes,uploadBudgetBytes:CloudVisual.uploadBudget,
+   uploadRowsRemaining:this.upload?this.upload.height-this.upload.row:0,
+   noiseAndUploadMs:this.noiseMs,computeMode:this.computeMode,computeAndReadbackMs:this.computeMs,lightSamplesPerStarMax:this.raySteps<=16?0:this.raySteps<=48?2:4,
    groundShadow:!!this.shadow,
    localBottomM:local?.bottom_agl_m??null,localTopM:local?.top_agl_m??null,
    field:this.response?.cloud_field_sha256??null,quality:this.response?.column.quality??'UNAVAILABLE',
@@ -376,6 +456,6 @@ export class CloudVisual {
  setSelfShadow(enabled:boolean){this.material.setInt('selfShadow',Number(enabled));}
  setVolumeVisible(visible:boolean){this.visible=visible;}
  setDebugView(view:number){this.material.setInt('debugView',view);}
- dispose(){this.worker?.terminate();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
+ dispose(){this.disposed=true;this.worker?.terminate();this.upload?.texture?.dispose();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
   this.winds?.dispose();this.map?.dispose();this.mesh.dispose(false,true)}
 }
