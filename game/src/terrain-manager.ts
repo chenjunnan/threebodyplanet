@@ -11,7 +11,7 @@ import {
   type LocalFrame, type Vec3,
 } from './physics';
 import type { SurfaceStyle } from './surface-material';
-import { coastPolygon, TerrainAppearance } from './terrain-appearance';
+import { coastPolygon, SHORE_DEPTH_M, TerrainAppearance } from './terrain-appearance';
 import type { AssetManager } from './art/asset-manager';
 
 export interface RenderLocation {
@@ -19,7 +19,7 @@ export interface RenderLocation {
   eastM:number; northM:number; groundY:number; surfaceM:number; rebased:boolean;
 }
 interface Chunk {
-  mesh: Mesh; water: Mesh|null; origin: Vec3; tile:CubeTile; points:Float64Array; resolution: number; seam: string; used: number;
+  mesh: Mesh; water: Mesh[]; origin: Vec3; tile:CubeTile; points:Float64Array; resolution: number; seam: string; used: number;
 }
 interface Selection {
   tile: CubeTile; key:string; resolution:number; distance:number;
@@ -243,19 +243,19 @@ export class TerrainManager {
     if(enabled===this.waterActive)return;
     this.waterActive=enabled;
     this.projectionRevision++;
-    for(const chunk of this.chunks.values())chunk.water?.setEnabled(enabled&&chunk.mesh.isEnabled());
+    for(const chunk of this.chunks.values())for(const water of chunk.water)water.setEnabled(enabled&&chunk.mesh.isEnabled());
   }
   tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
   set cloudShadow(source:TerrainAppearance['cloudShadow']){this.appearance.cloudShadow=source;}
   setOceanEffects(geometry:boolean,reflection:boolean){
-    this.appearance.waves.geometry=geometry;this.appearance.waves.reflection=reflection;
+    this.appearance.setOceanEffects(geometry,reflection);
   }
   get waterDiagnostics(){return {enabled:this.waterActive,
     geometryBands:this.appearance.waves.geometry&&this.appearance.waves.liquid?2:0,
     reflection:this.appearance.waves.reflection,
-    normalBands:this.appearance.waves.bandCount,meanSeaLevelM:this.scenario.sea_level_m};}
-  private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
-  private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}
+    normalBands:this.appearance.waves.bandCount,shoreDepthM:SHORE_DEPTH_M,meanSeaLevelM:this.scenario.sea_level_m};}
+  private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);for(const water of chunk.water)water.setEnabled(on&&this.waterActive)}
+  private release(chunk:Chunk){chunk.mesh.dispose(false,false);for(const water of chunk.water)water.dispose(false,false)}
 
   get meshCount(){return this.activeCount}
   get renderFrame(){return this.frame}
@@ -271,7 +271,7 @@ export class TerrainManager {
   get buildTimings(){return this.builds}
   get triangleCount(){
     let count=0;
-    for(const item of this.chunks.values())if(item.mesh.isEnabled())count+=(item.mesh.getTotalIndices()+(item.water?.getTotalIndices()??0))/3;
+    for(const item of this.chunks.values())if(item.mesh.isEnabled())count+=(item.mesh.getTotalIndices()+item.water.reduce((sum,water)=>sum+water.getTotalIndices(),0))/3;
     return count;
   }
 
@@ -287,9 +287,9 @@ export class TerrainManager {
   private position(chunk:Chunk){
     chunk.mesh.position.set(...ecefToLocal(this.frame,chunk.origin));
     chunk.mesh.rotationQuaternion!.copyFrom(this.rotation);
-    if(chunk.water){
-      chunk.water.position.copyFrom(chunk.mesh.position);
-      chunk.water.rotationQuaternion!.copyFrom(this.rotation);
+    for(const water of chunk.water){
+      water.position.copyFrom(chunk.mesh.position);
+      water.rotationQuaternion!.copyFrom(this.rotation);
     }
   }
 
@@ -378,37 +378,55 @@ export class TerrainManager {
     return chunk;
   }
 
-  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[],spacing:number):Mesh|null{
+  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[],spacing:number):Mesh[]{
     const sea=this.scenario.sea_level_m;
-    if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return null;
-    const positions:number[]=[],indices:number[]=[],uv:number[]=[],depths:number[]=[];
+    if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return [];
     const marks=heights.map((height,i)=>{
       const earth:Vec3=[ground[i*3]!+origin[0],ground[i*3+2]!+origin[1],ground[i*3+1]!+origin[2]];
       const level=scale(earth,(this.scenario.radius_m+sea+.025)/Math.hypot(...earth));
       const [x,y,z]=sub(level,origin);
       return {xyz:[x,z,y] as Vec3,depth:sea-height};
     });
-    for(let i=0;i<triangles.length;i+=3){
-      const bounds=[marks[triangles[i]!]!,marks[triangles[i+1]!]!,marks[triangles[i+2]!]!];
-      const polygon=coastPolygon(bounds);
-      const start=positions.length/3;
-      for(const p of polygon){
-        positions.push(...p.xyz); uv.push((p.xyz[0]+p.xyz[2])/100,p.xyz[1]/100);
-        depths.push(p.depth,spacing);
+    const geometry=()=>({positions:[] as number[],indices:[] as number[],depths:[] as number[]});
+    const offshore=geometry(),coast=geometry();
+    const add=(target:ReturnType<typeof geometry>,polygon:ReturnType<typeof coastPolygon>)=>{
+      if(polygon.length<3)return;
+      const start=target.positions.length/3;
+      for(const point of polygon){
+        target.positions.push(...point.xyz);
+        target.depths.push(point.depth,spacing);
       }
-      for(let j=1;j<polygon.length-1;j++)indices.push(start,start+j,start+j+1);
+      for(let i=1;i<polygon.length-1;i++)target.indices.push(start,start+i,start+i+1);
+    };
+    for(let i=0;i<triangles.length;i+=3){
+      const a=marks[triangles[i]!]!,b=marks[triangles[i+1]!]!,c=marks[triangles[i+2]!]!;
+      const min=Math.min(a.depth,b.depth,c.depth),max=Math.max(a.depth,b.depth,c.depth);
+      if(max<=0)continue;
+      const points=[a,b,c];
+      if(min>=SHORE_DEPTH_M)add(offshore,points);
+      else{
+        const wet=min>=0?points:coastPolygon(points);
+        if(max>SHORE_DEPTH_M){
+          add(offshore,coastPolygon(wet,SHORE_DEPTH_M));
+          add(coast,coastPolygon(wet,SHORE_DEPTH_M,false));
+        }else add(coast,wet);
+      }
     }
-    if(!indices.length)return null;
-    const mesh=new Mesh('sea-'+key,this.scene);
-    const normals:number[]=[];
-    VertexData.ComputeNormals(positions,indices,normals);
-    const data=new VertexData();
-    data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=uv;
-    data.applyToMesh(mesh);
-    mesh.setVerticesData('oceanDepthSpacing',depths,false,2);
-    mesh.material=this.appearance.water;mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
-    mesh.setEnabled(this.waterActive);
-    return mesh;
+    const meshes:Mesh[]=[];
+    for(const [data,shore] of [[offshore,false],[coast,true]] as const){
+      if(!data.indices.length)continue;
+      const mesh=new Mesh((shore?'sea-shore-':'sea-')+key,this.scene);
+      const normals:number[]=[];
+      VertexData.ComputeNormals(data.positions,data.indices,normals);
+      const vertices=new VertexData();
+      vertices.positions=data.positions;vertices.indices=data.indices;vertices.normals=normals;
+      vertices.applyToMesh(mesh);
+      mesh.setVerticesData('oceanDepthSpacing',data.depths,false,2);
+      mesh.material=shore?this.appearance.shore:this.appearance.water;
+      mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
+      mesh.setEnabled(this.waterActive);meshes.push(mesh);
+    }
+    return meshes;
   }
 
 }

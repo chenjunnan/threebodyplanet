@@ -53,6 +53,8 @@ export class SpectralSkyView {
   private readonly material;
   private texture: RawTexture | null = null;
   private size: [number, number] | null = null;
+  private current:Float32Array|null=null;
+  private transition:{from:Float32Array;to:Float32Array;seconds:number;lastUpload:number}|null=null;
 
   constructor(private readonly scene: Scene) {
     this.mesh = MeshBuilder.CreatePlane('v4-sky-view', {size:1}, scene);
@@ -72,14 +74,19 @@ export class SpectralSkyView {
     this.material.setFloat('whitePoint',SKY_WHITE);
   }
 
-  setLut(lut: SpectralSkyLut) {
+  setLut(lut: SpectralSkyLut, smooth=false) {
     const [width,height]=lut.size;
     const values=new Float32Array(width*height*4);
     for(let p=0;p<width*height;p++){
-      values.set(lut.linear_srgb.slice(p*3,p*3+3),p*4);
+      for(let c=0;c<3;c++)values[p*4+c]=lut.linear_srgb[p*3+c]!;
       values[p*4+3]=1;
     }
+    this.transition=null;
     if(this.texture && this.size?.[0]===width && this.size[1]===height){
+      if(smooth&&this.current){
+        this.transition={from:this.current.slice(),to:values,seconds:0,lastUpload:0};
+        return;
+      }
       this.texture.update(values);
     }else{
       this.texture?.dispose();
@@ -90,12 +97,23 @@ export class SpectralSkyView {
       this.material.setTexture('radiance',this.texture);
       this.size=lut.size;
     }
+    this.current=values;
   }
 
-  update(show: boolean, linearOutput=false) {
+  update(show: boolean, linearOutput=false, dt=0) {
     this.mesh.setEnabled(show && !!this.texture);
     const camera=this.scene.activeCamera;
     if(!show || !camera)return;
+    const blend=this.transition, current=this.current;
+    if(blend&&current&&this.texture){
+      blend.seconds+=dt;
+      const alpha=Math.min(1,blend.seconds/.38);
+      if(alpha===1||blend.seconds-blend.lastUpload>=.045){
+        for(let i=0;i<current.length;i++)current[i]=blend.from[i]!+(blend.to[i]!-blend.from[i]!)*alpha;
+        this.texture.update(current);blend.lastUpload=blend.seconds;
+        if(alpha===1)this.transition=null;
+      }
+    }
     const engine=this.scene.getEngine();
     this.material.setFloat('linearOutput',Number(linearOutput));
     const v=Math.tan(camera.fov*.5);

@@ -22,6 +22,7 @@ class GroundPlugin extends MaterialPluginBase {
   style:[number,number,number,number]=[0,0,0,0];
   preview=-1;
   haze=0;
+  reflectedLight=0;
   fracture=0;
   active=false;
   normalDetail=true;
@@ -44,7 +45,7 @@ class GroundPlugin extends MaterialPluginBase {
     buffer.updateFloat4('p231Origin',...this.anchor,0);
     buffer.updateFloat4('p236Radial',...this.radial,0);
     buffer.updateFloat4('p231Style',...this.style);
-    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,0);
+    buffer.updateFloat4('p231View',this.fracture,this.preview,this.haze,this.reflectedLight);
     buffer.setTexture('p231Color',this.loaded.color??this.placeholder);
     buffer.setTexture('p231Normal',this.loaded.normal??this.placeholder);
     buffer.setTexture('p231ORM',this.loaded.orm??this.placeholder);
@@ -56,7 +57,16 @@ class GroundPlugin extends MaterialPluginBase {
        float nearAir=min(.32,p231View.z*5600.0)*coldLayer*smoothstep(400.0,14000.0,length(vPositionW-vEyePosition.xyz));
        ART_FOG_COLOR.rgb=mix(ART_FOG_COLOR.rgb,vFogColor,nearAir);
        #endif`;
-    return {CUSTOM_FRAGMENT_DEFINITIONS:`#ifdef P231_ACTIVE\n${surfaceDefinitions}\n#endif`,
+    const reflected=`#ifdef P231_ACTIVE
+       // A bounded diffuse bounce retains the terrain colour in shadow at any LOD.
+       float diffuseBounce=p231View.w*mix(.53,1.0,smoothstep(18.0,185.0,length(vPositionW-vEyePosition.xyz)));
+       ART_COLOR.rgb=max(ART_COLOR.rgb,ART_ALBEDO*ART_BOUNCE);
+       #endif`;
+    return {[this.pbr?'CUSTOM_FRAGMENT_BEFORE_FINALCOLORCOMPOSITION':'CUSTOM_FRAGMENT_BEFORE_FOG']:
+      reflected.replaceAll('ART_COLOR',this.pbr?'finalDiffuse':'color')
+       .replace('ART_ALBEDO',this.pbr?'surfaceAlbedo':'baseColor.rgb')
+       .replace('ART_BOUNCE',this.pbr?'diffuseBounce':'toGammaSpace(vec3(diffuseBounce))'),
+      CUSTOM_FRAGMENT_DEFINITIONS:`#ifdef P231_ACTIVE\n${surfaceDefinitions}\n#endif`,
       CUSTOM_FRAGMENT_BEFORE_LIGHTS:`#ifdef P231_ACTIVE\n${surfaceFragment(this.pbr)}\n#endif`,
       CUSTOM_FRAGMENT_BEFORE_FRAGCOLOR:fog.replaceAll('ART_FOG_COLOR',this.pbr?'finalColor':'color'),
       ...(this.pbr?{CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS:
@@ -173,6 +183,7 @@ export class SurfaceLibrary {
       plugin.markAllDefinesAsDirty();
     }
   }
+  reflectedLight(strength:number){for(const plugin of this.plugins)plugin.reflectedLight=strength;}
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}
   sample(slot:number){for(const plugin of this.plugins)plugin.preview=slot;this.material.albedoColor.set(.92,.92,.92)}
   stats(){return this.marker}

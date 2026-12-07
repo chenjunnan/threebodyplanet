@@ -42,7 +42,7 @@ export class OceanWaves extends MaterialPluginBase {
   private offsets:number[];
   private frequencies:number[];
   private readonly blank:RawTexture;
-  constructor(material:StandardMaterial,seed:number,gravity:number){
+  constructor(material:StandardMaterial,seed:number,gravity:number,private readonly shoreDepth=0){
     super(material,'OceanWaves',210,{},true,true);
     this.blank=RawTexture.CreateRGBATexture(new Uint8Array(4),1,1,material.getScene(),false);
     const turn=(seed>>>0)%1021*.00982;
@@ -67,7 +67,7 @@ export class OceanWaves extends MaterialPluginBase {
     this.offsets=this.ecef.map((k,i)=>(dot(k,frame.originEcef)+i*1.78)%TAU);
   }
   getUniforms(){
-    const uniforms=['oceanParams','oceanSky','oceanEye',...names,...groups,...sunDirections,...sunColors];
+    const uniforms=['oceanParams','oceanSky','oceanEye','oceanShore',...names,...groups,...sunDirections,...sunColors];
     return {ubo:uniforms.map(name=>({name,size:4,type:'vec4'})),
       vertex:['oceanParams','oceanEye',...names.slice(0,2),...groups].map(name=>
         `uniform vec4 ${name};`).join('\n'),
@@ -79,6 +79,7 @@ export class OceanWaves extends MaterialPluginBase {
     const eye=this._material.getScene().activeCamera?.globalPosition;
     buffer.updateFloat4('oceanParams',this.liquid?this.bandCount:0,this.skyLut?1:0,SKY_WHITE,Number(this.geometry));
     buffer.updateFloat4('oceanEye',eye?.x??0,eye?.y??0,eye?.z??0,0);
+    buffer.updateFloat4('oceanShore',this.shoreDepth,(this.timeS*2.3)%TAU,0,0);
     buffer.setTexture('oceanSkyLut',this.skyLut??this.blank);
     buffer.updateFloat4('oceanSky',...this.sky,Number(this.reflection));
     for(const [i,name] of sunDirections.entries()){
@@ -141,6 +142,25 @@ export class OceanWaves extends MaterialPluginBase {
           `glints+=${sunColors[i]}.rgb*pow(max(0.,dot(reflection,${direction}.xyz)),110.);`
         ).join('\n')}
         color.rgb+=oceanParams.y>.5?toGammaSpace(glints*fresnel):glints*fresnel;
+      }
+      if(oceanShore.x>0.&&oceanParams.x>0.){
+        float depth=max(0.,oceanWaterDepth);
+        float wave0=dot(vPositionW,oceanGroup0.xyz)+oceanGroup0.w;
+        float wave1=dot(vPositionW,oceanGroup1.xyz)+oceanGroup1.w;
+        float stagger=.58*sin(wave0)+.36*sin(wave1*2.);
+        float shallow=clamp(depth/oceanShore.x,0.,1.);
+        float coastFade=smoothstep(0.,1.,shallow+.39*stagger*shallow*(1.-shallow));
+        // Moving foam fronts follow the shallow-depth contours and break along the shore.
+        float runup=depth*3.6+oceanShore.y+stagger;
+        float crest=.5+.5*cos(runup);
+        float crestWidth=clamp(fwidth(runup)*.06,.015,.15);
+        float foam=smoothstep(.87-crestWidth,.97,crest)*(.62+.38*sin(wave1+wave0))
+          *smoothstep(.045,.32,depth)*(1.-smoothstep(.65,oceanShore.x,depth));
+        float cameraFade=1.-smoothstep(130.,640.,length(vPositionW-oceanEye.xyz));
+        foam*=cameraFade;
+        vec3 foamLight=clamp(color.rgb*1.6+oceanSky.rgb*.40,vec3(0.),vec3(.95));
+        color.rgb=mix(color.rgb,foamLight,foam*.8);
+        color.a=max(coastFade,foam*.52);
       }`};
   }
 }
