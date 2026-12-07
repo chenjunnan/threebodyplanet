@@ -1,0 +1,1 @@
+export{n as PBRMaterialLoadingAdapter}from"./glTF-Ds8n1Hof.js";

@@ -1,4 +1,5 @@
 import { spectralContext } from './spectral-context';
+import { Constants } from '@babylonjs/core/Engines/constants';
 import { RenderingGroup } from '@babylonjs/core/Rendering/renderingGroup';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
@@ -34,17 +35,16 @@ const fragmentSource = `
   uniform vec3 eye;
   uniform vec3 starDirection;
   uniform vec3 displayColor;
-  uniform vec3 skyColor;
   uniform float horizonSin;
-  uniform float radiusCos;
+  uniform float radiusChord;
   void main() {
     vec3 ray = normalize(worldPosition - eye);
-    // Both edges are angular masks on a camera-facing quad.
-    float separation=dot(ray,starDirection)-radiusCos;
-    float width=max(fwidth(separation)*.68,1e-10);
-    if (ray.y < horizonSin || separation < 0.0) discard;
-    float edge=smoothstep(0.0,width,separation);
-    gl_FragColor = vec4(mix(skyColor,displayColor,edge), 1.0);
+    // Chord distance retains precision for angular radii too small for cos(angle).
+    float diskEdge = radiusChord - length(ray - starDirection);
+    float limbEdge = ray.y - horizonSin;
+    float diskCoverage = clamp(.5 + diskEdge / max(fwidth(diskEdge),1e-7),0.,1.);
+    float limbCoverage = clamp(.5 + limbEdge / max(fwidth(limbEdge),1e-7),0.,1.);
+    gl_FragColor = vec4(displayColor,min(diskCoverage,limbCoverage));
   }
 `;
 
@@ -122,12 +122,15 @@ export class OpticalSkyVisual {
       }, {
         attributes: ['position'],
         uniforms: [
-          'world', 'worldViewProjection', 'eye', 'starDirection', 'displayColor', 'skyColor', 'horizonSin',
-          'radiusCos',
+          'world', 'worldViewProjection', 'eye', 'starDirection', 'displayColor', 'horizonSin', 'radiusChord',
         ],
+        needAlphaBlending: true,
       });
       material.backFaceCulling = false;
+      material.disableDepthWrite = true;
       mesh.material = material;
+      // Blend over the directional sky and behind other transparent layers.
+      mesh.alphaIndex = -1;
       mesh.isPickable = false;
       mesh.isVisible = false;
       return {mesh, material, color: [...BLACK] as Vec3};
@@ -219,6 +222,8 @@ export class OpticalSkyVisual {
     const geometries = target ? displayStarGeometry(
       target.source.display_orbit, time, latitude, longitude, radius + heightM, target.stars,
     ) : [];
+    const pixelTangent = 2 * Math.tan((this.scene.activeCamera?.fov ?? 1.05) / 2)
+      / Math.max(1,this.scene.getEngine().getRenderHeight());
     const text = [];
     for (const [index, disk] of this.discs.entries()) {
       const light = this.lights[index]!;
@@ -255,13 +260,15 @@ export class OpticalSkyVisual {
       if (disk.mesh.isVisible) {
         disk.mesh.position.copyFrom(eye).addInPlace(direction.scale(DISK_RANGE_M));
         disk.mesh.lookAt(eye);
-        disk.mesh.scaling.setAll(2 * Math.tan(geometry.angle) * DISK_RANGE_M);
+        // Leave room for the filtered edge outside the exact angular disc.
+        disk.mesh.scaling.setAll(2 * (Math.tan(geometry.angle) + pixelTangent) * DISK_RANGE_M);
+        // V4 supplies direct radiance. The legacy colour already includes the sky.
+        disk.material.alphaMode = spectralStar ? Constants.ALPHA_ADD : Constants.ALPHA_COMBINE;
         disk.material.setVector3('eye', eye);
         disk.material.setVector3('starDirection', direction);
         disk.material.setColor3('displayColor', new Color3(...disk.color));
-        disk.material.setColor3('skyColor',new Color3(...frameSky));
         disk.material.setFloat('horizonSin', Math.sin(horizon));
-        disk.material.setFloat('radiusCos', Math.cos(geometry.angle));
+        disk.material.setFloat('radiusChord', 2 * Math.sin(geometry.angle / 2));
       }
       const degrees = 180 / Math.PI;
       text.push(star.id + ' ' + star.effective_temperature_k.toFixed(0) + ' K'
