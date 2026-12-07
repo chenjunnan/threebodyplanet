@@ -12,3 +12,5 @@ PYTHONPATH=src python tools/p239/benchmark.py /tmp/p239-a07-no-shadow --scene A0
 ```
 
 工具默认使用有窗口的浏览器。每轮只打开一个浏览器，输出逐帧 CSV、JSON 和真实截图。参数 `--root` 指定归档目录，`--viewport` 指定视口尺寸，实际内部尺寸以 JSON 为准。用 `--help` 查看画质、分辨率、科学时刻、机位、预热和观测时长选项。可用 `--headless` 在自动化主机运行，结果仍取决于浏览器实际分配的设备。记录本机 GPU 型号、驱动、浏览器设置及显示分辨率，并检查 JSON 中实际后端和渲染器。
+
+要检查实际 15 分钟游戏过程，可用 `--monitor-minutes 15 --repeats 1 --show-ui` 启动有窗口的会话，按地表、低空、穿云、轨道和返地顺序操作，期间切换画质及世界。工具每 90 秒保存一份诊断窗口。世界切换到目录时会单独标记。对同一显卡的不同后端比较，可运行 `python tools/p239/compare_backends.py 报告1.json 报告2.json`。申请 WebGPU 兼容对照时使用 `--backend webgpu --no-compute --require-active`。开启 Compute 时移除 `--no-compute`。实际后端应与请求一致后再做性能对照。

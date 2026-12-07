@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -32,6 +33,7 @@ def capture(page, base, args):
         "mode": "observation",
         "diagnostics": "1",
         "backend": args.backend,
+        "compute": int(args.compute),
         "perf-off": args.disable,
         "msaa": int(args.msaa),
     }
@@ -83,12 +85,29 @@ def write_run(report, target):
         )
 
 
+def monitor(page, duration, target):
+    """Keep the headed browser available and record successive trace windows."""
+    deadline = time.monotonic() + duration * 60
+    index = 0
+    while time.monotonic() < deadline and not page.is_closed():
+        remaining = deadline - time.monotonic()
+        page.wait_for_timeout(max(1, min(remaining, 90) * 1000))
+        report = page.evaluate("window.__P239_PERFORMANCE_REPORT__?.() ?? null")
+        index += 1
+        output = target / f"stability-{index:03}.json"
+        output.write_text(json.dumps(report or {
+            "status": "NO_ACTIVE_GAME", "reason": "Chooser, loading or switching world",
+        }, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--root", type=Path, default=ROOT / "runs")
     parser.add_argument("--scene", choices=SCENES, default="A07")
     parser.add_argument("--backend", choices=("webgl", "webgpu", "auto"), default="webgl")
+    parser.add_argument("--compute", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--require-active", action="store_true")
     parser.add_argument("--quality", choices=QUALITIES, default="medium")
     parser.add_argument("--viewport", type=int, nargs=2, default=[1920, 1080])
     parser.add_argument("--run")
@@ -99,12 +118,17 @@ def main():
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--disable", action="append", default=[])
     parser.add_argument("--msaa", action="store_true")
+    parser.add_argument("--show-ui", action="store_true")
     parser.add_argument("--wait-cloud", action="store_true")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--browser-arg", action="append", default=[])
+    parser.add_argument("--monitor-minutes", type=float, default=0,
+                        help="keep a headed Game session open and save its trace every 90 seconds")
     args = parser.parse_args()
     if not (0 < args.seconds <= 120 and args.repeats > 0 and args.warmup >= 0):
         parser.error("require 0 < seconds <= 120, positive repeats, nonnegative warmup")
+    if args.monitor_minutes < 0 or args.monitor_minutes and (args.repeats != 1 or args.headless):
+        parser.error("interactive monitoring requires --repeats 1 and a headed browser")
     args.output.mkdir(parents=True, exist_ok=True)
     resolution = {"width": args.viewport[0], "height": args.viewport[1]}
     with _live_server(args.root.resolve()) as base, sync_playwright() as api:
@@ -117,10 +141,19 @@ def main():
                 actual = report["graphics"]["backendActive"]
                 target = args.output / f"{args.scene}-{args.backend}-{i+1}"
                 write_run(report, target)
+                if not args.show_ui:
+                    page.keyboard.press("KeyH")
                 page.screenshot(path=target.with_suffix(".jpg"))
                 print(f"{target} · {actual} · {report['graphics']['renderer']}", flush=True)
+                expected = {"webgl": "webgl2", "webgpu": "webgpu"}.get(args.backend)
+                if args.require_active and expected and actual != expected:
+                    raise RuntimeError(f"Requested {expected}, observed {actual}")
                 if report["measurement"]["errors"]:
                     raise RuntimeError(report["measurement"]["errors"])
+                if args.monitor_minutes:
+                    if not args.show_ui:
+                        page.keyboard.press("KeyH")
+                    monitor(page, args.monitor_minutes, args.output)
             finally:
                 browser.close()
 
