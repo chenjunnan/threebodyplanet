@@ -57,3 +57,9 @@
 .cloud-workshop input{max-width:118px}.cloud-workshop select{max-width:151px;margin:0}.cloud-workshop details,.cloud-workshop output{display:block;margin-top:20px}
 .cloud-workshop a{color:#a9d7ff}.cloud-workshop ul{padding-left:18px}.cloud-workshop li{margin:.35em 0;font-size:12px}
 @media(max-width:680px){.cloud-workshop{grid-template-columns:auto;grid-template-rows:62vh auto}.cloud-workshop section{border:0}}
+
+#restart-performance{color:#a8d8e9}
+#render-diagnostics{pointer-events:auto}
+#render-diagnostics pre{max-height:14rem;overflow:auto;font-size:12px}
+#performance-effects{display:flex;flex-wrap:wrap;gap:.25rem .6rem;max-width:46rem}
+#graphics-backend-state{overflow-wrap:anywhere}

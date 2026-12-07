@@ -247,7 +247,12 @@ export class TerrainManager {
   }
   tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
   set cloudShadow(source:TerrainAppearance['cloudShadow']){this.appearance.cloudShadow=source;}
-  get waterDiagnostics(){return {enabled:this.waterActive,geometryBands:this.appearance.waves.liquid?2:0,
+  setOceanEffects(geometry:boolean,reflection:boolean){
+    this.appearance.waves.geometry=geometry;this.appearance.waves.reflection=reflection;
+  }
+  get waterDiagnostics(){return {enabled:this.waterActive,
+    geometryBands:this.appearance.waves.geometry&&this.appearance.waves.liquid?2:0,
+    reflection:this.appearance.waves.reflection,
     normalBands:this.appearance.waves.bandCount,meanSeaLevelM:this.scenario.sea_level_m};}
   private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);chunk.water?.setEnabled(on&&this.waterActive)}
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);chunk.water?.dispose(false,false)}

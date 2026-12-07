@@ -30,6 +30,8 @@ const fragment=bands.map(({slope},i)=>`
 /** Display waves in a fixed planetary frame so tile boundaries and rebases agree. */
 export class OceanWaves extends MaterialPluginBase {
   timeS=0;
+  geometry=true;
+  reflection=true;
   liquid=false;
   quality=1.5;
   sky:Vec3=[0,0,0];
@@ -75,10 +77,10 @@ export class OceanWaves extends MaterialPluginBase {
   getSamplers(samplers:string[]){samplers.push('oceanSkyLut')}
   bindForSubMesh(buffer:UniformBuffer){
     const eye=this._material.getScene().activeCamera?.globalPosition;
-    buffer.updateFloat4('oceanParams',this.liquid?this.bandCount:0,this.skyLut?1:0,SKY_WHITE,0);
+    buffer.updateFloat4('oceanParams',this.liquid?this.bandCount:0,this.skyLut?1:0,SKY_WHITE,Number(this.geometry));
     buffer.updateFloat4('oceanEye',eye?.x??0,eye?.y??0,eye?.z??0,0);
     buffer.setTexture('oceanSkyLut',this.skyLut??this.blank);
-    buffer.updateFloat4('oceanSky',...this.sky,0);
+    buffer.updateFloat4('oceanSky',...this.sky,Number(this.reflection));
     for(const [i,name] of sunDirections.entries()){
       buffer.updateFloat4(name,...(this.suns[i]?.direction??[0,0,0]),0);
       buffer.updateFloat4(sunColors[i]!,...(this.suns[i]?.color??[0,0,0]),0);
@@ -93,7 +95,7 @@ export class OceanWaves extends MaterialPluginBase {
       CUSTOM_VERTEX_DEFINITIONS:'attribute vec2 oceanDepthSpacing; varying float oceanWaterDepth;',
       CUSTOM_VERTEX_UPDATE_WORLDPOS:`
         oceanWaterDepth=oceanDepthSpacing.x;
-        if(oceanParams.x>0.){
+        if(oceanParams.x>0.&&oceanParams.w>.5){
           float fade=1.-smoothstep(85.,190.,length(worldPos.xyz-oceanEye.xyz));
           float wet=smoothstep(0.,2.6,oceanDepthSpacing.x);
           float scale0=1.-smoothstep(3.,8.,oceanDepthSpacing.y);
@@ -116,7 +118,7 @@ export class OceanWaves extends MaterialPluginBase {
         gradient-=dot(gradient,normalW)*normalW;
         normalW=normalize(normalW-gradient);
       }`,CUSTOM_FRAGMENT_BEFORE_FOG:`
-      if(oceanParams.x>0.){
+      if(oceanParams.x>0.&&oceanSky.w>.5){
         vec3 reflection=reflect(-viewDirectionW,normalW);
         float grazing=1.-clamp(dot(viewDirectionW,normalW),0.,1.);
         // F0 ≈ ((1.333-1)/(1.333+1))² for water and air. The sky and

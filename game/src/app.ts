@@ -218,6 +218,9 @@ class Game{
   });
  }
  get id(){return this.world.run_id}
+ private get planetDetailQuality(){
+  return this.disabledEffects.has('planet-high-detail')?2:this.orbitQuality||this.quality;
+ }
  async init(){
   const [meta,track,manifest]=await Promise.all([
    bodies(this.id),trajectory(this.id),worldManifest(this.id,this.lifetime.signal),
@@ -243,6 +246,8 @@ class Game{
   const saved=this.observation?null:loadPlayer(this.id,this.hash);
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
    !this.profile.has('surface'),!this.profile.has('ground-normal'));
+  this.terrain.setOceanEffects(!this.disabledEffects.has('ocean-geometry'),
+   !this.disabledEffects.has('ocean-reflection'));
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
   if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
@@ -460,7 +465,7 @@ class Game{
   get('#orbit-land').onclick=()=>this.returnFromFlight(false);
   const orbitQuality=get<HTMLSelectElement>('#orbit-quality');
   orbitQuality.onchange=()=>{
-   this.orbitQuality=Number(orbitQuality.value);this.flightVisual?.prepare(this.orbitQuality||this.quality);
+   this.orbitQuality=Number(orbitQuality.value);this.flightVisual?.prepare(this.planetDetailQuality);
    orbitQuality.blur();
   };
   const photo=get<HTMLSelectElement>('#orbit-photo');
@@ -488,7 +493,7 @@ class Game{
   this.jetpack??=new JetpackVisual(this.scene,this.astronaut.root,this.assets);
   this.jetpack.setQuality(this.quality);
   this.flightVisual??=new FlightVisual(this.scene,this.camera,this.sc,this.starBodies);
-  this.flightVisual.prepare(this.orbitQuality||this.quality);
+  this.flightVisual.prepare(this.planetDetailQuality);
   this.cameraArm.reset();
   if(!this.tracking&&!this.track.length){
    this.tracking=true;
@@ -601,7 +606,7 @@ class Game{
   this.jetpack?.update(this.flight.active,this.flight.active&&this.flight.speed>.4,this.flightClearance>this.atmosphereHeight(),this.flight.speed);
   if(this.flightGlobal){
    const p=this.sc.parameters;
-   this.flightVisual!.configureAA(this.orbitQuality||this.quality,this.orbitPhoto?this.orbitPhoto*Math.max(1,this.renderScale):0);
+   this.flightVisual!.configureAA(this.planetDetailQuality,this.orbitPhoto?this.orbitPhoto*Math.max(1,this.renderScale):0);
    this.flightVisual!.render(this.flight.site,this.flight.height,this.t,this.track,
     {system:this.systemView,navigationScale:this.navigationScale,target:this.orbitTarget,
      zoom:this.orbitZoom,tilt:this.orbitTilt,dt},
@@ -656,7 +661,7 @@ class Game{
   this.lamp.range=this.quality<=1?38:30;
   this.astronaut.setQuality(this.quality);
   this.terrain.setQuality(this.quality);this.weather.setQuality(this.quality);this.optics.setQuality(this.quality);
-  this.flightVisual?.prepare(this.orbitQuality||this.quality);this.jetpack?.setQuality(this.quality);
+  this.flightVisual?.prepare(this.planetDetailQuality);this.jetpack?.setQuality(this.quality);
  }
  private resetRenderScale(){
   this.adaptive.reset();this.renderScale=this.quality;
