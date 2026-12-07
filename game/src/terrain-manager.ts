@@ -11,7 +11,8 @@ import {
   type LocalFrame, type Vec3,
 } from './physics';
 import type { SurfaceStyle } from './surface-material';
-import { coastPolygon, SHORE_DEPTH_M, TerrainAppearance } from './terrain-appearance';
+import { TerrainAppearance } from './terrain-appearance';
+import {coastPolygon,OFFSHORE_WAVE_DEPTH_M,SHORE_DEPTH_M,shoreFaceWeight,shoreSlopeWeight} from './coast-contact';
 import type { AssetManager } from './art/asset-manager';
 
 export interface RenderLocation {
@@ -295,7 +296,7 @@ export class TerrainManager {
 
   private build({tile,key,resolution,borders,seam}:Selection):Chunk {
     const positions:number[]=[], colors:number[]=[], uv:number[]=[], indices:number[]=[];
-    const elevations:number[]=[],normals:number[]=[];
+    const elevations:number[]=[],normals:number[]=[],shoreWeights:number[]=[];
     const r=this.scenario.radius_m, origin=scale(tileNormal(tile,.5,.5),r);
     const point=(normal:Vec3)=>scale(normal,r+this.height(normal));
     const stride=resolution+1;
@@ -325,6 +326,7 @@ export class TerrainManager {
         value+axis[j]!*step*multiple) as Vec3);
       const dx=(this.height(offset(east,1))-this.height(offset(east,-1)))/56;
       const dy=(this.height(offset(north,1))-this.height(offset(north,-1)))/56;
+      shoreWeights.push(shoreSlopeWeight(Math.hypot(dx,dy)));
       const [nx,ny,nz]=normalize(radial.map((value,j)=>value-east[j]!*dx-north[j]!*dy) as Vec3);
       normals.push(nx,nz,ny);
     }
@@ -346,7 +348,7 @@ export class TerrainManager {
       colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,
         .77-sand*.12+mountain*.15,1);
     }
-    const water=this.buildWater(key,origin,positions,elevations,indices,tileWidth/resolution);
+    const water=this.buildWater(key,origin,positions,elevations,shoreWeights,indices,tileWidth/resolution,swapped);
     const edges=[
       Array.from({length:stride},(_,i)=>i),
       Array.from({length:stride},(_,i)=>i*stride+resolution),
@@ -378,14 +380,15 @@ export class TerrainManager {
     return chunk;
   }
 
-  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],triangles:number[],spacing:number):Mesh[]{
+  private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],shoreWeights:number[],
+    triangles:number[],spacing:number,up:Vec3):Mesh[]{
     const sea=this.scenario.sea_level_m;
     if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return [];
     const marks=heights.map((height,i)=>{
       const earth:Vec3=[ground[i*3]!+origin[0],ground[i*3+2]!+origin[1],ground[i*3+1]!+origin[2]];
       const level=scale(earth,(this.scenario.radius_m+sea+.025)/Math.hypot(...earth));
       const [x,y,z]=sub(level,origin);
-      return {xyz:[x,z,y] as Vec3,depth:sea-height};
+      return {xyz:[x,z,y] as Vec3,depth:sea-height,shore:shoreWeights[i]!};
     });
     const geometry=()=>({positions:[] as number[],indices:[] as number[],depths:[] as number[]});
     const offshore=geometry(),coast=geometry();
@@ -394,23 +397,29 @@ export class TerrainManager {
       const start=target.positions.length/3;
       for(const point of polygon){
         target.positions.push(...point.xyz);
-        target.depths.push(point.depth,spacing);
+        target.depths.push(point.depth,spacing,point.shore);
       }
       for(let i=1;i<polygon.length-1;i++)target.indices.push(start,start+i,start+i+1);
     };
+    const groundVertex=(index:number)=>ground.slice(index*3,index*3+3) as Vec3;
     for(let i=0;i<triangles.length;i+=3){
-      const a=marks[triangles[i]!]!,b=marks[triangles[i+1]!]!,c=marks[triangles[i+2]!]!;
+      const ia=triangles[i]!,ib=triangles[i+1]!,ic=triangles[i+2]!;
+      const a=marks[ia]!,b=marks[ib]!,c=marks[ic]!;
       const min=Math.min(a.depth,b.depth,c.depth),max=Math.max(a.depth,b.depth,c.depth);
       if(max<=0)continue;
-      const points=[a,b,c];
-      if(min>=SHORE_DEPTH_M)add(offshore,points);
-      else{
-        const wet=min>=0?points:coastPolygon(points);
-        if(max>SHORE_DEPTH_M){
-          add(offshore,coastPolygon(wet,SHORE_DEPTH_M));
-          add(coast,coastPolygon(wet,SHORE_DEPTH_M,false));
-        }else add(coast,wet);
+      let points=[a,b,c];
+      if(min<OFFSHORE_WAVE_DEPTH_M){
+        // Also check the rendered triangle. A low-resolution chord can span a
+        // steep submerged wall even when one of its vertex slopes is gentle.
+        const limit=shoreFaceWeight(groundVertex(ia),groundVertex(ib),groundVertex(ic),up);
+        points=points.map(point=>({...point,shore:Math.min(point.shore,limit)}));
       }
+      const wet=min>=0?points:coastPolygon(points);
+      if(min>=SHORE_DEPTH_M||!points.some(point=>point.shore>0))add(offshore,wet);
+      else if(max>SHORE_DEPTH_M){
+        add(offshore,coastPolygon(wet,SHORE_DEPTH_M));
+        add(coast,coastPolygon(wet,SHORE_DEPTH_M,false));
+      }else add(coast,wet);
     }
     const meshes:Mesh[]=[];
     for(const [data,shore] of [[offshore,false],[coast,true]] as const){
@@ -421,7 +430,7 @@ export class TerrainManager {
       const vertices=new VertexData();
       vertices.positions=data.positions;vertices.indices=data.indices;vertices.normals=normals;
       vertices.applyToMesh(mesh);
-      mesh.setVerticesData('oceanDepthSpacing',data.depths,false,2);
+      mesh.setVerticesData('oceanDepthSpacing',data.depths,false,3);
       mesh.material=shore?this.appearance.shore:this.appearance.water;
       mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
       mesh.setEnabled(this.waterActive);meshes.push(mesh);

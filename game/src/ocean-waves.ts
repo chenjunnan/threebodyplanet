@@ -5,6 +5,7 @@ import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
 import type { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { SKY_WHITE } from './spectral-sky-view';
 import { dot, type LocalFrame, type Vec3 } from './physics';
+import {OFFSHORE_WAVE_DEPTH_M,SHORE_DEPTH_M} from './coast-contact';
 
 const TAU=2*Math.PI;
 const bands=[
@@ -93,12 +94,13 @@ export class OceanWaves extends MaterialPluginBase {
   }
   getCustomCode(type:string):Record<string,string>|null{
     if(type==='vertex')return {
-      CUSTOM_VERTEX_DEFINITIONS:'attribute vec2 oceanDepthSpacing; varying float oceanWaterDepth;',
+      CUSTOM_VERTEX_DEFINITIONS:'attribute vec3 oceanDepthSpacing; varying vec2 oceanContact;',
       CUSTOM_VERTEX_UPDATE_WORLDPOS:`
-        oceanWaterDepth=oceanDepthSpacing.x;
+        oceanContact=oceanDepthSpacing.xz;
         if(oceanParams.x>0.&&oceanParams.w>.5){
           float fade=1.-smoothstep(85.,190.,length(worldPos.xyz-oceanEye.xyz));
-          float wet=smoothstep(0.,2.6,oceanDepthSpacing.x);
+          float wet=smoothstep(0.,2.6,oceanContact.x)*
+            mix(oceanContact.y,1.,smoothstep(${SHORE_DEPTH_M},${OFFSHORE_WAVE_DEPTH_M}.0,oceanContact.x));
           float scale0=1.-smoothstep(3.,8.,oceanDepthSpacing.y);
           float scale1=1.-smoothstep(1.4,4.,oceanDepthSpacing.y);
           float envelope=.73+.27*cos(dot(worldPos.xyz,oceanGroup0.xyz)+oceanGroup0.w
@@ -109,7 +111,7 @@ export class OceanWaves extends MaterialPluginBase {
         }`,
     };
     if(type!=='fragment')return null;
-    return {CUSTOM_FRAGMENT_DEFINITIONS:'uniform sampler2D oceanSkyLut; varying float oceanWaterDepth;',
+    return {CUSTOM_FRAGMENT_DEFINITIONS:'uniform sampler2D oceanSkyLut; varying vec2 oceanContact;',
       CUSTOM_FRAGMENT_BEFORE_LIGHTS:`
       if(oceanParams.x>0.){
         vec3 gradient=vec3(0.);
@@ -117,7 +119,9 @@ export class OceanWaves extends MaterialPluginBase {
                               dot(vPositionW,oceanGroup1.xyz)+oceanGroup1.w);
         ${fragment}
         gradient-=dot(gradient,normalW)*normalW;
-        normalW=normalize(normalW-gradient);
+        float breakerWeight=mix(oceanContact.y,1.,
+          smoothstep(${SHORE_DEPTH_M},${OFFSHORE_WAVE_DEPTH_M}.0,oceanContact.x));
+        normalW=normalize(normalW-gradient*breakerWeight);
       }`,CUSTOM_FRAGMENT_BEFORE_FOG:`
       if(oceanParams.x>0.&&oceanSky.w>.5){
         vec3 reflection=reflect(-viewDirectionW,normalW);
@@ -134,8 +138,8 @@ export class OceanWaves extends MaterialPluginBase {
           float reflectedSky=smoothstep(-.05,.07,reflection.y);
           ambientReflection=mix(ambientReflection*.36,toGammaSpace(sky),reflectedSky);
         }
-        float shore=1.-exp(-max(0.,oceanWaterDepth)*.16);
-        color.rgb=mix(color.rgb*vec3(.86,1.09,1.08),color.rgb,shore);
+        float shore=1.-exp(-max(0.,oceanContact.x)*.16);
+        color.rgb=mix(color.rgb,color.rgb*vec3(.86,1.09,1.08),(1.-shore)*oceanContact.y);
         color.rgb=mix(color.rgb,ambientReflection,fresnel*.84);
         vec3 glints=vec3(0.);
         ${sunDirections.map((direction,i)=>
@@ -144,7 +148,7 @@ export class OceanWaves extends MaterialPluginBase {
         color.rgb+=oceanParams.y>.5?toGammaSpace(glints*fresnel):glints*fresnel;
       }
       if(oceanShore.x>0.&&oceanParams.x>0.){
-        float depth=max(0.,oceanWaterDepth);
+        float depth=max(0.,oceanContact.x);
         float wave0=dot(vPositionW,oceanGroup0.xyz)+oceanGroup0.w;
         float wave1=dot(vPositionW,oceanGroup1.xyz)+oceanGroup1.w;
         float stagger=.58*sin(wave0)+.36*sin(wave1*2.);
@@ -157,10 +161,10 @@ export class OceanWaves extends MaterialPluginBase {
         float foam=smoothstep(.87-crestWidth,.97,crest)*(.62+.38*sin(wave1+wave0))
           *smoothstep(.045,.32,depth)*(1.-smoothstep(.65,oceanShore.x,depth));
         float cameraFade=1.-smoothstep(130.,640.,length(vPositionW-oceanEye.xyz));
-        foam*=cameraFade;
+        foam*=cameraFade*oceanContact.y;
         vec3 foamLight=clamp(color.rgb*1.6+oceanSky.rgb*.40,vec3(0.),vec3(.95));
         color.rgb=mix(color.rgb,foamLight,foam*.8);
-        color.a=max(coastFade,foam*.52);
+        color.a=max(mix(1.,coastFade,oceanContact.y),foam*.52);
       }`};
   }
 }

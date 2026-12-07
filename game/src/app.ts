@@ -55,7 +55,7 @@ declare global {
    renderCamera?:{frame:string;position:number[];rotation:number[];fovDeg:number;near:number;far:number;planetAngularDiameterDeg:number|null;originFixedM:readonly number[]};
    expedition:ReturnType<ExpeditionGame['diagnostics']>;
    art:{assets:ReturnType<AssetManager['stats']>;surface:TerrainManager['surfaceStats'];
-    landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;suit:ReturnType<Astronaut['diagnostics']>;reference:boolean;haze:number};
+    landscape:ReturnType<LandscapeDetails['stats']>;devices:ExpeditionGame['artDiagnostics'];equipment:ReturnType<Astronaut['equipment']['diagnostics']>;suit:ReturnType<Astronaut['diagnostics']>;reference:boolean;haze:number;groundFog:WeatherVisual['groundFog']};
   };
  }
 }
@@ -865,9 +865,10 @@ class Game{
   void this.refreshSpectral(eyeHeight);
   this.weather.setClearance(this.flight.active?this.flightClearance:0);
   this.terrain.setHaze(this.weather.heightHaze);
-  this.weather.tick(this.feet);
+  this.weather.tick(this.feet,dt);
   this.updateClouds();
-  this.terrain.tickMaterials(dt,this.optics.skyLighting,this.optics.waterGlints,this.optics.skyReflection,this.optics.surfaceBounce);
+  this.terrain.tickMaterials(dt,this.optics.skyLighting,this.optics.waterGlints,this.optics.skyReflection,this.optics.surfaceBounce,
+   this.weather.groundFog,this.groundReference);
   if(!this.profile.has('shadows')&&!this.disabledEffects.has('terrain-shadow'))this.shadows.update(this.feet,this.motion.feetM,this.optics.starLights,this.quality,
    (x,z)=>this.terrain.groundAt(x,z));
   if(!this.flight.active&&!this.profile.has('devices'))this.exploration.tick(this.feet,started,this.camera.rotation.y,this.quality);
@@ -982,7 +983,7 @@ class Game{
   if(this.artDiagnostic===null||now-this.lastArtDiagnostic>=150){
    this.artDiagnostic={assets:this.assets.stats(),surface:this.terrain.surfaceStats,landscape:this.details.stats(),
     devices:this.exploration.artDiagnostics,equipment:this.astronaut.equipment.diagnostics(),
-    suit:this.astronaut.diagnostics(),reference:this.reference,haze:this.weather.heightHaze};
+    suit:this.astronaut.diagnostics(),reference:this.reference,haze:this.weather.heightHaze,groundFog:this.weather.groundFog};
    this.lastArtDiagnostic=now;
   }
   const viewer=this.scene.activeCamera as FreeCamera;

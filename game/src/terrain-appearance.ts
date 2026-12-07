@@ -11,8 +11,10 @@ import { SurfaceLibrary } from './art/surface-library';
 
 import { OceanWaves } from './ocean-waves';
 import { CloudGroundShadow,type CloudShadowSource } from './clouds/ground-shadow';
+import {SurfaceFogMaterial} from './art/surface-fog-material';
+import type {SurfaceFogState} from './surface-fog';
 
-export const SHORE_DEPTH_M=2.8;
+import {SHORE_DEPTH_M} from './coast-contact';
 
 export class TerrainAppearance {
   readonly surface:SurfaceLibrary;
@@ -22,6 +24,7 @@ export class TerrainAppearance {
   readonly waves:OceanWaves;
   private readonly shoreWaves:OceanWaves;
   private readonly oceanShadows:CloudGroundShadow[];
+  private readonly fogMaterials:SurfaceFogMaterial[];
   private liquid=false;
 
   constructor(scene:Scene,assets:AssetManager,seed:number,gravity:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
@@ -43,6 +46,7 @@ export class TerrainAppearance {
     this.waves=new OceanWaves(this.water,seed,gravity);
     this.shoreWaves=new OceanWaves(this.shore,seed,gravity,SHORE_DEPTH_M);
     this.oceanShadows=[new CloudGroundShadow(this.water,false),new CloudGroundShadow(this.shore,false)];
+    this.fogMaterials=[new SurfaceFogMaterial(this.water,false),new SurfaceFogMaterial(this.shore,false)];
     this.setQuality(1.5);
   }
 
@@ -73,8 +77,10 @@ export class TerrainAppearance {
     }
   }
 
-  tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null,bounce:number){
+  tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null,bounce:number,fog:SurfaceFogState,groundY:number){
     this.surface.reflectedLight(bounce);
+    this.surface.setGroundFog(fog,groundY);
+    for(const material of this.fogMaterials){material.state=fog;material.groundY=groundY;}
     for(const waves of [this.waves,this.shoreWaves]){
       waves.timeS+=dt;waves.sky=sky;waves.suns=suns;waves.skyLut=skyLut;
     }
@@ -86,24 +92,4 @@ export class TerrainAppearance {
   dispose(){
     this.surface.dispose();this.water.dispose(false,false);this.shore.dispose(false,false);
   }
-}
-
-type CoastPoint={xyz:Vec3;depth:number};
-/** Clip the displayed sea surface against a bathymetry contour. */
-export function coastPolygon(points:readonly CoastPoint[],level=0,deep=true):CoastPoint[]{
-  const polygon:CoastPoint[]=[];
-  if(!points.length)return polygon;
-  const inside=(depth:number)=>deep?depth>=level:depth<=level;
-  let a=points.at(-1)!;
-  for(const b of points){
-    if(inside(a.depth)!==inside(b.depth)){
-      const fraction=(a.depth-level)/(a.depth-b.depth);
-      if(fraction>0&&fraction<1)polygon.push({
-        xyz:a.xyz.map((value,i)=>value+fraction*(b.xyz[i]!-value)) as Vec3,depth:level,
-      });
-    }
-    if(inside(b.depth))polygon.push(b);
-    a=b;
-  }
-  return polygon;
 }

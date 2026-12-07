@@ -12,6 +12,8 @@ import { artURL, qualityName, type ArtQuality, type AssetManager, type MapKind }
 
 import { surfaceDefinitions, surfaceFragment } from './surface-shader';
 import {CloudGroundShadow,type CloudShadowSource} from '../clouds/ground-shadow';
+import {SurfaceFogMaterial} from './surface-fog-material';
+import type {SurfaceFogState} from '../surface-fog';
 
 const maps=['color','normal','orm'] as const;
 const params=['p231Origin','p231East','p231Up','p231North','p231Style','p231View','p236Radial'] as const;
@@ -80,6 +82,7 @@ export class SurfaceLibrary {
   private readonly placeholder:Texture;
   private readonly plugins:GroundPlugin[];
   private readonly cloudShadows:CloudGroundShadow[];
+  private readonly fogMaterials:SurfaceFogMaterial[];
   private request=0;
   private disposed=false;
   private wanted:ArtQuality|null=null;
@@ -95,12 +98,14 @@ export class SurfaceLibrary {
     this.placeholder=RawTexture.CreateRGBATexture(new Uint8Array([220,220,220,255]),1,1,scene);
     this.plugins=[new GroundPlugin(this.material,this.placeholder,true)];
     this.cloudShadows=landscape?[new CloudGroundShadow(this.material,true)]:[];
+    this.fogMaterials=landscape?[new SurfaceFogMaterial(this.material,true)]:[];
     this.fast=landscape?new StandardMaterial('regolith-limited-lighting',scene,true):null;
     if(this.fast){
       this.fast.backFaceCulling=false;this.fast.transparencyMode=Material.MATERIAL_OPAQUE;this.fast.maxSimultaneousLights=5;
       this.fast.diffuseColor.set(.63,.56,.49);this.fast.specularColor.set(.012,.014,.016);this.fast.specularPower=29;
       this.plugins.push(new GroundPlugin(this.fast,this.placeholder,false));
       this.cloudShadows.push(new CloudGroundShadow(this.fast,false));
+      this.fogMaterials.push(new SurfaceFogMaterial(this.fast,false));
     }
     for(const plugin of this.plugins)plugin.normalDetail=this.normalDetail;
   }
@@ -182,6 +187,9 @@ export class SurfaceLibrary {
       plugin.fracture=fracture;
       plugin.markAllDefinesAsDirty();
     }
+  }
+  setGroundFog(state:SurfaceFogState,groundY:number){
+    for(const material of this.fogMaterials){material.state=state;material.groundY=groundY;}
   }
   reflectedLight(strength:number){for(const plugin of this.plugins)plugin.reflectedLight=strength;}
   atmosphere(density:number){for(const plugin of this.plugins)plugin.haze=density}
