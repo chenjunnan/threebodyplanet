@@ -192,7 +192,8 @@ export class ExpeditionMap {
   private key='';
   private backgroundKey='';
   constructor(canvas:HTMLCanvasElement,campaign:Campaign,private readonly scenario:Scenario,
-    private readonly elevation:(site:Site)=>number,site:()=>Site,teleport:(site:Site)=>void,signal:AbortSignal){
+    private readonly elevation:(site:Site)=>number,site:()=>Site,private readonly heading:()=>number,
+    teleport:(site:Site)=>void,signal:AbortSignal){
     this.canvas=canvas;this.campaign=campaign;this.context=canvas.getContext('2d')!;
     this.viewport=new MapViewport(campaign.radiusM);
     this.background.width=canvas.width;this.background.height=canvas.height;
@@ -315,7 +316,8 @@ export class ExpeditionMap {
   }
   draw(player:Site){
     const [px,py]=this.point(player),c=this.campaign,{width,height}=this.canvas;
-    const cache=`${this.viewport.key}/${Math.round(px)}/${Math.round(py)}/${c.version}`;
+    const bearing=Math.round(this.heading()*180/Math.PI);
+    const cache=`${this.viewport.key}/${Math.round(px)}/${Math.round(py)}/${bearing}/${c.version}`;
     if(cache===this.key)return;
     this.key=cache;
     this.drawBackground();
@@ -340,7 +342,24 @@ export class ExpeditionMap {
       circle(mx,my,hidden?10:4,hidden?'#ffb475':c.scanned.has(p.id)?'#90f0b0':p.key===BASE?'#7dd5ff':'#c8b5fc',hidden);
       if(p===target&&!hidden)circle(mx,my,7,'#ffb475',true);
     }
-    if(px>=0&&px<=width&&py>=0&&py<=height)circle(px,py,4,'#ffd35a');
+    if(px>=0&&px<=width&&py>=0&&py<=height){
+      ctx.save();
+      ctx.translate(px,py);
+      ctx.rotate(bearing*Math.PI/180);
+      ctx.beginPath();
+      ctx.moveTo(0,-12);
+      ctx.lineTo(6,6);
+      ctx.lineTo(0,3);
+      ctx.lineTo(-6,6);
+      ctx.closePath();
+      ctx.strokeStyle='#152231';
+      ctx.lineWidth=2;
+      ctx.lineJoin='round';
+      ctx.stroke();
+      ctx.fillStyle='#ffd35a';
+      ctx.fill();
+      ctx.restore();
+    }
   }
   dispose(){this.controls.remove();this.coordinates.remove()}
 }

@@ -111,9 +111,12 @@ export class PlayerMotion {
     }
     this.feetM=Math.max(0,height-ground);
     this.speed=dt>0?actual/dt:0;
-    const looking=this.speed>.1?Math.atan2(this.eastMps,this.northMps):input.yaw;
-    const turn=angleChange(this.heading,looking);
-    this.heading+=turn*-Math.expm1(-dt*11);
+    let turn=0;
+    if(east!==0||north!==0){
+      const looking=this.speed>.1?Math.atan2(this.eastMps,this.northMps):Math.atan2(east,north);
+      turn=angleChange(this.heading,looking);
+      this.heading+=turn*-Math.expm1(-dt*11);
+    }
     this.state=!this.grounded?(this.verticalMps>0?'Jump':'Fall'):this.landing>0?'Land':
       this.speed>.1?(input.run?'Run':'Walk'):Math.abs(turn)>.27?'Turn':'Idle';
   }

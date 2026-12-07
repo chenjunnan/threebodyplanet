@@ -8,7 +8,7 @@ import type { PlayerSave } from '../save';
 export const SAVE_SCHEMA='p23-game-save-v1';
 export interface SaveIdentity extends ContentSource {runId:string; environmentHash:string; archiveRange:[number,number]}
 export interface SavedPose {latitudeDeg:number;longitudeDeg:number;heightM:number;camera:'first'|'third';
-  cameraDistanceM:number;yaw:number;pitch:number}
+  cameraDistanceM:number;yaw:number;pitch:number;heading?:number}
 export interface GameSave {
   schema:typeof SAVE_SCHEMA; identity:SaveIdentity; contentVersion:typeof CONTENT_VERSION;
   player:SavedPose; archiveT:number; campaign:CampaignState;
@@ -71,6 +71,7 @@ export function decodeSave(raw:string,identity:SaveIdentity,fixed:readonly Poi[]
     const p=save.player,c=save.campaign;
     if(!p||!finite(p.latitudeDeg,-89.9,89.9)||!finite(p.longitudeDeg,-180,180)||!finite(p.heightM,0,82)||
       !['first','third'].includes(p.camera)||!finite(p.cameraDistanceM,2.2,13)||!finite(p.yaw,-Math.PI,Math.PI)||
+      (p.heading!==undefined&&!finite(p.heading,-Math.PI,Math.PI))||
       !finite(p.pitch,-1.35,1.35)||!finite(save.archiveT,...identity.archiveRange)||!c||!finite(c.elapsedS,0))return null;
     if(!validQuestState(c.quests,QUESTS)||!arr(c.markers,6)||!arr(c.discovered,fixed.length+6)||
       !arr(c.records,fixed.length+6))return null;

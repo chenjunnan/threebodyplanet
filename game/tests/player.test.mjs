@@ -19,10 +19,14 @@ test('locomotion starts, accelerates, runs, brakes and turns using frame time',(
   assert.ok(player.speed>2.4&&player.speed<2.51);
   advance(player,{...idle,forward:1,run:true});
   assert.equal(player.state,'Run');assert.ok(player.speed>5.5);
+  const heading=player.heading;
+  advance(player,{...idle,yaw:Math.PI/2},world,1);
+  assert.equal(player.heading,heading);
   advance(player,idle);
   assert.equal(player.state,'Idle');
-  player.step({...idle,yaw:Math.PI/2},1/60,world);
-  assert.equal(player.state,'Turn');
+  advance(player,{...idle,yaw:Math.PI/2});
+  assert.equal(player.state,'Idle');
+  assert.equal(player.heading,heading);
   advance(player,{...idle,yaw:Math.PI/2,forward:1});
   assert.ok(Math.abs(player.heading-Math.PI/2)<.002);
 });

@@ -48,7 +48,7 @@ declare global {
    environmentHash:string|null;webGlVersion:number;firstPerson:boolean;elevationM:number;observerHeightM:number;viewPitchDeg:number;fovDeg:number;
    optics:ReturnType<OpticalSkyVisual['diagnostics']>;
    movement:string;feetM:number;speedMps:number;cameraDistance:number;
-   scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;
+   scans:number;markers:number;pendingTiles:number;quality:number;lamp:boolean;viewYaw:number;playerHeading:number;
    flight?:{mode:string;heightM:number;speedMps:number;clearanceM:number;system:boolean;stars:number};
    clouds?:CloudVisual["stats"];
    orbitRendering?:FlightVisual["sampling"];
@@ -261,7 +261,7 @@ class Game{
   this.exploration=new ExpeditionGame(this.scene,this.assets,this.terrain,this.sc,{runId:this.id,worldId:this.sc.world_id,
    sourceHash:this.hash,environmentHash:this.sc.integrated_environment_result_sha256,seed:this.sc.parameters.seed,
    archiveRange:[this.startT,this.endT]},saved,get('#map-canvas'),get('#interaction'),get('#app'),this.lifetime.signal,{
-    site:()=>this.motion.site,pose:()=>this.pose(),archiveTime:()=>this.t,apply:save=>this.imported(save),
+    site:()=>this.motion.site,heading:()=>this.motion.heading,pose:()=>this.pose(),archiveTime:()=>this.t,apply:save=>this.imported(save),
     teleport:site=>{this.relocate(site.latitude,site.longitude);this.save()},holdInput:()=>this.holdInput(),
    },!!this.observation||this.profile.size>0||this.disabledEffects.size>0);
   const regions=this.exploration.campaign.fixed.map(p=>p.site);
@@ -272,7 +272,7 @@ class Game{
   }
   const pose=this.observation?{
    ...this.exploration.pose,latitudeDeg:this.observation.lat,longitudeDeg:this.observation.lon,
-   yaw:this.observation.azimuth*Math.PI/180,pitch:-this.observation.elevation*Math.PI/180,
+   yaw:this.observation.azimuth*Math.PI/180,heading:this.observation.azimuth*Math.PI/180,pitch:-this.observation.elevation*Math.PI/180,
   }:!saved&&!this.exploration.restored&&this.sc.terrain_statistics?.landing_site?{
    ...this.exploration.pose,latitudeDeg:this.sc.terrain_statistics.landing_site.latitude,
    longitudeDeg:this.sc.terrain_statistics.landing_site.longitude,
@@ -945,13 +945,14 @@ class Game{
  }
  private holdInput(){this.keys.clear();this.jumpQueued=false;this.motion.stopHorizontal()}
  private pose():SavedPose{
-  const yaw=this.camera.rotation.y;
+  const yaw=this.camera.rotation.y,heading=this.motion.heading;
   return {latitudeDeg:this.lat,longitudeDeg:this.lon,heightM:this.motion.feetM+2,
    camera:this.first?'first':'third',cameraDistanceM:this.cameraArm.distance,
-   yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch:this.camera.rotation.x};
+   yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),heading:Math.atan2(Math.sin(heading),Math.cos(heading)),pitch:this.camera.rotation.x};
  }
  private applyPose(pose:SavedPose){
   this.motion.reset({latitude:pose.latitudeDeg,longitude:pose.longitudeDeg},pose.heightM-2);
+  this.motion.heading=pose.heading??pose.yaw;
   this.first=pose.camera==='first';this.cameraArm.distance=pose.cameraDistanceM;this.cameraArm.reset();
   this.camera.rotation.set(pose.pitch,pose.yaw,0);
  }
@@ -998,7 +999,7 @@ class Game{
    cameraDistance:this.cameraArm.resolvedDistance,scans:this.exploration.scanCount,
    markers:this.exploration.markerCount,pendingTiles:this.terrain.pendingCount,quality:this.quality,
    art:this.artDiagnostic,
-   lamp:this.lamp.isEnabled(),viewYaw:this.camera.rotation.y,
+   lamp:this.lamp.isEnabled(),viewYaw:this.camera.rotation.y,playerHeading:this.motion.heading,
    clouds:this.clouds?.stats,
    orbitRendering:this.flightGlobal?this.flightVisual?.sampling:undefined,
    renderCamera:{frame:this.systemView?'system-render':this.flightGlobal?'planet-render':'local-ENU-metres',

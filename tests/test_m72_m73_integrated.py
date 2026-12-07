@@ -724,6 +724,21 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         assert page.locator("#map-canvas").evaluate(
             "canvas => Array.from(canvas.getContext('2d').getImageData(225,40,1,1).data)"
         ) == [255, 211, 90, 255]
+        heading = destination["playerHeading"]
+        page.keyboard.press("KeyV")
+        page.wait_for_function("() => window.__P1_DIAGNOSTICS__.firstPerson === false")
+        page.keyboard.down("ArrowRight")
+        try:
+            page.wait_for_function(
+                "yaw => Math.abs(window.__P1_DIAGNOSTICS__.viewYaw - yaw) > .3",
+                arg=destination["viewYaw"],
+            )
+        finally:
+            page.keyboard.up("ArrowRight")
+        assert page.evaluate("window.__P1_DIAGNOSTICS__.playerHeading") == heading
+        assert page.locator("#map-canvas").evaluate(
+            "canvas => Array.from(canvas.getContext('2d').getImageData(225,32,1,1).data)"
+        ) == [255, 211, 90, 255]
         page.get_by_role("button", name="任务区域", exact=True).click()
         canvas = page.locator("#map-canvas")
         box = canvas.bounding_box()
@@ -786,6 +801,7 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         restored = page.evaluate("window.__P1_DIAGNOSTICS__")
         assert restored["latitudeDeg"] == pytest.approx(saved["latitudeDeg"])
         assert restored["longitudeDeg"] == pytest.approx(saved["longitudeDeg"])
+        assert restored["playerHeading"] == pytest.approx(saved["playerHeading"])
         assert restored["environmentHash"] == manifest["result_sha256"]
         assert not errors
         browser.close()
