@@ -254,8 +254,10 @@ class Game{
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
   if(this.sc.terrain_model.geology_profile&&!vacuumArchive(this.sc)&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
+   const target=this.artOptions.get('cloud-target')==='1'?
+    (await import('./clouds/volume-target')).CloudVolumeTarget:undefined;
    this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed,
-    this.artOptions.get('compute')!=='0');
+    this.artOptions.get('compute')!=='0',target,this.artOptions.get('cloud-history')==='1');
    this.clouds.setVolumeVisible(!this.disabledEffects.has('cloud-volume'));
    this.clouds.setSelfShadow(!this.disabledEffects.has('cloud-self-shadow'));
   }

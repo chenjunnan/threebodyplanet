@@ -7,9 +7,9 @@
     "camera": {
       "frame": "local-ENU-metres",
       "position": [
-        2.497500981654497e-12,
-        1.229309357444579,
-        -6.2846535166356325
+        2.4955089199103326e-12,
+        1.2292864057580544,
+        -6.284653516635633
       ],
       "rotation": [
         -0.06981317007977318,
@@ -42,9 +42,9 @@
     "clouds": false,
     "limb": false,
     "directionalLight": [
-      7.191109919606729,
+      7.191109919606412,
       0.033117133143739715,
-      0.0011683118799041606
+      0.0011683118799041597
     ],
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "skyline": false,
@@ -64,9 +64,9 @@
     "camera": {
       "frame": "planet-render",
       "position": [
-        179.19157266205096,
-        0.9332805787903194,
-        1.4660403344242081
+        479.9774267733508,
+        2.499858693188356,
+        3.926893752921986
       ],
       "rotation": [
         0.005208062486689044,
@@ -74,9 +74,9 @@
         0
       ],
       "fovDeg": 60.16056848873644,
-      "near": 3.2435490811210874,
+      "near": 57.38754908112109,
       "far": 12500,
-      "planetAngularDiameterDeg": 126.46899884648782,
+      "planetAngularDiameterDeg": 38.94244126898138,
       "originFixedM": [
         0,
         0,
@@ -99,9 +99,9 @@
     "clouds": false,
     "limb": false,
     "directionalLight": [
-      7.191109919606729,
+      7.191109919606412,
       0.033117133143739715,
-      0.0011683118799041606
+      0.0011683118799041597
     ],
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "skyline": false,
