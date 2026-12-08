@@ -1,1 +1,0 @@
-export{r as OpenPBRMaterialLoadingAdapter}from"./glTF-Ds8n1Hof.js";

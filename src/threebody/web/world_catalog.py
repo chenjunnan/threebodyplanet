@@ -165,8 +165,21 @@ def world_scenario(
     result = build_scenario(reader.m5a_run_dir, scenario_parameters(
         reader, definition, sample, latitude_deg, longitude_deg, observer_height_m,
     ), morphology=frozen_morphology(reader, definition))
+    config = reader.config
+    has_accessible_water = (
+        config.initial_surface_liquid_water_kg_m2 > 0
+        or config.initial_surface_ice_kg_m2 > 0
+        or config.ocean_mixed_layer_column_mass_kg_m2 > 0
+        or any(component.material_id == "water_ice" and component.mass_fraction > 0
+               for component in config.material_profile.components)
+    )
+    atmospheric_inventory_status = (
+        "VACUUM" if config.atmosphere.column_mass_kg_m2 == 0 and not has_accessible_water
+        else "POTENTIAL_ATMOSPHERE"
+    )
     return {
         **result,
+        "atmospheric_inventory_status": atmospheric_inventory_status,
         "run_id": run_id,
         "orbit_run_id": reader.forcing.run_id,
         "observation_t_s": t_s,

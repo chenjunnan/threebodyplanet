@@ -1,3 +1,4 @@
+import {vacuumArchive} from './atmospheric-inventory';
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {DirectionalLight} from '@babylonjs/core/Lights/directionalLight';
 import {HemisphericLight} from '@babylonjs/core/Lights/hemisphericLight';
@@ -244,7 +245,8 @@ export class FlightVisual {
   const entering=this.scene.activeCamera!==this.camera||view.system!==this.previousSystem;
   this.previousSystem=view.system;
   this.scene.activeCamera=this.camera;
-  this.scene.clearColor.set(.003,.006,.013,1);
+  const vacuum=vacuumArchive(this.scenario);
+  this.scene.clearColor.set(vacuum?0:.003,vacuum?0:.006,vacuum?0:.013,1);
   this.scene.fogEnabled=false;
 
   const frame=localFrame(site.latitude,site.longitude,radius,height);
@@ -258,7 +260,7 @@ export class FlightVisual {
   this.angularDiameterDeg=angularDiameter(radius,length(frame.originEcef))*180/Math.PI;
   const systemScale=460/Math.max(1,...Array.from(targets.values(),length));
   this.globe.scaling.setAll(view.system?(view.navigationScale?Math.max(5,radius*systemScale):radius*systemScale)/GLOBE_RADIUS:1);
-  const airScale=this.scenario.atmospheric_optics?.scale_height_m??0;
+  const airScale=vacuum?0:this.scenario.atmospheric_optics?.scale_height_m??0;
   const atmosphere=Math.min(radius*.065,airScale*5);
   this.halo.setEnabled(!view.system&&this.scenario.pressure_pa>0&&atmosphere>0);
   this.halo.scaling.setAll(1+atmosphere/radius);
@@ -267,7 +269,7 @@ export class FlightVisual {
   const sky=this.scenario.atmospheric_optics?.sky_display_srgb;
   if(sky)this.air.setColor3('airTint',new Color3(...sky));
   const opacity=Math.max(0,1-height/Math.max(1,atmosphere*2.4));
-  if(!view.system&&sky&&opacity>0){
+  if(!vacuum&&!view.system&&sky&&opacity>0){
    this.scene.clearColor.set(.003+sky[0]*opacity*.35,.006+sky[1]*opacity*.35,.013+sky[2]*opacity*.35,1);
   }
 

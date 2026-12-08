@@ -16,9 +16,12 @@ import { dressing, dressingLevel, type Detail } from './detail-positions';
 import { geodesic } from '../expedition/poi';
 import {dressingRadii,regionalDressing,type RegionalView} from './regional-dressing';
 import { rockSurfaceHeight } from './rock-surface';
+import { contactTranslation, footprintSlope, rockTilt } from './rock-placement';
+import rockContacts from './rock-contacts.json';
 
-interface Bucket { lease:ArtLease;meshes:Mesh[];triangles:Float32Array;radius:number;top:number }
-interface Rock {center:Vec3;cos:number;sin:number;scale:number;shape:Bucket}
+interface Bucket { lease:ArtLease;meshes:Mesh[];triangles:Float32Array;top:number }
+interface Rock {center:Vec3;reach:number;triangles:Float32Array}
+interface Placement {matrix:Matrix;contacts:number;tilt:number;gap:number;shape?:Bucket;rock?:Rock}
 
 export class LandscapeDetails {
   private readonly root:TransformNode;
@@ -27,6 +30,9 @@ export class LandscapeDetails {
   private readonly opacity:RawTexture;
   private readonly buckets=new Map<string,Promise<Bucket|null>>();
   private collision:Rock[]=[];
+  private placements=new Map<string,Placement|null>();
+  private placementProjection=-1;
+  private contactStats={fitted:0,rejected:0,maxTiltDeg:0,maxGapM:0};
   private readonly sectors=new Map<string,Rock[]>();
   private key='';
   private revision=0;
@@ -38,6 +44,8 @@ export class LandscapeDetails {
   private readonly position=new Vector3();
   private readonly scaling=new Vector3();
   private readonly rotate=Quaternion.Identity();
+  private readonly tilt=Quaternion.Identity();
+  private readonly contactPosition=new Vector3();
   constructor(scene:Scene,private readonly manager:AssetManager,private readonly terrain:TerrainManager,
     private readonly scenario:Scenario,private readonly route:readonly Site[]){
     this.root=new TransformNode('regolith-decoration',scene);
@@ -100,16 +108,32 @@ export class LandscapeDetails {
         });
       }
       this.collision=[];this.sectors.clear();this.instances=0;this.loadedTriangles=0;
+      if(this.placementProjection!==this.terrain.projectionVersion){
+        this.placements.clear();this.placementProjection=this.terrain.projectionVersion;
+      }
+      const previous=this.placements;
+      this.placements=new Map();
+      this.contactStats={fitted:0,rejected:0,maxTiltDeg:0,maxGapM:0};
       for(const {id,points,bucket} of results){
         if(!bucket)continue;
         const matrices=new Float32Array(points.length*16);
-        for(const [i,p] of points.entries()){
-          matrices.set(this.transform(p,false).m,i*16);
+        let count=0;
+        for(const p of points){
+          const placementKey=p.id+"/"+p.asset;
+          const placement=previous.has(placementKey)?previous.get(placementKey)!:this.placeRock(p);
+          this.placements.set(placementKey,placement);
+          if(!placement){this.contactStats.rejected++;continue}
+          if(placement.contacts){
+            this.contactStats.fitted++;
+            this.contactStats.maxTiltDeg=Math.max(this.contactStats.maxTiltDeg,placement.tilt*180/Math.PI);
+            this.contactStats.maxGapM=Math.max(this.contactStats.maxGapM,placement.gap);
+          }
+          matrices.set(placement.matrix.m,count++*16);
           if(geodesic(site,p.site,r).distanceM<=110&&(!this.scenario.terrain_model.geology_profile||bucket.top*p.scale>.23)){
-            const rock={center:this.position.asArray() as Vec3,cos:Math.cos(p.yaw),
-              sin:Math.sin(p.yaw),scale:p.scale,shape:bucket};
+            const rock=placement.shape===bucket&&placement.rock?placement.rock:this.rockCollider(placement.matrix,bucket);
+            placement.rock=rock;placement.shape=bucket;
             this.collision.push(rock);
-            const [x,,z]=rock.center,reach=bucket.radius*p.scale+.5;
+            const [x,,z]=rock.center,reach=rock.reach+.5;
             for(let row=Math.floor((z-reach)/4);row<=Math.floor((z+reach)/4);row++){
               for(let col=Math.floor((x-reach)/4);col<=Math.floor((x+reach)/4);col++){
                 const sector=col+'/'+row,items=this.sectors.get(sector)??[];
@@ -120,45 +144,80 @@ export class LandscapeDetails {
         }
         for(const mesh of bucket.meshes){
           if(!id.startsWith('ice-'))mesh.material=this.terrain.rockMaterial;
-          mesh.thinInstanceSetBuffer('matrix',matrices,16,true);mesh.setEnabled(true);
+          mesh.thinInstanceSetBuffer('matrix',matrices.subarray(0,count*16),16,true);mesh.setEnabled(count>0);
         }
-        this.instances+=points.length;
-        this.loadedTriangles+=points.length*bucket.lease.lod.triangle_count;
+        this.instances+=count;
+        this.loadedTriangles+=count*bucket.lease.lod.triangle_count;
       }
       if(quality!=='low'&&this.instances){
-        const visible=results.flatMap(({points,bucket})=>bucket?points.filter(p=>geodesic(site,p.site,r).distanceM<85):[]);
+        const visible=results.flatMap(({points,bucket})=>bucket?points.filter(p=>this.placements.get(p.id+"/"+p.asset)&&geodesic(site,p.site,r).distanceM<85):[]);
         const matrices=new Float32Array(visible.length*16);
-        for(const [i,p] of visible.entries())matrices.set(this.transform(p,true).m,i*16);
+        for(const [i,p] of visible.entries())matrices.set(this.shadowTransform(p).m,i*16);
         this.shadow.thinInstanceSetBuffer('matrix',matrices,16,true);this.shadow.setEnabled(true);
       }else this.shadow.setEnabled(false);
     });
   }
   private project(p:Detail){return this.terrain.project(p.site.latitude,p.site.longitude)}
-  private transform(point:Detail,shadow:boolean){
+  private shadowTransform(point:Detail){
     this.position.set(...this.project(point));
     const {x,y,z}=this.position;
-    if(shadow)this.position.y+=.023;
-    else{
-      const reach=point.scale*.28;
-      const low=Math.min(y,this.terrain.groundAt(x-reach,z),this.terrain.groundAt(x+reach,z),
-        this.terrain.groundAt(x,z-reach),this.terrain.groundAt(x,z+reach));
-      this.position.y-=Math.max(.035,point.scale*.105)+Math.min(y-low,point.scale*.28);
-    }
-    this.scaling.set(point.scale,point.scale,point.scale);
-    if(shadow){
-      this.scaling.set(point.scale*.69,1,point.scale*.58);
-      const dx=this.terrain.groundAt(x+.5,z)-y,dz=this.terrain.groundAt(x,z+.5)-y;
-      Quaternion.RotationYawPitchRollToRef(0,-Math.atan2(dz,.5),Math.atan2(dx,.5),this.rotate);
-    }else Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
+    this.position.y+=.023;
+    this.scaling.set(point.scale*.69,1,point.scale*.58);
+    const dx=this.terrain.groundAt(x+.5,z)-y,dz=this.terrain.groundAt(x,z+.5)-y;
+    Quaternion.RotationYawPitchRollToRef(0,-Math.atan2(dz,.5),Math.atan2(dx,.5),this.rotate);
     Matrix.ComposeToRef(this.scaling,this.rotate,this.position,this.matrix);
     return this.matrix;
+  }
+  private placeRock(point:Detail):Placement|null{
+    this.position.set(...this.project(point));
+    const {x,y,z}=this.position;
+    this.scaling.setAll(point.scale);
+    Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
+    const anchors=(rockContacts as Record<string,number[][]>)[point.asset];
+    if(!anchors){
+      this.position.y-=point.scale*.10;
+      return {matrix:Matrix.Compose(this.scaling,this.rotate,this.position),contacts:0,tilt:0,gap:0};
+    }
+    const contact=this.contactPosition;
+    const footprint=anchors.map(anchor=>{
+      contact.set(anchor[0]!,anchor[1]!,anchor[2]!).scaleInPlace(point.scale).rotateByQuaternionToRef(this.rotate,contact);
+      return [contact.x,this.terrain.groundAt(x+contact.x,z+contact.z)-y,contact.z] as Vec3;
+    });
+    const [dx,dz]=footprintSlope(footprint);
+    const alignment=point.asset.startsWith('spire')?.25:point.scale>1.35?.65:.90;
+    const angle=rockTilt(dx,dz,alignment,35*Math.PI/180);
+    if(angle>1e-6){
+      const axis=new Vector3(-dz,0,dx).normalize();
+      Quaternion.RotationAxisToRef(axis,angle,this.tilt);
+      this.tilt.multiplyToRef(this.rotate,this.rotate);
+    }
+    const offsets=anchors.map(anchor=>{
+      contact.set(anchor[0]!,anchor[1]!,anchor[2]!).scaleInPlace(point.scale).rotateByQuaternionToRef(this.rotate,contact);
+      return this.terrain.groundAt(x+contact.x,z+contact.z)-y-contact.y;
+    });
+    const fit=contactTranslation(offsets,point.scale);
+    if(!fit.accepted)return null;
+    this.position.y+=fit.translation;
+    return {matrix:Matrix.Compose(this.scaling,this.rotate,this.position),contacts:anchors.length,tilt:angle,gap:fit.largestGap};
+  }
+  private rockCollider(matrix:Matrix,bucket:Bucket):Rock{
+    const center=matrix.getTranslation().asArray() as Vec3,m=matrix.m,source=bucket.triangles;
+    const triangles=new Float32Array(source.length);
+    let reach=0;
+    for(let i=0;i<source.length;i+=3){
+      const x=source[i]!,y=source[i+1]!,z=source[i+2]!;
+      const east=x*m[0]!+y*m[4]!+z*m[8]!,north=x*m[2]!+y*m[6]!+z*m[10]!;
+      triangles[i]=east;triangles[i+1]=x*m[1]!+y*m[5]!+z*m[9]!;triangles[i+2]=north;
+      reach=Math.max(reach,east*east+north*north);
+    }
+    return {center,reach:Math.sqrt(reach),triangles};
   }
   private async load(key:string){
     const [id,lod]=key.split('/') as [string,ReturnType<typeof qualityName>];
     const lease=await this.manager.instantiate(id,lod,this.root,false);
     if(!lease||this.root.isDisposed()){lease?.release();return null}
     const meshes:Mesh[]=[],triangles:number[]=[];
-    let radius=0,top=0;
+    let top=0;
     for(const node of lease.entries.rootNodes)for(const child of (node as TransformNode).getChildMeshes()){
       if(!(child instanceof Mesh)||!child.getTotalVertices())continue;
       child.computeWorldMatrix(true);child.makeGeometryUnique();child.bakeTransformIntoVertices(child.getWorldMatrix());
@@ -171,21 +230,19 @@ export class LandscapeDetails {
       for(const index of child.getIndices()!){
         const x=vertices[index*3]!,z=vertices[index*3+2]!;
         const y=vertices[index*3+1]!;
-        radius=Math.max(radius,Math.hypot(x,z));top=Math.max(top,y);
+        top=Math.max(top,y);
         triangles.push(x,y,z);
       }
     }
-    return {lease,meshes,triangles:Float32Array.from(triangles),radius,top};
+    return {lease,meshes,triangles:Float32Array.from(triangles),top};
   }
   private topAt(x:number,z:number,radius=0){
     let highest=-Infinity;
     const sector=this.sectors.get(Math.floor(x/4)+'/'+Math.floor(z/4));
-    for(const {center,cos,sin,scale,shape} of sector??[]){
-      const dx=x-center[0],dz=z-center[2],reach=shape.radius*scale+radius;
-      if(Math.abs(dx)>reach||Math.abs(dz)>reach||dx*dx+dz*dz>reach*reach)continue;
-      const u=(cos*dx-sin*dz)/scale,v=(sin*dx+cos*dz)/scale;
-      const height=rockSurfaceHeight(shape.triangles,u,v,radius/scale);
-      highest=Math.max(highest,center[1]+height*scale);
+    for(const {center,reach,triangles} of sector??[]){
+      const dx=x-center[0],dz=z-center[2],limit=reach+radius;
+      if(dx*dx+dz*dz>limit*limit)continue;
+      highest=Math.max(highest,center[1]+rockSurfaceHeight(triangles,dx,dz,radius));
     }
     return highest;
   }
@@ -199,7 +256,7 @@ export class LandscapeDetails {
   }
   groundAt(x:number,z:number){return Math.max(this.terrain.groundAt(x,z),this.topAt(x,z))}
   blocksCamera(x:number,z:number,y:number){return this.topAt(x,z,.21)>y-.15}
-  stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length,regionalDistanceBins:[...this.distanceBins],radiiM:this.radii}}
+  stats(){return {instances:this.instances,triangles:this.loadedTriangles,colliders:this.collision.length,regionalDistanceBins:[...this.distanceBins],radiiM:this.radii,contacts:this.contactStats}}
   dispose(){
     this.revision++;this.root.dispose();this.shadow.dispose();this.shadowMaterial.dispose();this.opacity.dispose();
     for(const request of this.buckets.values())void request.then(bucket=>bucket?.lease.release());

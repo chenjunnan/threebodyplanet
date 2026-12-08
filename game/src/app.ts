@@ -1,3 +1,4 @@
+import {vacuumArchive} from './atmospheric-inventory';
 import {spectralContext} from './spectral-context';
 import {createGraphics,requestedBackend} from './graphics-engine';
 import {PROFILE_EFFECTS,selectedProfile} from './graphics-profile';
@@ -244,13 +245,14 @@ class Game{
      (this.observation?.result&&this.observation.result!==this.sc.integrated_environment_result_sha256)){
     throw Error('世界来源已变化。请刷新世界目录后重新进入');
   }
+  this.optics.setVacuum(vacuumArchive(this.sc));
   const saved=this.observation?null:loadPlayer(this.id,this.hash);
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
    !this.profile.has('surface'),!this.profile.has('ground-normal'));
   this.terrain.setOceanEffects(!this.disabledEffects.has('ocean-geometry'),
    !this.disabledEffects.has('ocean-reflection'));
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
-  if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
+  if(this.sc.terrain_model.geology_profile&&!vacuumArchive(this.sc)&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
    this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed,
     this.artOptions.get('compute')!=='0');
@@ -567,7 +569,7 @@ class Game{
  }
  private atmosphereHeight(){
   const scaleHeight=this.sc.atmospheric_optics?.scale_height_m;
-  return this.sc.pressure_pa>0&&scaleHeight?Math.min(this.sc.radius_m*.1,scaleHeight*Math.log(1000)):0;
+  return !vacuumArchive(this.sc)&&this.sc.pressure_pa>0&&scaleHeight?Math.min(this.sc.radius_m*.1,scaleHeight*Math.log(1000)):0;
  }
  private updateFlight(dt:number,axis:(a:string,b:string)=>number){
   const yaw=this.camera.rotation.y,f=axis('KeyW','KeyS'),s=axis('KeyD','KeyA');
@@ -777,7 +779,7 @@ class Game{
    this.env=e;this.optics.setFrame(optics);
    get('#optics-status').textContent=optics.model_id+' · '+optics.status
     +' · t='+optics.source.t_s.toFixed(0)+' s'
-    +(optics.warnings.length?' · '+optics.warnings.join(' / '):'');const style=surfaceStyle(e);this.terrain.setSurfaceStyle(style);if(!this.profile.has('weather'))this.weather.update(e,this.feet);
+    +(optics.warnings.length?' · '+optics.warnings.join(' / '):'');const style=surfaceStyle(e);this.terrain.setSurfaceStyle(style);if(!this.profile.has('weather')&&!vacuumArchive(this.sc))this.weather.update(e,this.feet);
    this.terrain.setHaze(this.weather.heightHaze);this.details.style(style);this.exploration.surface(style);
    const temp=environmentField(e,'surface_temperature'),air=environmentField(e,'air_temperature'),pressure=environmentField(e,'surface_pressure'),humidity=environmentField(e,'relative_humidity'),east=environmentField(e,'eastward_wind'),north=environmentField(e,'northward_wind'),cloud=environmentField(e,'cloud_fraction'),rain=environmentField(e,'precipitation_rate'),w=weatherState(e);
    get('#environment').textContent='地表 '+formatField(temp)+'　空气 '+formatField(air)+'　气压 '+formatField(pressure,0)+'　湿度 '+(humidity.value===null?'不可用 ['+humidity.quality+']':(humidity.value*100).toFixed(1)+'% ['+humidity.quality+']');
@@ -853,7 +855,7 @@ class Game{
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
    if(this.monitor.publish){
     get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)+'°';
-    get('#optics-status').textContent='orbital_atmosphere_proxy · V4_LOCAL_VIEW_ONLY';
+    get('#optics-status').textContent=vacuumArchive(this.sc)?'VACUUM · DIRECT_STELLAR_LIGHT':'orbital_atmosphere_proxy · V4_LOCAL_VIEW_ONLY';
    }
    this.diagnostics();if(this.monitor.publish)this.metrics();
    return;
