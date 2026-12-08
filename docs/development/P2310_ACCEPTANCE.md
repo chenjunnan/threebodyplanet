@@ -7,7 +7,7 @@
 | 2 | M01–M48 原始 ID、严格逐项门控及确定性权重，T04 和 S01 真实诊断 | 正式世界独立密度模型、完整光学与诊断正例 |
 | 3 | 开发包的地质事件配置与条件 | 可验证的火山、沉积、地热和冰火山源汇与实际游戏 |
 | 4 | 共用接触与碰撞矩阵 | 24 个岩石家族、24 个倾向、冰岩与悬崖专项 |
-| 5 | 保留 v1，D01、D11、D12 可进入 Game，有真实独立归档。既有 16 个世界及 2 个重复候选版本通过准入，`my-world-2` 与 `my-world-2-3` 通过 | D02–D10 及完整新增跨客户端契约 |
+| 5 | 保留 v1，D01、D11、D12 可进入 Game，有真实独立归档。既有 16 个世界及 2 个重复候选版本通过准入，`my-world-2` 与 `my-world-2-3` 通过。WorldManifest 可发现液体、风和云门控诊断 | D02–D10 及地质和岩石分布契约 |
 | 6 | 地表、云内、云上、返地和轨道实拍，T04 连续穿云以及动态海面录屏 | 完整两轮画面、火山录屏、实体 GPU 和长时稳定性 |
 
 [科学筛选](p2310-evidence/gate1/worlds/candidate-screen.json) · [D01/D11 归档](p2310-evidence/gate1/worlds/D01-D11-archives.tar.gz) · [D12 归档](p2310-evidence/gate1/worlds/D12-archive.tar.gz) · [实景画面与录屏](P2310_ART.md)
@@ -26,4 +26,4 @@
 
 [旧世界准入日志](p2310-evidence/gate5/previous-worlds-readiness.txt) · [两个长归档及首批新世界准入日志](p2310-evidence/gate5/legacy-and-first-candidates.txt)
 
-本地回归通过 Python 425 项、Game 63 项、Ruff 与 Game 构建。资产检查验证 186 个 GLB 零错误及 63 条来源与许可记录。
+本地全套回归通过 Python 425 项、Game 63 项、Ruff 与 Game 构建。随后 WorldManifest 资源变更通过 60 项定向回归与 D01 真实归档 HTTP 复测。资产检查验证 186 个 GLB 零错误及 63 条来源与许可记录。[HTTP 复测](p2310-evidence/gate5/D01-live-manifest.json)
