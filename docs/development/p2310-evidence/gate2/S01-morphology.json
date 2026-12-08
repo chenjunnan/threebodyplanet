@@ -1,0 +1,597 @@
+{
+  "candidates": [
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "shallow_lift": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M01",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "shallow_lift": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M02",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "convective_lift": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M03",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "deep_lift": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M04",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "deep_lift": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M05",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "deep_precipitating_lift": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M06",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "deep_lift_upper_stable_layer": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M07",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "organized_convergence": "UNAVAILABLE",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M08",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_saturated_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M09",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_saturated_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M10",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_saturated_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M11",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "shallow_mixing": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M12",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "midlevel_saturation": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M13",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE",
+        "widespread_precipitation": "UNAVAILABLE"
+      },
+      "id": "M14",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "multiple_saturated_layers": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M15",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "global_condensate_coverage": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M16",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_shear": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M17",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_shear": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M18",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_shear": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M19",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M20",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_mixing": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M21",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M22",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_shear": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M23",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upper_ice_layer": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M24",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_mountain_wave": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M25",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "upslope_saturation": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M26",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "lee_flow_saturation": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M27",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE",
+        "valley_saturation": "UNAVAILABLE"
+      },
+      "id": "M28",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_mountain_wave": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M29",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "boundary_roll": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M30",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "stable_wave": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M31",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "shear_instability": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M32",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "cyclonic_vorticity": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M33",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "anticyclonic_vorticity_and_condensate": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M34",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "resolved_front": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M35",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "organized_convergence": "UNAVAILABLE",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M36",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE",
+        "zonal_flow": "UNAVAILABLE"
+      },
+      "id": "M37",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "boundary_roll": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M38",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "polar_vortex": "UNAVAILABLE",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M39",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "regional_organized_condensate": "UNAVAILABLE",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M40",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "dust_lifting": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M41",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "dust_transport": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M42",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "global_dust_transport": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M43",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE",
+        "volcanic_source_and_lift": "UNAVAILABLE"
+      },
+      "id": "M44",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE",
+        "volcanic_source_and_transport": "UNAVAILABLE"
+      },
+      "id": "M45",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "polar_upper_saturation": "UNAVAILABLE",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M46",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "nonvacuum_continuum": "FAIL",
+        "photochemical_source": "UNAVAILABLE",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M47",
+      "status": "FAIL"
+    },
+    {
+      "gates": {
+        "multiple_supported_particle_layers": "UNAVAILABLE",
+        "nonvacuum_continuum": "FAIL",
+        "positive_supported_particle_mass": "FAIL",
+        "source_inventory": "UNAVAILABLE",
+        "valid_atmospheric_column": "UNAVAILABLE",
+        "valid_particle_optics": "UNAVAILABLE"
+      },
+      "id": "M48",
+      "status": "FAIL"
+    }
+  ],
+  "identity": {
+    "cell": 72,
+    "epoch": 1,
+    "event": "ARCHIVED_COLUMN",
+    "revision": "ea1a55c700b71fc4",
+    "seed": 23605,
+    "world": "p236-s01"
+  },
+  "schema": "p2310_cloud_morphology_decision_v1",
+  "selected_morphology": null,
+  "shape_config_sha256": "0753297b8739a8132c79cdeb97fd851c6ba6e12358ae39ca64c67243f1523606",
+  "source": {
+    "cloud_field_sha256": "50211ad5a6f2cc60fa483384029139dea7561770922184b677b47a19624fbab1",
+    "environment_sha256": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+    "t_s": 3600.0,
+    "terrain_sha256": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337"
+  }
+}

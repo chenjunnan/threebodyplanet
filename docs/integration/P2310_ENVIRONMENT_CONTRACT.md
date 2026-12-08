@@ -4,3 +4,5 @@
 - `GET /api/v1/liquids/capabilities` 暴露十类参考及生产状态。饱和纯液体范围和正式世界状态分别记录。
 - Game 场景增加由归档库存判定的 `atmospheric_inventory_status`。旧客户端兼容新增字段，旧服务的 Game 客户端在缺字段时仍可使用现有压力判据。
 - 暂未发布多液体储库、独立盆地、活跃地质、多层天气、岩石分布新契约。未来读取端继续以来源哈希与科学有效区间为准。
+
+`GET /api/v1/environment/{run}/cloud-morphology` 与大气接口使用相同的时间和经纬度参数。响应返回按 M01–M48 顺序排列的逐项门控与 `selected_morphology`。只有成分相容且每个门控均为 PASS 时参与加权选择，缺字段返回 UNAVAILABLE。现有 v1 档案缺少已校验的颗粒光学，保留所选形态为空，现有通用水云仍可用。

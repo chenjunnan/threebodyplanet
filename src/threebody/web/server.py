@@ -399,7 +399,9 @@ class ConsoleHandler(BaseHTTPRequestHandler):
 
                 self._json(HTTPStatus.OK, capabilities())
                 return
-            atmosphere_match = re.fullmatch(r"/api/v1/environment/([^/]+)/atmosphere", path)
+            atmosphere_match = re.fullmatch(
+                r"/api/v1/environment/([^/]+)/(atmosphere|cloud-morphology)", path,
+            )
             if atmosphere_match:
                 from threebody.web.atmosphere_column import (
                     atmosphere_diagnostics,
@@ -417,7 +419,12 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     raise ValueError("invalid atmosphere time or coordinates")
                 reader = world_archive(self.artifact_root, run_id)
                 scenario = atmosphere_surface(reader, self.artifact_root, run_id)
-                self._json(HTTPStatus.OK, atmosphere_diagnostics(reader, scenario, t, lat, lon))
+                diagnostics = atmosphere_diagnostics(reader, scenario, t, lat, lon)
+                if atmosphere_match.group(2) == "cloud-morphology":
+                    from threebody.web.cloud_morphology import archived_morphology
+
+                    diagnostics = archived_morphology(diagnostics, reader.config.world_seed)
+                self._json(HTTPStatus.OK, diagnostics)
                 return
             spectrum_match = re.fullmatch(r"/api/v1/environment/([^/]+)/spectrum", path)
             if spectrum_match:

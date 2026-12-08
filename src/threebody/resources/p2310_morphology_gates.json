@@ -1,0 +1,173 @@
+{
+  "policy": "All gates tri-state PASS/FAIL/UNAVAILABLE; this is an implementation contract, not a precomputed pass. Numeric thresholds require validation and versioned configuration. Missing input fails production eligibility; no default true.",
+  "gates": {
+    "anticyclonic_vorticity_and_condensate": {
+      "required_evidence": "resolved anticyclonic flow plus actual condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "boundary_roll": {
+      "required_evidence": "supported boundary-layer rolls and particles",
+      "missing": "UNAVAILABLE"
+    },
+    "convective_lift": {
+      "required_evidence": "positive buoyancy/lift proxy with condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "cyclonic_vorticity": {
+      "required_evidence": "resolved or validated cyclonic circulation, moisture/condensate and convergence",
+      "missing": "UNAVAILABLE"
+    },
+    "deep_lift": {
+      "required_evidence": "credible deep convective potential across supported saturated layers",
+      "missing": "UNAVAILABLE"
+    },
+    "deep_lift_upper_stable_layer": {
+      "required_evidence": "deep lift plus stable cap and upper outflow",
+      "missing": "UNAVAILABLE"
+    },
+    "deep_precipitating_lift": {
+      "required_evidence": "deep lift plus archive-supported precipitating layer",
+      "missing": "UNAVAILABLE"
+    },
+    "dust_lifting": {
+      "required_evidence": "erodible dry inventory, threshold friction velocity and positive dust source",
+      "missing": "UNAVAILABLE"
+    },
+    "dust_transport": {
+      "required_evidence": "supported existing dust mass and transport",
+      "missing": "UNAVAILABLE"
+    },
+    "global_condensate_coverage": {
+      "required_evidence": "global coverage support from actual cloud field",
+      "missing": "UNAVAILABLE"
+    },
+    "global_dust_transport": {
+      "required_evidence": "global dust coverage and transported mass",
+      "missing": "UNAVAILABLE"
+    },
+    "lee_flow_saturation": {
+      "required_evidence": "lee-side flow diagnostic and condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "midlevel_saturation": {
+      "required_evidence": "middle-layer condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "multiple_saturated_layers": {
+      "required_evidence": "at least two distinct supported particle layers",
+      "missing": "UNAVAILABLE"
+    },
+    "multiple_supported_particle_layers": {
+      "required_evidence": "at least two supported particle layers and compatible optical mixing",
+      "missing": "UNAVAILABLE"
+    },
+    "organized_convergence": {
+      "required_evidence": "resolved or validated parameterized horizontal convergence with condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "photochemical_source": {
+      "required_evidence": "validated UV/precursor chemistry and positive particle mass",
+      "missing": "UNAVAILABLE"
+    },
+    "polar_upper_saturation": {
+      "required_evidence": "high polar layer with phase-compatible condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "polar_vortex": {
+      "required_evidence": "supported polar vortex and condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "regional_organized_condensate": {
+      "required_evidence": "coherent regional condensate field",
+      "missing": "UNAVAILABLE"
+    },
+    "resolved_front": {
+      "required_evidence": "supported temperature/pressure front and condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "shallow_lift": {
+      "required_evidence": "shallow saturated updraft and valid low layer",
+      "missing": "UNAVAILABLE"
+    },
+    "shallow_mixing": {
+      "required_evidence": "shallow mixing and low-level condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "shear_instability": {
+      "required_evidence": "resolved shear instability candidate and condensate, not Ri alone",
+      "missing": "UNAVAILABLE"
+    },
+    "stable_mountain_wave": {
+      "required_evidence": "stable flow over relief and wave support plus condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "stable_saturated_layer": {
+      "required_evidence": "stable saturated layer with condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "stable_wave": {
+      "required_evidence": "stable layer and wave diagnostic",
+      "missing": "UNAVAILABLE"
+    },
+    "upper_ice_layer": {
+      "required_evidence": "supported upper solid condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "upper_ice_mixing": {
+      "required_evidence": "supported upper solid condensate and mixing",
+      "missing": "UNAVAILABLE"
+    },
+    "upper_ice_shear": {
+      "required_evidence": "supported upper solid condensate and resolved shear",
+      "missing": "UNAVAILABLE"
+    },
+    "upper_shear": {
+      "required_evidence": "upper condensate and resolved shear",
+      "missing": "UNAVAILABLE"
+    },
+    "upslope_saturation": {
+      "required_evidence": "windward terrain lift and condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "valley_saturation": {
+      "required_evidence": "low valley layer condensation support",
+      "missing": "UNAVAILABLE"
+    },
+    "volcanic_source_and_lift": {
+      "required_evidence": "positive explicit volcanic particle source and ascent",
+      "missing": "UNAVAILABLE"
+    },
+    "volcanic_source_and_transport": {
+      "required_evidence": "explicit ash mass and transport",
+      "missing": "UNAVAILABLE"
+    },
+    "widespread_precipitation": {
+      "required_evidence": "archive-supported widespread precipitating condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "zonal_flow": {
+      "required_evidence": "supported coherent zonal flow and condensate",
+      "missing": "UNAVAILABLE"
+    },
+    "positive_supported_particle_mass": {
+      "required_evidence": "positive archived or versioned finite-source parameterized particle column mass",
+      "missing": "UNAVAILABLE"
+    },
+    "valid_particle_optics": {
+      "required_evidence": "phase-specific optical dataset or explicitly bounded parameterized optics",
+      "missing": "UNAVAILABLE"
+    },
+    "nonvacuum_continuum": {
+      "required_evidence": "continuum atmosphere valid for chosen flow model; vacuum plumes separate",
+      "missing": "UNAVAILABLE"
+    },
+    "source_inventory": {
+      "required_evidence": "finite source inventory and mass ledger",
+      "missing": "UNAVAILABLE"
+    },
+    "valid_atmospheric_column": {
+      "required_evidence": "valid archived temperature pressure and vertical composition",
+      "missing": "UNAVAILABLE"
+    }
+  }
+}
