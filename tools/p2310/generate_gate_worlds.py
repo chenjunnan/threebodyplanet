@@ -15,7 +15,7 @@ from threebody.physics.environment.integrated_archive import run_integrated_envi
 from threebody.physics.longrun.runner import start_long_run
 from threebody.web.integrated_environment_science import _point_payload
 from threebody.web.planet_scenarios import environment_terrain_height
-from threebody.web.surface_dynamics import _move, surface_dynamics
+from threebody.web.surface_dynamics import surface_dynamics
 from threebody.web.world_catalog import readiness, world_archive, world_scenario
 from threebody.web.world_definition import (
     TerrainDefinition,
@@ -73,6 +73,56 @@ def inputs(target, index):
     return freeze_definition(source.model_copy(update=update)), abs(math.log(flux/FLUX[alias]))
 
 
+def check_slopes(scene, radius):
+    # Cover the globe, then sample the vicinities of narrow scarps in the archived model.
+    model = scene["terrain_model"]
+    index = np.arange(1 << 15)
+    z = 1 - (index + .5) * 2 / index.size
+    longitude = index * (math.pi * (3 - math.sqrt(5)))
+    equatorial = np.sqrt(1 - z**2)
+    sites = [np.column_stack((equatorial * np.cos(longitude),
+                              equatorial * np.sin(longitude), z))]
+    for fault in model["faults"]:
+        normal = np.array(fault["great_circle_normal_unit"])
+        center = np.array(fault["center_unit"])
+        center -= normal * np.dot(normal, center)
+        center /= np.linalg.norm(center)
+        along = np.linspace(-1, 1, 65) * fault["extent_rad"]
+        across = np.linspace(-1.25, 1.25, 97) * fault["half_width_rad"]
+        trace = np.cos(along)[:, None] * center + np.sin(along)[:, None] * np.cross(normal, center)
+        grid = np.cos(across)[None, :, None] * trace[:, None, :]
+        grid += np.sin(across)[None, :, None] * normal
+        sites.append(grid.reshape(-1, 3))
+
+    points = np.concatenate(sites)
+    east = np.column_stack((-points[:, 1], points[:, 0], np.zeros(len(points))))
+    east /= np.linalg.norm(east, axis=1)[:, None]
+    north = np.cross(points, east)
+    offset = 3. / radius
+
+    def height(direction):
+        shifted = points * math.cos(offset) + direction * math.sin(offset)
+        return environment_terrain_height(
+            shifted, scene["terrain_modes"], model, scene["parameters"]["relief_m"],
+            scene["parameters"]["terrain_shape_exponent"],
+        )
+
+    grade = np.hypot(height(east)-height(-east), height(north)-height(-north)) / 6
+    eligible = np.flatnonzero((grade >= .28) & (grade <= .9))
+    measurement = {"sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
+                   "sample_count": len(points), "max_sampled_grade": float(np.max(grade)),
+                   "eligible_count": len(eligible)}
+    if not len(eligible):
+        return {"supported_subset": False, "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+                **measurement}
+    best = eligible[np.argmax(grade[eligible])]
+    x, y, z = points[best]
+    return {"supported_subset": True, "latitude_deg": math.degrees(math.asin(z)),
+            "longitude_deg": math.degrees(math.atan2(y, x)), "grade_m_per_m": float(grade[best]),
+            "slope_deg": math.degrees(math.atan(grade[best])),
+            "full_slope_matrix_validated": False, **measurement}
+
+
 def verify(root, key, run_id):
     reader = world_archive(root, run_id)
     snapshots = list(reader.iter_snapshots())
@@ -84,30 +134,7 @@ def verify(root, key, run_id):
         return {"supported_subset": accepted, "max_surface_pressure_pa": maximum,
                 "terrain_model": scene["terrain_model"]["model"]}
     if key == "D12":
-        # A central-difference test on the same continuous terrain used by Game.
-        radius = reader.config.planet_radius_m
-        sites = [(c.latitude_deg, c.longitude_deg) for c in snapshots[0].cells]
-        nearby = [(lat + y*.025, lon + x*.025) for lat, lon in sites
-                  for x in (-1, 0, 1) for y in (-1, 0, 1)]
-        from threebody.web.atmosphere_column import _geodetic
-
-        def elevations(east, north):
-            points = [_geodetic(*_move(lat, lon, east, north, radius)) for lat, lon in nearby]
-            return environment_terrain_height(
-                np.asarray(points), scene["terrain_modes"], scene["terrain_model"],
-                scene["parameters"]["relief_m"], scene["parameters"]["terrain_shape_exponent"],
-            )
-
-        grade = np.hypot(elevations(3, 0)-elevations(-3, 0),
-                         elevations(0, 3)-elevations(0, -3))/6
-        index = next((i for i in np.argsort(-grade) if .28 <= grade[i] <= .9), None)
-        if index is None:
-            return {"supported_subset": False, "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN"}
-        lat, lon = nearby[index]
-        return {"supported_subset": True, "latitude_deg": lat, "longitude_deg": lon,
-                "grade_m_per_m": float(grade[index]),
-                "slope_deg": math.degrees(math.atan(float(grade[index]))),
-                "full_slope_matrix_validated": False}
+        return check_slopes(scene, reader.config.planet_radius_m)
     for frame in reversed(snapshots[1:]):
         for cell in sorted(
             frame.cells,

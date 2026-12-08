@@ -262,9 +262,47 @@
     "status": "SUPPORTED_SUBSET_ARCHIVED"
   },
   {
+    "definition_sha256": "7021f67dcf85a89e7b3e6070e8bf19cfde856f4f2535cf17835068b3e7d0f6c2",
+    "evidence": {
+      "eligible_count": 1,
+      "full_slope_matrix_validated": false,
+      "grade_m_per_m": 0.3001069109032015,
+      "latitude_deg": -52.44373298906938,
+      "longitude_deg": 38.045677711302616,
+      "max_sampled_grade": 0.3001069109032015,
+      "sample_count": 57988,
+      "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
+      "slope_deg": 16.704863833331977,
+      "supported_subset": true
+    },
     "id": "D12",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-08T14:42:35.685992+00:00",
+      "environment_result_sha256": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
+      "initial_state_sha256": "23f07208dbab0eb344dd73240343eb165643322699af4de851cfe9a5c2a77385",
+      "issues": [],
+      "legacy": false,
+      "name": "D12 复杂斜坡 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p2310-d12-r-7021f67dcf85a89e",
+      "orbit_world_id": "candidate-000002",
+      "read_only": true,
+      "revision_id": "7021f67dcf85a89e",
+      "run_id": "p2310-d12-r-7021f67dcf85a89e",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
+      "world_config_sha256": "7021f67dcf85a89e7b3e6070e8bf19cfde856f4f2535cf17835068b3e7d0f6c2",
+      "world_id": "p2310-d12"
+    },
     "refused": [
       {
+        "eligible_count": 0,
+        "max_sampled_grade": 0.2662736277025265,
         "readiness": {
           "can_enter_game": true,
           "coverage_s": [
@@ -290,9 +328,13 @@
         },
         "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
         "run": "p2310-d12-r-1b1806be66aa90df",
+        "sample_count": 57988,
+        "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
         "supported_subset": false
       },
       {
+        "eligible_count": 0,
+        "max_sampled_grade": 0.25373089300525026,
         "readiness": {
           "can_enter_game": true,
           "coverage_s": [
@@ -318,9 +360,13 @@
         },
         "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
         "run": "p2310-d12-r-a087bcc0b3022d3c",
+        "sample_count": 57988,
+        "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
         "supported_subset": false
       },
       {
+        "eligible_count": 0,
+        "max_sampled_grade": 0.27471772420831125,
         "readiness": {
           "can_enter_game": true,
           "coverage_s": [
@@ -346,261 +392,11 @@
         },
         "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
         "run": "p2310-d12-r-f93c017ed5d5e352",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:35.685992+00:00",
-          "environment_result_sha256": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
-          "initial_state_sha256": "23f07208dbab0eb344dd73240343eb165643322699af4de851cfe9a5c2a77385",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-7021f67dcf85a89e",
-          "orbit_world_id": "candidate-000002",
-          "read_only": true,
-          "revision_id": "7021f67dcf85a89e",
-          "run_id": "p2310-d12-r-7021f67dcf85a89e",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
-          "world_config_sha256": "7021f67dcf85a89e7b3e6070e8bf19cfde856f4f2535cf17835068b3e7d0f6c2",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-7021f67dcf85a89e",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:39.306262+00:00",
-          "environment_result_sha256": "2d06ed3ed690e14e0ab11399a6287acc133a2c77727905e7ab94f771d269089e",
-          "initial_state_sha256": "0bf0855efa0c8010a7d2f66304c8bcdf560d99c3a7b5081376de100d7ce28b25",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-587a9c9c401b9e00",
-          "orbit_world_id": "candidate-000005",
-          "read_only": true,
-          "revision_id": "587a9c9c401b9e00",
-          "run_id": "p2310-d12-r-587a9c9c401b9e00",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "d345374649ddd19e7708fa82b8f6dc39a935094ed945fe104b742b90f09cca0f",
-          "world_config_sha256": "587a9c9c401b9e001a85df91060fe68eb7fd80aaf7c1e636e01d1c1c5c7ccef6",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-587a9c9c401b9e00",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:43.986606+00:00",
-          "environment_result_sha256": "cc64342fc3071fae6455586d8113e7ff1681d8fc48026b23b582e0307c6b24f1",
-          "initial_state_sha256": "758f96e9991061eb7e462e4a63cc1e0c97242286fdafc597a59c9466653a6434",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-8421d2fe49eda4c4",
-          "orbit_world_id": "candidate-000011",
-          "read_only": true,
-          "revision_id": "8421d2fe49eda4c4",
-          "run_id": "p2310-d12-r-8421d2fe49eda4c4",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "7715d70a0e7319f984e95f56f523a6c2875b179682c6fae752094e1f61b76115",
-          "world_config_sha256": "8421d2fe49eda4c419ece5b2b778704972a24ab1b8f78ea37791b5ea8f417671",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-8421d2fe49eda4c4",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:47.956892+00:00",
-          "environment_result_sha256": "4b0412ddc191772726e3a18dfc6ef6d4e43d5e0477b752a780d78766f549d1fb",
-          "initial_state_sha256": "f7ddf618d49cf3c12968623ede4172aaecdd1df59a2d112c65641fdf8380dfc0",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-918784087aa44aca",
-          "orbit_world_id": "candidate-000008",
-          "read_only": true,
-          "revision_id": "918784087aa44aca",
-          "run_id": "p2310-d12-r-918784087aa44aca",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "682dee996167c2739b1a27aac92ebced544c15cc37ae9f4f56c2db947b88491a",
-          "world_config_sha256": "918784087aa44aca0d99d83aa8867d5d50ca6c155538506f94f930546e3c3b99",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-918784087aa44aca",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:50.807093+00:00",
-          "environment_result_sha256": "47620f6c42cc87fce37d0b8e65324ede2a51968578298063f929964681440085",
-          "initial_state_sha256": "83559214830578a7efba7bcbf9498ccb84ac38a04e0e30e170bc493733a02b61",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-3be8828fe3f78bb9",
-          "orbit_world_id": "candidate-000010",
-          "read_only": true,
-          "revision_id": "3be8828fe3f78bb9",
-          "run_id": "p2310-d12-r-3be8828fe3f78bb9",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "63c38532bd1c3a3fa6733f59ac5078476ec339c0bfd64623809ed7204df0126d",
-          "world_config_sha256": "3be8828fe3f78bb992c19e36c76bd788c036afa82de411f3da53171dc2f4bd2a",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-3be8828fe3f78bb9",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:52.967246+00:00",
-          "environment_result_sha256": "87e71aea2db4f1c5d50931e0e92777e92df77e027af0e7adf0851935b4ee6e85",
-          "initial_state_sha256": "56f2dbcc3c53544a3113a00747c1d8a2421519f25a53585b0e6bb09a4e81a9fe",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-84918718a5a77041",
-          "orbit_world_id": "candidate-000001",
-          "read_only": true,
-          "revision_id": "84918718a5a77041",
-          "run_id": "p2310-d12-r-84918718a5a77041",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "374dc1d74796fc5178274d584d21abc7e1d73594e3a670ffc129f5eb4f266d23",
-          "world_config_sha256": "84918718a5a77041c1c59c5a08e8c93b6c4ef27b0639c55f977dd8843a0cfa44",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-84918718a5a77041",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:55.087398+00:00",
-          "environment_result_sha256": "978b74bcace428d04b25c6f551b1419c1bed6af8c5b7919d5f11bff04d39d0ad",
-          "initial_state_sha256": "f3dae0370d1994e73352057ff878d311d4be530636f4bb401665cc93b6a6d6ab",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-6b3e41cf283f2d78",
-          "orbit_world_id": "candidate-000000",
-          "read_only": true,
-          "revision_id": "6b3e41cf283f2d78",
-          "run_id": "p2310-d12-r-6b3e41cf283f2d78",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "8ddbcd3ab0d508e76c14c8d3efa721368b63a3135412e40a0ca8f4b36096d52f",
-          "world_config_sha256": "6b3e41cf283f2d78920d8ab47321a36422120f8708bab9680e756d7a96e8d831",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-6b3e41cf283f2d78",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:57.127545+00:00",
-          "environment_result_sha256": "b657ef79a0da6ec3587e342206be87e1df3fd17abc5dbc487a68eed2fa34de14",
-          "initial_state_sha256": "dd558fcd008c235e3997c30113e1b074c025a3262a2461a691e5c29198c02c4f",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-820aeaef1acfe37e",
-          "orbit_world_id": "candidate-000009",
-          "read_only": true,
-          "revision_id": "820aeaef1acfe37e",
-          "run_id": "p2310-d12-r-820aeaef1acfe37e",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "b2f06b67b6317cb4161864ec8d4a09972febf85bdee132ffd31f927994904905",
-          "world_config_sha256": "820aeaef1acfe37ef5efc1b9d9dfee53714ef3ad7cdd65895b42771fd64b678c",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-820aeaef1acfe37e",
-        "supported_subset": false
-      },
-      {
-        "readiness": {
-          "can_enter_game": true,
-          "coverage_s": [
-            0.0,
-            259200.0
-          ],
-          "created_at": "2026-12-08T14:42:59.217696+00:00",
-          "environment_result_sha256": "3108f344025688ddf67b1545bafd4bcf1ee727a022f31a0a88a20eb54390d209",
-          "initial_state_sha256": "245a126c89c4200753c056e20ed76f058d17a25126299fef4200dbdf179b63aa",
-          "issues": [],
-          "legacy": false,
-          "name": "D12 复杂斜坡 · 候选归档",
-          "next_action": null,
-          "orbit_run_id": "p2310-d12-r-499f88e62bb2dc18",
-          "orbit_world_id": "candidate-000004",
-          "read_only": true,
-          "revision_id": "499f88e62bb2dc18",
-          "run_id": "p2310-d12-r-499f88e62bb2dc18",
-          "state": "GAME_READY",
-          "terrain_contract_sha256": "b9526a3055cd907c4f6f42d5b59d813a11953267a14bbc9482aebaac30c7df5b",
-          "world_config_sha256": "499f88e62bb2dc181f41eabccf75fa10a0e302fb56b064c82a4efa22257c2e99",
-          "world_id": "p2310-d12"
-        },
-        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
-        "run": "p2310-d12-r-499f88e62bb2dc18",
+        "sample_count": 57988,
+        "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
         "supported_subset": false
       }
     ],
-    "status": "NO_ACCEPTED_WITNESS"
+    "status": "SUPPORTED_SUBSET_ARCHIVED"
   }
 ]
