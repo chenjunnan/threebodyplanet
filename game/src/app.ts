@@ -770,7 +770,7 @@ class Game{
   this.envAbort=abort;
   this.monitor.request();
   const serial=++this.serial;
-  try{const e=await environmentPoint(this.id,query.t,query.lat,query.lon,query.view,abort.signal);
+  try{const e=await environmentPoint(this.id,query.t,query.lat,query.lon,query.view,abort.signal,!!(this.sc.has_surface_water||this.sc.water_surface_visible)&&!vacuumArchive(this.sc));
    if(serial!==this.serial)return;
    const optics=e.atmospheric_optics_v3;
    if(e.result_sha256!==this.sc.integrated_environment_result_sha256
@@ -786,12 +786,16 @@ class Game{
    const temp=environmentField(e,'surface_temperature'),air=environmentField(e,'air_temperature'),pressure=environmentField(e,'surface_pressure'),humidity=environmentField(e,'relative_humidity'),east=environmentField(e,'eastward_wind'),north=environmentField(e,'northward_wind'),cloud=environmentField(e,'cloud_fraction'),rain=environmentField(e,'precipitation_rate'),w=weatherState(e);
    get('#environment').textContent='地表 '+formatField(temp)+'　空气 '+formatField(air)+'　气压 '+formatField(pressure,0)+'　湿度 '+(humidity.value===null?'不可用 ['+humidity.quality+']':(humidity.value*100).toFixed(1)+'% ['+humidity.quality+']');
    get('#weather').textContent='天气 '+w.state+'　相态 '+w.phase+'　风 '+(east.value===null||north.value===null?'不可用':Math.hypot(east.value,north.value).toFixed(1)+' m/s')+'　云 '+(cloud.value===null?'不可用':(cloud.value*100).toFixed(0)+'%')+'　降水 '+formatField(rain,6)+(w.events.length?'　事件 '+w.events.join(', '):'');
+   const dynamics=e.surface_dynamics, waveSource=dynamics?.source;
+   this.terrain.setSurfaceDynamics(waveSource?.run_id===this.id&&Math.abs(waveSource.t_s-query.t)<1e-6&&
+     waveSource.environment_sha256===this.sc.integrated_environment_result_sha256&&
+     waveSource.terrain_sha256===this.sc.terrain_contract_sha256?dynamics??null:null);
    const palette=surfacePalette(style,this.sc.environment_material_profile);
    get('#material').textContent='地表材质：'+palette.label+'　液水 '+(style.liquidWater*100).toFixed(1)+'%　冰 '+(style.ice*100).toFixed(1)+'%　熔融物质 '+(style.magma*100).toFixed(1)+'%　'+(style.uncertain?'UNCERTAIN':'组成先验/归档相态');
    get('#quality-state').textContent='模型 '+String(e.model_id??'unknown')+' · '+String(e.fidelity_mode??'quality unknown')+' · '+String(e.result_sha256??'').slice(0,12);
   }catch(error){
    if(serial!==this.serial)return;
-   this.env=null;this.optics.setFrame(null);
+   this.env=null;this.optics.setFrame(null);this.terrain.setSurfaceDynamics(null);
    get('#optics-status').textContent='大气光学 UNAVAILABLE';
    get('#environment').textContent='环境不可用：'+String(error);
    get('#weather').textContent='天气 UNAVAILABLE';get('#material').textContent='地表相态 UNAVAILABLE';

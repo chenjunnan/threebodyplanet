@@ -32,8 +32,8 @@ def snapshot(page, path):
     return state
 
 
-def capture(root, output):
-    run = "p236-s01-r-ea1a55c700b71fc4"
+def capture(root, output, run):
+    label = "D11" if run.startswith("p2310-d11") else "S01"
     query = urlencode(dict(run=run, mode="observation", enter=1, diagnostics=1, t_s=3600,
                            latitude_deg=.2984, longitude_deg=.46875,
                            view_elevation_deg=4, view_azimuth_deg=0))
@@ -47,20 +47,20 @@ def capture(root, output):
         wait_game(page, "game.pendingTiles===0 && !!game.environmentHash", timeout=90000)
         page.wait_for_function("() => window.auditGame.details.ready")
         page.keyboard.press("KeyH")
-        ground = snapshot(page, output / "S01-surface.jpg")
+        ground = snapshot(page, output / f"{label}-surface.jpg")
         page.keyboard.press("KeyB")
         page.wait_for_function("() => window.auditGame.flightVisual?.ready", timeout=90000)
         page.evaluate("""() => {
             const game=window.auditGame;
-            game.flight.height=game.sc.radius_m*.12;
+            game.flight.height=game.sc.radius_m*2;
             game.flight.velocity=[0,0,0];
             game.selectOrbitTarget('planet-1');
         }""")
         wait_game(page, "game.renderCamera.frame==='planet-render'", timeout=90000)
         page.wait_for_timeout(1200)
-        orbit = snapshot(page, output / "S01-orbit.jpg")
+        orbit = snapshot(page, output / f"{label}-orbit.jpg")
         browser.close()
-    (output / "S01-vacuum.json").write_text(json.dumps(
+    (output / f"{label}-vacuum.json").write_text(json.dumps(
         {"surface": ground, "orbit": orbit, "page_errors": errors}, indent=2,
     ) + "\n")
     assert not errors
@@ -74,6 +74,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--root", type=Path, default=ROOT / "runs")
+    parser.add_argument("--run", default="p236-s01-r-ea1a55c700b71fc4")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    capture(args.root.resolve(), args.output)
+    capture(args.root.resolve(), args.output, args.run)

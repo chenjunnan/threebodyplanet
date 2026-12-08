@@ -389,6 +389,11 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 require_available(self.artifact_root, run_id)
                 self._json(HTTPStatus.OK, world_scenario(self.artifact_root, run_id, t_s))
                 return
+            if path == "/api/v1/liquids/capabilities":
+                from threebody.physics.environment.liquid_properties import liquid_capabilities
+
+                self._json(HTTPStatus.OK, liquid_capabilities())
+                return
             if path == "/api/v1/atmosphere/capabilities":
                 from threebody.web.atmosphere_column import capabilities
 
@@ -454,10 +459,10 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 endpoint = environment_match.group(2)
                 required = {"t_s", "latitude_deg", "longitude_deg"}
                 optics_parameters = {"observer_height_m", "view_elevation_deg", "view_azimuth_deg"}
-                allowed = required | optics_parameters if endpoint == "point" else {
-                    "latitude_deg", "longitude_deg", "start_s", "end_s",
-                    "max_points",
-                }
+                allowed = (required | optics_parameters | {"surface_dynamics"}
+                           if endpoint == "point" else {
+                               "latitude_deg", "longitude_deg", "start_s", "end_s", "max_points",
+                           })
                 if set(params) - allowed:
                     raise ValueError("unknown integrated environment query parameter")
                 if any(len(values) != 1 for values in params.values()):
@@ -492,11 +497,21 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                         azimuth = finite_parameter("view_azimuth_deg")
                         assert height is not None and elevation is not None and azimuth is not None
                         optics_view = (height, elevation, azimuth)
+                    include_dynamics = params.get("surface_dynamics", ["0"])[0]
+                    if include_dynamics not in {"0", "1"}:
+                        raise ValueError("surface_dynamics must be 0 or 1")
+                    reader = world_archive(self.artifact_root, run_id)
                     result = query_integrated_environment_point(
                         derived, source, t_s=t_s, latitude_deg=latitude,
                         longitude_deg=longitude, optics_view=optics_view,
-                        verified_reader=world_archive(self.artifact_root, run_id),
+                        verified_reader=reader,
                     )
+                    if include_dynamics == "1":
+                        from threebody.web.surface_dynamics import surface_dynamics
+
+                        result["surface_dynamics"] = surface_dynamics(
+                            self.artifact_root, run_id, reader, result,
+                        )
                 else:
                     if not {"latitude_deg", "longitude_deg"} <= set(params):
                         raise ValueError(

@@ -72,7 +72,16 @@ export function spectralLighting(run:string,t:number,lat:number,lon:number,heigh
     model:'atmospheric_optics_v4';quality:'UNAVAILABLE';reason:string;
   }}>('/api/v1/environment/'+encodeURIComponent(run)+'/spectrum?'+query,{signal});
 }
-export interface EnvironmentPoint{atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
+export interface SurfaceWaveBand {
+  wavelength_m:number;east:number;north:number;angular_frequency_rad_s:number;amplitude_m:number;
+}
+export interface SurfaceDynamics {
+  model:'p2310_wind_spectrum_v1';quality:'PARAMETERIZED_DISPLAY'|'CALM'|'UNAVAILABLE';
+  source:{run_id:string;environment_sha256:string;terrain_sha256:string;t_s:number};
+  latitude_deg?:number;longitude_deg?:number;bands:SurfaceWaveBand[];dynamics_sha256?:string;
+  wind_stress_pa?:number;fetch_sampled_m?:number;wind_duration_s?:number;reason?:string;
+}
+export interface EnvironmentPoint{surface_dynamics?:SurfaceDynamics|null;atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
 export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v1/worlds/catalog')).worlds;
 export const worldReadiness=(run:string,signal?:AbortSignal)=>request<WorldReadiness&{trashed?:boolean}>(
   '/api/v1/worlds/'+encodeURIComponent(run)+'/readiness',{signal});
@@ -81,8 +90,9 @@ export const worldManifest=(run:string, signal?:AbortSignal)=>request<WorldManif
 export const bodies=(run:string)=>request<{initial_state_sha256:string;bodies:Body[]}>('/api/v1/runs/'+encodeURIComponent(run)+'/bodies');
 export const trajectory=(run:string,maxPoints=2)=>request<{samples:TrajectoryPoint[];range_start_s:number;range_end_s:number;data_status:string}>('/api/v1/runs/'+encodeURIComponent(run)+'/trajectory?max_points='+maxPoints);
 export const scenario=(run:string,t:number)=>request<Scenario>('/api/v1/game/worlds/'+encodeURIComponent(run)+'/scenario?t_s='+encodeURIComponent(String(t)));
-export function environmentPoint(run: string, t: number, lat: number, lon: number, view?: OpticalView, signal?: AbortSignal) {
+export function environmentPoint(run: string, t: number, lat: number, lon: number, view?: OpticalView, signal?: AbortSignal, dynamics=false) {
   const query = new URLSearchParams({t_s: String(t), latitude_deg: String(lat), longitude_deg: String(lon)});
+  if(dynamics)query.set('surface_dynamics','1');
   if (view) {
     query.set('observer_height_m', String(view.heightM));
     query.set('view_elevation_deg', String(view.elevationDeg));

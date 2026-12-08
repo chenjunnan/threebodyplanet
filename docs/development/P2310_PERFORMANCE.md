@@ -5,3 +5,5 @@ A07 三轮软件 WebGL2 基线使用 SwiftShader、640×400 窗口、中画质�
 Chromium 的默认 WebGL2 走 SwiftShader。强制 Vulkan 时仅找到 SwiftShader WebGPU fallback 适配器。实体 GPU 双后端对比与 15–30 分钟稳定性验收待执行。[实际适配器探测](p2310-evidence/gate0/browser-adapters.jsonl)
 
 A07 在同一个归档机位完成直接云、独立云目标和加入上一帧重投影的实拍对照。中画质独立目标为 213×133，主画面为 426×266。独立目标存储预乘云辐亮度与视空间深度，合成按地表深度筛选邻域。重投影在地貌原点、视角变化、科学时间、云源或尺寸变化时拒绝复用。三种场景的 WebGL 错误码均为 0。当前使用 `cloud-target=1` 开启，并可加 `cloud-history=1`。这组短测未用于推断实体 GPU 提速。独立三恒星光照缓存、轨道路径和跨后端对比待完成。[截图与运行数据](p2310-evidence/gate0/cloud-target/)
+
+上表图像验证中的帧时间受并行回归影响，未作为独立性能结论。逐帧及 GPU 字段保存在原报告中。

@@ -18,10 +18,39 @@ def _registry():
     )
 
 
+@lru_cache(maxsize=1)
+def _supplemental_registry():
+    return json.loads(
+        files("threebody.resources").joinpath("p2310_pure_liquids.json").read_text()
+    )
+
+
+@lru_cache(maxsize=1)
+def liquid_capabilities():
+    rows = json.loads(
+        files("threebody.resources").joinpath("p2310_liquid_registry.json").read_text()
+    )
+    tables = {**_registry()["fluids"], **_supplemental_registry()["fluids"]}
+    return {
+        "model": "p2310_liquid_registry_v1",
+        "liquids": [{
+            **r,
+            "reference_quality": ("EOS_SATURATION_REFERENCE"
+                                  if r["formula"] in tables else "UNAVAILABLE"),
+            "temperature_domain_k": tables.get(r["formula"], {}).get("temperature_domain_k"),
+            "production_status": ("ARCHIVED_WATER_VISUAL" if r["formula"] == "H2O"
+                                  else "UNAVAILABLE"),
+        } for r in rows],
+    }
+
+
 def pure_liquid_properties(species, temperature_k):
     """Return saturated pure-liquid properties, with no extrapolation."""
     table = _registry()
     fluid = table["fluids"].get(species)
+    if fluid is None:
+        table = _supplemental_registry()
+        fluid = table["fluids"].get(species)
     if fluid is None:
         return {"quality": "UNAVAILABLE", "reason": "NO_VERIFIED_PURE_FLUID_TABLE"}
     low, high = fluid["temperature_domain_k"]

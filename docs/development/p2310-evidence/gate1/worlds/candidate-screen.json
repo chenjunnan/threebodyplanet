@@ -1,0 +1,606 @@
+[
+  {
+    "definition_sha256": "6a10c0aad6ac6254bdd1a5be4694252d3c54bead8bc8a543b64b5d8446705ac3",
+    "evidence": {
+      "environment_source_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+      "foam_and_breaking_validated": false,
+      "point": {
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "t_s": 259200.0
+      },
+      "supported_subset": true,
+      "waves": {
+        "bands": [
+          {
+            "amplitude_m": 0.008223131967125178,
+            "angular_frequency_rad_s": 6.998525559060597,
+            "east": 0.9997615375789926,
+            "north": -0.021837307015489752,
+            "wavelength_m": 1.26
+          },
+          {
+            "amplitude_m": 0.008857498191504639,
+            "angular_frequency_rad_s": 8.572381715358922,
+            "east": 0.991058290748428,
+            "north": -0.1334296231681866,
+            "wavelength_m": 0.84
+          },
+          {
+            "amplitude_m": 0.009181126613517268,
+            "angular_frequency_rad_s": 10.144968795042278,
+            "east": 0.9856201878718971,
+            "north": -0.1689758718260279,
+            "wavelength_m": 0.6
+          },
+          {
+            "amplitude_m": 0.008250592249883854,
+            "angular_frequency_rad_s": 11.960407328226449,
+            "east": 0.9073892719455955,
+            "north": -0.42029121946341214,
+            "wavelength_m": 0.432
+          },
+          {
+            "amplitude_m": 0.004927437038125079,
+            "angular_frequency_rad_s": 15.498218646350752,
+            "east": 0.7662948989518164,
+            "north": -0.642489009898555,
+            "wavelength_m": 0.258
+          },
+          {
+            "amplitude_m": 0.002635605857601787,
+            "angular_frequency_rad_s": 21.304839837806814,
+            "east": 0.5721120137057422,
+            "north": -0.8201754957163502,
+            "wavelength_m": 0.138
+          },
+          {
+            "amplitude_m": 0.0011459155902616464,
+            "angular_frequency_rad_s": 33.328761862810815,
+            "east": 0.9955564305732715,
+            "north": 0.09416683887763691,
+            "wavelength_m": 0.06
+          },
+          {
+            "amplitude_m": 0.000477464829275686,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.9856406843171526,
+            "north": -0.1688562744431343,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.000477464829275686,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.9074402638222957,
+            "north": -0.420181112847927,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.000477464829275686,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.7663728535692503,
+            "north": -0.642396022179562,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.000477464829275686,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.5722115304085379,
+            "north": -0.8201060690346822,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.0004230238984191724,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.9955449969457969,
+            "north": 0.09428763999694392,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.0003431413418974293,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.985661166250191,
+            "north": -0.16873667457406333,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.00032021318078205503,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.9074912423381734,
+            "north": -0.4200710000458479,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.00030990776792790426,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.7664507969028893,
+            "north": -0.6423030250021604,
+            "wavelength_m": 0.025
+          },
+          {
+            "amplitude_m": 0.00030203465632009735,
+            "angular_frequency_rad_s": 60.06311750549137,
+            "east": 0.5723110386862982,
+            "north": -0.8200366302780691,
+            "wavelength_m": 0.025
+          }
+        ],
+        "coriolis_s_inv": -1.81805130416076e-05,
+        "depth_m": 1135.1753491842453,
+        "dynamics_sha256": "f29e8bf109706896b14a73c325f73502b8213988897dd152000791586e5aebe1",
+        "fetch_sampled_m": 2000.0,
+        "fluid": "H2O",
+        "latitude_deg": -7.180755781458282,
+        "longitude_deg": -56.250000000000014,
+        "model": "p2310_wind_spectrum_v1",
+        "quality": "PARAMETERIZED_DISPLAY",
+        "source": {
+          "environment_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+          "run_id": "p2310-d01-r-6a10c0aad6ac6254",
+          "t_s": 259200.0,
+          "terrain_sha256": "2337259ead90c182190495a9bce78f0c961ee1e3a3a316bdd47d0896078fbe4d"
+        },
+        "source_properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+        "surface_temperature_k": 301.79676814598275,
+        "wind_duration_s": 3600.0,
+        "wind_stress_pa": 0.0021623041994985985
+      }
+    },
+    "id": "D01",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-08T14:30:49.252098+00:00",
+      "environment_result_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+      "initial_state_sha256": "8fcfc153ab51316fa2bb7e10f755c9f82e675264594fccc399be8283e7c3f02e",
+      "issues": [],
+      "legacy": false,
+      "name": "D01 风浪海洋 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p2310-d01-r-6a10c0aad6ac6254",
+      "orbit_world_id": "candidate-000008",
+      "read_only": true,
+      "revision_id": "6a10c0aad6ac6254",
+      "run_id": "p2310-d01-r-6a10c0aad6ac6254",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "2337259ead90c182190495a9bce78f0c961ee1e3a3a316bdd47d0896078fbe4d",
+      "world_config_sha256": "6a10c0aad6ac6254bdd1a5be4694252d3c54bead8bc8a543b64b5d8446705ac3",
+      "world_id": "p2310-d01"
+    },
+    "refused": [],
+    "status": "SUPPORTED_SUBSET_ARCHIVED"
+  },
+  {
+    "blocker": "METHANE_RESERVOIR_AND_MIXTURE_EQUILIBRIUM",
+    "candidate_sha256": "a1b4b9daf3b664a1e4dead5a8d4f33ca6e38cccad056def07fffaf0e1b651785",
+    "id": "D02",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "AMMONIA_RESERVOIR_AND_MIXTURE_EQUILIBRIUM",
+    "candidate_sha256": "de75d9ecca8b421e23fb3ac35f76c6150a1eeee991ef4e3d3006df778357adf7",
+    "id": "D03",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "HIGH_PRESSURE_CO2_EOS_AND_RESERVOIR",
+    "candidate_sha256": "9201b5e1cca2308f19a107dfe23b3e312f0fa45ef78b1e5b0346de45cfc674ac",
+    "id": "D04",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "ACID_WATER_ACTIVITY_AND_MINERAL_NEUTRALIZATION",
+    "candidate_sha256": "cf9943dff20b7db8869d959c71c9cee895efb0c7bbd38d3863b9e9472a35e6ed",
+    "id": "D05",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "MAGMATIC_ENERGY_AND_VOLATILE_EVENT_BUDGET",
+    "candidate_sha256": "1c23acdabfb350a9d733adbe462682f243739150853ab56556e70912b49dbc3f",
+    "id": "D06",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "SUBSURFACE_CRYOMAGMA_AND_FINITE_RELEASE",
+    "candidate_sha256": "1eb3be008ae0ea7487e46f2ba5b0f15bccd6b1bba2c85561872dc568f28b903a",
+    "id": "D07",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "VALIDATED_DEEP_CONVECTION_AND_PARTICLE_OPTICS",
+    "candidate_sha256": "3169fe50b5b5a0f6195e4e28f24f500cdd7a68f05abde5396218a2f627cea92a",
+    "id": "D08",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "VALIDATED_BAND_DYNAMICS",
+    "candidate_sha256": "7c20ad06092efc13600077d0e420b813543c859c807feaa1998e327b5e28854c",
+    "id": "D09",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "blocker": "COLD_ROCK_FAMILY_ASSETS_AND_COVERAGE",
+    "candidate_sha256": "19a9f9cf48ca8e2b081f5d278681c1c5850afe07a91a019c52ecb00ad1a168e6",
+    "id": "D10",
+    "status": "TARGET_UNAVAILABLE"
+  },
+  {
+    "definition_sha256": "acd87dc55d803e7d224152ff448f9e3063087ea9523d1e4a0a4d7c23a2f0036b",
+    "evidence": {
+      "max_surface_pressure_pa": 0.0,
+      "supported_subset": true,
+      "terrain_model": "planetary_terrain_v4"
+    },
+    "id": "D11",
+    "readiness": {
+      "can_enter_game": true,
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "created_at": "2026-12-08T14:30:51.412271+00:00",
+      "environment_result_sha256": "58a662b73961703c6888e06d9a545127a9c84bac989cf8962cb7f24a57281524",
+      "initial_state_sha256": "234f48ac969e5172fb2f3bfbdf854fb170594cb8bec40a45ee40b1f1f7a49b10",
+      "issues": [],
+      "legacy": false,
+      "name": "D11 水星类增强 · 候选归档",
+      "next_action": null,
+      "orbit_run_id": "p2310-d11-r-acd87dc55d803e7d",
+      "orbit_world_id": "candidate-000002",
+      "read_only": true,
+      "revision_id": "acd87dc55d803e7d",
+      "run_id": "p2310-d11-r-acd87dc55d803e7d",
+      "state": "GAME_READY",
+      "terrain_contract_sha256": "045cf32d3b7e03dc6cbb80b33a87e3c1f2bcc11ea06a53d9dc7e0136165b62f0",
+      "world_config_sha256": "acd87dc55d803e7d224152ff448f9e3063087ea9523d1e4a0a4d7c23a2f0036b",
+      "world_id": "p2310-d11"
+    },
+    "refused": [],
+    "status": "SUPPORTED_SUBSET_ARCHIVED"
+  },
+  {
+    "id": "D12",
+    "refused": [
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:25.345307+00:00",
+          "environment_result_sha256": "047d46842dec011d6e4cde448069385f846133a3897bf2d434643fab2c5b09f1",
+          "initial_state_sha256": "b6ef7094d5a6ab4e5280c47e3c21ba888c0d86d1d31b8ca11d88aeabbccb94b4",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-1b1806be66aa90df",
+          "orbit_world_id": "candidate-000003",
+          "read_only": true,
+          "revision_id": "1b1806be66aa90df",
+          "run_id": "p2310-d12-r-1b1806be66aa90df",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "885daf5f699691ec62d40832ab41544c07bd4918b1804ceb1db4e7343a31dafa",
+          "world_config_sha256": "1b1806be66aa90df0adda26a92ac1fcc6abc5bc858feb3c006eca5697a2f25e2",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-1b1806be66aa90df",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:30.845682+00:00",
+          "environment_result_sha256": "75ff641578db882961c138392cd44a0fa6b23106b673873ef3284e766326d84d",
+          "initial_state_sha256": "74c63e9ef13e0f3b06a57c7f06cc9ac6ec1d910f0ab7fe443850d9f616475115",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-a087bcc0b3022d3c",
+          "orbit_world_id": "candidate-000006",
+          "read_only": true,
+          "revision_id": "a087bcc0b3022d3c",
+          "run_id": "p2310-d12-r-a087bcc0b3022d3c",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "634c29112aea0382ba2526f4aeda7ddec9c7fcb2de88d215408b0b360d0ae2ca",
+          "world_config_sha256": "a087bcc0b3022d3c9480d4ad988e81ccbef9958c0de100b86133413863b5a0c9",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-a087bcc0b3022d3c",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:33.165804+00:00",
+          "environment_result_sha256": "2534d50cd21e73eae09d68f149d95b113de2d6bbb5092591042c8834243de428",
+          "initial_state_sha256": "c7a2c9bfd30d6d7896c79a2277b502039043f8b14bb53a2561140a5f5ed5485a",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-f93c017ed5d5e352",
+          "orbit_world_id": "candidate-000007",
+          "read_only": true,
+          "revision_id": "f93c017ed5d5e352",
+          "run_id": "p2310-d12-r-f93c017ed5d5e352",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "acf0dc4b7ae4bab9393e2dd7a1d0423a53734659f956e4479cf9a4c67a96aeb8",
+          "world_config_sha256": "f93c017ed5d5e352c3c26b8435c3ab1810737736079ab9aa22fa8e97f94d7af4",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-f93c017ed5d5e352",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:35.685992+00:00",
+          "environment_result_sha256": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
+          "initial_state_sha256": "23f07208dbab0eb344dd73240343eb165643322699af4de851cfe9a5c2a77385",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-7021f67dcf85a89e",
+          "orbit_world_id": "candidate-000002",
+          "read_only": true,
+          "revision_id": "7021f67dcf85a89e",
+          "run_id": "p2310-d12-r-7021f67dcf85a89e",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
+          "world_config_sha256": "7021f67dcf85a89e7b3e6070e8bf19cfde856f4f2535cf17835068b3e7d0f6c2",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-7021f67dcf85a89e",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:39.306262+00:00",
+          "environment_result_sha256": "2d06ed3ed690e14e0ab11399a6287acc133a2c77727905e7ab94f771d269089e",
+          "initial_state_sha256": "0bf0855efa0c8010a7d2f66304c8bcdf560d99c3a7b5081376de100d7ce28b25",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-587a9c9c401b9e00",
+          "orbit_world_id": "candidate-000005",
+          "read_only": true,
+          "revision_id": "587a9c9c401b9e00",
+          "run_id": "p2310-d12-r-587a9c9c401b9e00",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "d345374649ddd19e7708fa82b8f6dc39a935094ed945fe104b742b90f09cca0f",
+          "world_config_sha256": "587a9c9c401b9e001a85df91060fe68eb7fd80aaf7c1e636e01d1c1c5c7ccef6",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-587a9c9c401b9e00",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:43.986606+00:00",
+          "environment_result_sha256": "cc64342fc3071fae6455586d8113e7ff1681d8fc48026b23b582e0307c6b24f1",
+          "initial_state_sha256": "758f96e9991061eb7e462e4a63cc1e0c97242286fdafc597a59c9466653a6434",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-8421d2fe49eda4c4",
+          "orbit_world_id": "candidate-000011",
+          "read_only": true,
+          "revision_id": "8421d2fe49eda4c4",
+          "run_id": "p2310-d12-r-8421d2fe49eda4c4",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "7715d70a0e7319f984e95f56f523a6c2875b179682c6fae752094e1f61b76115",
+          "world_config_sha256": "8421d2fe49eda4c419ece5b2b778704972a24ab1b8f78ea37791b5ea8f417671",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-8421d2fe49eda4c4",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:47.956892+00:00",
+          "environment_result_sha256": "4b0412ddc191772726e3a18dfc6ef6d4e43d5e0477b752a780d78766f549d1fb",
+          "initial_state_sha256": "f7ddf618d49cf3c12968623ede4172aaecdd1df59a2d112c65641fdf8380dfc0",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-918784087aa44aca",
+          "orbit_world_id": "candidate-000008",
+          "read_only": true,
+          "revision_id": "918784087aa44aca",
+          "run_id": "p2310-d12-r-918784087aa44aca",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "682dee996167c2739b1a27aac92ebced544c15cc37ae9f4f56c2db947b88491a",
+          "world_config_sha256": "918784087aa44aca0d99d83aa8867d5d50ca6c155538506f94f930546e3c3b99",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-918784087aa44aca",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:50.807093+00:00",
+          "environment_result_sha256": "47620f6c42cc87fce37d0b8e65324ede2a51968578298063f929964681440085",
+          "initial_state_sha256": "83559214830578a7efba7bcbf9498ccb84ac38a04e0e30e170bc493733a02b61",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-3be8828fe3f78bb9",
+          "orbit_world_id": "candidate-000010",
+          "read_only": true,
+          "revision_id": "3be8828fe3f78bb9",
+          "run_id": "p2310-d12-r-3be8828fe3f78bb9",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "63c38532bd1c3a3fa6733f59ac5078476ec339c0bfd64623809ed7204df0126d",
+          "world_config_sha256": "3be8828fe3f78bb992c19e36c76bd788c036afa82de411f3da53171dc2f4bd2a",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-3be8828fe3f78bb9",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:52.967246+00:00",
+          "environment_result_sha256": "87e71aea2db4f1c5d50931e0e92777e92df77e027af0e7adf0851935b4ee6e85",
+          "initial_state_sha256": "56f2dbcc3c53544a3113a00747c1d8a2421519f25a53585b0e6bb09a4e81a9fe",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-84918718a5a77041",
+          "orbit_world_id": "candidate-000001",
+          "read_only": true,
+          "revision_id": "84918718a5a77041",
+          "run_id": "p2310-d12-r-84918718a5a77041",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "374dc1d74796fc5178274d584d21abc7e1d73594e3a670ffc129f5eb4f266d23",
+          "world_config_sha256": "84918718a5a77041c1c59c5a08e8c93b6c4ef27b0639c55f977dd8843a0cfa44",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-84918718a5a77041",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:55.087398+00:00",
+          "environment_result_sha256": "978b74bcace428d04b25c6f551b1419c1bed6af8c5b7919d5f11bff04d39d0ad",
+          "initial_state_sha256": "f3dae0370d1994e73352057ff878d311d4be530636f4bb401665cc93b6a6d6ab",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-6b3e41cf283f2d78",
+          "orbit_world_id": "candidate-000000",
+          "read_only": true,
+          "revision_id": "6b3e41cf283f2d78",
+          "run_id": "p2310-d12-r-6b3e41cf283f2d78",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "8ddbcd3ab0d508e76c14c8d3efa721368b63a3135412e40a0ca8f4b36096d52f",
+          "world_config_sha256": "6b3e41cf283f2d78920d8ab47321a36422120f8708bab9680e756d7a96e8d831",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-6b3e41cf283f2d78",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:57.127545+00:00",
+          "environment_result_sha256": "b657ef79a0da6ec3587e342206be87e1df3fd17abc5dbc487a68eed2fa34de14",
+          "initial_state_sha256": "dd558fcd008c235e3997c30113e1b074c025a3262a2461a691e5c29198c02c4f",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-820aeaef1acfe37e",
+          "orbit_world_id": "candidate-000009",
+          "read_only": true,
+          "revision_id": "820aeaef1acfe37e",
+          "run_id": "p2310-d12-r-820aeaef1acfe37e",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "b2f06b67b6317cb4161864ec8d4a09972febf85bdee132ffd31f927994904905",
+          "world_config_sha256": "820aeaef1acfe37ef5efc1b9d9dfee53714ef3ad7cdd65895b42771fd64b678c",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-820aeaef1acfe37e",
+        "supported_subset": false
+      },
+      {
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-08T14:42:59.217696+00:00",
+          "environment_result_sha256": "3108f344025688ddf67b1545bafd4bcf1ee727a022f31a0a88a20eb54390d209",
+          "initial_state_sha256": "245a126c89c4200753c056e20ed76f058d17a25126299fef4200dbdf179b63aa",
+          "issues": [],
+          "legacy": false,
+          "name": "D12 复杂斜坡 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d12-r-499f88e62bb2dc18",
+          "orbit_world_id": "candidate-000004",
+          "read_only": true,
+          "revision_id": "499f88e62bb2dc18",
+          "run_id": "p2310-d12-r-499f88e62bb2dc18",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "b9526a3055cd907c4f6f42d5b59d813a11953267a14bbc9482aebaac30c7df5b",
+          "world_config_sha256": "499f88e62bb2dc181f41eabccf75fa10a0e302fb56b064c82a4efa22257c2e99",
+          "world_id": "p2310-d12"
+        },
+        "reason": "NO_MEASURED_SLOPE_IN_TEST_DOMAIN",
+        "run": "p2310-d12-r-499f88e62bb2dc18",
+        "supported_subset": false
+      }
+    ],
+    "status": "NO_ACCEPTED_WITNESS"
+  }
+]

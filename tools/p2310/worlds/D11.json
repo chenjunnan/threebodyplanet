@@ -1,0 +1,25 @@
+{
+  "id": "D11",
+  "name_zh": "水星类增强",
+  "status": "CANDIDATE_NOT_COMPUTED",
+  "seed": 231011,
+  "initial_target": {
+    "mass_earth": 0.0553,
+    "radius_earth": 0.383,
+    "rotation_period_h": 1407.6,
+    "surface_temperature_target_K": 440,
+    "surface_pressure_target_Pa": 0,
+    "dry_gas_mole_fractions": {}
+  },
+  "liquid_candidate": null,
+  "inventory_kg": null,
+  "geology_prior": null,
+  "stellar_initial_state": null,
+  "requirements": [
+    "three main sequence stars <=8 solar masses",
+    "actual M5A orbit and environment archive",
+    "positive and negative scientific gates",
+    "Game admission and fixed camera evidence"
+  ],
+  "note": "Targets, not backend payload or predictions. Codex must choose explicit finite inventories and justified initial conditions; no forced outputs. D07 surface liquid not required; subsurface model separately validated."
+}

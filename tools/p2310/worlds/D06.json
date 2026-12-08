@@ -1,0 +1,29 @@
+{
+  "id": "D06",
+  "name_zh": "活火山",
+  "status": "CANDIDATE_NOT_COMPUTED",
+  "seed": 231006,
+  "initial_target": {
+    "mass_earth": 1.2,
+    "radius_earth": 1.05,
+    "rotation_period_h": 20,
+    "surface_temperature_target_K": 500,
+    "surface_pressure_target_Pa": 100000,
+    "dry_gas_mole_fractions": {
+      "CO2": 0.85,
+      "SO2": 0.1,
+      "N2": 0.05
+    }
+  },
+  "liquid_candidate": "L10",
+  "inventory_kg": null,
+  "geology_prior": null,
+  "stellar_initial_state": null,
+  "requirements": [
+    "three main sequence stars <=8 solar masses",
+    "actual M5A orbit and environment archive",
+    "positive and negative scientific gates",
+    "Game admission and fixed camera evidence"
+  ],
+  "note": "Targets, not backend payload or predictions. Codex must choose explicit finite inventories and justified initial conditions; no forced outputs. D07 surface liquid not required; subsurface model separately validated."
+}

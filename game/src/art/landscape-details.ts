@@ -173,6 +173,14 @@ export class LandscapeDetails {
     const {x,y,z}=this.position;
     this.scaling.setAll(point.scale);
     Quaternion.RotationYawPitchRollToRef(point.yaw,0,0,this.rotate);
+    if(!this.scenario.terrain_model.geology_profile){
+      // Legacy expedition routes already contain fixed, authored clearances.
+      const reach=point.scale*.28;
+      const low=Math.min(y,this.terrain.groundAt(x-reach,z),this.terrain.groundAt(x+reach,z),
+        this.terrain.groundAt(x,z-reach),this.terrain.groundAt(x,z+reach));
+      this.position.y-=Math.max(.035,point.scale*.105)+Math.min(y-low,point.scale*.28);
+      return {matrix:Matrix.Compose(this.scaling,this.rotate,this.position),contacts:0,tilt:0,gap:0};
+    }
     const anchors=(rockContacts as Record<string,number[][]>)[point.asset];
     if(!anchors){
       this.position.y-=point.scale*.10;
