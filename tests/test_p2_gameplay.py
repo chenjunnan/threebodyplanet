@@ -98,20 +98,20 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
         )
         context = browser.new_context(viewport={"width":1280,"height":800})
         page = context.new_page()
-        # Exercise Babylon's timer-query path even on CI software renderers.
+        # Exercise the Game's asynchronous WebGL2 timer-query path in software CI.
         # WebGL2 still renders the scene. Only the GPU timer values are simulated.
         if not captures:
             page.add_init_script("""(() => {
                 const gl = WebGL2RenderingContext.prototype;
                 const getExtension = gl.getExtension, getQuery = gl.getQuery;
                 const getParameter = gl.getParameter;
+                const beginQuery = gl.beginQuery, endQuery = gl.endQuery;
+                const getQueryParameter = gl.getQueryParameter;
+                const timed = new WeakSet();
                 const timer = {
                     TIME_ELAPSED_EXT: 0x88bf, TIMESTAMP_EXT: 0x8e28,
                     QUERY_COUNTER_BITS_EXT: 0x8864, GPU_DISJOINT_EXT: 0x8fbb,
                     QUERY_RESULT_AVAILABLE_EXT: 0x8867, QUERY_RESULT_EXT: 0x8866,
-                    createQueryEXT: () => ({}), deleteQueryEXT: () => {},
-                    beginQueryEXT: () => {}, endQueryEXT: () => {},
-                    getQueryObjectEXT: (_, key) => key === 0x8867 ? true : 2e6,
                 };
                 gl.getExtension = function(name) {
                     return name === 'EXT_disjoint_timer_query_webgl2'
@@ -119,6 +119,17 @@ def test_p2_chromium_playable_expedition_with_archived_weather(tmp_path):
                 };
                 gl.getQuery = function(target, key) {
                     return target === timer.TIMESTAMP_EXT ? 0 : getQuery.call(this, target, key);
+                };
+                gl.beginQuery = function(target, query) {
+                    if (target === timer.TIME_ELAPSED_EXT) timed.add(query);
+                    else beginQuery.call(this, target, query);
+                };
+                gl.endQuery = function(target) {
+                    if (target !== timer.TIME_ELAPSED_EXT) endQuery.call(this, target);
+                };
+                gl.getQueryParameter = function(query, key) {
+                    return timed.has(query) ? (key === this.QUERY_RESULT_AVAILABLE ? true : 2e6)
+                        : getQueryParameter.call(this, query, key);
                 };
                 gl.getParameter = function(key) {
                     return key === timer.GPU_DISJOINT_EXT ? false : getParameter.call(this, key);

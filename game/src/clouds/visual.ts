@@ -474,7 +474,17 @@ export class CloudVisual {
   this.updateSurfaceDepth(camera,show&&this.visible&&!!frame);
   const engine=this.scene.getEngine(),caps=engine.getCaps();
   const Target=this.targetClass;
-  const detached=!!Target&&this.visible&&!!this.surfaceDepth?.enabled&&
+  const position=camera.position;
+  const fixed=frame?localToEcef(frame,position.x,position.y,position.z):
+   [position.x*this.radius/160,position.z*this.radius/160,position.y*this.radius/160] as Vec3;
+  const cell=this.response?.cells[this.response.cell_id];
+  const observerHeight=Math.hypot(...fixed)-this.radius;
+  // Within the local column, small depth errors can expose rows of terrain
+  // through the low-resolution cloud samples. Use the exact per-pixel ray.
+  const inside=cell?.quality==='PARAMETERIZED'&&cell.bottom_agl_m!==undefined&&
+    cell.top_agl_m!==undefined&&observerHeight>=cell.ground_m+cell.bottom_agl_m&&
+    observerHeight<=cell.ground_m+cell.top_agl_m;
+  const detached=!!Target&&!inside&&this.visible&&!!this.surfaceDepth?.enabled&&
     caps.textureFloatRender&&caps.textureHalfFloatRender&&caps.drawBuffersExtension;
   if(detached!==this.detached){
    this.detached=detached;
@@ -492,9 +502,6 @@ export class CloudVisual {
   }else this.volumeTarget?.hide();
   if(!show||!this.response)return;
   const vec=([x,y,z]:Vec3)=>new Vector3(x,y,z);
-  const position=camera.position;
-  const fixed=frame?localToEcef(frame,position.x,position.y,position.z):
-   [position.x*this.radius/160,position.z*this.radius/160,position.y*this.radius/160] as Vec3;
   const outer=1+(this.cloudTop+70)/this.radius;
   this.mesh.layerMask=detached?0:frame?0x0fffffff:0x10000000;
   this.material.setVector3('viewer',vec(fixed).scaleInPlace(1/this.radius));
