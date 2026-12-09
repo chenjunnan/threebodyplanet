@@ -12,7 +12,7 @@ import numpy as np
 from threebody.common.json import sha256_json, write_json_atomic
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import run_integrated_environment_archive
-from threebody.physics.environment.methane_nitrogen import tie_line
+from threebody.physics.environment.methane_nitrogen import screen_binary_vapor
 from threebody.physics.longrun.runner import start_long_run
 from threebody.web.integrated_environment_science import _point_payload
 from threebody.web.planet_scenarios import environment_terrain_height
@@ -128,22 +128,32 @@ def verify(root, key, run_id):
     reader = world_archive(root, run_id)
     snapshots = list(reader.iter_snapshots())
     manifest = reader.manifest
-    scene = world_scenario(root, run_id, snapshots[0].t_s)
     if key == "D02":
+        config = reader.config
         cells = [cell for frame in snapshots for cell in frame.cells]
+        if any(not math.isclose(c.gas_mole_fractions["nitrogen"]+c.gas_mole_fractions["methane"],
+                                1., abs_tol=1e-12, rel_tol=0.) for c in cells):
+            return {"supported_subset": False, "reason": "NONBINARY_ATMOSPHERE"}
         temperature = [cell.surface_temperature_k for cell in cells]
         pressure = [cell.surface_pressure_pa for cell in cells]
-        observations = [tie_line(t, p) for t, p in zip(temperature, pressure, strict=True)]
-        within = sum(row["quality"] != "UNAVAILABLE" for row in observations)
+        nitrogen = [cell.gas_mole_fractions["nitrogen"] for cell in cells]
+        result = screen_binary_vapor(temperature, pressure, nitrogen)
+        within = result["sample_count"] - result["out_of_domain"]
+        reason = "NO_SAMPLES_INSIDE_LOW_PRESSURE_EOS_DOMAIN"
+        if within:
+            reason = ("UNDERSATURATED_BASELINE_GAS_NO_VERIFIED_SURFACE_RESERVOIR"
+                      if result["undersaturated"] == within
+                      else "NO_VERIFIED_SURFACE_EXCHANGE_AND_MIXTURE_DENSITY")
         return {"supported_subset": False,
-                "reason": ("NO_VERIFIED_SURFACE_EXCHANGE_AND_MIXTURE_DENSITY" if within
-                           else "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN"),
-                "sample_count": len(cells), "samples_within_measured_vle": within,
+                "reason": reason, "binary_vapor_screen": result,
                 "surface_temperature_range_k": [min(temperature), max(temperature)],
                 "surface_pressure_range_pa": [min(pressure), max(pressure)],
-                "binary_vle_sha256": observations[0]["source_sha256"],
+                "initial_methane_gas_kg_m2": config.atmosphere.initial_species_column_mass()[
+                    "methane"
+                ],
                 "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
                 "surface_methane_inventory_kg": None}
+    scene = world_scenario(root, run_id, snapshots[0].t_s)
     if key == "D11":
         maximum = max(c.surface_pressure_pa for s in snapshots for c in s.cells)
         accepted = maximum == 0 and scene["atmospheric_inventory_status"] == "VACUUM"

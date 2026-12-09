@@ -8,6 +8,7 @@ from functools import lru_cache
 from importlib.resources import files
 
 import numpy as np
+from scipy.interpolate import RegularGridInterpolator
 
 from threebody.common.json import sha256_json
 
@@ -29,6 +30,62 @@ def binary_vle_reference() -> dict:
             "temperature_k": iso["temperature_k"],
             "mixed_pressure_domain_pa": [iso["rows"][0][0], iso["rows"][-1][0]],
         } for iso in table["isotherms"]],
+    }
+
+
+@lru_cache(maxsize=1)
+def _low_pressure_model():
+    table = json.loads(files("threebody.resources").joinpath(
+        "p2310_ch4_n2_low_pressure.json"
+    ).read_text())
+    sampler = RegularGridInterpolator(
+        (table["temperatures_k"], table["pressures_pa"]), np.asarray(table["rows"]),
+        bounds_error=False, fill_value=np.nan,
+    )
+    return table, sha256_json(table), sampler
+
+
+def low_pressure_reference() -> dict:
+    table, digest, _ = _low_pressure_model()
+    return {
+        "model": table["model"], "species": ["CH4", "N2"], "source_sha256": digest,
+        "source": table["source"], "status": table["status"],
+        "temperature_domain_k": [table["temperatures_k"][0], table["temperatures_k"][-1]],
+        "pressure_domain_pa": [table["pressures_pa"][0], table["pressures_pa"][-1]],
+        "density_status": table["validation"]["density"]["status"],
+    }
+
+
+def screen_binary_vapor(temperature_k, pressure_pa, nitrogen_mole_fraction) -> dict:
+    """Assess known binary gas against the reference dew composition, over a sample grid."""
+    temperature = np.asarray(temperature_k, dtype=float)
+    pressure = np.asarray(pressure_pa, dtype=float)
+    nitrogen = np.asarray(nitrogen_mole_fraction, dtype=float)
+    if (temperature.shape != pressure.shape or not temperature.size
+            or not np.all(np.isfinite(temperature)) or not np.all(np.isfinite(pressure))
+            or np.any(temperature <= 0) or np.any(pressure <= 0)):
+        raise ValueError("invalid binary reference sample grid")
+    if (nitrogen.shape not in {(), temperature.shape} or not np.all(np.isfinite(nitrogen))
+            or np.any(nitrogen < 0) or np.any(nitrogen > 1)):
+        raise ValueError("invalid binary vapor composition")
+    nitrogen = np.broadcast_to(nitrogen, temperature.shape).ravel()
+    table, digest, interpolate = _low_pressure_model()
+    coexistence = interpolate(np.column_stack((temperature.ravel(), pressure.ravel())))
+    dew = coexistence[:, 1]
+    available = np.isfinite(dew)
+    gap = nitrogen[available] - dew[available]
+    buffer = table["validation"]["nitrogen_dew_screening_buffer"]
+    return {
+        "model": table["model"], "source_sha256": digest, "quality": "EOS_REFERENCE_SCREEN",
+        "sample_count": temperature.size, "out_of_domain": int(np.count_nonzero(~available)),
+        "undersaturated": int(np.count_nonzero(gap > buffer)),
+        "near_boundary": int(np.count_nonzero(np.abs(gap) <= buffer)),
+        "supersaturated": int(np.count_nonzero(gap < -buffer)),
+        "archived_nitrogen_mole_fraction_range": [float(np.min(nitrogen)), float(np.max(nitrogen))],
+        "dew_methane_mole_fraction_range": None if not gap.size else [
+            float(1-np.max(dew[available])), float(1-np.min(dew[available])),
+        ],
+        "nitrogen_dew_screening_buffer": buffer,
     }
 
 

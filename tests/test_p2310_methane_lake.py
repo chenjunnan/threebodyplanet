@@ -5,7 +5,7 @@ import pytest
 
 from threebody.physics.environment.lake_basin import connected_lake_basin
 from threebody.physics.environment.liquid_properties import liquid_capabilities
-from threebody.physics.environment.methane_nitrogen import flash, tie_line
+from threebody.physics.environment.methane_nitrogen import flash, screen_binary_vapor, tie_line
 
 
 def test_measured_tie_line_and_interpolated_conditions():
@@ -51,6 +51,23 @@ def test_candidate_conditions_outside_binary_envelope_produce_no_phase_assignmen
     assert tie_line(103., 330000.)["reason"] == "OUTSIDE_MEASURED_BINARY_PRESSURE"
     with pytest.raises(ValueError):
         flash(100., 296000., -1., 3.)
+
+
+def test_low_pressure_eos_diagnoses_dry_boundary_and_unsupported_samples():
+    baseline = screen_binary_vapor([95., 100., 118.], [150000.]*3, .95)
+    assert (baseline["undersaturated"], baseline["out_of_domain"]) == (2, 1)
+    assert baseline["near_boundary"] == baseline["supersaturated"] == 0
+    assert baseline["dew_methane_mole_fraction_range"] == pytest.approx([.12432, .22354], abs=2e-5)
+    assert screen_binary_vapor([100.], [150000.], .78)["near_boundary"] == 1
+    assert screen_binary_vapor([100.], [150000.], .65)["supersaturated"] == 1
+    assert screen_binary_vapor([100.], [170000.], .95)["dew_methane_mole_fraction_range"] is None
+    with pytest.raises(ValueError):
+        screen_binary_vapor([100., 94.], [150000.], .95)
+    with pytest.raises(ValueError):
+        screen_binary_vapor([100.], [150000.], 1.1)
+    reference = liquid_capabilities()["mixture_references"][1]
+    assert reference["source_sha256"] == baseline["source_sha256"]
+    assert reference["density_status"] == "NOT_VALIDATED_FOR_LAKE_VOLUME"
 
 
 def test_finite_basin_never_wets_neighbor_before_the_spill_saddle():
