@@ -1,0 +1,500 @@
+[
+  {
+    "id": "D02",
+    "refused": [
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:28.034919+00:00",
+          "environment_result_sha256": "7e75c159515e28c5e5500c4056510b63d73096208728b6345f1a36b286db30db",
+          "initial_state_sha256": "2d622aab1f5b5978f1280b449ea76d1778cd1030f6cf1908c647f9c3c7c46c12",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-493cd1a3d322b922",
+          "orbit_world_id": "candidate-000004",
+          "read_only": true,
+          "revision_id": "493cd1a3d322b922",
+          "run_id": "p2310-d02-r-493cd1a3d322b922",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "8a7eb067ad8e31a7566bb1fab6bddae4b9b806b6da4aedc1e03648dceb44f53d",
+          "world_config_sha256": "493cd1a3d322b92201c69f4b0b25875322615352bac999f5487e6936c4691af0",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-493cd1a3d322b922",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          99.59045948546894,
+          99.61622232464426
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:30.075078+00:00",
+          "environment_result_sha256": "254fab454fe0d3f63385a3f829a21850429ecc3bfafba3bd2f7544c74abc940b",
+          "initial_state_sha256": "90af38f109dee02097339b2e9206d2858ec32f578c9fcf683937b0e604d2119a",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-475e92ae36c256f3",
+          "orbit_world_id": "candidate-000011",
+          "read_only": true,
+          "revision_id": "475e92ae36c256f3",
+          "run_id": "p2310-d02-r-475e92ae36c256f3",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "4420a868cff080407494eb4e2daf226bd9e0cf96c3dbefb25b995807d199ab32",
+          "world_config_sha256": "475e92ae36c256f3b9582cde9a8f3f8fdee4e34f8577e4f61b215ec4a7869de0",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-475e92ae36c256f3",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          101.74261827226914,
+          101.7636009349406
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:32.075232+00:00",
+          "environment_result_sha256": "633d0f1acedd7d795316181b967098a186027c5b6fd78c6243f826cd38dd6138",
+          "initial_state_sha256": "3ebdccc03ce273c93e804a68d7ec9fa2c22588cda3cb0609fa47ae4358fe9a5a",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-66d970d837628588",
+          "orbit_world_id": "candidate-000002",
+          "read_only": true,
+          "revision_id": "66d970d837628588",
+          "run_id": "p2310-d02-r-66d970d837628588",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "e1cbf7f9861583dcb0d8c0fa553fcecfa9a8163926267797d1c4af1cf5837519",
+          "world_config_sha256": "66d970d8376285881e062e9161ea9df380231d1c9f8b5975d14edc6087303239",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-66d970d837628588",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          103.63888731161289,
+          103.66437607546374
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:34.065385+00:00",
+          "environment_result_sha256": "5d3b0a9b1280796e7a2853feb959c1d25d68d130b15b593c1b9dd1e672119e98",
+          "initial_state_sha256": "76ee1e9d7bfcc26ae1002e8113bd0f912731779185e4979903e11e4b05ae5d22",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-c8a596e6bc55b65a",
+          "orbit_world_id": "candidate-000007",
+          "read_only": true,
+          "revision_id": "c8a596e6bc55b65a",
+          "run_id": "p2310-d02-r-c8a596e6bc55b65a",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "9ef15e3f936b3fb659ca40f3be6e751fac1040d30cd2a115bedfd5e149572ca7",
+          "world_config_sha256": "c8a596e6bc55b65a6c6f618c62c7cfca7f5521cdadcb8f890180909218922f19",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-c8a596e6bc55b65a",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          94.99758752871952,
+          95.01678044508701
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:36.165547+00:00",
+          "environment_result_sha256": "c3cfef894adfc2c3cbbc67747841b6a03f8fc10443e9eb9d194db54b85a1d679",
+          "initial_state_sha256": "08c83a76831c95702ab400aa7a7e9d191c5a3c8be4fe0ec0a46d5182e2168316",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-e3002f852fd05dd4",
+          "orbit_world_id": "candidate-000001",
+          "read_only": true,
+          "revision_id": "e3002f852fd05dd4",
+          "run_id": "p2310-d02-r-e3002f852fd05dd4",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "63754a0863a4a446dfb1b703bbc51dd9e86b1334a36ce09231cb0d0f99ad1b72",
+          "world_config_sha256": "e3002f852fd05dd437bf1520962491bfc4f18933cbf5c5a881698403b41e6405",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-e3002f852fd05dd4",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          106.8247858861723,
+          106.86656254083418
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:38.115698+00:00",
+          "environment_result_sha256": "76e8e9192adc7124a26379c2a17d0035f03e863558819b6aa84159c6cc74206d",
+          "initial_state_sha256": "caaf4a5ab095bb1d75fceb8decfff811f0aaf5e3474fa02e1ed2bc36bff16b47",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-127b3f6634d3721f",
+          "orbit_world_id": "candidate-000008",
+          "read_only": true,
+          "revision_id": "127b3f6634d3721f",
+          "run_id": "p2310-d02-r-127b3f6634d3721f",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "41448c18d7754ac6dbca7a56d85c1390038bf85fe951e72cac127216edb3f07b",
+          "world_config_sha256": "127b3f6634d3721fecf5e50a1a9f760a12c95bad343fa0d82119d4746be0128f",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-127b3f6634d3721f",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          111.81324621075524,
+          111.84531083832057
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:40.115855+00:00",
+          "environment_result_sha256": "d1a6758f839ce10714c540bb064dcba1e89ead8b0199ad6b8e847a18e073d803",
+          "initial_state_sha256": "e7f4ff92833662d94b802a69d365a079eafd18bd280b90dcb5a3d203a24b8ed8",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-f1fb5e0cb3e550dd",
+          "orbit_world_id": "candidate-000000",
+          "read_only": true,
+          "revision_id": "f1fb5e0cb3e550dd",
+          "run_id": "p2310-d02-r-f1fb5e0cb3e550dd",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "1acfa59aeb7a9a8f0620a96b24e9bb9662b231088196d43e93e8b3c79ff3c232",
+          "world_config_sha256": "f1fb5e0cb3e550dd08f27a748aa3bca4aa64244c0ff3d7511753c1d3bda9a523",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-f1fb5e0cb3e550dd",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          111.94628775544358,
+          111.98222328080783
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:42.096010+00:00",
+          "environment_result_sha256": "99b30ec676c6ed4f5db2fae921ea46b942d11343b4804d8d8664af9457037bfb",
+          "initial_state_sha256": "e7c5e0d2956d1faccf440cd0a6dade03bb59189625f26614569ad1318daf903e",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-953caecfc7fbf994",
+          "orbit_world_id": "candidate-000003",
+          "read_only": true,
+          "revision_id": "953caecfc7fbf994",
+          "run_id": "p2310-d02-r-953caecfc7fbf994",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "a821777a6cb96e88a1f16c23ebc3fbed7bd48960a7d05dc37d62ca5fdfad503f",
+          "world_config_sha256": "953caecfc7fbf994487bee43d8d72f7190a3abb0064e3c7ad531e0baf018df47",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-953caecfc7fbf994",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.0,
+          150000.0
+        ],
+        "surface_temperature_range_k": [
+          113.42382086856435,
+          113.47473212787932
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:44.066165+00:00",
+          "environment_result_sha256": "c6dba600baef5126d28bcd2096d09d53c11056f2a3f6112f3c37d02ff9eafff4",
+          "initial_state_sha256": "fc2ff844e541c49ba11a7b635cce9b02246ca1c0517b547f3f157b57f07d25d4",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-7af9f25e6eebd2c6",
+          "orbit_world_id": "candidate-000010",
+          "read_only": true,
+          "revision_id": "7af9f25e6eebd2c6",
+          "run_id": "p2310-d02-r-7af9f25e6eebd2c6",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "f76cc58ab2e242df492bbb098c45a06a82d1c98088a861033deb211385fd5b1f",
+          "world_config_sha256": "7af9f25e6eebd2c653a03e11af18ecbdc7d91e9873895ce34560e565ca279799",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-7af9f25e6eebd2c6",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.00000000003,
+          150000.00000000003
+        ],
+        "surface_temperature_range_k": [
+          113.97919684451965,
+          114.020266902251
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:46.056320+00:00",
+          "environment_result_sha256": "1aff7d3e386a9c3269745b264ec3f9c9ac7715ec452fc8257a2f9f50b8414b0a",
+          "initial_state_sha256": "1a19c2f54faafc63a3343eaec001b944fb329e394b84f5e3e18ae183088050ca",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-226ddc8c0d7c4637",
+          "orbit_world_id": "candidate-000006",
+          "read_only": true,
+          "revision_id": "226ddc8c0d7c4637",
+          "run_id": "p2310-d02-r-226ddc8c0d7c4637",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "d4156298110f2d7fba59f74f89fe635e12fa31f7d836a90148c8c31683fb98d3",
+          "world_config_sha256": "226ddc8c0d7c46378a2e18db702104a6326b2b261042cac41eae595d0d621d70",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-226ddc8c0d7c4637",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.00000000003,
+          150000.00000000003
+        ],
+        "surface_temperature_range_k": [
+          114.67259495824773,
+          114.72438754889158
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:47.946468+00:00",
+          "environment_result_sha256": "cab5aec4414b6ef9ff5d7043889bce8552958fae738f36f565241d8f25627c94",
+          "initial_state_sha256": "171105717ae80e2501674893a4013930032c542d7de404a02d2fdf3c868fe03e",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-67f2cfc5c875cf6d",
+          "orbit_world_id": "candidate-000009",
+          "read_only": true,
+          "revision_id": "67f2cfc5c875cf6d",
+          "run_id": "p2310-d02-r-67f2cfc5c875cf6d",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "3fc876b14f56faf353475ae322c5abb2138c111b1204ce78b9b9386fd78990ae",
+          "world_config_sha256": "67f2cfc5c875cf6d34825a42270f3adb88165281f7775f932400467e99e702f9",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-67f2cfc5c875cf6d",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.00000000006,
+          150000.00000000006
+        ],
+        "surface_temperature_range_k": [
+          117.36333489063118,
+          117.40405933409436
+        ]
+      },
+      {
+        "binary_vle_sha256": "0c9ab5f1fc7e8c817ae1a2ede9ac31091dbde6d3a6d95089f61cdf2aafb0dc20",
+        "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+        "readiness": {
+          "can_enter_game": true,
+          "coverage_s": [
+            0.0,
+            259200.0
+          ],
+          "created_at": "2026-12-09T02:23:49.936624+00:00",
+          "environment_result_sha256": "b2373068182facf67e00e8b746856391bb111ba65d1ffa00401e53e2d41a0c44",
+          "initial_state_sha256": "4998195046807dc544fedb4fae125a13a9d3fcdda7e89fcfbd5c79ea2f64b7ef",
+          "issues": [],
+          "legacy": false,
+          "name": "D02 甲烷湖海 · 候选归档",
+          "next_action": null,
+          "orbit_run_id": "p2310-d02-r-fe69bffaa6ed611d",
+          "orbit_world_id": "candidate-000005",
+          "read_only": true,
+          "revision_id": "fe69bffaa6ed611d",
+          "run_id": "p2310-d02-r-fe69bffaa6ed611d",
+          "state": "GAME_READY",
+          "terrain_contract_sha256": "1f9f4d7c5314dcc43f0bf5798ed7df3071a69ec07fc8c344969b1624e4d29bd5",
+          "world_config_sha256": "fe69bffaa6ed611d7b66e3001460bbe61b3b56b6eac2d26035e5d614c2c6f06b",
+          "world_id": "p2310-d02"
+        },
+        "reason": "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN",
+        "run": "p2310-d02-r-fe69bffaa6ed611d",
+        "sample_count": 9344,
+        "samples_within_measured_vle": 0,
+        "supported_subset": false,
+        "surface_methane_inventory_kg": null,
+        "surface_pressure_range_pa": [
+          150000.00000000198,
+          150000.00000000198
+        ],
+        "surface_temperature_range_k": [
+          125.69817715411573,
+          125.75313253215307
+        ]
+      }
+    ],
+    "status": "NO_ACCEPTED_WITNESS"
+  }
+]

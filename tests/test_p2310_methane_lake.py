@@ -1,0 +1,80 @@
+"""Measured binary phase conditions and finite, connected basin storage."""
+
+import numpy as np
+import pytest
+
+from threebody.physics.environment.lake_basin import connected_lake_basin
+from threebody.physics.environment.liquid_properties import liquid_capabilities
+from threebody.physics.environment.methane_nitrogen import flash, tie_line
+
+
+def test_measured_tie_line_and_interpolated_conditions():
+    result = tie_line(100., 296000.)
+    assert result["quality"] == "MEASURED_TIE_LINE"
+    assert result["liquid_nitrogen_mole_fraction"] == pytest.approx(.2397)
+    assert result["vapor_nitrogen_mole_fraction"] == pytest.approx(.8907)
+    interpolated = tie_line(97.5, 296000.)
+    assert interpolated["quality"] == "INTERPOLATED_TIE_LINE"
+    assert .2397 < interpolated["liquid_nitrogen_mole_fraction"] < .4249
+    assert .8907 < interpolated["vapor_nitrogen_mole_fraction"] < .9460
+    assert interpolated["source_sha256"] == result["source_sha256"]
+    capabilities = liquid_capabilities()
+    assert capabilities["mixture_references"][0]["source_sha256"] == result["source_sha256"]
+    methane = next(row for row in capabilities["liquids"] if row["formula"] == "CH4")
+    assert methane["production_status"] == "UNAVAILABLE"
+
+
+@pytest.mark.parametrize(("inventory", "phase"), [((70., 30.), "VAPOR_LIQUID"),
+                                                 ((3., 97.), "VAPOR"),
+                                                 ((90., 10.), "LIQUID"),
+                                                 ((0., 0.), "EMPTY")])
+def test_flash_conserves_methane_and_nitrogen_at_a_measured_tie_line(inventory, phase):
+    result = flash(100., 296000., *inventory)
+    assert result["phase"] == phase
+    gas, liquid = np.asarray(result["gas_mol"]), np.asarray(result["liquid_mol"])
+    assert gas + liquid == pytest.approx(inventory)
+    assert np.min(gas) >= 0 and np.min(liquid) >= 0
+    # Per-species closure also closes all carbon, hydrogen and nitrogen atoms.
+    atoms = np.array([[1, 4, 0], [0, 0, 2]])
+    assert (gas + liquid) @ atoms == pytest.approx(inventory @ atoms)
+    if phase == "VAPOR_LIQUID":
+        assert gas[1]/gas.sum() == pytest.approx(.8907)
+        assert liquid[1]/liquid.sum() == pytest.approx(.2397)
+
+
+def test_candidate_conditions_outside_binary_envelope_produce_no_phase_assignment():
+    result = flash(100., 150000., 5., 95.)
+    assert result["quality"] == "UNAVAILABLE"
+    assert result["reason"] == "OUTSIDE_MEASURED_BINARY_PRESSURE"
+    assert result["phase"] is result["liquid_mol"] is result["gas_mol"] is None
+    assert tie_line(94., 296000.)["reason"] == "OUTSIDE_MEASURED_TEMPERATURE"
+    assert tie_line(103., 330000.)["reason"] == "OUTSIDE_MEASURED_BINARY_PRESSURE"
+    with pytest.raises(ValueError):
+        flash(100., 296000., -1., 3.)
+
+
+def test_finite_basin_never_wets_neighbor_before_the_spill_saddle():
+    floor = np.full((5, 7), 10.)
+    floor[2] = [10., 0., 1., 4., -2., -3., 10.]
+    area = np.full(floor.shape, 2.)
+    basin = connected_lake_basin(floor, area, (2, 1))
+    assert basin is not None
+    assert basin.sill_m == 4. and basin.capacity_m3 == 14.
+    empty, partial, excess = (basin.retain(amount) for amount in (0., 6., 20.))
+    assert empty.level_m is None and not np.any(empty.wet)
+    assert partial.level_m == 2. and partial.spilled_m3 == 0.
+    assert partial.wet.sum() == 2 and not np.any(partial.wet[:, 3:])
+    assert excess.level_m == 4. and excess.spilled_m3 == 6.
+    assert excess.retained_m3 + excess.spilled_m3 == 20.
+    assert ((excess.level_m-floor[excess.wet])*area[excess.wet]).sum() == excess.retained_m3
+
+
+def test_open_or_disconnected_grid_does_not_create_a_lake():
+    floor = np.zeros((3, 3))
+    area = np.ones_like(floor)
+    assert connected_lake_basin(floor, area, (1, 1)) is None
+    floor[1, 1] = 1.
+    with pytest.raises(ValueError, match="minimum"):
+        connected_lake_basin(floor, area, (1, 1))
+    with pytest.raises(ValueError, match="inside"):
+        connected_lake_basin(floor, area, (0, 0))

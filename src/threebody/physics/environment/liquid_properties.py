@@ -9,6 +9,7 @@ from importlib.resources import files
 import numpy as np
 
 from threebody.common.json import sha256_json
+from threebody.physics.environment.methane_nitrogen import binary_vle_reference
 
 
 @lru_cache(maxsize=1)
@@ -33,6 +34,7 @@ def liquid_capabilities():
     tables = {**_registry()["fluids"], **_supplemental_registry()["fluids"]}
     return {
         "model": "p2310_liquid_registry_v1",
+        "mixture_references": [binary_vle_reference()],
         "liquids": [{
             **r,
             "reference_quality": ("EOS_SATURATION_REFERENCE"

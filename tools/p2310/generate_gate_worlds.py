@@ -12,6 +12,7 @@ import numpy as np
 from threebody.common.json import sha256_json, write_json_atomic
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import run_integrated_environment_archive
+from threebody.physics.environment.methane_nitrogen import tie_line
 from threebody.physics.longrun.runner import start_long_run
 from threebody.web.integrated_environment_science import _point_payload
 from threebody.web.planet_scenarios import environment_terrain_height
@@ -128,6 +129,21 @@ def verify(root, key, run_id):
     snapshots = list(reader.iter_snapshots())
     manifest = reader.manifest
     scene = world_scenario(root, run_id, snapshots[0].t_s)
+    if key == "D02":
+        cells = [cell for frame in snapshots for cell in frame.cells]
+        temperature = [cell.surface_temperature_k for cell in cells]
+        pressure = [cell.surface_pressure_pa for cell in cells]
+        observations = [tie_line(t, p) for t, p in zip(temperature, pressure, strict=True)]
+        within = sum(row["quality"] != "UNAVAILABLE" for row in observations)
+        return {"supported_subset": False,
+                "reason": ("NO_VERIFIED_SURFACE_EXCHANGE_AND_MIXTURE_DENSITY" if within
+                           else "NO_SAMPLES_INSIDE_MEASURED_BINARY_DOMAIN"),
+                "sample_count": len(cells), "samples_within_measured_vle": within,
+                "surface_temperature_range_k": [min(temperature), max(temperature)],
+                "surface_pressure_range_pa": [min(pressure), max(pressure)],
+                "binary_vle_sha256": observations[0]["source_sha256"],
+                "forcing": "INTEGRATED_ENVIRONMENT_V1_REFERENCE_ONLY",
+                "surface_methane_inventory_kg": None}
     if key == "D11":
         maximum = max(c.surface_pressure_pa for s in snapshots for c in s.cells)
         accepted = maximum == 0 and scene["atmospheric_inventory_status"] == "VACUUM"
@@ -191,12 +207,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--research-d02", action="store_true",
+                        help="screen D02 under a separate p2310-research subdirectory")
     args = parser.parse_args()
     args.root.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     reports = []
     for file in sorted(Path(__file__).with_name("worlds").glob("D*.json")):
         target = json.loads(file.read_text())
+        if args.research_d02:
+            if target["id"] == "D02":
+                row = screen(args.root / "p2310-research", target)
+                reports.append(row)
+                write_json_atomic(args.report, reports)
+                print(row["id"], row["status"], flush=True)
+            continue
         key = target["id"]
         row = (screen(args.root.resolve(), target) if key in {"D01", "D11", "D12"} else {
             "id": key, "status": "TARGET_UNAVAILABLE", "blocker": FLUID_AND_VOLCANISM_BLOCKERS[key],

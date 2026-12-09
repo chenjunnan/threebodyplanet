@@ -1,0 +1,18 @@
+{
+  "bottom_m": -8997.505338211522,
+  "capacity_m3": 45046285.869529024,
+  "cells": 41,
+  "liquid_mass_kg": null,
+  "patch_shape": [
+    257,
+    257
+  ],
+  "run": "p2310-d02-r-493cd1a3d322b922",
+  "sample_spacing_deg": 0.00390625,
+  "seed_latitude_deg": 45.296875,
+  "seed_longitude_deg": 91.046875,
+  "spill_saddle_m": -8957.779874948557,
+  "surface_liquid_status": "UNAVAILABLE",
+  "terrain_sha256": "8a7eb067ad8e31a7566bb1fab6bddae4b9b806b6da4aedc1e03648dceb44f53d",
+  "time_s": 0.0
+}
