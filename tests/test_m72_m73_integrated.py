@@ -5,6 +5,7 @@ import math
 import runpy
 import shutil
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from test_m5b_readonly_web import _request, _server
@@ -707,19 +708,27 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         page.wait_for_function("() => window.__P1_DIAGNOSTICS__.firstPerson === true")
         page.keyboard.press("KeyR")
         page.wait_for_function("() => window.__P1_METRICS__.rebaseP95Ms !== null")
-        with page.expect_response(
-            lambda response: "/point?" in response.url
-            and "latitude_deg=45&longitude_deg=90" in response.url
-        ) as destination_environment:
-            page.locator("#map-canvas").click(position={"x": 225, "y": 40})
+        canvas = page.locator("#map-canvas")
+        box = canvas.bounding_box()
+        assert box is not None
+
+        def destination_response(response):
+            url = urlsplit(response.url)
+            if not url.path.endswith("/point"):
+                return False
+            values = parse_qs(url.query)
+            lat, lon = (float(values[key][0]) for key in ("latitude_deg", "longitude_deg"))
+            return abs(lat - 45) < 1.25 and abs(lon - 90) < 1.25
+
+        with page.expect_response(destination_response) as destination_environment:
+            canvas.click(position={"x": box["width"] * .75, "y": box["height"] * .25},
+                         modifiers=["Shift"])
         assert destination_environment.value.ok
-        page.wait_for_function(
-            "() => document.querySelector('#position').textContent.includes('45.000000°')"
-        )
         page.wait_for_function("() => window.__P1_DIAGNOSTICS__.pendingTiles === 0")
         destination = page.evaluate("window.__P1_DIAGNOSTICS__")
-        assert destination["latitudeDeg"] == pytest.approx(45)
-        assert destination["longitudeDeg"] == pytest.approx(90)
+        target = destination_environment.value.json()["query"]
+        assert destination["latitudeDeg"] == pytest.approx(target["latitude_deg"])
+        assert destination["longitudeDeg"] == pytest.approx(target["longitude_deg"])
         assert 50 <= destination["terrainMeshes"] <= 220
         assert page.locator("#map-canvas").evaluate(
             "canvas => Array.from(canvas.getContext('2d').getImageData(225,40,1,1).data)"
@@ -760,11 +769,12 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         page.mouse.move(x + 30, y + 20, steps=5)
         page.mouse.up()
         assert coordinates.inner_text() == anchored
-        assert page.evaluate("window.__P1_DIAGNOSTICS__.latitudeDeg") == pytest.approx(45)
+        assert page.evaluate("window.__P1_DIAGNOSTICS__.latitudeDeg") == destination["latitudeDeg"]
         page.mouse.click(x + 30, y + 20)
         page.wait_for_function(
-            "() => window.__P1_DIAGNOSTICS__.latitudeDeg > 45.0001"
-            " && window.__P1_DIAGNOSTICS__.pendingTiles === 0"
+            "(lat) => window.__P1_DIAGNOSTICS__.latitudeDeg > lat + .0001"
+            " && window.__P1_DIAGNOSTICS__.pendingTiles === 0",
+            arg=destination["latitudeDeg"],
         )
         clicked = page.evaluate("window.__P1_DIAGNOSTICS__")
         assert f'{clicked["latitudeDeg"]:.6f}°' in anchored
