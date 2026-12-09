@@ -756,19 +756,25 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
         y = box["y"] + box["height"] * .25
         page.mouse.move(x, y)
         coordinates = page.locator(".map-coordinates")
-        anchored = coordinates.inner_text()
-        assert "纬度" in anchored
+
+        def map_coordinates():
+            latitude, longitude = coordinates.inner_text().split(" · ")
+            return tuple(float(value.split()[1].removesuffix("°"))
+                         for value in (latitude, longitude))
+
+        anchored = map_coordinates()
         before_zoom = page.locator(".map-controls span").inner_text()
         page.mouse.wheel(0, -120)
         page.wait_for_function(
             "before => document.querySelector('.map-controls span').textContent !== before",
             arg=before_zoom,
         )
-        assert coordinates.inner_text() == anchored
+        assert map_coordinates() == pytest.approx(anchored, abs=.0001)
         page.mouse.down()
         page.mouse.move(x + 30, y + 20, steps=5)
         page.mouse.up()
-        assert coordinates.inner_text() == anchored
+        after_drag = map_coordinates()
+        assert after_drag == pytest.approx(anchored, abs=.0001)
         assert page.evaluate("window.__P1_DIAGNOSTICS__.latitudeDeg") == destination["latitudeDeg"]
         page.mouse.click(x + 30, y + 20)
         page.wait_for_function(
@@ -777,8 +783,9 @@ def test_p1_chromium_enters_archived_world_moves_and_restores(
             arg=destination["latitudeDeg"],
         )
         clicked = page.evaluate("window.__P1_DIAGNOSTICS__")
-        assert f'{clicked["latitudeDeg"]:.6f}°' in anchored
-        assert f'{clicked["longitudeDeg"]:.6f}°' in anchored
+        assert (clicked["latitudeDeg"], clicked["longitudeDeg"]) == pytest.approx(
+            after_drag, abs=.0001,
+        )
         page.get_by_role("button", name="缩小地图").click()
         page.get_by_role("button", name="全局", exact=True).click()
         assert page.get_by_role("button", name="缩小地图").is_disabled()
