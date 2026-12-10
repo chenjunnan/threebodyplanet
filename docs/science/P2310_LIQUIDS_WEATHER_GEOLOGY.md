@@ -12,10 +12,19 @@
 
 补充低压诊断使用固定版本 CoolProp 7.2.0 的 HEOS 二元逸度平衡，离线求解 94–115 K、140–160 kPa 的 110 个点，运行时在表内双线性插值。对照 Cheung–Wang 的 5 个实验点，氮摩尔分数最大绝对残差为液相 0.0114、气相 0.0309。表中心插值气相最大绝对残差小于 0.0008。干气筛选将实验残差、插值残差和 0.02 的测量余量相加，作为经验保守区间。此区间用于负例诊断，未作为生产液相的科学验收或气象概率。[低压实验](https://doi.org/10.1021/i160012a014) · [IUPAC 数值转录](https://srdata.nist.gov/solubility/IUPAC/SDS-10/SDS-10.pdf#page=413)
 
-在 Richardson 等人的二元密度对照点（92 K、159.1 kPa、氮摩尔分数 0.116），HEOS 计算 486.54 kg/m³，实验表为 451.0 ± 0.7 kg/m³。当前未确认差异原因，不能把这份二元密度用于湖容、波谱或碰撞。这里的温度位于诊断表外，仅作为独立物性早期检查。[ThermoML 实验数据](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.01.023.html)
+在 Richardson 等人的二元密度对照点（92 K、159.1 kPa、氮摩尔分数 0.116），HEOS 计算 486.54 kg/m³，实验表为 451.0 ± 0.7 kg/m³。当前未确认差异原因，当前 HEOS 密度未通过低压湖容、波谱或碰撞验收。这里的温度位于诊断表外，仅作为独立物性早期检查。[ThermoML 实验数据](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.01.023.html)
 
-单盆地使用共享边界连通性和首个溢流鞍点，按实际单元面积积分体积并反解水位。超过鞍点的部分单独计入下游排出量。盆地计算接受体积，调用方须提供经验证的混合液密度与有限质量库存，才能使盆地获得液位。恒星轨道和 Game 共享地形模型上已验证一个 D02 干盆地。[干盆地数据](../development/p2310-evidence/gate1/D02/dry-basin.json)
+单盆地使用共享边界连通性和首个溢流鞍点，按实际单元面积积分体积并反解水位。超过鞍点的部分单独计入下游排出量。盆地可接收体积，或将给定的有限质量库存与均匀液态密度转换为体积。保留量和溢出量分别返回，本步不分配下游储库，也不模拟分层或静水压引起的变密度。实测甲烷–氮密度查询仅接受 92 K、159.1 kPa、液相氮摩尔分数 0.116，其他有效输入返回 `UNAVAILABLE`。恒星轨道和 Game 共享地形模型上已验证一个 D02 干盆地。[干盆地数据](../development/p2310-evidence/gate1/D02/dry-basin.json)
 
 ## 云形态诊断接口
 
 形态资格依赖已归档颗粒库存、相态相容列、颗粒光学与特定形态的气象门控。Gate 2 目前提供 48 项独立判定和规范哈希种子。配置权重属于视觉倾向。每个预设的正例、缺字段及负例使用明确的门控夹具测试。T04 真实云层的粒子光学仍未验证，因此未选择正式形态，S01 的真空门控为拒绝。[T04 诊断](../development/p2310-evidence/gate2/T04-morphology.json) · [S01 诊断](../development/p2310-evidence/gate2/S01-morphology.json)
+
+## 重算二元密度对照
+
+用 Python 3.11 安装已固定哈希的 CoolProp 7.2.0 Linux x86-64 wheel，然后在仓库根目录执行命令。输入分别为 ThermoML 的原始 JSON、NBSIR 78-894 PDF，以及用于安装的 wheel。工具校验三者的 SHA-256。仓库保存数值转录和对照结果，原始论文与数据文件由公共档案提供。[ThermoML 原始 JSON](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.01.023.json) · [NBSIR 78-894 原始 PDF](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir78-894.pdf) · [CoolProp 7.2.0](https://pypi.org/project/CoolProp/7.2.0/)
+
+```bash
+PYTHONPATH=src python tools/p2310/audit_methane_density.py \
+  richardson.json nbsir78-894.pdf "$COOLPROP_WHEEL" density-audit.json
+```

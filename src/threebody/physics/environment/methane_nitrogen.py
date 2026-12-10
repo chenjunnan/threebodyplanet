@@ -56,6 +56,50 @@ def low_pressure_reference() -> dict:
     }
 
 
+def measured_density_reference() -> dict:
+    """Describe the single binary liquid density observation in the ThermoML data."""
+    table, _, _ = _low_pressure_model()
+    density = table["validation"]["density"]
+    return {
+        "model": "p2310_ch4_n2_measured_density_v1",
+        "status": "REFERENCE_ONLY",
+        "species": ["CH4", "N2"],
+        "phase": "LIQUID",
+        "source": density["source"],
+        "source_sha256": density["dataset_sha256"],
+        "sampling": "EXACT_MEASUREMENT_ONLY",
+        "temperature_k": density["temperature_k"],
+        "pressure_pa": density["pressure_pa"],
+        "liquid_nitrogen_mole_fraction": density["nitrogen_fraction"],
+        "density_kg_m3": density["measured_kg_m3"],
+        "expanded_uncertainty_kg_m3": density["reported_expanded_uncertainty_kg_m3"],
+    }
+
+
+def measured_liquid_density(
+    temperature_k: float, pressure_pa: float, liquid_nitrogen_mole_fraction: float,
+) -> dict:
+    """Look up the bulk liquid observation at its reported state, without interpolation."""
+    reference = measured_density_reference()
+    state = (temperature_k, pressure_pa, liquid_nitrogen_mole_fraction)
+    if (not all(math.isfinite(value) for value in state) or temperature_k <= 0
+            or pressure_pa <= 0 or not 0 <= liquid_nitrogen_mole_fraction <= 1):
+        raise ValueError("invalid binary liquid state")
+    common = {key: reference[key] for key in ("model", "source", "source_sha256")}
+    measured_state = (
+        reference["temperature_k"], reference["pressure_pa"],
+        reference["liquid_nitrogen_mole_fraction"],
+    )
+    # Ignore floating-point roundoff, including N2 computed as 1 - x_CH4.
+    if any(not math.isclose(value, measured, rel_tol=1e-14, abs_tol=0)
+           for value, measured in zip(state, measured_state, strict=True)):
+        return {**common, "quality": "UNAVAILABLE", "reason": "OUTSIDE_MEASURED_LIQUID_STATE",
+                "density_kg_m3": None, "expanded_uncertainty_kg_m3": None}
+    return {**common, "quality": "MEASURED_LIQUID_DENSITY",
+            "density_kg_m3": reference["density_kg_m3"],
+            "expanded_uncertainty_kg_m3": reference["expanded_uncertainty_kg_m3"]}
+
+
 def screen_binary_vapor(temperature_k, pressure_pa, nitrogen_mole_fraction) -> dict:
     """Assess known binary gas against the reference dew composition, over a sample grid."""
     temperature = np.asarray(temperature_k, dtype=float)

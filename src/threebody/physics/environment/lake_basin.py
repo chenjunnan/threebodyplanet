@@ -32,6 +32,16 @@ class LakeBasin:
             wet = self.connected & (self.floor_m < level)
         return LakeFill(level, wet, retained, volume_m3 - retained)
 
+    def retain_mass(self, mass_kg: float, density_kg_m3: float) -> LakeMassFill:
+        """Fill from a finite homogeneous liquid inventory at a supplied density."""
+        if not math.isfinite(mass_kg) or mass_kg < 0:
+            raise ValueError("invalid lake mass")
+        if not math.isfinite(density_kg_m3) or density_kg_m3 <= 0:
+            raise ValueError("invalid liquid density")
+        fill = self.retain(mass_kg / density_kg_m3)
+        retained_kg = min(mass_kg, self.capacity_m3 * density_kg_m3)
+        return LakeMassFill(fill, retained_kg, mass_kg - retained_kg)
+
 
 @dataclass(frozen=True)
 class LakeFill:
@@ -39,6 +49,13 @@ class LakeFill:
     wet: np.ndarray
     retained_m3: float
     spilled_m3: float
+
+
+@dataclass(frozen=True)
+class LakeMassFill:
+    fill: LakeFill
+    retained_kg: float
+    spilled_kg: float
 
 
 def connected_lake_basin(elevation_m, area_m2, seed: tuple[int, int]) -> LakeBasin | None:

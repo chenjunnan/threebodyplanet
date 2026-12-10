@@ -5,7 +5,12 @@ import pytest
 
 from threebody.physics.environment.lake_basin import connected_lake_basin
 from threebody.physics.environment.liquid_properties import liquid_capabilities
-from threebody.physics.environment.methane_nitrogen import flash, screen_binary_vapor, tie_line
+from threebody.physics.environment.methane_nitrogen import (
+    flash,
+    measured_liquid_density,
+    screen_binary_vapor,
+    tie_line,
+)
 
 
 def test_measured_tie_line_and_interpolated_conditions():
@@ -95,3 +100,41 @@ def test_open_or_disconnected_grid_does_not_create_a_lake():
         connected_lake_basin(floor, area, (1, 1))
     with pytest.raises(ValueError, match="inside"):
         connected_lake_basin(floor, area, (0, 0))
+
+
+def test_binary_density_reference_matches_only_the_liquid_measurement():
+    measurement = measured_liquid_density(92., 159100., 1 - .884)
+    assert measurement["quality"] == "MEASURED_LIQUID_DENSITY"
+    assert measurement["density_kg_m3"] == 451.
+    assert measurement["expanded_uncertainty_kg_m3"] == .7
+    reference = next(row for row in liquid_capabilities()["mixture_references"]
+                     if row["model"] == measurement["model"])
+    assert reference["status"] == "REFERENCE_ONLY"
+    assert reference["source_sha256"] == measurement["source_sha256"]
+    for state in [(92.01, 159100., .116), (92., 159101., .116), (92., 159100., .115),
+                  (100., 150000., .05)]:
+        result = measured_liquid_density(*state)
+        assert result["quality"] == "UNAVAILABLE"
+        assert result["density_kg_m3"] is None
+    with pytest.raises(ValueError, match="invalid binary liquid state"):
+        measured_liquid_density(92., 159100., float("nan"))
+
+
+def test_finite_mass_inventory_closes_while_density_controls_fill_and_spill():
+    floor = np.full((5, 7), 10.)
+    floor[2] = [10., 0., 1., 4., -2., -3., 10.]
+    basin = connected_lake_basin(floor, np.full(floor.shape, 2.), (2, 1))
+    assert basin is not None
+    density = measured_liquid_density(92., 159100., .116)["density_kg_m3"]
+    dry, partial, full = (basin.retain_mass(mass, density) for mass in (0., 2706., 9020.))
+    assert dry.fill.level_m is None and not dry.fill.wet.any()
+    assert partial.fill.level_m == 2. and partial.spilled_kg == 0.
+    assert full.fill.level_m == basin.sill_m
+    assert full.retained_kg == 6314. and full.spilled_kg == 2706.
+    assert full.fill.wet.sum() == 2
+    assert full.fill.spilled_m3 * density == full.spilled_kg
+    assert full.retained_kg + full.spilled_kg == 9020.
+    for mass, bad_density in [(-1., density), (1., 0.), (1., float("inf")),
+                              (float("nan"), density)]:
+        with pytest.raises(ValueError):
+            basin.retain_mass(mass, bad_density)
