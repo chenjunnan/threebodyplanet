@@ -22,7 +22,8 @@ from threebody.web.world_creation import DraftRequest, draft_world
 from threebody.web.world_definition import TerrainDefinition, freeze_definition, save_definition
 from threebody.web.worldsets import simulation_settings
 
-GASES = {"N2": "nitrogen", "O2": "oxygen", "CO2": "carbon_dioxide", "Ar": "argon"}
+GASES = {"N2": "nitrogen", "O2": "oxygen", "CO2": "carbon_dioxide", "Ar": "argon",
+         "CH4": "methane"}
 # Screening objectives for initial irradiance, not archived environmental outcomes.
 FLUX = dict(
     T01=6800.0, T02=410.0, T03=1375.0, T04=1850.0, S01=8400.0, S02=3500.0, S03=1380.0, S04=590.0

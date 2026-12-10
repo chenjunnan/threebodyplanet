@@ -1,0 +1,2 @@
+Khronos glTF Validator: 186 GLBs with zero errors
+Verified 63 entries and local source/license in game/public/art

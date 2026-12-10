@@ -1,0 +1,117 @@
+{
+  "surface": {
+    "run": "p236-s01-r-ea1a55c700b71fc4",
+    "time": 3600,
+    "environment": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+    "terrain": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337",
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        2.4955089199103326e-12,
+        1.2292864057580544,
+        -6.284653516635633
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        2436916.5152248503,
+        19937.421441587252,
+        12692.152995844495
+      ]
+    },
+    "model": "atmospheric_optics_v4",
+    "clear": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fog": 0,
+    "groundFog": {
+      "rangeM": 0,
+      "heightM": 0,
+      "opacity": 0
+    },
+    "clouds": false,
+    "limb": false,
+    "directionalLight": [
+      7.191109919606412,
+      0.033117133143739715,
+      0.0011683118799041597
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "skyline": false,
+    "weatherRate": 0,
+    "rockContact": {
+      "fitted": 194,
+      "rejected": 23,
+      "maxTiltDeg": 16.153178781630764,
+      "maxGapM": 1.311544527414737
+    }
+  },
+  "orbit": {
+    "run": "p236-s01-r-ea1a55c700b71fc4",
+    "time": 3600,
+    "environment": "71e8d6fb1cb8ac303fd61b804f2edab21b5caf02d8cc42ab1c5b9c06840ebc2a",
+    "terrain": "dfa2fed175be7746ed4e1a3c403525681c2a0d822425246c0adce2df0ddca337",
+    "camera": {
+      "frame": "planet-render",
+      "position": [
+        479.9774267733508,
+        2.499858693188356,
+        3.926893752921986
+      ],
+      "rotation": [
+        0.005208062486689044,
+        -1.5789775258663294,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 57.38754908112109,
+      "far": 12500,
+      "planetAngularDiameterDeg": 38.94244126898138,
+      "originFixedM": [
+        0,
+        0,
+        0
+      ]
+    },
+    "model": "vacuum_direct_stellar",
+    "clear": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fog": 0,
+    "groundFog": {
+      "rangeM": 0,
+      "heightM": 0,
+      "opacity": 0
+    },
+    "clouds": false,
+    "limb": false,
+    "directionalLight": [
+      7.191109919606412,
+      0.033117133143739715,
+      0.0011683118799041597
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "skyline": false,
+    "weatherRate": 0,
+    "rockContact": {
+      "fitted": 194,
+      "rejected": 23,
+      "maxTiltDeg": 16.153178781630764,
+      "maxGapM": 1.311544527414737
+    }
+  },
+  "page_errors": []
+}

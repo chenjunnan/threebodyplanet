@@ -1,0 +1,41 @@
+{
+  "commit": "3620080b",
+  "identity": {
+    "run": "p2310-d12-r-7021f67dcf85a89e",
+    "terrain": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
+    "environment": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
+    "timeS": 3600,
+    "latitude": -52.44373298906938,
+    "longitude": 38.045677711302616,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -1.3493464291316515e-11,
+        2.73402984633328,
+        -6.20428884394143
+      ],
+      "rotation": [
+        0.17453292519943295,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        3062120.41998261,
+        2396324.453427788,
+        -5057053.221210807
+      ]
+    },
+    "quality": 1.5
+  },
+  "boulder": {
+    "id": "5/20/206824/772726/1/boulder-iron",
+    "beforeRebaseM": 0.8955034123591759,
+    "originalSiteDuringRebaseM": 0,
+    "ghostM": 3.312660748932103,
+    "ready": true
+  }
+}

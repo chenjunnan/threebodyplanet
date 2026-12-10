@@ -23,6 +23,8 @@ UNAVAILABLE = {
     "nonwater_clouds": "NO_VERIFIED_PRODUCTION_SOURCE",
     "nonwater_liquids": "NO_VERIFIED_PRODUCTION_RESERVOIR",
     "global_spectral_optics": "LOCAL_VISIBLE_LIGHT_ONLY",
+    "geologic_events": "NO_VERIFIED_EVENT_ARCHIVE",
+    "rock_distribution": "NO_ARCHIVED_ROCK_DISTRIBUTION",
 }
 
 
@@ -68,14 +70,24 @@ def world_manifest(root: Path, run_id: str) -> dict:
         "stellar_body_ids": list(BODY_IDS[:-1]),
         "terrain_resources": {"descriptor": f"{world_url}/snapshot"},
         "atmosphere_resources": {"column": f"{environment_url}/atmosphere"},
-        "cloud_resources": {"field": f"{environment_url}/atmosphere"},
-        "liquid_resources": {"local_water_state": f"{world_url}/snapshot"},
+        "cloud_resources": {
+            "field": f"{environment_url}/atmosphere",
+            "morphology_diagnostics": f"{environment_url}/cloud-morphology",
+        },
+        "liquid_resources": {
+            "local_water_state": f"{world_url}/snapshot",
+            "surface_dynamics": f"{environment_url}/point?surface_dynamics=1",
+            "capabilities": "/api/v1/liquids/capabilities",
+        },
+        "weather_resources": {"wind_profile": f"{environment_url}/atmosphere"},
         "optics_resources": {"local_visible_spectrum": f"{environment_url}/spectrum"},
         "orbit_resources": {"relative_positions_binary": f"{world_url}/orbit-field"},
         "asset_manifest": {"uri": "/game/art/manifest.json", "sha256": sha256(assets).hexdigest()},
         "available_capabilities": {
             "water_phase_cloud_diagnostics": "PARAMETERIZED_WHERE_SUPPORTED",
             "surface_meteorology": "ARCHIVED",
+            "water_surface_dynamics": "PARAMETERIZED_WHERE_SUPPORTED",
+            "cloud_morphology_diagnostics": "GATE_EVALUATION_ONLY",
             "molecular_optics": "PARAMETERIZED_WITHIN_VALID_DOMAIN",
         },
         "unavailable_features": UNAVAILABLE.copy(),

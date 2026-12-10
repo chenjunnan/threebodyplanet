@@ -1,0 +1,68 @@
+{
+  "game": {
+    "run": "p2310-d12-r-7021f67dcf85a89e",
+    "terrain": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
+    "environment": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
+    "lat": -52.44373298906938,
+    "lon": 38.045677711302616,
+    "elevation": 8086.112816562794,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -1.4454532215360323e-10,
+        2.7344797859063807,
+        -6.204288843596826
+      ],
+      "rotation": [
+        0.17453292519943295,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        3062120.41998261,
+        2396324.453427788,
+        -5057053.221210807
+      ]
+    },
+    "time": 3600,
+    "landscape": {
+      "instances": 189,
+      "triangles": 29824,
+      "colliders": 73,
+      "regionalDistanceBins": [
+        37,
+        8,
+        1,
+        0
+      ],
+      "radiiM": [
+        650,
+        195,
+        78,
+        26
+      ],
+      "contacts": {
+        "fitted": 189,
+        "rejected": 1,
+        "maxTiltDeg": 20.007147343471008,
+        "maxGapM": 0.5500517152867073
+      }
+    }
+  },
+  "slope": {
+    "eligible_count": 1,
+    "full_slope_matrix_validated": false,
+    "grade_m_per_m": 0.3001069109032015,
+    "latitude_deg": -52.44373298906938,
+    "longitude_deg": 38.045677711302616,
+    "max_sampled_grade": 0.3001069109032015,
+    "sample_count": 57988,
+    "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
+    "slope_deg": 16.704863833331977,
+    "supported_subset": true
+  }
+}

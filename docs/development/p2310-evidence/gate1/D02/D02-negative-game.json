@@ -1,0 +1,82 @@
+{
+  "archived_h2o_ice_kg_m2": 3128.644920120503,
+  "archived_h2o_liquid_kg_m2": 0.0,
+  "camera": {
+    "far": 500000,
+    "fovDeg": 60.16056848873644,
+    "frame": "local-ENU-metres",
+    "near": 0.6264442967828368,
+    "originFixedM": [
+      -57200.4736626095,
+      3130250.5177894216,
+      3163386.239092606
+    ],
+    "planetAngularDiameterDeg": null,
+    "position": [
+      -3.1193444165382114,
+      3573.1372420289576,
+      5.402863015818785
+    ],
+    "rotation": [
+      -0.13962634015954636,
+      2.6179938779914944,
+      0
+    ]
+  },
+  "clearance_m": 930.1103344063531,
+  "cloud_volume_enabled": false,
+  "environment": "7e75c159515e28c5e5500c4056510b63d73096208728b6345f1a36b286db30db",
+  "frozen_water_visible": true,
+  "latitude_deg": 45.296875,
+  "longitude_deg": 91.046875,
+  "methane_lake": "UNAVAILABLE",
+  "optics": {
+    "actualModel": "atmospheric_optics_v3",
+    "actualOpticsHash": "b7ef984db4fd620578e8404392aaf11244ce859f44ddf7edf409437dc13fb0ec",
+    "exposureWhite": null,
+    "fallbackReason": "UNAVAILABLE",
+    "opticsHash": "b7ef984db4fd620578e8404392aaf11244ce859f44ddf7edf409437dc13fb0ec",
+    "output": {
+      "exposure": null,
+      "target": "default",
+      "toneMapping": "material_or_legacy"
+    },
+    "sky": [
+      0.09237285025719627,
+      0.07986690146463138,
+      0.035433610356135466
+    ],
+    "skyViewTexture": null,
+    "stars": [
+      {
+        "color": [
+          0.24049739748799226,
+          0.1759824064707186,
+          0.07064393613998174
+        ],
+        "visible": true
+      },
+      {
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "visible": false
+      },
+      {
+        "color": [
+          0.10671558106674128,
+          0.09188182472708256,
+          0.047488479240861685
+        ],
+        "visible": true
+      }
+    ]
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "run": "p2310-d02-r-493cd1a3d322b922",
+  "terrain": "8a7eb067ad8e31a7566bb1fab6bddae4b9b806b6da4aedc1e03648dceb44f53d",
+  "time_s": 61200,
+  "wave_geometry_bands": 0
+}
