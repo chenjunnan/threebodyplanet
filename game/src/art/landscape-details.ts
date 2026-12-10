@@ -7,7 +7,7 @@ import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
 import type { Scenario } from '../api';
-import { cubeTileAt, geodeticUnit, tileKey, type Vec3 } from '../physics';
+import { cubeTileAt, dot, ecefToLocal, geodeticUnit, tileKey, type LocalFrame, type Vec3 } from '../physics';
 import type { Site } from '../player-motion';
 import type { SurfaceStyle } from '../surface-material';
 import type { TerrainManager } from '../terrain-manager';
@@ -30,8 +30,14 @@ export class LandscapeDetails {
   private readonly opacity:RawTexture;
   private readonly buckets=new Map<string,Promise<Bucket|null>>();
   private collision:Rock[]=[];
+  private activeCollision:{placement:Placement;bucket:Bucket}[]=[];
   private placements=new Map<string,Placement|null>();
   private placementProjection=-1;
+  private placementFlooded:boolean;
+  private placementFrame:LocalFrame;
+  private displayedFrame:LocalFrame;
+  private readonly reprojection=Matrix.Identity();
+  private readonly rootRotation=Quaternion.Identity();
   private contactStats={fitted:0,rejected:0,maxTiltDeg:0,maxGapM:0};
   private readonly sectors=new Map<string,Rock[]>();
   private key='';
@@ -49,7 +55,11 @@ export class LandscapeDetails {
   constructor(scene:Scene,private readonly manager:AssetManager,private readonly terrain:TerrainManager,
     private readonly scenario:Scenario,private readonly route:readonly Site[]){
     this.root=new TransformNode('regolith-decoration',scene);
+    this.root.rotationQuaternion=this.rootRotation;
+    this.placementFrame=this.displayedFrame=terrain.renderFrame;
+    this.placementFlooded=terrain.flooded;
     this.shadow=MeshBuilder.CreateGround('dressing-contact',{width:2,height:2},scene);
+    this.shadow.parent=this.root;
     this.shadow.isPickable=false;this.shadow.setEnabled(false);
     this.shadowMaterial=new StandardMaterial('dressing-contact',scene);
     this.shadowMaterial.disableLighting=true;this.shadowMaterial.diffuseColor.set(0,0,0);
@@ -67,11 +77,13 @@ export class LandscapeDetails {
   private distanceBins=[0,0,0,0];
   private radii:number[]=[];
   private completedRevision=0;
-  get ready(){return this.completedRevision===this.revision}
+  get ready(){return this.completedRevision===this.revision&&this.placementProjection===this.terrain.projectionVersion}
   tick(site:Site,scaling:number,clearance:number,view:RegionalView){
+    this.reproject();
     const quality=qualityName(scaling),r=this.scenario.radius_m;
     const n=geodeticUnit(site.latitude,site.longitude);
-    const key=[tileKey(cubeTileAt(n,dressingLevel(r))),scaling,this.ice,this.melt,Math.floor(clearance/8),Math.round(view.yaw*3),Math.floor(Math.hypot(...view.velocity)/30),this.terrain.projectionVersion].join('/');
+    const projection=this.terrain.projectionVersion;
+    const key=[tileKey(cubeTileAt(n,dressingLevel(r))),scaling,this.ice,this.melt,Math.floor(clearance/8),Math.round(view.yaw*3),Math.floor(Math.hypot(...view.velocity)/30),projection].join('/');
     if(key===this.key)return;
     this.key=key;const rev=++this.revision;
     const input={world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
@@ -97,7 +109,7 @@ export class LandscapeDetails {
       if(!request){request=this.load(id);this.buckets.set(id,request);}
       return {id,points,bucket:await request};
     })).then(results=>{
-      if(rev!==this.revision)return;
+      if(rev!==this.revision||projection!==this.terrain.projectionVersion)return;
       this.completedRevision=rev;
       for(const [id,pending] of this.buckets)if(!groups.has(id)){
         this.buckets.delete(id);
@@ -107,10 +119,22 @@ export class LandscapeDetails {
           bucket.lease.release();
         });
       }
-      this.collision=[];this.sectors.clear();this.instances=0;this.loadedTriangles=0;
-      if(this.placementProjection!==this.terrain.projectionVersion){
-        this.placements.clear();this.placementProjection=this.terrain.projectionVersion;
+      this.collision=[];this.activeCollision=[];this.sectors.clear();this.instances=0;this.loadedTriangles=0;
+      if(this.placementFlooded!==this.terrain.flooded){
+        this.placements.clear();
+        this.placementFlooded=this.terrain.flooded;
       }
+      if(this.placementFrame!==this.displayedFrame){
+        for(const placement of this.placements.values())if(placement){
+          placement.matrix.multiplyToRef(this.reprojection,placement.matrix);
+          placement.rock=undefined;
+        }
+        this.placementFrame=this.displayedFrame;
+        Matrix.IdentityToRef(this.reprojection);
+        this.root.position.setAll(0);
+        this.rootRotation.set(0,0,0,1);
+      }
+      this.placementProjection=projection;
       const previous=this.placements;
       this.placements=new Map();
       this.contactStats={fitted:0,rejected:0,maxTiltDeg:0,maxGapM:0};
@@ -132,14 +156,8 @@ export class LandscapeDetails {
           if(geodesic(site,p.site,r).distanceM<=110&&(!this.scenario.terrain_model.geology_profile||bucket.top*p.scale>.23)){
             const rock=placement.shape===bucket&&placement.rock?placement.rock:this.rockCollider(placement.matrix,bucket);
             placement.rock=rock;placement.shape=bucket;
-            this.collision.push(rock);
-            const [x,,z]=rock.center,reach=rock.reach+.5;
-            for(let row=Math.floor((z-reach)/4);row<=Math.floor((z+reach)/4);row++){
-              for(let col=Math.floor((x-reach)/4);col<=Math.floor((x+reach)/4);col++){
-                const sector=col+'/'+row,items=this.sectors.get(sector)??[];
-                items.push(rock);this.sectors.set(sector,items);
-              }
-            }
+            this.activeCollision.push({placement,bucket});
+            this.indexRock(rock);
           }
         }
         for(const mesh of bucket.meshes){
@@ -156,6 +174,40 @@ export class LandscapeDetails {
         this.shadow.thinInstanceSetBuffer('matrix',matrices,16,true);this.shadow.setEnabled(true);
       }else this.shadow.setEnabled(false);
     });
+  }
+  private reproject(){
+    const current=this.terrain.renderFrame;
+    if(current===this.displayedFrame)return;
+    if(!this.placements.size){
+      this.placementFrame=this.displayedFrame=current;
+      return;
+    }
+    const from=this.placementFrame;
+    const [x,y,z]=ecefToLocal(current,from.originEcef);
+    // Move the committed thin instances and their colliders through the same
+    // change of basis while the new dressing selection is being loaded.
+    Matrix.FromValuesToRef(
+      dot(from.east,current.east),dot(from.east,current.up),dot(from.east,current.north),0,
+      dot(from.up,current.east),dot(from.up,current.up),dot(from.up,current.north),0,
+      dot(from.north,current.east),dot(from.north,current.up),dot(from.north,current.north),0,
+      x,y,z,1,this.reprojection,
+    );
+    this.reprojection.decompose(undefined,this.rootRotation,this.root.position);
+    this.displayedFrame=current;
+    this.collision=[];this.sectors.clear();
+    for(const {placement,bucket} of this.activeCollision){
+      this.indexRock(this.rockCollider(placement.matrix.multiply(this.reprojection),bucket));
+    }
+  }
+  private indexRock(rock:Rock){
+    this.collision.push(rock);
+    const [x,,z]=rock.center,reach=rock.reach+.5;
+    for(let row=Math.floor((z-reach)/4);row<=Math.floor((z+reach)/4);row++){
+      for(let col=Math.floor((x-reach)/4);col<=Math.floor((x+reach)/4);col++){
+        const sector=col+'/'+row,items=this.sectors.get(sector)??[];
+        items.push(rock);this.sectors.set(sector,items);
+      }
+    }
   }
   private project(p:Detail){return this.terrain.project(p.site.latitude,p.site.longitude)}
   private shadowTransform(point:Detail){
@@ -226,25 +278,32 @@ export class LandscapeDetails {
     if(!lease||this.root.isDisposed()){lease?.release();return null}
     const meshes:Mesh[]=[],triangles:number[]=[];
     let top=0;
-    for(const node of lease.entries.rootNodes)for(const child of (node as TransformNode).getChildMeshes()){
-      if(!(child instanceof Mesh)||!child.getTotalVertices())continue;
-      child.computeWorldMatrix(true);child.makeGeometryUnique();child.bakeTransformIntoVertices(child.getWorldMatrix());
-      child.parent=this.root;child.rotationQuaternion=null;child.rotation.setAll(0);
-      child.position.setAll(0);child.scaling.setAll(1);child.setEnabled(false);
-      // Rock vertex colours are opaque occlusion values, including in instanced draws.
-      child.hasVertexAlpha=false;
-      meshes.push(child);
-      const vertices=child.getVerticesData('position')!;
-      for(const index of child.getIndices()!){
-        const x=vertices[index*3]!,z=vertices[index*3+2]!;
-        const y=vertices[index*3+1]!;
-        top=Math.max(top,y);
-        triangles.push(x,y,z);
+    for(const node of lease.entries.rootNodes){
+      const source=node as TransformNode;
+      // Bake the imported model in asset space, even when the display root
+      // is temporarily carrying the previous placement frame.
+      source.parent=null;
+      for(const child of source.getChildMeshes()){
+        if(!(child instanceof Mesh)||!child.getTotalVertices())continue;
+        child.computeWorldMatrix(true);child.makeGeometryUnique();child.bakeTransformIntoVertices(child.getWorldMatrix());
+        child.parent=this.root;child.rotationQuaternion=null;child.rotation.setAll(0);
+        child.position.setAll(0);child.scaling.setAll(1);child.setEnabled(false);
+        // Rock vertex colours are opaque occlusion values, including in instanced draws.
+        child.hasVertexAlpha=false;
+        meshes.push(child);
+        const vertices=child.getVerticesData('position')!;
+        for(const index of child.getIndices()!){
+          const x=vertices[index*3]!,z=vertices[index*3+2]!;
+          const y=vertices[index*3+1]!;
+          top=Math.max(top,y);
+          triangles.push(x,y,z);
+        }
       }
     }
     return {lease,meshes,triangles:Float32Array.from(triangles),top};
   }
   private topAt(x:number,z:number,radius=0){
+    this.reproject();
     let highest=-Infinity;
     const sector=this.sectors.get(Math.floor(x/4)+'/'+Math.floor(z/4));
     for(const {center,reach,triangles} of sector??[]){
