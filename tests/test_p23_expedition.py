@@ -180,8 +180,8 @@ def test_p23_chromium_completes_chapter_and_resumes(tmp_path):
 
         # Travelling to the opposite side unloads local meshes but preserves chapter state.
         page.keyboard.press("Escape")
-        page.get_by_role("button", name="附近详情", exact=True).click()
-        page.get_by_role("button", name="全局地图", exact=True).click()
+        page.get_by_role("button", name="放大地图", exact=True).click()
+        page.get_by_role("button", name="全局", exact=True).click()
         teleport(page, 42, 90)
         wait_game(page, "game.expedition.models === 0 && game.scans === 5")
         page.reload(wait_until="domcontentloaded")

@@ -1,0 +1,10 @@
+{
+  "run": "p2310-d01-r-6a10c0aad6ac6254",
+  "manifest_version": "1.0.0",
+  "environment_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+  "wave_model": "p2310_wind_spectrum_v1",
+  "wave_bands": 16,
+  "morphology_schema": "p2310_cloud_morphology_decision_v1",
+  "morphology_count": 48,
+  "wind_model": "p237-atmosphere-column-v1"
+}

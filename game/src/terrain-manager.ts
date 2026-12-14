@@ -4,10 +4,11 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Scene } from '@babylonjs/core/scene';
 
 import type { Scenario } from './api';
+import {basinLevelAt} from './closed-water-basin';
 import {
   cross, cubeTileAt, dot, ecefToLocal, floatingOriginRequired, geodeticUnit, localFrame, scale, sub,
   localToEcef, normalize, playerTileCover, regionalDepth, stitchTerrainEdge, terrainGridHeight, terrainHeight, tileKey, tileNormal, tileResolution,
-  tileSurfacePoint, type CubeTile,
+  tileSurfacePoint, unitToGeodetic, type CubeTile,
   type LocalFrame, type Vec3,
 } from './physics';
 import type { SurfaceStyle } from './surface-material';
@@ -45,6 +46,8 @@ export class TerrainManager {
   private quality=1.5;
   private readonly level:number;
   private readonly width:number;
+  private readonly basinCenter:Vec3|null;
+  private readonly basinAngularRadius:number;
   private selection:Selection[]=[];
   private pending:Selection[]=[];
   private lastCenter='';
@@ -57,8 +60,11 @@ export class TerrainManager {
     this.waterActive=scenario.water_surface_visible===true;
     this.level=Math.max(4,Math.min(17,Math.round(Math.log2(2*scenario.radius_m/3600))));
     this.width=2*scenario.radius_m/2**this.level;
+    const basin=scenario.closed_water_basin;
+    this.basinCenter=basin?geodeticUnit(basin.latitude_deg,basin.longitude_deg):null;
+    this.basinAngularRadius=basin?(basin.half_cells+.5)*basin.spacing_deg*Math.SQRT2*Math.PI/180:0;
     this.frame=localFrame(lat,lon,scenario.radius_m,this.elevation(lat,lon));
-    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.gravity_m_s2,scenario.environment_material_profile,textures,normalDetail);
+    this.appearance=new TerrainAppearance(scene,assets,scenario.parameters.seed,scenario.environment_material_profile,textures,normalDetail);
     this.appearance.surface.geology(scenario.terrain_model.geology_profile?.indices.fracture??0);
     this.setSurfaceStyle(EMPTY_STYLE);
     this.setOrigin(lat,lon);
@@ -98,7 +104,17 @@ export class TerrainManager {
 
   private supportNormal(normal:Vec3):number{
     const ground=this.renderedHeight(normal)??this.height(normal);
-    return this.waterActive?Math.max(ground,this.scenario.sea_level_m+.025):ground;
+    if(!this.scenario.closed_water_basin){
+      return this.waterActive?Math.max(ground,this.scenario.sea_level_m+.025):ground;
+    }
+    const point=unitToGeodetic(normal);
+    const water=this.waterLevelAt(point.latitudeDeg,point.longitudeDeg);
+    return water===null?ground:Math.max(ground,water+.025);
+  }
+
+  waterLevelAt(latitude:number,longitude:number){
+    return basinLevelAt(this.scenario.closed_water_basin,latitude,longitude)??
+      (this.waterActive?this.scenario.sea_level_m:null);
   }
 
   hasCover(latitude:number,longitude:number):boolean {
@@ -244,8 +260,9 @@ export class TerrainManager {
     if(enabled===this.waterActive)return;
     this.waterActive=enabled;
     this.projectionRevision++;
-    for(const chunk of this.chunks.values())for(const water of chunk.water)water.setEnabled(enabled&&chunk.mesh.isEnabled());
+    for(const chunk of this.chunks.values())for(const water of chunk.water)water.setEnabled(chunk.mesh.isEnabled()&&(enabled||water.metadata?.closedBasin===true));
   }
+  setSurfaceDynamics(...args:Parameters<TerrainAppearance['setSurfaceDynamics']>){this.appearance.setSurfaceDynamics(...args)}
   tickMaterials(...args:Parameters<TerrainAppearance['tick']>){this.appearance.tick(...args)}
   set cloudShadow(source:TerrainAppearance['cloudShadow']){this.appearance.cloudShadow=source;}
   setOceanEffects(geometry:boolean,reflection:boolean){
@@ -254,8 +271,8 @@ export class TerrainManager {
   get waterDiagnostics(){return {enabled:this.waterActive,
     geometryBands:this.appearance.waves.geometry&&this.appearance.waves.liquid?2:0,
     reflection:this.appearance.waves.reflection,
-    normalBands:this.appearance.waves.bandCount,shoreDepthM:SHORE_DEPTH_M,meanSeaLevelM:this.scenario.sea_level_m};}
-  private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);for(const water of chunk.water)water.setEnabled(on&&this.waterActive)}
+    normalBands:this.appearance.waves.bandCount,spectrum:this.appearance.waveField.diagnostics,shoreDepthM:SHORE_DEPTH_M,meanSeaLevelM:this.scenario.sea_level_m,closedBasin:this.scenario.closed_water_basin?.source_sha256};}
+  private enable(chunk:Chunk,on:boolean){chunk.mesh.setEnabled(on);for(const water of chunk.water)water.setEnabled(on&&(this.waterActive||water.metadata?.closedBasin===true))}
   private release(chunk:Chunk){chunk.mesh.dispose(false,false);for(const water of chunk.water)water.dispose(false,false)}
 
   get meshCount(){return this.activeCount}
@@ -348,7 +365,25 @@ export class TerrainManager {
       colors.push(.72+sand*.21+mountain*.07,.73+sand*.13+mountain*.12,
         .77-sand*.12+mountain*.15,1);
     }
-    const water=this.buildWater(key,origin,positions,elevations,shoreWeights,indices,tileWidth/resolution,swapped);
+    const spacing=tileWidth/resolution;
+    const water=this.scenario.has_surface_water||this.scenario.water_surface_visible
+      ?this.buildWater(key,origin,positions,elevations,shoreWeights,indices,spacing,swapped,
+        this.scenario.sea_level_m):[];
+    const basin=this.scenario.closed_water_basin;
+    if(basin&&this.basinCenter&&dot(normal,this.basinCenter)>=
+      Math.cos(Math.min(Math.PI,this.basinAngularRadius+2*tileWidth/r))){
+      const levels=elevations.map((_,i)=>{
+        const geo=unitToGeodetic(normalize([points[i*3]!,points[i*3+1]!,points[i*3+2]!]));
+        return basinLevelAt(basin,geo.latitudeDeg,geo.longitudeDeg);
+      });
+      const surfaces=new Set([basin.level_m]);
+      if(basin.model==='p2310_paired_water_basin_v2'&&basin.receiver)surfaces.add(basin.receiver.level_m);
+      for(const level of surfaces){
+        if(!levels.includes(level))continue;
+        water.push(...this.buildWater(key+'-basin-'+level,origin,positions,
+          elevations,shoreWeights,indices,spacing,swapped,level,levels.map(h=>h===level)));
+      }
+    }
     const edges=[
       Array.from({length:stride},(_,i)=>i),
       Array.from({length:stride},(_,i)=>i*stride+resolution),
@@ -381,14 +416,13 @@ export class TerrainManager {
   }
 
   private buildWater(key:string,origin:Vec3,ground:number[],heights:number[],shoreWeights:number[],
-    triangles:number[],spacing:number,up:Vec3):Mesh[]{
-    const sea=this.scenario.sea_level_m;
-    if((!this.scenario.has_surface_water&&!this.scenario.water_surface_visible)||!heights.some(h=>h<sea))return [];
+    triangles:number[],spacing:number,up:Vec3,sea:number,membership?:boolean[]):Mesh[]{
+    if(!heights.some((h,i)=>h<sea&&membership?.[i]!==false))return [];
     const marks=heights.map((height,i)=>{
       const earth:Vec3=[ground[i*3]!+origin[0],ground[i*3+2]!+origin[1],ground[i*3+1]!+origin[2]];
       const level=scale(earth,(this.scenario.radius_m+sea+.025)/Math.hypot(...earth));
       const [x,y,z]=sub(level,origin);
-      return {xyz:[x,z,y] as Vec3,depth:sea-height,shore:shoreWeights[i]!};
+      return {xyz:[x,z,y] as Vec3,depth:membership?.[i]===false?Math.min(-spacing,sea-height):sea-height,shore:shoreWeights[i]!};
     });
     const geometry=()=>({positions:[] as number[],indices:[] as number[],depths:[] as number[]});
     const offshore=geometry(),coast=geometry();
@@ -433,7 +467,8 @@ export class TerrainManager {
       mesh.setVerticesData('oceanDepthSpacing',data.depths,false,3);
       mesh.material=shore?this.appearance.shore:this.appearance.water;
       mesh.rotationQuaternion=new Quaternion();mesh.isPickable=false;
-      mesh.setEnabled(this.waterActive);meshes.push(mesh);
+      mesh.metadata={closedBasin:!!membership};
+      mesh.setEnabled(this.waterActive||!!membership);meshes.push(mesh);
     }
     return meshes;
   }

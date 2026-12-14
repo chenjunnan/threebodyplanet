@@ -1,0 +1,52 @@
+[
+  {
+    "id": "L01",
+    "name_zh": "水",
+    "formula": "H2O"
+  },
+  {
+    "id": "L02",
+    "name_zh": "甲烷",
+    "formula": "CH4"
+  },
+  {
+    "id": "L03",
+    "name_zh": "乙烷",
+    "formula": "C2H6"
+  },
+  {
+    "id": "L04",
+    "name_zh": "硫酸水溶液",
+    "formula": "H2SO4_H2O"
+  },
+  {
+    "id": "L05",
+    "name_zh": "液氨",
+    "formula": "NH3"
+  },
+  {
+    "id": "L06",
+    "name_zh": "液态CO2",
+    "formula": "CO2"
+  },
+  {
+    "id": "L07",
+    "name_zh": "氨水",
+    "formula": "NH3_H2O"
+  },
+  {
+    "id": "L08",
+    "name_zh": "盐水",
+    "formula": "BRINE"
+  },
+  {
+    "id": "L09",
+    "name_zh": "熔融硫",
+    "formula": "S"
+  },
+  {
+    "id": "L10",
+    "name_zh": "熔融岩石",
+    "formula": "SILICATE_MELT"
+  }
+]

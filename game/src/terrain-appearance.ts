@@ -9,7 +9,8 @@ import type { LocalFrame, Vec3 } from './physics';
 import type { AssetManager } from './art/asset-manager';
 import { SurfaceLibrary } from './art/surface-library';
 
-import { OceanWaves } from './ocean-waves';
+import { OceanWaves, WaveField } from './ocean-waves';
+import type { SurfaceDynamics } from './api';
 import { CloudGroundShadow,type CloudShadowSource } from './clouds/ground-shadow';
 import {SurfaceFogMaterial} from './art/surface-fog-material';
 import type {SurfaceFogState} from './surface-fog';
@@ -22,12 +23,13 @@ export class TerrainAppearance {
   readonly water:StandardMaterial;
   readonly shore:StandardMaterial;
   readonly waves:OceanWaves;
+  readonly waveField:WaveField;
   private readonly shoreWaves:OceanWaves;
   private readonly oceanShadows:CloudGroundShadow[];
   private readonly fogMaterials:SurfaceFogMaterial[];
   private liquid=false;
 
-  constructor(scene:Scene,assets:AssetManager,seed:number,gravity:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
+  constructor(scene:Scene,assets:AssetManager,seed:number,private readonly profile?:MaterialProfile,textures=true,normalDetail=true){
     this.surface=new SurfaceLibrary(scene,assets,seed,true,textures,normalDetail);
     const waterMaterial=(name:string)=>{
       const material=new StandardMaterial(name,scene,true);
@@ -43,8 +45,9 @@ export class TerrainAppearance {
     this.water=waterMaterial('ocean-surface');
     this.shore=waterMaterial('coast-surface');
     this.shore.transparencyMode=Material.MATERIAL_ALPHABLEND;
-    this.waves=new OceanWaves(this.water,seed,gravity);
-    this.shoreWaves=new OceanWaves(this.shore,seed,gravity,SHORE_DEPTH_M);
+    this.waveField=new WaveField(seed);
+    this.waves=new OceanWaves(this.water,this.waveField);
+    this.shoreWaves=new OceanWaves(this.shore,this.waveField,SHORE_DEPTH_M);
     this.oceanShadows=[new CloudGroundShadow(this.water,false),new CloudGroundShadow(this.shore,false)];
     this.fogMaterials=[new SurfaceFogMaterial(this.water,false),new SurfaceFogMaterial(this.shore,false)];
     this.setQuality(1.5);
@@ -55,7 +58,7 @@ export class TerrainAppearance {
     this.waves.quality=this.shoreWaves.quality=quality;
   }
   frame(frame:LocalFrame){
-    this.surface.frame(frame);this.waves.frame(frame);this.shoreWaves.frame(frame);
+    this.surface.frame(frame);this.waveField.frame(frame);
     for(const shadow of this.oceanShadows)shadow.frame=frame;
   }
   set cloudShadow(source:CloudShadowSource|null){
@@ -77,12 +80,15 @@ export class TerrainAppearance {
     }
   }
 
+  setSurfaceDynamics(state:SurfaceDynamics|null){this.waveField.setSource(state)}
+
   tick(dt:number,sky:Vec3,suns:OceanWaves['suns'],skyLut:Texture|null,bounce:number,fog:SurfaceFogState,groundY:number){
     this.surface.reflectedLight(bounce);
     this.surface.setGroundFog(fog,groundY);
     for(const material of this.fogMaterials){material.state=fog;material.groundY=groundY;}
+    this.waveField.tick(dt);
     for(const waves of [this.waves,this.shoreWaves]){
-      waves.timeS+=dt;waves.sky=sky;waves.suns=suns;waves.skyLut=skyLut;
+      waves.sky=sky;waves.suns=suns;waves.skyLut=skyLut;
     }
     for(const material of [this.water,this.shore]){
       material.emissiveColor.set(sky[0]*.17,sky[1]*.22,sky[2]*.28);

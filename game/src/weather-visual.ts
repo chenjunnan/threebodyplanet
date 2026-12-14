@@ -65,20 +65,22 @@ export class WeatherVisual {
     this.wantedFog=this.reference?NO_SURFACE_FOG:surfaceFog(environment);
     if(pressure<=0)this.currentFog=NO_SURFACE_FOG;
     this.applyFog();
-    if (pressure <= 0 || precipitation === null || precipitation <= 0
-        || weather.quality === 'UNAVAILABLE') {
+    const archived = precipitation !== null && precipitation > 0 && weather.quality !== 'UNAVAILABLE';
+    const procedural = this.reference ? undefined : environment.procedural_environment?.water_weather.state;
+    const proceduralWet = procedural === 'RAIN_LIKE' || procedural === 'SNOW_LIKE';
+    if (pressure <= 0 || (!archived && !proceduralWet)) {
       this.weatherRate=0;
       this.setQuality(this.quality);
       return;
     }
-    // Visual particle count is an exposure mapping only. The archived SI rate,
-    // phase, and region remain authoritative.
-    this.weatherRate = Math.min(
+    // Map archived rates to particle counts. Procedural rain and snow use a
+    // fixed visual density and carry no precipitation rate.
+    this.weatherRate = archived ? Math.min(
       1400,
       Math.max(20, precipitation * 1.5e6 * (0.4 + cloud)),
-    );
+    ) : 90;
     this.setQuality(this.quality);
-    const snow = weather.phase === 'SNOW';
+    const snow = archived ? weather.phase === 'SNOW' : procedural === 'SNOW_LIKE';
     this.precipitation.minScaleY=snow ? .8 : 3;this.precipitation.maxScaleY=snow ? 1.3 : 7;
     this.precipitation.color1 = snow
       ? new Color4(0.9, 0.95, 1, 0.9)

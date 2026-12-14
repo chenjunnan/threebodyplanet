@@ -14,6 +14,7 @@ from threebody.common.json import sha256_json
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import IntegratedEnvironmentArchiveReader
 from threebody.physics.longrun.archive import load_run_manifest, load_run_settings
+from threebody.web.closed_water_basin import closed_water_surface
 from threebody.web.geology_contract import TERRAIN_MODELS, frozen_morphology
 from threebody.web.integrated_environment_science import query_integrated_environment_point
 from threebody.web.pipeline import integrated_environment_config_from_run
@@ -145,6 +146,21 @@ def _optics_available(reader, t_s: float) -> None:
         raise ConfigError("P1.2 optical query cannot initialize")
 
 
+def rock_distribution_prior(definition, terrain_sha256):
+    """Describe the visual selection rule without inferring a geologic history."""
+    if not definition or definition.generation_provenance.get("p2310_cold_rock_prior") != 1:
+        return None
+    prior = {
+        "model": "p2310_cold_rock_distribution_v1",
+        "quality": "PROCEDURAL_VISUAL_PRIOR",
+        "definition_sha256": definition.config_sha256,
+        "terrain_sha256": terrain_sha256,
+        "ice_candidate_modulus": 4,
+        "ice_candidate_remainder": 0,
+    }
+    return {**prior, "source_sha256": sha256_json(prior)}
+
+
 def world_scenario(
     root: Path, run_id: str, t_s: float, latitude_deg: float = 0.,
     longitude_deg: float = 0., observer_height_m: float = 2.,
@@ -165,8 +181,31 @@ def world_scenario(
     result = build_scenario(reader.m5a_run_dir, scenario_parameters(
         reader, definition, sample, latitude_deg, longitude_deg, observer_height_m,
     ), morphology=frozen_morphology(reader, definition))
+    config = reader.config
+    has_accessible_water = (
+        config.initial_surface_liquid_water_kg_m2 > 0
+        or config.initial_surface_ice_kg_m2 > 0
+        or config.ocean_mixed_layer_column_mass_kg_m2 > 0
+        or any(component.material_id == "water_ice" and component.mass_fraction > 0
+               for component in config.material_profile.components)
+    )
+    atmospheric_inventory_status = (
+        "VACUUM" if config.atmosphere.column_mass_kg_m2 == 0 and not has_accessible_water
+        else "POTENTIAL_ATMOSPHERE"
+    )
+    basin_payload = {}
+    if definition and definition.closed_water_basin:
+        basin = closed_water_surface(reader, definition, result)
+        status = "PRESENT" if basin else (
+            "DRY" if definition.closed_water_basin.mass_kg == 0 else "UNAVAILABLE"
+        )
+        basin_payload = {"closed_water_basin": basin, "closed_water_basin_status": status}
+    prior = rock_distribution_prior(definition, result["terrain_contract_sha256"])
     return {
         **result,
+        **({"cold_rock_prior": True, "rock_distribution_prior": prior} if prior else {}),
+        **basin_payload,
+        "atmospheric_inventory_status": atmospheric_inventory_status,
         "run_id": run_id,
         "orbit_run_id": reader.forcing.run_id,
         "observation_t_s": t_s,

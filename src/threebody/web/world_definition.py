@@ -27,6 +27,26 @@ class TerrainDefinition(BaseModel):
     terrain_shape_exponent: float = Field(default=.72, ge=.5, le=1.5)
 
 
+class ClosedWaterBasin(BaseModel):
+    """Spatially assigned initial water kept outside the legacy climate column."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True, allow_inf_nan=False)
+    model: Literal["p2310_closed_water_basin_v1", "p2310_paired_water_basin_v2"] = (
+        "p2310_closed_water_basin_v1"
+    )
+    latitude_deg: float = Field(gt=-89, lt=89)
+    longitude_deg: float = Field(ge=-180, lt=180)
+    spacing_deg: float = Field(gt=0, le=.0625)
+    half_cells: int = Field(ge=2, le=128)
+    mass_kg: float = Field(ge=0)
+
+    @model_validator(mode="after")
+    def bounded_latitude(self):
+        if abs(self.latitude_deg) + (self.half_cells + .5) * self.spacing_deg >= 90:
+            raise ValueError("basin grid crosses a pole")
+        return self
+
+
 class WorldInputs(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     world_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -35,6 +55,7 @@ class WorldInputs(BaseModel):
     simulation: LongRunSettings
     environment: IntegratedEnvironmentConfig
     terrain: TerrainDefinition = Field(default_factory=TerrainDefinition)
+    closed_water_basin: ClosedWaterBasin | None = None
     parent_revision_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{16}$")
     orbit_source_run_id: str | None = Field(
         default=None, pattern=r"^[A-Za-z0-9_-][A-Za-z0-9._-]{0,127}$"
@@ -91,6 +112,8 @@ class WorldDefinition(WorldInputs):
 def freeze_definition(inputs: WorldInputs) -> WorldDefinition:
     world_id = inputs.world_id
     raw = inputs.model_dump(mode="json")
+    if inputs.closed_water_basin is None:
+        del raw["closed_water_basin"]
     if inputs.terrain.model == "legacy":
         del raw["terrain"]["model"]
     digest = sha256_json(raw)

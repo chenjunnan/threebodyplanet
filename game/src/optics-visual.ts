@@ -95,6 +95,7 @@ export class OpticalSkyVisual {
   private spectralFreshness:'current'|'refreshing'|'expired'='expired';
   private spectralReason='PENDING';
   private orbitalView=false;
+  private vacuum=false;
   private skyColor: Vec3 = [...BLACK];
 
   constructor(private readonly scene: Scene,private readonly reference=false) {
@@ -136,6 +137,8 @@ export class OpticalSkyVisual {
       return {mesh, material, color: [...BLACK] as Vec3};
     });
   }
+
+  setVacuum(vacuum:boolean){this.vacuum=vacuum}
 
   setFrame(frame: OpticalFrame | null) {
     this.target = frame?.status === 'PARAMETERIZED' ? frame : null;
@@ -198,9 +201,9 @@ export class OpticalSkyVisual {
       Math.max(...this.spectralAmbient)/SKY_WHITE,autoExposure);
     // Pure display easing. Wavelength integration and color mapping are server-side.
     const fadeFraction = -Math.expm1(-dt / 0.12);
-    const sky=spectral?mapSpectralRadiance(this.spectralAmbient):target?.sky.display_srgb??BLACK;
+    const sky=this.vacuum?BLACK:spectral?mapSpectralRadiance(this.spectralAmbient):target?.sky.display_srgb??BLACK;
     this.skyColor = fade(this.skyColor, sky, fadeFraction);
-    const frameSky=hdr?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor;
+    const frameSky=this.vacuum?BLACK:hdr?this.spectralAmbient.map(x=>x/SKY_WHITE) as Vec3:this.skyColor;
     this.scene.clearColor.set(...frameSky, 1);
     let fog=frameSky;
     if(spectral){
@@ -296,8 +299,8 @@ export class OpticalSkyVisual {
       this.ambient.diffuse.set(...color);
       this.ambient.groundColor.set(.40,.33,.25);
     }
-    this.presentation.update(this.skyColor,eye,this.lights,!!spectral);
-    this.spectralView.update(!!spectral,hdr,dt);
+    this.presentation.update(this.skyColor,eye,this.lights,this.vacuum||!!spectral);
+    this.spectralView.update(!this.vacuum&&!!spectral,hdr,dt);
     return text;
   }
 
@@ -333,10 +336,10 @@ export class OpticalSkyVisual {
   disableLocalRendering(){
     this.output.update(false);this.spectralView.update(false);this.applied=null;this.orbitalView=true;
   }
-  get actualModel(){return this.orbitalView?'orbital_atmosphere_proxy':
+  get actualModel(){return this.orbitalView?(this.vacuum?'vacuum_direct_stellar':'orbital_atmosphere_proxy'):
     this.applied?.model??this.target?.model_id??null}
   get fallbackReason(){
-    if(this.orbitalView)return 'V4_LOCAL_VIEW_ONLY';
+    if(this.orbitalView)return this.vacuum?null:'V4_LOCAL_VIEW_ONLY';
     if(this.applied)return this.spectralFreshness==='refreshing'?'V4_REFRESH_PENDING':null;
     if(this.reference)return 'REFERENCE_MODE';
     return this.spectral?'V4_CONTEXT_STALE':this.spectralReason;

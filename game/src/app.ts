@@ -1,8 +1,9 @@
+import {vacuumArchive} from './atmospheric-inventory';
 import {spectralContext} from './spectral-context';
 import {createGraphics,requestedBackend} from './graphics-engine';
 import {PROFILE_EFFECTS,selectedProfile} from './graphics-profile';
 import buildVersion from '../package.json';
-import {validateManifest,type WorldManifest} from './world-contract';
+import {validateManifest,validateRockPrior,type WorldManifest} from './world-contract';
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {Light} from '@babylonjs/core/Lights/light';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
@@ -81,7 +82,7 @@ function makeUi(root:HTMLElement):Ui{
   '<button type="submit">应用并重载观测</button></form></details>',
   '<pre id="render-diagnostic-values"></pre></details>',
   '<a id="spectrum-link" href="/#/surface" target="_blank" rel="noopener">当前观测的光谱与库存数据</a>',
-  '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
+  '<div id="weather"></div><div id="procedural-environment"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
   '<button id="play">暂停</button><input id="time" type="range"><span id="time-text"></span>',
   '<select id="speed"><option value="1">1×</option><option value="60" selected>60×</option>',
   '<option value="3600">3600×</option></select></div>',
@@ -237,6 +238,7 @@ class Game{
   this.t=this.observation?.time??this.startT;
   if(this.t<this.startT||this.t>this.endT)throw Error('观察时间超出已验证归档');
   this.sc=await scenario(this.id,this.t);
+  await validateRockPrior(this.manifest,this.sc.rock_distribution_prior);
   if(this.world.initial_state_sha256!==this.hash||
      this.world.terrain_contract_sha256!==this.sc.terrain_contract_sha256||
      this.world.environment_result_sha256!==this.sc.integrated_environment_result_sha256||
@@ -244,16 +246,19 @@ class Game{
      (this.observation?.result&&this.observation.result!==this.sc.integrated_environment_result_sha256)){
     throw Error('世界来源已变化。请刷新世界目录后重新进入');
   }
+  this.optics.setVacuum(vacuumArchive(this.sc));
   const saved=this.observation?null:loadPlayer(this.id,this.hash);
   this.terrain=new TerrainManager(this.scene,this.assets,this.sc,saved?.latitudeDeg??0,saved?.longitudeDeg??0,
    !this.profile.has('surface'),!this.profile.has('ground-normal'));
   this.terrain.setOceanEffects(!this.disabledEffects.has('ocean-geometry'),
    !this.disabledEffects.has('ocean-reflection'));
   this.weather=new WeatherVisual(this.scene,this.reference||this.profile.has('haze')||this.disabledEffects.has('atmosphere'));
-  if(this.sc.terrain_model.geology_profile&&this.sc.pressure_pa>0
+  if(this.sc.terrain_model.geology_profile&&!vacuumArchive(this.sc)&&this.sc.pressure_pa>0
      &&!this.reference&&!this.profile.has('weather')){
+   const target=this.artOptions.get('cloud-target')==='1'?
+    (await import('./clouds/volume-target')).CloudVolumeTarget:undefined;
    this.clouds=new CloudVisual(this.scene,this.sc.radius_m,this.sc.parameters.seed,
-    this.artOptions.get('compute')!=='0');
+    this.artOptions.get('compute')!=='0',target,this.artOptions.get('cloud-history')==='1');
    this.clouds.setVolumeVisible(!this.disabledEffects.has('cloud-volume'));
    this.clouds.setSelfShadow(!this.disabledEffects.has('cloud-self-shadow'));
   }
@@ -567,7 +572,7 @@ class Game{
  }
  private atmosphereHeight(){
   const scaleHeight=this.sc.atmospheric_optics?.scale_height_m;
-  return this.sc.pressure_pa>0&&scaleHeight?Math.min(this.sc.radius_m*.1,scaleHeight*Math.log(1000)):0;
+  return !vacuumArchive(this.sc)&&this.sc.pressure_pa>0&&scaleHeight?Math.min(this.sc.radius_m*.1,scaleHeight*Math.log(1000)):0;
  }
  private updateFlight(dt:number,axis:(a:string,b:string)=>number){
   const yaw=this.camera.rotation.y,f=axis('KeyW','KeyS'),s=axis('KeyD','KeyA');
@@ -766,7 +771,7 @@ class Game{
   this.envAbort=abort;
   this.monitor.request();
   const serial=++this.serial;
-  try{const e=await environmentPoint(this.id,query.t,query.lat,query.lon,query.view,abort.signal);
+  try{const e=await environmentPoint(this.id,query.t,query.lat,query.lon,query.view,abort.signal,!!(this.sc.has_surface_water||this.sc.water_surface_visible)&&!vacuumArchive(this.sc));
    if(serial!==this.serial)return;
    const optics=e.atmospheric_optics_v3;
    if(e.result_sha256!==this.sc.integrated_environment_result_sha256
@@ -777,20 +782,37 @@ class Game{
    this.env=e;this.optics.setFrame(optics);
    get('#optics-status').textContent=optics.model_id+' · '+optics.status
     +' · t='+optics.source.t_s.toFixed(0)+' s'
-    +(optics.warnings.length?' · '+optics.warnings.join(' / '):'');const style=surfaceStyle(e);this.terrain.setSurfaceStyle(style);if(!this.profile.has('weather'))this.weather.update(e,this.feet);
+    +(optics.warnings.length?' · '+optics.warnings.join(' / '):'');const style=surfaceStyle(e);this.terrain.setSurfaceStyle(style);if(!this.profile.has('weather')&&!vacuumArchive(this.sc))this.weather.update(e,this.feet);
    this.terrain.setHaze(this.weather.heightHaze);this.details.style(style);this.exploration.surface(style);
    const temp=environmentField(e,'surface_temperature'),air=environmentField(e,'air_temperature'),pressure=environmentField(e,'surface_pressure'),humidity=environmentField(e,'relative_humidity'),east=environmentField(e,'eastward_wind'),north=environmentField(e,'northward_wind'),cloud=environmentField(e,'cloud_fraction'),rain=environmentField(e,'precipitation_rate'),w=weatherState(e);
    get('#environment').textContent='地表 '+formatField(temp)+'　空气 '+formatField(air)+'　气压 '+formatField(pressure,0)+'　湿度 '+(humidity.value===null?'不可用 ['+humidity.quality+']':(humidity.value*100).toFixed(1)+'% ['+humidity.quality+']');
    get('#weather').textContent='天气 '+w.state+'　相态 '+w.phase+'　风 '+(east.value===null||north.value===null?'不可用':Math.hypot(east.value,north.value).toFixed(1)+' m/s')+'　云 '+(cloud.value===null?'不可用':(cloud.value*100).toFixed(0)+'%')+'　降水 '+formatField(rain,6)+(w.events.length?'　事件 '+w.events.join(', '):'');
+   const procedural=e.procedural_environment;
+   const proceduralWeather=procedural?.water_weather.state;
+   const weatherLabels={CLEAR:'晴',CLOUDY:'有云',RAIN_LIKE:'雨景',SNOW_LIKE:'雪景'};
+   const liquids=procedural?.nonwater_liquids.candidates
+    .filter(candidate=>candidate.status==='CONDENSATION_PLAUSIBLE').map(candidate=>candidate.formula)??[];
+   const vent=procedural?.volcanic_vent;
+   const priors=[
+    proceduralWeather?weatherLabels[proceduralWeather]:'',
+    liquids.length?'可能凝结 '+liquids.join('、'):'',
+    vent?.selected?(vent.type==='CRYOVOLCANIC'?'冰火山候选':'火山候选'):'',
+   ].filter(Boolean);
+   get('#procedural-environment').textContent=priors.length?'程序化环境 · '+priors.join('　'):'';
+   const dynamics=e.surface_dynamics, waveSource=dynamics?.source;
+   this.terrain.setSurfaceDynamics(waveSource?.run_id===this.id&&Math.abs(waveSource.t_s-query.t)<1e-6&&
+     waveSource.environment_sha256===this.sc.integrated_environment_result_sha256&&
+     waveSource.terrain_sha256===this.sc.terrain_contract_sha256?dynamics??null:null);
    const palette=surfacePalette(style,this.sc.environment_material_profile);
    get('#material').textContent='地表材质：'+palette.label+'　液水 '+(style.liquidWater*100).toFixed(1)+'%　冰 '+(style.ice*100).toFixed(1)+'%　熔融物质 '+(style.magma*100).toFixed(1)+'%　'+(style.uncertain?'UNCERTAIN':'组成先验/归档相态');
    get('#quality-state').textContent='模型 '+String(e.model_id??'unknown')+' · '+String(e.fidelity_mode??'quality unknown')+' · '+String(e.result_sha256??'').slice(0,12);
   }catch(error){
    if(serial!==this.serial)return;
-   this.env=null;this.optics.setFrame(null);
+   this.env=null;this.optics.setFrame(null);this.terrain.setSurfaceDynamics(null);
    get('#optics-status').textContent='大气光学 UNAVAILABLE';
    get('#environment').textContent='环境不可用：'+String(error);
    get('#weather').textContent='天气 UNAVAILABLE';get('#material').textContent='地表相态 UNAVAILABLE';
+   get('#procedural-environment').textContent='';
    get('#quality-state').textContent='UNAVAILABLE';
   }finally{if(serial===this.serial)this.pending=false}
  }
@@ -853,7 +875,7 @@ class Game{
    this.ui.timeText.textContent='t='+this.t.toFixed(2)+' / '+this.endT.toFixed(2)+' s';
    if(this.monitor.publish){
     get('#position').textContent='纬度 '+this.lat.toFixed(6)+'°　经度 '+this.lon.toFixed(6)+'°';
-    get('#optics-status').textContent='orbital_atmosphere_proxy · V4_LOCAL_VIEW_ONLY';
+    get('#optics-status').textContent=vacuumArchive(this.sc)?'VACUUM · DIRECT_STELLAR_LIGHT':'orbital_atmosphere_proxy · V4_LOCAL_VIEW_ONLY';
    }
    this.diagnostics();if(this.monitor.publish)this.metrics();
    return;

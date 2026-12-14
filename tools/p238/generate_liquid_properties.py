@@ -22,12 +22,12 @@ FIELDS = {
 }
 
 
-def build(wheel):
+def build(wheel, fluid_specs=FLUIDS, schema="p238.pure_liquid_saturation.v1"):
     version = cp.get_global_param_string("version")
     if version != "7.2.0":
         raise ValueError(f"expected CoolProp 7.2.0, found {version}")
     fluids = {}
-    for name, (fluid, temperatures) in FLUIDS.items():
+    for name, (fluid, temperatures) in fluid_specs.items():
         metadata = json.loads(cp.get_fluid_param_string(fluid, "JSON"))[0]
         rows = []
         for t in temperatures:
@@ -50,7 +50,7 @@ def build(wheel):
             "rows": rows,
         }
     return {
-        "schema": "p238.pure_liquid_saturation.v1",
+        "schema": schema,
         "source": {
             "url": "https://github.com/CoolProp/CoolProp/tree/v7.2.0",
             "license": "MIT",

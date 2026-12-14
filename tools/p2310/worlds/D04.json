@@ -1,0 +1,28 @@
+{
+  "id": "D04",
+  "name_zh": "高压CO2",
+  "status": "CANDIDATE_NOT_COMPUTED",
+  "seed": 231004,
+  "initial_target": {
+    "mass_earth": 1,
+    "radius_earth": 1,
+    "rotation_period_h": 30,
+    "surface_temperature_target_K": 250,
+    "surface_pressure_target_Pa": 3000000,
+    "dry_gas_mole_fractions": {
+      "CO2": 0.98,
+      "N2": 0.02
+    }
+  },
+  "liquid_candidate": "L06",
+  "inventory_kg": null,
+  "geology_prior": null,
+  "stellar_initial_state": null,
+  "requirements": [
+    "three main sequence stars <=8 solar masses",
+    "actual M5A orbit and environment archive",
+    "positive and negative scientific gates",
+    "Game admission and fixed camera evidence"
+  ],
+  "note": "Targets, not backend payload or predictions. Codex must choose explicit finite inventories and justified initial conditions; no forced outputs. D07 surface liquid not required; subsurface model separately validated."
+}

@@ -1,0 +1,197 @@
+{
+  "D01-dry": {
+    "basinMeshes": 0,
+    "coldRockPrior": false,
+    "dressing": [
+      "boulder-iron",
+      "boulder-rounded",
+      "boulder-scarp",
+      "boulder-slab",
+      "gravel-coarse",
+      "gravel-sharp",
+      "stone-ledge",
+      "stone-spall",
+      "stone-verge"
+    ],
+    "glError": 0,
+    "identity": {
+      "camera": {
+        "far": 500000,
+        "fovDeg": 60.16056848873644,
+        "frame": "local-ENU-metres",
+        "near": 0.05,
+        "originFixedM": [
+          1147453.0529808223,
+          6172312.942797739,
+          -1090229.3848460775
+        ],
+        "planetAngularDiameterDeg": null,
+        "position": [
+          -3.4366727265233745,
+          3.586839113915659,
+          -4.908077304195862
+        ],
+        "rotation": [
+          0.3141592653589793,
+          0.6108652381980153,
+          0
+        ]
+      },
+      "environment": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+      "latitude": -9.8515625,
+      "longitude": 79.46875,
+      "quality": 1.5,
+      "run": "p2310-d01-r-db8f8026f77093e5",
+      "terrain": "177773e54c85fbf632a16cdd80d1240afa55797d740c0c39eaf3bd466cd53e08",
+      "timeS": 230400
+    },
+    "lakeHash": null,
+    "priorHash": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seaLevelM": 758.8733932104738,
+    "surfaceM": 1024.4576933660592,
+    "terrainM": 1024.457282428363
+  },
+  "D01-lake": {
+    "basinMeshes": 59,
+    "coldRockPrior": false,
+    "dressing": [],
+    "glError": 0,
+    "identity": {
+      "camera": {
+        "far": 500000,
+        "fovDeg": 60.16056848873644,
+        "frame": "local-ENU-metres",
+        "near": 0.05,
+        "originFixedM": [
+          1147453.0529808216,
+          6172312.942797735,
+          -1090229.3848460768
+        ],
+        "planetAngularDiameterDeg": null,
+        "position": [
+          -3.4366727264911,
+          43.74549931456954,
+          -4.908077304080639
+        ],
+        "rotation": [
+          0.3141592653589793,
+          0.6108652381980153,
+          0
+        ]
+      },
+      "environment": "f532dd8e7a644b937080b8019d95ccb224a4d6cbe69025caefdc8e992d84fdbc",
+      "latitude": -9.8515625,
+      "longitude": 79.46875,
+      "quality": 1.5,
+      "run": "p2310-d01-r-c63a47483b5b12d3",
+      "terrain": "a99ef2b8ef83f2311ca16ea77941c35c707c1b6e09336ecbc27df538ad568e8f",
+      "timeS": 230400
+    },
+    "lakeHash": "9e30d099fe7f24d24af7ece1c47ab35239448164e1331b8c06ef00cf111c5c8f",
+    "priorHash": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seaLevelM": 758.873392723023,
+    "surfaceM": 1064.6159746746905,
+    "terrainM": 1024.4572824246209
+  },
+  "D01-receiver": {
+    "basinMeshes": 67,
+    "coldRockPrior": false,
+    "dressing": [],
+    "glError": 0,
+    "identity": {
+      "camera": {
+        "far": 500000,
+        "fovDeg": 60.16056848873644,
+        "frame": "local-ENU-metres",
+        "near": 0.05,
+        "originFixedM": [
+          1147538.5125660992,
+          6172772.642044622,
+          -1087665.0125507088
+        ],
+        "planetAngularDiameterDeg": null,
+        "position": [
+          -3.436672726318773,
+          11.232437289719135,
+          -4.90807730417532
+        ],
+        "rotation": [
+          0.3141592653589793,
+          0.6108652381980153,
+          0
+        ]
+      },
+      "environment": "f532dd8e7a644b937080b8019d95ccb224a4d6cbe69025caefdc8e992d84fdbc",
+      "latitude": -9.828125,
+      "longitude": 79.46875,
+      "quality": 1.5,
+      "run": "p2310-d01-r-c63a47483b5b12d3",
+      "terrain": "a99ef2b8ef83f2311ca16ea77941c35c707c1b6e09336ecbc27df538ad568e8f",
+      "timeS": 230400
+    },
+    "lakeHash": "9e30d099fe7f24d24af7ece1c47ab35239448164e1331b8c06ef00cf111c5c8f",
+    "priorHash": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seaLevelM": 758.873392723023,
+    "surfaceM": 1054.5622594466588,
+    "terrainM": 1046.9166292222267
+  },
+  "D10-cold-rock": {
+    "basinMeshes": 0,
+    "coldRockPrior": true,
+    "dressing": [
+      "boulder-iron",
+      "boulder-rounded",
+      "boulder-scarp",
+      "boulder-slab",
+      "gravel-coarse",
+      "gravel-sharp",
+      "ice-shard",
+      "spire-leaning",
+      "stone-ledge",
+      "stone-spall",
+      "stone-verge",
+      "strata-fold"
+    ],
+    "glError": 0,
+    "identity": {
+      "camera": {
+        "far": 500000,
+        "fovDeg": 60.16056848873644,
+        "frame": "local-ENU-metres",
+        "near": 0.05,
+        "originFixedM": [
+          12134.439292367624,
+          -750457.288540475,
+          -6004905.695422418
+        ],
+        "planetAngularDiameterDeg": null,
+        "position": [
+          -3.436672726525658,
+          3.586781172242393,
+          -4.908077304229077
+        ],
+        "rotation": [
+          0.3141592653589793,
+          0.6108652381980153,
+          0
+        ]
+      },
+      "environment": "0a2fa43f830bd9bb330c38b79e9190c9c7187df2b1e9e7ac9e24d4d6598f23be",
+      "latitude": -82.87552691487855,
+      "longitude": -89.07364271455809,
+      "quality": 1.5,
+      "run": "p2310-d10-r-cb5d6d428c9b3787",
+      "terrain": "87f31ffcdd4123c3024afae168984de2d5014b1b96cea778f3eb28239161aa66",
+      "timeS": 259200
+    },
+    "lakeHash": null,
+    "priorHash": "0868fc59030e0f8bb0f97e22876a96b78554675b07d842fcfe8fde4ff9241984",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seaLevelM": -3264.364169102776,
+    "surfaceM": -819.9885907415246,
+    "terrainM": -819.9883868368639
+  }
+}

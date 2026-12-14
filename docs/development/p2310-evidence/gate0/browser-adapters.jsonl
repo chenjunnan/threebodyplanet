@@ -1,0 +1,3 @@
+{"mode": "default", "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)", "adapter": null}
+{"mode": "angle-gl", "renderer": null, "adapter": null}
+{"mode": "vulkan", "renderer": null, "adapter": {"vendor": "google", "architecture": "swiftshader", "device": "", "description": "", "fallback": true}}

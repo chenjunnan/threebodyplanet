@@ -1,0 +1,31 @@
+{
+  "schema": "p2310_measured_binary_vle_v1",
+  "source": {
+    "authors": ["W. R. Parrish", "M. J. Hiza"],
+    "title": "Liquid-Vapor Equilibria in the Nitrogen-Methane System Between 95 and 120 K",
+    "document": "NBSIR 74-373, Appendix I, Table 1, printed I-15, PDF page 151",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir74-373.pdf#page=151",
+    "document_sha256": "c5e27810a861a2f5be7b9f53296cc7a12222349d3a708f0d27fe001a265bdb5b",
+    "license": "Public domain in the United States. Paper explicitly states that it is an NBS contribution not subject to copyright.",
+    "temperature_scale": "IPTS-68 as reported. No temperature scale conversion applied."
+  },
+  "row_columns": ["pressure_pa", "liquid_nitrogen_mole_fraction", "vapor_nitrogen_mole_fraction"],
+  "scope": "Interior measured mixtures for three coldest isotherms. Pressures converted from bar to pascal. Pure-component endpoints are excluded from the interpolation envelope.",
+  "isotherms": [
+    {"temperature_k": 95.0, "rows": [
+      [225400, 0.2679, 0.9216], [273700, 0.3562, 0.9374], [301800, 0.4249, 0.9460],
+      [343100, 0.5271, 0.9573], [364600, 0.5889, 0.9618], [424700, 0.7495, 0.9756],
+      [458000, 0.8271, 0.9823]
+    ]},
+    {"temperature_k": 100.0, "rows": [
+      [198800, 0.1329, 0.8336], [296000, 0.2397, 0.8907], [362100, 0.3301, 0.9168],
+      [398900, 0.3831, 0.9277], [439600, 0.4463, 0.9372], [470600, 0.5069, 0.9448],
+      [503200, 0.5638, 0.9508], [559800, 0.6671, 0.9618], [645100, 0.8133, 0.9764]
+    ]},
+    {"temperature_k": 105.0, "rows": [
+      [364900, 0.2101, 0.8533], [451200, 0.2869, 0.8855], [566400, 0.4108, 0.9149],
+      [629800, 0.4836, 0.9275], [724200, 0.6012, 0.9440], [841700, 0.7548, 0.9626],
+      [980500, 0.8990, 0.9829]
+    ]}
+  ]
+}

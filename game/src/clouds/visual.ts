@@ -14,6 +14,7 @@ import type {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {localToEcef, type LocalFrame, type Vec3} from '../physics';
 import qualityConfig from '../orbit_quality.json';
 import {cloudNoiseGLSL} from './noise';
+import type {CloudVolumeTarget} from './volume-target';
 import {CLOUD_WEATHER_VERSION} from './weather-atlas';
 import {scienceJson} from '../performance-requests';
 import type {CloudShadowSource} from './ground-shadow';
@@ -41,7 +42,14 @@ const shader={
   screen=position.xy*2.;
   gl_Position=vec4(screen,0.,1.);
  }`,
- fragmentSource:`precision highp float;
+ fragmentSource:`
+ #ifdef CLOUD_TARGET
+ #extension GL_EXT_draw_buffers : require
+ #endif
+ precision highp float;
+ #ifdef CLOUD_TARGET
+ layout(location = 0) out vec4 glFragData[2];
+ #endif
  uniform vec4 clipDepth;
  uniform highp sampler2D cloudMap,windMap,weatherMap,phaseMap,surfaceDepth;
  uniform highp sampler3D erosionMap;
@@ -104,11 +112,11 @@ const shader={
   vec2 entry=intersections(viewer,direction,outer);
   float start=max(0.,entry.x),finish=entry.y;
   float viewScale=sceneRadius*dot(direction,rayForward);
-  float surfaceStop=finish;
+  float surfaceStop=finish,surfaceZ=0.;
   if(hasSurfaceDepth){
    vec2 depthUV=screen*.5+.5;
    if(topDownDepth)depthUV.y=1.-depthUV.y;
-   float surfaceZ=textureLod(surfaceDepth,depthUV,0.).r;
+   surfaceZ=textureLod(surfaceDepth,depthUV,0.).r;
    if(surfaceZ>0.)surfaceStop=surfaceZ/viewScale;
   }
   else{
@@ -208,6 +216,10 @@ const shader={
   if(w<=0.)discard;
   float depth=(clipDepth.x*z+clipDepth.z)/w;
   if(depth>1.)discard;
+  #ifdef CLOUD_TARGET
+   gl_FragData[0]=vec4(debugView==0?light:debugColor,1.-trans);
+   gl_FragData[1]=vec4(z,surfaceZ,0.,1.);
+  #else
   #ifdef HALF_Z_RANGE
    gl_FragDepth=clamp(depth,0.,1.);
   #else
@@ -216,6 +228,7 @@ const shader={
   {
    gl_FragColor=vec4((debugView==0?light:debugColor)/max(.001,1.-trans),1.-trans);
   }
+  #endif
  }`,
 };
 
@@ -258,7 +271,9 @@ export class CloudVisual {
  private grazingSteps=48;
  private surfaceDepth:DepthRenderer|null=null;
  private depthCamera:FreeCamera|null=null;
- constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number,private readonly compute=true){
+ private volumeTarget:CloudVolumeTarget|null=null;
+ private detached=false;
+ constructor(private readonly scene:Scene,private readonly radius:number,private readonly seed:number,private readonly compute=true,private readonly targetClass?:typeof CloudVolumeTarget,private readonly temporal=false){
   this.mesh=MeshBuilder.CreatePlane('archived-cloud-volume',{size:1},scene);
   this.material=new ShaderMaterial('p237-cloud-volume',scene,shader,{
    attributes:['position'],
@@ -457,13 +472,38 @@ export class CloudVisual {
   this.shadow=null;
   this.mesh.setEnabled(show&&this.visible);
   this.updateSurfaceDepth(camera,show&&this.visible&&!!frame);
-  if(!show||!this.response)return;
-  const vec=([x,y,z]:Vec3)=>new Vector3(x,y,z);
+  const engine=this.scene.getEngine(),caps=engine.getCaps();
+  const Target=this.targetClass;
   const position=camera.position;
   const fixed=frame?localToEcef(frame,position.x,position.y,position.z):
    [position.x*this.radius/160,position.z*this.radius/160,position.y*this.radius/160] as Vec3;
+  const cell=this.response?.cells[this.response.cell_id];
+  const observerHeight=Math.hypot(...fixed)-this.radius;
+  // Within the local column, small depth errors can expose rows of terrain
+  // through the low-resolution cloud samples. Use the exact per-pixel ray.
+  const inside=cell?.quality==='PARAMETERIZED'&&cell.bottom_agl_m!==undefined&&
+    cell.top_agl_m!==undefined&&observerHeight>=cell.ground_m+cell.bottom_agl_m&&
+    observerHeight<=cell.ground_m+cell.top_agl_m;
+  const detached=!!Target&&!inside&&this.visible&&!!this.surfaceDepth?.enabled&&
+    caps.textureFloatRender&&caps.textureHalfFloatRender&&caps.drawBuffersExtension;
+  if(detached!==this.detached){
+   this.detached=detached;
+   this.material.setDefine('CLOUD_TARGET',detached);
+   this.material.alphaMode=detached?Constants.ALPHA_DISABLE:Constants.ALPHA_COMBINE;
+  }
+  if(detached&&Target){
+   this.volumeTarget??=new Target(this.scene,this.mesh,this.temporal);
+   const depth=this.surfaceDepth!.getDepthMap();
+   this.surfaceDepth!.enabled=false; // The active camera schedules depth before the cloud target.
+   const scale=quality<=1?.75:.5;
+   this.volumeTarget.update(camera,depth,Math.max(1,Math.ceil(engine.getRenderWidth()*scale)),
+    Math.max(1,Math.ceil(engine.getRenderHeight()*scale)),
+    this.response?.cloud_field_sha256+"/"+frame?.originEcef.join(","),time);
+  }else this.volumeTarget?.hide();
+  if(!show||!this.response)return;
+  const vec=([x,y,z]:Vec3)=>new Vector3(x,y,z);
   const outer=1+(this.cloudTop+70)/this.radius;
-  this.mesh.layerMask=frame?0x0fffffff:0x10000000;
+  this.mesh.layerMask=detached?0:frame?0x0fffffff:0x10000000;
   this.material.setVector3('viewer',vec(fixed).scaleInPlace(1/this.radius));
   this.material.setFloat('sceneRadius',frame?this.radius:160);
   this.material.setFloat('inner',1+this.cloudBottom/this.radius);
@@ -514,7 +554,9 @@ export class CloudVisual {
    lastAtlasUploadBytes:this.lastAtlasUploadBytes,uploadBudgetBytes:CloudVisual.uploadBudget,
    uploadRowsRemaining:this.upload?this.upload.height-this.upload.row:0,
    noiseAndUploadMs:this.noiseMs,computeMode:this.computeMode,computeAndReadbackMs:this.computeMs,lightSamplesPerStarMax:this.raySteps<=16?0:this.raySteps<=48?2:4,
-   groundShadow:!!this.shadow,sceneDepthClipping:!!this.surfaceDepth?.enabled,
+   groundShadow:!!this.shadow,sceneDepthClipping:!!this.surfaceDepth?.enabled||this.detached,
+   volumeTargetSize:this.volumeTarget?.size??null,
+   volumeTargetHistory:!!this.volumeTarget?.history,
    localBottomM:local?.bottom_agl_m??null,localTopM:local?.top_agl_m??null,
    field:this.response?.cloud_field_sha256??null,quality:this.response?.column.quality??'UNAVAILABLE',
    wind:this.response?.wind.quality??'UNAVAILABLE',local:this.response?.cells[this.response.cell_id]?.quality??null};
@@ -522,6 +564,6 @@ export class CloudVisual {
  setSelfShadow(enabled:boolean){this.material.setInt('selfShadow',Number(enabled));}
  setVolumeVisible(visible:boolean){this.visible=visible;}
  setDebugView(view:number){this.material.setInt('debugView',view);}
- dispose(){this.disposed=true;this.surfaceDepth?.dispose();this.worker?.terminate();this.upload?.texture?.dispose();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
+ dispose(){this.disposed=true;this.volumeTarget?.dispose();this.surfaceDepth?.dispose();this.worker?.terminate();this.upload?.texture?.dispose();this.weather.dispose();this.detail.dispose();this.phase?.dispose();
   this.winds?.dispose();this.map?.dispose();this.mesh.dispose(false,true)}
 }

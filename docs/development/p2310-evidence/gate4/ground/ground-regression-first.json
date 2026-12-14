@@ -1,0 +1,239 @@
+{
+  "D12": {
+    "identity": {
+      "run": "p2310-d12-r-7021f67dcf85a89e",
+      "terrain": "fc6d69b886e276732552ab2861b6f3d0387f5e60b9b4045fb9c49e535ced6ef6",
+      "environment": "903726c95c31aef9673ea4dda4d119f3dc9410d0b839374642a2f99f54141eef",
+      "timeS": 3600,
+      "latitude": -52.44373298906938,
+      "longitude": 38.045677711302616,
+      "camera": {
+        "frame": "local-ENU-metres",
+        "position": [
+          -8.635294360186955e-12,
+          2.734013166807018,
+          -6.204288843954204
+        ],
+        "rotation": [
+          0.17453292519943295,
+          0,
+          0
+        ],
+        "fovDeg": 60.16056848873644,
+        "near": 0.05,
+        "far": 500000,
+        "planetAngularDiameterDeg": null,
+        "originFixedM": [
+          3062120.41998261,
+          2396324.453427788,
+          -5057053.221210807
+        ]
+      },
+      "quality": 1.5
+    },
+    "landings": [
+      {
+        "id": "5/20/206824/772726/0/stone-ledge",
+        "site": {
+          "latitude": -52.443735270079685,
+          "longitude": 38.0457448829713
+        },
+        "support": {
+          "aboveTerrainM": 0.4733459437957208,
+          "fixedM": [
+            3062117.5755615183,
+            2396328.015926975,
+            -5057053.579969517
+          ],
+          "lod": 146
+        },
+        "feetAboveTerrainM": 0.47334594388757867,
+        "grounded": true
+      },
+      {
+        "id": "5/20/206824/772726/1/boulder-iron",
+        "site": {
+          "latitude": -52.44375142166976,
+          "longitude": 38.04580789745666
+        },
+        "support": {
+          "aboveTerrainM": 0.8955034123591759,
+          "fixedM": [
+            3062114.164855007,
+            2396330.777023615,
+            -5057055.24991859
+          ],
+          "lod": 118
+        },
+        "feetAboveTerrainM": 0.8955034124556209,
+        "grounded": true
+      }
+    ],
+    "rebase": {
+      "before": {
+        "aboveTerrainM": 0.8955034123591759,
+        "fixedM": [
+          3062114.164855007,
+          2396330.777023615,
+          -5057055.24991859
+        ],
+        "lod": 118
+      },
+      "during": {
+        "aboveTerrainM": 0.8955462200819966,
+        "fixedM": [
+          3062114.1648546867,
+          2396330.777029144,
+          -5057055.249922517
+        ],
+        "lod": 118
+      },
+      "ghostM": 0,
+      "revision": 4,
+      "newRevision": 5,
+      "ready": false,
+      "settled": {
+        "aboveTerrainM": 0.8955462200819966,
+        "fixedM": [
+          3062114.164882088,
+          2396330.7769926665,
+          -5057055.249921321
+        ],
+        "lod": 118
+      }
+    },
+    "highLod": {
+      "aboveTerrainM": 0.88831141305036,
+      "fixedM": [
+        3062114.164882088,
+        2396330.7769926665,
+        -5057055.249921321
+      ],
+      "lod": 350
+    },
+    "webgl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "error": 0
+    }
+  },
+  "T03-gentle": {
+    "identity": {
+      "run": "p236-t03-r-ce2c109a20469aee",
+      "terrain": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec",
+      "environment": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+      "timeS": 234000,
+      "latitude": -0.8333,
+      "longitude": 52.935,
+      "camera": {
+        "frame": "local-ENU-metres",
+        "position": [
+          2.8698153811599774,
+          3.164110686484051,
+          -5.397337738023329
+        ],
+        "rotation": [
+          0.24434609527920614,
+          -0.4886921905584123,
+          0
+        ],
+        "fovDeg": 60.16056848873644,
+        "near": 0.05,
+        "far": 500000,
+        "planetAngularDiameterDeg": null,
+        "originFixedM": [
+          3842655.0456325873,
+          5087357.182690775,
+          -92730.94680154082
+        ]
+      },
+      "quality": 1.5
+    },
+    "radiusM": 140,
+    "faces": 1613,
+    "slopeEligible": 1613,
+    "blended": 1613,
+    "steepBlended": 0,
+    "water": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 8,
+      "spectrum": {
+        "quality": "CALM",
+        "reason": null,
+        "sha256": "f77b54c714c8f60c0c9cae1077be637503cca29ccfb13c4063328f77e317afc5",
+        "sourceTimeS": 234000,
+        "windStressPa": 0,
+        "fetchM": 2000,
+        "windDurationS": 0,
+        "rmsHeightM": 0
+      },
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": 5188.690495812518
+    },
+    "webgl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "error": 0
+    }
+  },
+  "T04-steep": {
+    "identity": {
+      "run": "p236-t04-r-9cb5fef3cf4f48cb",
+      "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+      "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+      "timeS": 234000,
+      "latitude": -6.9998991848,
+      "longitude": 7.4996291526,
+      "camera": {
+        "frame": "local-ENU-metres",
+        "position": [
+          -5.7692483357565285,
+          3.5867066356721145,
+          1.6173174992697463
+        ],
+        "rotation": [
+          0.3141592653589793,
+          1.8441148876572084,
+          0
+        ],
+        "fovDeg": 60.16056848873644,
+        "near": 0.05,
+        "far": 500000,
+        "planetAngularDiameterDeg": null,
+        "originFixedM": [
+          6254875.085279853,
+          823428.7406826522,
+          -774617.2224314734
+        ]
+      },
+      "quality": 1.5
+    },
+    "radiusM": 140,
+    "faces": 230,
+    "slopeEligible": 0,
+    "blended": 0,
+    "steepBlended": 0,
+    "water": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 8,
+      "spectrum": {
+        "quality": "CALM",
+        "reason": null,
+        "sha256": "dae5fbcfc1c2ff33bbf8d65384f0532f6776da5becc47af16f86d4ba7fb5574e",
+        "sourceTimeS": 234000,
+        "windStressPa": 0,
+        "fetchM": 0,
+        "windDurationS": 3600,
+        "rmsHeightM": 0
+      },
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": -14784.285050150622
+    },
+    "webgl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "error": 0
+    }
+  }
+}

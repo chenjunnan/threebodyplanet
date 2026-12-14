@@ -1,0 +1,253 @@
+[
+  {
+    "run": "p236-t04-r-9cb5fef3cf4f48cb",
+    "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+    "spectrum": {
+      "bands": [
+        {
+          "amplitude_m": 0.0341587875178452,
+          "angular_frequency_rad_s": 0.9850900414351197,
+          "east": 0.8811976872169696,
+          "north": -0.47274796249530665,
+          "wavelength_m": 63.584739675245494
+        },
+        {
+          "amplitude_m": 0.036795067821151245,
+          "angular_frequency_rad_s": 1.2064840280403852,
+          "east": 0.8228452959425389,
+          "north": -0.5682654476081012,
+          "wavelength_m": 42.38982645016366
+        },
+        {
+          "amplitude_m": 0.0381411459322321,
+          "angular_frequency_rad_s": 1.4275312595681455,
+          "east": 0.8018818610058651,
+          "north": -0.597482619822343,
+          "wavelength_m": 30.278447464402614
+        },
+        {
+          "amplitude_m": 0.03862050727496187,
+          "angular_frequency_rad_s": 1.6823619606820361,
+          "east": 0.6182093477284606,
+          "north": -0.7860134874040975,
+          "wavelength_m": 21.800482174369883
+        },
+        {
+          "amplitude_m": 0.03765120330346219,
+          "angular_frequency_rad_s": 2.1769662193040236,
+          "east": 0.3917076122074285,
+          "north": -0.9200897491760001,
+          "wavelength_m": 13.019732409693123
+        },
+        {
+          "amplitude_m": 0.033900918357922735,
+          "angular_frequency_rad_s": 2.976616534532638,
+          "east": 0.13806857693608263,
+          "north": -0.9904226714200585,
+          "wavelength_m": 6.964042916812602
+        },
+        {
+          "amplitude_m": 0.025995354693718345,
+          "angular_frequency_rad_s": 4.514318080806676,
+          "east": 0.9300450088645587,
+          "north": -0.36744561704573797,
+          "wavelength_m": 3.0278447464402616
+        },
+        {
+          "amplitude_m": 0.01646017855528706,
+          "angular_frequency_rad_s": 7.138332655830039,
+          "east": 0.80195435424095,
+          "north": -0.5973853142771263,
+          "wavelength_m": 1.2111378985761045
+        },
+        {
+          "amplitude_m": 0.010035376332053399,
+          "angular_frequency_rad_s": 10.360754472466626,
+          "east": 0.6183047188396561,
+          "north": -0.7859384674773298,
+          "wavelength_m": 0.5752905018236496
+        },
+        {
+          "amplitude_m": 0.004626205999783623,
+          "angular_frequency_rad_s": 15.998109384859442,
+          "east": 0.3918192539337282,
+          "north": -0.9200422122092098,
+          "wavelength_m": 0.2422275797152209
+        },
+        {
+          "amplitude_m": 0.0023131029998918113,
+          "angular_frequency_rad_s": 22.78447656962094,
+          "east": 0.138188754796724,
+          "north": -0.990405910749593,
+          "wavelength_m": 0.12111378985761045
+        },
+        {
+          "amplitude_m": 0.0011565514999459057,
+          "angular_frequency_rad_s": 33.11029542721132,
+          "east": 0.9300895882362442,
+          "north": -0.3673327617495254,
+          "wavelength_m": 0.06055689492880523
+        },
+        {
+          "amplitude_m": 0.0005782757499729528,
+          "angular_frequency_rad_s": 51.54414294511475,
+          "east": 0.8020268356683485,
+          "north": -0.597287999936225,
+          "wavelength_m": 0.030278447464402614
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 59.73041102680375,
+          "east": 0.6184000808471563,
+          "north": -0.7858634359786887,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 59.73041102680375,
+          "east": 0.39193088989102487,
+          "north": -0.9199946616960499,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 59.73041102680375,
+          "east": 0.13830893062272412,
+          "north": -0.9903891354967493,
+          "wavelength_m": 0.025
+        }
+      ],
+      "coriolis_s_inv": -2.42406840554768e-05,
+      "depth_m": 2099.1017673975184,
+      "dynamics_sha256": "5d3df3abcf247036cc98afc42eb5476894f24687298f37db23f0530cb9c26a94",
+      "fetch_sampled_m": 2000,
+      "fluid": "H2O",
+      "latitude_deg": -7.180755781458282,
+      "longitude_deg": 11.25,
+      "model": "p2310_wind_spectrum_v1",
+      "quality": "PARAMETERIZED_DISPLAY",
+      "source": {
+        "environment_sha256": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+        "run_id": "p236-t04-r-9cb5fef3cf4f48cb",
+        "t_s": 234000,
+        "terrain_sha256": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893"
+      },
+      "source_properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+      "surface_temperature_k": 320.1403744322019,
+      "wind_duration_s": 3600,
+      "wind_stress_pa": 0.18205672135907394
+    },
+    "display": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 8,
+      "spectrum": {
+        "quality": "PARAMETERIZED_DISPLAY",
+        "reason": null,
+        "sha256": "5d3df3abcf247036cc98afc42eb5476894f24687298f37db23f0530cb9c26a94",
+        "sourceTimeS": 234000,
+        "windStressPa": 0.18205672135907394,
+        "fetchM": 2000,
+        "windDurationS": 3600,
+        "rmsHeightM": 0.061542771576439476
+      },
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": -14784.285050150622
+    },
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -1.9228386390967718,
+        2101.752304527223,
+        -5.917888824117099
+      ],
+      "rotation": [
+        0.15707963267948966,
+        0.3141592653589793,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        6183144.669548243,
+        1229903.944070754,
+        -794264.5766478057
+      ]
+    },
+    "glError": 0
+  },
+  {
+    "run": "p236-t03-r-ce2c109a20469aee",
+    "environment": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+    "terrain": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec",
+    "spectrum": {
+      "bands": [],
+      "coriolis_s_inv": -2.114674629120756e-06,
+      "depth_m": 0.38570489737048774,
+      "dynamics_sha256": "f77b54c714c8f60c0c9cae1077be637503cca29ccfb13c4063328f77e317afc5",
+      "fetch_sampled_m": 2000,
+      "fluid": "H2O",
+      "latitude_deg": -0.8330774292516084,
+      "longitude_deg": 52.934777405728994,
+      "model": "p2310_wind_spectrum_v1",
+      "quality": "CALM",
+      "source": {
+        "environment_sha256": "1a07aa8995623c61c7a1e60f4f30f4fa4c7120f5b47682574f7e17d399974241",
+        "run_id": "p236-t03-r-ce2c109a20469aee",
+        "t_s": 234000,
+        "terrain_sha256": "a4085f598982b709a9dc3362be5544082636037ce3b4927ff9711c39f4b12fec"
+      },
+      "source_properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+      "surface_temperature_k": 289.7263551583416,
+      "wind_duration_s": 0,
+      "wind_stress_pa": 0
+    },
+    "display": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 8,
+      "spectrum": {
+        "quality": "CALM",
+        "reason": null,
+        "sha256": "f77b54c714c8f60c0c9cae1077be637503cca29ccfb13c4063328f77e317afc5",
+        "sourceTimeS": 234000,
+        "windStressPa": 0,
+        "fetchM": 2000,
+        "windDurationS": 0,
+        "rmsHeightM": 0
+      },
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": 5188.690495812518
+    },
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -1.9228386392285204,
+        2.625587518343299,
+        -5.917888824070761
+      ],
+      "rotation": [
+        0.15707963267948966,
+        0.3141592653589793,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        3842655.0456325873,
+        5087357.182690775,
+        -92730.94680154082
+      ]
+    },
+    "glError": 0
+  }
+]

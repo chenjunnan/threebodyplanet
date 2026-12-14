@@ -1,0 +1,85 @@
+{
+  "basin": {
+    "bottom_m": 1024.4572824261656,
+    "capacity_m3": 150117353.88173583,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "density_kg_m3": 997.4621900363538,
+    "half_cells": 24,
+    "inventory_kg": 100000000000.0,
+    "latitude_deg": -9.8515625,
+    "level_m": 1056.3734686767693,
+    "longitude_deg": 79.46875,
+    "model": "p2310_closed_water_basin_v1",
+    "quality": "PARAMETERIZED_CLOSED_RESERVOIR",
+    "reference_pressure_range_pa": [
+      103289.75680187278,
+      103289.92972252514
+    ],
+    "reference_temperature_range_k": [
+      289.18452960934417,
+      303.38572180230585
+    ],
+    "retained_kg": 100000000000.0,
+    "source": {
+      "environment_sha256": "b2b71c5830d8330342fd1474ff4bee895364cde2b94f107eb72b150e129e4bc3",
+      "properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+      "revision_sha256": "0a4e61b2b91c2a123e057c0f5c73570b11ea8c8fd259bcac8044c83adce8ec84",
+      "terrain_sha256": "f477f145f73a71ab135ee6b9bd29c7192c471ec69d41a4a5230a55a5e292f4e9"
+    },
+    "source_sha256": "825f538662824694ed1a53564ff2b6e111e33786c39674dd072f205f1c19a6d1",
+    "spacing_deg": 0.0078125,
+    "spans": [
+      [
+        22,
+        23,
+        24
+      ],
+      [
+        23,
+        22,
+        26
+      ],
+      [
+        24,
+        22,
+        26
+      ],
+      [
+        25,
+        23,
+        26
+      ]
+    ],
+    "species": "H2O",
+    "spill_saddle_m": 1064.5909746760397,
+    "spilled_kg": 0.0,
+    "wet_cells": 6
+  },
+  "sea_level_m": 758.8733929237383,
+  "status": {
+    "can_enter_game": true,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "created_at": "2026-12-11T09:10:00.133573+00:00",
+    "environment_result_sha256": "b2b71c5830d8330342fd1474ff4bee895364cde2b94f107eb72b150e129e4bc3",
+    "initial_state_sha256": "8fcfc153ab51316fa2bb7e10f755c9f82e675264594fccc399be8283e7c3f02e",
+    "issues": [],
+    "legacy": false,
+    "name": "D01 风浪海洋与独立纯水湖 · 参数化归档",
+    "next_action": null,
+    "orbit_run_id": "p2310-d01-r-6a10c0aad6ac6254",
+    "orbit_world_id": "candidate-000008",
+    "read_only": true,
+    "revision_id": "0a4e61b2b91c2a12",
+    "run_id": "p2310-d01-r-0a4e61b2b91c2a12",
+    "state": "GAME_READY",
+    "terrain_contract_sha256": "f477f145f73a71ab135ee6b9bd29c7192c471ec69d41a4a5230a55a5e292f4e9",
+    "world_config_sha256": "0a4e61b2b91c2a123e057c0f5c73570b11ea8c8fd259bcac8044c83adce8ec84",
+    "world_id": "p2310-d01"
+  }
+}

@@ -1,0 +1,1042 @@
+{
+  "cloud": {
+    "enabled": true,
+    "topM": 13943.990763270616,
+    "raySteps": 24,
+    "grazingStepsMax": 48,
+    "textureSize": [
+      16,
+      8
+    ],
+    "weatherTexture": [
+      2048,
+      1024
+    ],
+    "weatherVersion": "p238-bis-weather-v1",
+    "noiseTextureEdge": 64,
+    "weatherQuality": "READY",
+    "weatherLimit": null,
+    "weatherFormat": "R8 mipmapped",
+    "weatherBytesEstimate": 2796203,
+    "noiseBytesEstimate": 299594,
+    "atlasAndUploadMs": 6341.100000023842,
+    "atlasUploadCpuMs": 1.1999999284744263,
+    "atlasMipmapCpuMs": 0.40000003576278687,
+    "lastAtlasUploadBytes": 524288,
+    "uploadBudgetBytes": 524288,
+    "uploadRowsRemaining": 0,
+    "noiseAndUploadMs": 5458,
+    "computeMode": "CPU_WORKER",
+    "computeAndReadbackMs": null,
+    "lightSamplesPerStarMax": 2,
+    "groundShadow": true,
+    "sceneDepthClipping": true,
+    "volumeTargetSize": null,
+    "volumeTargetHistory": false,
+    "localBottomM": 0,
+    "localTopM": 3786.1860111652773,
+    "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+    "quality": "PARAMETERIZED",
+    "wind": "PARAMETERIZED",
+    "local": "PARAMETERIZED"
+  },
+  "gl": 0,
+  "profiler": {
+    "schema_version": "p239-performance-report-v1",
+    "gameVersion": "1.0.0",
+    "gitCommit": "91c96be555b507d72d21785d42540991a3f43955",
+    "world": {
+      "worldId": "p238-a07",
+      "revisionId": "48398fd900fe12b5",
+      "runId": "p238-a07-r-48398fd900fe12b5",
+      "orbitSha256": "26dee3dce66338ace904c77c530ea99ea654ff09a91fe4e83d6024474d20f595",
+      "initialStateSha256": "6ee3f7ce34ed8a0a7daa78d8dbf9691a4be302caa48349a32595ea7e25d25932",
+      "environmentSha256": "220d6905b11a9d73ff1f6cadd479df8db5426380a0c950fbe9d4cf379739132f",
+      "terrainSha256": "44ef37f913fc3c41bf7d9cc0be65745893395527650aeb48c8004b82f05f512f"
+    },
+    "observation": {
+      "t_s": 162000,
+      "latitude_deg": 61.044975628,
+      "longitude_deg": 11.25,
+      "altitude_m": 1708.8241897534572,
+      "camera": {
+        "frame": "local-ENU-metres",
+        "position": [
+          -7.184784323215097e-11,
+          0.5682880919931577,
+          -5.041906269190782
+        ],
+        "rotation": [
+          -0.20943951023931953,
+          0,
+          0
+        ],
+        "fovDeg": 60.16056848873644,
+        "near": 0.05,
+        "far": 500000,
+        "planetAngularDiameterDeg": null,
+        "originFixedM": [
+          3025893.3625834896,
+          601887.6121898758,
+          5576119.72388746
+        ]
+      }
+    },
+    "quality": 1.5,
+    "graphics": {
+      "backendRequested": "webgl",
+      "backendActive": "webgl2",
+      "fallbackReason": null,
+      "deviceCreated": true,
+      "browserExposesWebGPU": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "driver": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "adapterName": null,
+      "hardwareAccelerationKnown": false,
+      "maxTextureSize": 8192,
+      "max3DTextureSize": 2048,
+      "maxTextureArrayLayers": 2048,
+      "floatTextures": true,
+      "halfFloatRenderTargets": true,
+      "floatLinearFiltering": true,
+      "gpuTimestampQuery": false,
+      "computeShader": false,
+      "supportedTextureCompression": [
+        "ASTC",
+        "BPTC",
+        "S3TC",
+        "ETC2",
+        "ETC1"
+      ],
+      "defaultFramebufferAntialias": false,
+      "defaultFramebufferSamples": 0
+    },
+    "internalSize": [
+      426,
+      266
+    ],
+    "viewport": [
+      640,
+      400
+    ],
+    "adaptiveResolution": false,
+    "disabledEffects": [],
+    "legacyProfile": [],
+    "optics": {
+      "opticsHash": "1a24c6ce0c87711ff2f1756f7504b8a20c8abc066a8ffc3bba4b2cae2254cefa",
+      "actualOpticsHash": "c0c85e5534a3ca852fc1a5171821cbaf70e8c40fbcc63caa19628bdfa1221fc8",
+      "actualModel": "atmospheric_optics_v4",
+      "fallbackReason": null,
+      "skyViewTexture": [
+        64,
+        32
+      ],
+      "exposureWhite": 12,
+      "output": {
+        "target": "rgba16f",
+        "exposure": 1,
+        "toneMapping": "KHR_PBR_NEUTRAL"
+      },
+      "sky": [
+        0.3753635986826213,
+        0.4474410000490073,
+        0.5250966613127471
+      ],
+      "stars": [
+        {
+          "color": [
+            23.99999293781739,
+            17.292091275942937,
+            9.737138065986795
+          ],
+          "visible": true
+        },
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "visible": false
+        },
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "visible": false
+        }
+      ]
+    },
+    "clouds": {
+      "enabled": true,
+      "topM": 13943.990763270616,
+      "raySteps": 24,
+      "grazingStepsMax": 48,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 6341.100000023842,
+      "atlasUploadCpuMs": 1.1999999284744263,
+      "atlasMipmapCpuMs": 0.40000003576278687,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 5458,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "sceneDepthClipping": true,
+      "volumeTargetSize": null,
+      "volumeTargetHistory": false,
+      "localBottomM": 0,
+      "localTopM": 3786.1860111652773,
+      "field": "ef56296a903119a1a5d8ce82f85045f17691349b9750cf20e762921c91a7a7f6",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "art": {
+      "assets": {
+        "cachedModels": 21,
+        "activeAssets": 21,
+        "failed": 0,
+        "cacheHits": 0,
+        "loadMs": 76720,
+        "modelFileBytes": 1820176,
+        "uniqueModels": 15
+      },
+      "surface": {
+        "quality": "medium",
+        "format": "ktx2-basis",
+        "textureBytes": 1602331,
+        "normalDetail": true
+      },
+      "landscape": {
+        "instances": 196,
+        "triangles": 30250,
+        "colliders": 88,
+        "regionalDistanceBins": [
+          42,
+          6,
+          0,
+          0
+        ],
+        "radiiM": [
+          650,
+          195,
+          78,
+          26
+        ],
+        "contacts": {
+          "fitted": 196,
+          "rejected": 0,
+          "maxTiltDeg": 4.878427349712926,
+          "maxGapM": 0.07933673808303238
+        }
+      },
+      "devices": {
+        "loaded": [],
+        "animated": 0
+      },
+      "equipment": {
+        "slots": [
+          {
+            "slot": "BACK",
+            "id": "life-support"
+          },
+          {
+            "slot": "WRIST",
+            "id": "wrist"
+          },
+          {
+            "slot": "HEAD",
+            "id": "lamp"
+          },
+          {
+            "slot": "BELT",
+            "id": "scanner"
+          }
+        ],
+        "scannerOnHand": false,
+        "handErrorM": null,
+        "sockets": [
+          "socket_head",
+          "socket_chest",
+          "socket_back",
+          "socket_hand_l",
+          "socket_hand_r",
+          "socket_wrist",
+          "socket_belt",
+          "socket_legs",
+          "socket_feet"
+        ]
+      },
+      "suit": {
+        "tier": "medium",
+        "clip": "idle",
+        "triangles": 10372,
+        "feet": [
+          [
+            -0.09692700114101171,
+            -0.8658828586339951,
+            -0.010476896585529256
+          ],
+          [
+            0.1112704062834382,
+            -0.8658099696040154,
+            -0.010976471984391618
+          ]
+        ],
+        "hands": [
+          [
+            -0.29036547150462866,
+            -0.023357391357421875,
+            0.22362300748973568
+          ],
+          [
+            0.3006777325645089,
+            -0.05482238531112671,
+            0.24200046057849606
+          ]
+        ],
+        "wrist": [
+          -0.28733403887599707,
+          -0.017284810543060303,
+          0.10493208463340481
+        ],
+        "viewArms": false
+      },
+      "reference": false,
+      "haze": 3.279523920558232e-05,
+      "groundFog": {
+        "opacity": 0.2158599050596078,
+        "rangeM": 350.00017395343696,
+        "heightM": 35.000020743894844
+      }
+    },
+    "postProcessing": false,
+    "knownTextureBytesEstimate": {
+      "weather": 2796203,
+      "detail": 299594,
+      "hdrColor": 906528
+    },
+    "statistics": {
+      "firstFrameMs": 13,
+      "frameP50Ms": 350.5,
+      "frameP95Ms": 461.19999998807907,
+      "frameP99Ms": 461.19999998807907,
+      "mainP50Ms": 1,
+      "mainP95Ms": 2.899999976158142,
+      "renderSubmitP50Ms": 21.900000035762787,
+      "renderSubmitP95Ms": 119.80000001192093,
+      "hardwareScalingLevel": 1.5,
+      "gpuMs": null,
+      "drawCalls": 315,
+      "activeMeshes": 135,
+      "activeTriangles": 152703,
+      "terrainTriangles": 74496,
+      "terrainCache": 198,
+      "tileBuildP95Ms": 18.400000035762787,
+      "rebaseP95Ms": null,
+      "readyMs": 19512.69999998808,
+      "samples": 49,
+      "shaderCompiles": 21,
+      "materials": 59,
+      "opticsRequests": 1,
+      "heapUsedMiB": 35.572052001953125,
+      "transferMiB": 7.875103950500488
+    },
+    "trace": {
+      "recordingEnabled": true,
+      "fromMs": 0,
+      "toMs": 40877.69999998808,
+      "frames": [
+        {
+          "atMs": 19647.899999976158,
+          "intervalMs": 13,
+          "updateMs": 35.59999996423721,
+          "renderSubmitMs": 86.80000001192093,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19797.69999998808,
+          "intervalMs": 263,
+          "updateMs": 1.7999999523162842,
+          "renderSubmitMs": 7.400000035762787,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19823.599999964237,
+          "intervalMs": 25.299999952316284,
+          "updateMs": 1.9000000357627869,
+          "renderSubmitMs": 7.899999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19842.69999998808,
+          "intervalMs": 20.900000035762787,
+          "updateMs": 2.199999988079071,
+          "renderSubmitMs": 5.800000011920929,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19855.799999952316,
+          "intervalMs": 15.099999964237213,
+          "updateMs": 1.9000000357627869,
+          "renderSubmitMs": 4.099999964237213,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19879.899999976158,
+          "intervalMs": 13.300000011920929,
+          "updateMs": 1.300000011920929,
+          "renderSubmitMs": 15.5,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19892.69999998808,
+          "intervalMs": 23.900000035762787,
+          "updateMs": 1.899999976158142,
+          "renderSubmitMs": 3.800000011920929,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19902.099999964237,
+          "intervalMs": 11.5,
+          "updateMs": 1.199999988079071,
+          "renderSubmitMs": 2.399999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 19915.899999976158,
+          "intervalMs": 12.099999964237213,
+          "updateMs": 2.100000023841858,
+          "renderSubmitMs": 3.199999988079071,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 20126.899999976158,
+          "intervalMs": 190.60000002384186,
+          "updateMs": 2.899999976158142,
+          "renderSubmitMs": 22.80000001192093,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 20998.5,
+          "intervalMs": 885.1999999880791,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 11.300000011920929,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 21079.399999976158,
+          "intervalMs": 82.30000001192093,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 9.899999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 21331.299999952316,
+          "intervalMs": 227.30000001192093,
+          "updateMs": 0.7999999523162842,
+          "renderSubmitMs": 34.5,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 22540.099999964237,
+          "intervalMs": 683.0999999642372,
+          "updateMs": 44.69999998807907,
+          "renderSubmitMs": 516.3000000119209,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 23949.69999998808,
+          "intervalMs": 1849.6000000238419,
+          "updateMs": 1.199999988079071,
+          "renderSubmitMs": 119.80000001192093,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 24910.899999976158,
+          "intervalMs": 781.5,
+          "updateMs": 1.0999999642372131,
+          "renderSubmitMs": 299.60000002384186,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 25741,
+          "intervalMs": 1076.8999999761581,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 53.10000002384186,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 26243,
+          "intervalMs": 511.5,
+          "updateMs": 0.9000000357627869,
+          "renderSubmitMs": 43.5,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 26915.799999952316,
+          "intervalMs": 654.9000000357628,
+          "updateMs": 1.399999976158142,
+          "renderSubmitMs": 60.89999997615814,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 27575.599999964237,
+          "intervalMs": 627.6999999880791,
+          "updateMs": 1.199999988079071,
+          "renderSubmitMs": 93.19999998807907,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 27976.399999976158,
+          "intervalMs": 465.19999998807907,
+          "updateMs": 1.199999988079071,
+          "renderSubmitMs": 28.80000001192093,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 28751.5,
+          "intervalMs": 415.60000002384186,
+          "updateMs": 4.099999964237213,
+          "renderSubmitMs": 385.4000000357628,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 30149.5,
+          "intervalMs": 1734.2999999523163,
+          "updateMs": 1,
+          "renderSubmitMs": 52.200000047683716,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 30641,
+          "intervalMs": 519.5,
+          "updateMs": 1.2000000476837158,
+          "renderSubmitMs": 24,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 31112.19999998808,
+          "intervalMs": 466.9000000357628,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 28.69999998807907,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 31638.69999998808,
+          "intervalMs": 513.5999999642372,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 41.60000002384186,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 32389.099999964237,
+          "intervalMs": 767.4000000357628,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 24.599999964237213,
+          "inputToSubmitMs": 482
+        },
+        {
+          "atMs": 32869.39999997616,
+          "intervalMs": 478.80000001192093,
+          "updateMs": 0.8999999761581421,
+          "renderSubmitMs": 26,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 33294.59999996424,
+          "intervalMs": 405,
+          "updateMs": 1.0999999642372131,
+          "renderSubmitMs": 46,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 33855.59999996424,
+          "intervalMs": 542.1999999880791,
+          "updateMs": 1.0999999642372131,
+          "renderSubmitMs": 64.80000001192093,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 34384.299999952316,
+          "intervalMs": 563.3000000119209,
+          "updateMs": 1,
+          "renderSubmitMs": 30.299999952316284,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 34849.89999997616,
+          "intervalMs": 461.19999998807907,
+          "updateMs": 1.0999999642372131,
+          "renderSubmitMs": 34.60000002384186,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 35258.09999996424,
+          "intervalMs": 417.80000001192093,
+          "updateMs": 0.8999999761581421,
+          "renderSubmitMs": 25.19999998807907,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 35614.39999997616,
+          "intervalMs": 365.69999998807907,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 15.899999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 36011.09999996424,
+          "intervalMs": 383,
+          "updateMs": 1,
+          "renderSubmitMs": 29.399999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 36422.09999996424,
+          "intervalMs": 422.5999999642372,
+          "updateMs": 0.9000000357627869,
+          "renderSubmitMs": 17.899999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 36738.39999997616,
+          "intervalMs": 323.4000000357628,
+          "updateMs": 0.5999999642372131,
+          "renderSubmitMs": 11.100000023841858,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 37022.69999998808,
+          "intervalMs": 285.80000001192093,
+          "updateMs": 0.5,
+          "renderSubmitMs": 9.699999988079071,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 37365,
+          "intervalMs": 329.89999997615814,
+          "updateMs": 0.699999988079071,
+          "renderSubmitMs": 21.900000035762787,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 37586.799999952316,
+          "intervalMs": 233,
+          "updateMs": 0.699999988079071,
+          "renderSubmitMs": 10.699999988079071,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 37845.19999998808,
+          "intervalMs": 255.5,
+          "updateMs": 0.5,
+          "renderSubmitMs": 13.800000011920929,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 38203.799999952316,
+          "intervalMs": 350.5,
+          "updateMs": 1.100000023841858,
+          "renderSubmitMs": 21.299999952316284,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 38521.39999997616,
+          "intervalMs": 317,
+          "updateMs": 1.600000023841858,
+          "renderSubmitMs": 21.399999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 38863.5,
+          "intervalMs": 353.60000002384186,
+          "updateMs": 0.5999999642372131,
+          "renderSubmitMs": 10.900000035762787,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 39227.39999997616,
+          "intervalMs": 363.5999999642372,
+          "updateMs": 0.699999988079071,
+          "renderSubmitMs": 11.100000023841858,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 39594.799999952316,
+          "intervalMs": 357.4000000357628,
+          "updateMs": 1.2999999523162842,
+          "renderSubmitMs": 20.5,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 39933.89999997616,
+          "intervalMs": 345.69999998807907,
+          "updateMs": 0.800000011920929,
+          "renderSubmitMs": 14.399999976158142,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 40263.59999996424,
+          "intervalMs": 323.80000001192093,
+          "updateMs": 0.8999999761581421,
+          "renderSubmitMs": 20.19999998807907,
+          "inputToSubmitMs": null
+        },
+        {
+          "atMs": 40537.5,
+          "intervalMs": 282.19999998807907,
+          "updateMs": 0.5999999642372131,
+          "renderSubmitMs": 12.200000047683716,
+          "inputToSubmitMs": null
+        }
+      ],
+      "gpu": [],
+      "requests": [
+        {
+          "completedMs": 15973.5,
+          "route": "catalog",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 15661.400000035763,
+          "bytes": 31060,
+          "jsonParseMs": 0.30000001192092896,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 16248.199999988079,
+          "route": "trajectory",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 54.69999998807907,
+          "bytes": 1610,
+          "jsonParseMs": 0.10000002384185791,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 16254.299999952316,
+          "route": "bodies",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 62,
+          "bytes": 2800,
+          "jsonParseMs": 0.09999996423721313,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 16269.399999976158,
+          "route": "manifest",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 75.60000002384186,
+          "bytes": 2187,
+          "jsonParseMs": 0,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 16630.099999964237,
+          "route": "scenario",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 360.0999999642372,
+          "bytes": 678537,
+          "jsonParseMs": 2.399999976158142,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 17731.799999952316,
+          "route": "point",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 883.8999999761581,
+          "bytes": 29793,
+          "jsonParseMs": 0.2999999523162842,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 21972.69999998808,
+          "route": "atmosphere",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 2440.199999988079,
+          "bytes": 71970,
+          "jsonParseMs": 0.5,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 21976.19999998808,
+          "route": "spectrum",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 2446,
+          "bytes": 168695,
+          "jsonParseMs": 0.699999988079071,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 30096,
+          "route": "readiness",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 2618,
+          "bytes": 1306,
+          "jsonParseMs": 0,
+          "serverTiming": []
+        },
+        {
+          "completedMs": 35231.39999997616,
+          "route": "readiness",
+          "status": 200,
+          "aborted": false,
+          "durationMs": 1452.300000011921,
+          "bytes": 1306,
+          "jsonParseMs": 0.10000002384185791,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "atMs": 15973.099999964237,
+          "durationMs": 220
+        },
+        {
+          "atMs": 16627.5,
+          "durationMs": 234
+        },
+        {
+          "atMs": 17514.5,
+          "durationMs": 78
+        },
+        {
+          "atMs": 17612.69999998808,
+          "durationMs": 88
+        },
+        {
+          "atMs": 19524.5,
+          "durationMs": 253
+        },
+        {
+          "atMs": 19925,
+          "durationMs": 175
+        },
+        {
+          "atMs": 20100.799999952316,
+          "durationMs": 847
+        },
+        {
+          "atMs": 20986.299999952316,
+          "durationMs": 78
+        },
+        {
+          "atMs": 21068.599999964237,
+          "durationMs": 75
+        },
+        {
+          "atMs": 21144.399999976158,
+          "durationMs": 151
+        },
+        {
+          "atMs": 21295.899999976158,
+          "durationMs": 671
+        },
+        {
+          "atMs": 21979,
+          "durationMs": 1786
+        },
+        {
+          "atMs": 23825.599999964237,
+          "durationMs": 675
+        },
+        {
+          "atMs": 24542.899999976158,
+          "durationMs": 67
+        },
+        {
+          "atMs": 24610.19999998808,
+          "durationMs": 1065
+        },
+        {
+          "atMs": 25686.69999998808,
+          "durationMs": 481
+        },
+        {
+          "atMs": 26198.399999976158,
+          "durationMs": 653
+        },
+        {
+          "atMs": 26853.399999976158,
+          "durationMs": 622
+        },
+        {
+          "atMs": 27481.099999964237,
+          "durationMs": 464
+        },
+        {
+          "atMs": 27946.19999998808,
+          "durationMs": 414
+        },
+        {
+          "atMs": 28361.799999952316,
+          "durationMs": 1733
+        },
+        {
+          "atMs": 30096.099999964237,
+          "durationMs": 518
+        },
+        {
+          "atMs": 30615.69999998808,
+          "durationMs": 466
+        },
+        {
+          "atMs": 31082.599999964237,
+          "durationMs": 513
+        },
+        {
+          "atMs": 31596.19999998808,
+          "durationMs": 760
+        },
+        {
+          "atMs": 32363.599999964237,
+          "durationMs": 478
+        },
+        {
+          "atMs": 32842.299999952316,
+          "durationMs": 342
+        },
+        {
+          "atMs": 33247.39999997616,
+          "durationMs": 531
+        },
+        {
+          "atMs": 33789.59999996424,
+          "durationMs": 555
+        },
+        {
+          "atMs": 34352.89999997616,
+          "durationMs": 457
+        },
+        {
+          "atMs": 34814.19999998808,
+          "durationMs": 417
+        },
+        {
+          "atMs": 35231.89999997616,
+          "durationMs": 363
+        },
+        {
+          "atMs": 35597.69999998808,
+          "durationMs": 382
+        },
+        {
+          "atMs": 35980.59999996424,
+          "durationMs": 418
+        },
+        {
+          "atMs": 36403.19999998808,
+          "durationMs": 322
+        },
+        {
+          "atMs": 36726.59999996424,
+          "durationMs": 285
+        },
+        {
+          "atMs": 37012.299999952316,
+          "durationMs": 329
+        },
+        {
+          "atMs": 37342.299999952316,
+          "durationMs": 232
+        },
+        {
+          "atMs": 37575.299999952316,
+          "durationMs": 255
+        },
+        {
+          "atMs": 37830.799999952316,
+          "durationMs": 350
+        },
+        {
+          "atMs": 38181.299999952316,
+          "durationMs": 315
+        },
+        {
+          "atMs": 38498.299999952316,
+          "durationMs": 352
+        },
+        {
+          "atMs": 38851.89999997616,
+          "durationMs": 363
+        },
+        {
+          "atMs": 39215.5,
+          "durationMs": 356
+        },
+        {
+          "atMs": 39572.69999998808,
+          "durationMs": 345
+        },
+        {
+          "atMs": 39918.59999996424,
+          "durationMs": 323
+        },
+        {
+          "atMs": 40242.39999997616,
+          "durationMs": 280
+        }
+      ],
+      "longFrames": [
+        {
+          "thresholdMs": 50,
+          "count": 41
+        },
+        {
+          "thresholdMs": 100,
+          "count": 40
+        },
+        {
+          "thresholdMs": 250,
+          "count": 37
+        },
+        {
+          "thresholdMs": 500,
+          "count": 14
+        }
+      ],
+      "frameIntervalMs": [
+        363.5999999642372,
+        885.1999999880791,
+        1734.2999999523163
+      ],
+      "gpuFrameMs": [
+        null,
+        null,
+        null
+      ],
+      "gpuTimingStatus": "UNAVAILABLE",
+      "gpuPasses": "SHARED_SCENE_USE_CONTROLLED_AB",
+      "shaderCompileCpuTotalMs": 1081.9999998807907,
+      "inputMeasurement": "EVENT_TO_JS_RENDER_SUBMISSION"
+    }
+  },
+  "errors": []
+}

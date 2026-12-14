@@ -163,11 +163,14 @@ def test_p231_archived_surface_decoration_mounts_and_optional_fallback(tmp_path)
         page.keyboard.press("KeyV")
         wait_game(page, "game.firstPerson")
         page.keyboard.press("KeyE")
-        wait_game(page, "game.art.devices.animated === 1 && game.art.equipment.scannerOnHand")
-        wait_game(page, "game.art.suit.viewArms && game.art.suit.hands[1][2]>.36")
-        hand = page.evaluate("() => window.__P1_DIAGNOSTICS__.art.equipment")
+        handle = page.wait_for_function("""() => {
+            const art=window.__P1_DIAGNOSTICS__?.art;
+            return art?.devices.animated===1 && art.equipment.scannerOnHand &&
+                art.suit.clip==='scan' && art.suit.viewArms && art.suit.hands[1][2]>.36 &&
+                art.equipment;
+        }""")
+        hand = handle.json_value()
         assert hand["handErrorM"] < 0.002
-        wait_game(page, "game.art.suit.clip === 'scan'")
         assert {"socket_hand_r", "socket_back", "socket_wrist"}.issubset(hand["sockets"])
         if os.environ.get("THREEBODY_P231_SHOTS"):
             page.wait_for_function(

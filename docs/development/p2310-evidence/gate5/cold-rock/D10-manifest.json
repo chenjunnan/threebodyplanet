@@ -1,0 +1,90 @@
+{
+  "asset_manifest": {
+    "sha256": "db79b71db4cc60992e3a8da72a4291a5249c2f9927ec55f5c31b2667da229dff",
+    "uri": "/game/art/manifest.json"
+  },
+  "atmosphere_resources": {
+    "column": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/atmosphere"
+  },
+  "available_capabilities": {
+    "cloud_morphology_diagnostics": "GATE_EVALUATION_ONLY",
+    "molecular_optics": "PARAMETERIZED_WITHIN_VALID_DOMAIN",
+    "surface_meteorology": "ARCHIVED",
+    "water_phase_cloud_diagnostics": "PARAMETERIZED_WHERE_SUPPORTED",
+    "water_surface_dynamics": "PARAMETERIZED_WHERE_SUPPORTED"
+  },
+  "cloud_resources": {
+    "field": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/atmosphere",
+    "morphology_diagnostics": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/cloud-morphology"
+  },
+  "environment_sha256": "0a2fa43f830bd9bb330c38b79e9190c9c7187df2b1e9e7ac9e24d4d6598f23be",
+  "initial_state_sha256": "c211875998eac71bb06dc469a535606600a6e843349eaabb9a18a6d7eb3d35ed",
+  "liquid_resources": {
+    "capabilities": "/api/v1/liquids/capabilities",
+    "local_water_state": "/api/v1/worlds/p2310-d10-r-cb5d6d428c9b3787/snapshot",
+    "surface_dynamics": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/point?surface_dynamics=1"
+  },
+  "optics_resources": {
+    "local_visible_spectrum": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/spectrum"
+  },
+  "orbit_resources": {
+    "relative_positions_binary": "/api/v1/worlds/p2310-d10-r-cb5d6d428c9b3787/orbit-field"
+  },
+  "orbit_sha256": "d1a50a1fdf04096d30f27f56b1b588f0abbf5c8c5f43b85fe2491d4c7ffc8e5c",
+  "planet_parameters": {
+    "gravity_m_s2": 8.704977102170117,
+    "mass_kg": 4.7777600000000004e+24,
+    "radius_m": 6052449.999999994
+  },
+  "procedural_environment_resource": {
+    "model": "p2310_procedural_environment_v1",
+    "quality": "PROCEDURAL_GAMEPLAY_PRIOR",
+    "uri": "/api/v1/worlds/p2310-d10-r-cb5d6d428c9b3787/snapshot"
+  },
+  "revision_id": "cb5d6d428c9b3787",
+  "rock_distribution_prior": {
+    "definition_sha256": "cb5d6d428c9b3787be4aad4d2fd85ec22efa1fc0fa541fd54d05898c99610613",
+    "ice_candidate_modulus": 4,
+    "ice_candidate_remainder": 0,
+    "model": "p2310_cold_rock_distribution_v1",
+    "quality": "PROCEDURAL_VISUAL_PRIOR",
+    "source_sha256": "0868fc59030e0f8bb0f97e22876a96b78554675b07d842fcfe8fde4ff9241984",
+    "terrain_sha256": "87f31ffcdd4123c3024afae168984de2d5014b1b96cea778f3eb28239161aa66"
+  },
+  "run_id": "p2310-d10-r-cb5d6d428c9b3787",
+  "schema_version": "1.0.0",
+  "scientific_model_versions": {
+    "atmosphere_diagnostics": "p237-atmosphere-column-v1",
+    "environment": "integrated_environment_v1",
+    "environment_schema": "1.0.0",
+    "optics": "atmospheric_optics_v4",
+    "orbit": "M5A_THREE_STAR_CARTESIAN_LINEAR_V1"
+  },
+  "scientific_time_range": {
+    "end_s": 259200.0,
+    "interpolation": "ARCHIVE_MODEL_SPECIFIC",
+    "start_s": 0.0,
+    "time_origin": "M5A_RUN_T0"
+  },
+  "stellar_body_ids": [
+    "star-1",
+    "star-2",
+    "star-3"
+  ],
+  "terrain_contract_sha256": "87f31ffcdd4123c3024afae168984de2d5014b1b96cea778f3eb28239161aa66",
+  "terrain_resources": {
+    "descriptor": "/api/v1/worlds/p2310-d10-r-cb5d6d428c9b3787/snapshot"
+  },
+  "unavailable_features": {
+    "geologic_events": "NO_VERIFIED_EVENT_ARCHIVE",
+    "global_spectral_optics": "LOCAL_VISIBLE_LIGHT_ONLY",
+    "integrated_environment_v2": "NO_V2_CHEMISTRY_ARCHIVE",
+    "nonwater_clouds": "NO_VERIFIED_PRODUCTION_SOURCE",
+    "nonwater_liquids": "NO_VERIFIED_PRODUCTION_RESERVOIR",
+    "rock_distribution": "NO_ARCHIVED_ROCK_DISTRIBUTION"
+  },
+  "weather_resources": {
+    "wind_profile": "/api/v1/environment/p2310-d10-r-cb5d6d428c9b3787/atmosphere"
+  },
+  "world_id": "p2310-d10"
+}

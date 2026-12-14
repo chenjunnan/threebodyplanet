@@ -1,0 +1,339 @@
+[
+  {
+    "stage": "surface",
+    "bottom_m": -6131.546338915947,
+    "top_m": -1691.684735646947,
+    "wall_s": 18.72719999998808,
+    "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+    "time": 237600,
+    "flight": {
+      "mode": "Grounded",
+      "heightM": 0,
+      "clearanceM": 0,
+      "speedMps": 0,
+      "system": false,
+      "stars": 0
+    },
+    "cloud": {
+      "enabled": true,
+      "topM": 20305.979263309382,
+      "raySteps": 24,
+      "grazingStepsMax": 48,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 3303.400000035763,
+      "atlasUploadCpuMs": 1.300000011920929,
+      "atlasMipmapCpuMs": 0.09999996423721313,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 2361.800000011921,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "sceneDepthClipping": true,
+      "volumeTargetSize": {
+        "width": 180,
+        "height": 113
+      },
+      "volumeTargetHistory": true,
+      "localBottomM": 2611.683296040588,
+      "localTopM": 7051.544899309588,
+      "field": "3e55ebf8c17947569d2e62cbc61df90494a909279ab9b36a07e4e4ebccfcd585",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "elevation_m": -8743.229634547246,
+    "observer_m": -8742.029100383941,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        6.436400655196074e-11,
+        1.2010087104256102,
+        -6.284653516545903
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        5784642.041941878,
+        -1150636.843006558,
+        2385846.288882702
+      ]
+    }
+  },
+  {
+    "stage": "inside",
+    "bottom_m": -6131.546338915947,
+    "top_m": -1691.684735646947,
+    "wall_s": 55.652900000035764,
+    "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+    "time": 237600,
+    "flight": {
+      "mode": "AtmosphericFlight",
+      "heightM": -4357.163343626383,
+      "clearanceM": 4386.0658163741,
+      "speedMps": 3.0047258538213097,
+      "system": false,
+      "stars": 0
+    },
+    "cloud": {
+      "enabled": true,
+      "topM": 20305.979263309382,
+      "raySteps": 24,
+      "grazingStepsMax": 48,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 3303.400000035763,
+      "atlasUploadCpuMs": 1.300000011920929,
+      "atlasMipmapCpuMs": 0.09999996423721313,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 2361.800000011921,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "sceneDepthClipping": true,
+      "volumeTargetSize": null,
+      "volumeTargetHistory": false,
+      "localBottomM": 2611.683296040588,
+      "localTopM": 7051.544899309588,
+      "field": "3e55ebf8c17947569d2e62cbc61df90494a909279ab9b36a07e4e4ebccfcd585",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "elevation_m": -8743.229634547246,
+    "observer_m": -4356.79920404685,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -3.7169625259565085e-11,
+        4386.430905047518,
+        -6.284653516622198
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 1.4270543641059057,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        5784642.041941878,
+        -1150636.843006558,
+        2385846.288882702
+      ]
+    }
+  },
+  {
+    "stage": "above",
+    "bottom_m": -6131.546338915947,
+    "top_m": -1691.684735646947,
+    "wall_s": 66.69590000003576,
+    "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+    "time": 237600,
+    "flight": {
+      "mode": "AtmosphericFlight",
+      "heightM": -946.0167955509029,
+      "clearanceM": 7797.21236444958,
+      "speedMps": 3.0050404232412298,
+      "system": false,
+      "stars": 0
+    },
+    "cloud": {
+      "enabled": true,
+      "topM": 20305.979263309382,
+      "raySteps": 24,
+      "grazingStepsMax": 48,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 3303.400000035763,
+      "atlasUploadCpuMs": 1.300000011920929,
+      "atlasMipmapCpuMs": 0.09999996423721313,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 2361.800000011921,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "sceneDepthClipping": true,
+      "volumeTargetSize": {
+        "width": 180,
+        "height": 113
+      },
+      "volumeTargetHistory": true,
+      "localBottomM": 2611.683296040588,
+      "localTopM": 7051.544899309588,
+      "field": "3e55ebf8c17947569d2e62cbc61df90494a909279ab9b36a07e4e4ebccfcd585",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "elevation_m": -8743.229634547246,
+    "observer_m": -945.6527461163487,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        9.066355499955157e-11,
+        7797.577362978019,
+        -6.284653516795697
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 1.5685812757875648,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        5784642.041941878,
+        -1150636.843006558,
+        2385846.288882702
+      ]
+    }
+  },
+  {
+    "stage": "landed",
+    "bottom_m": -6131.546338915947,
+    "top_m": -1691.684735646947,
+    "wall_s": 106.4425,
+    "environment": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "terrain": "460e16fb7ae871f1cc7c76ef5ad7ca47200c95ffbfd7c73b3359b2951dccd893",
+    "time": 237600,
+    "flight": {
+      "mode": "Grounded",
+      "heightM": -8743.229160000483,
+      "clearanceM": 0,
+      "speedMps": 0,
+      "system": false,
+      "stars": 0
+    },
+    "cloud": {
+      "enabled": true,
+      "topM": 20305.979263309382,
+      "raySteps": 24,
+      "grazingStepsMax": 48,
+      "textureSize": [
+        16,
+        8
+      ],
+      "weatherTexture": [
+        2048,
+        1024
+      ],
+      "weatherVersion": "p238-bis-weather-v1",
+      "noiseTextureEdge": 64,
+      "weatherQuality": "READY",
+      "weatherLimit": null,
+      "weatherFormat": "R8 mipmapped",
+      "weatherBytesEstimate": 2796203,
+      "noiseBytesEstimate": 299594,
+      "atlasAndUploadMs": 3303.400000035763,
+      "atlasUploadCpuMs": 1.300000011920929,
+      "atlasMipmapCpuMs": 0.09999996423721313,
+      "lastAtlasUploadBytes": 524288,
+      "uploadBudgetBytes": 524288,
+      "uploadRowsRemaining": 0,
+      "noiseAndUploadMs": 2361.800000011921,
+      "computeMode": "CPU_WORKER",
+      "computeAndReadbackMs": null,
+      "lightSamplesPerStarMax": 2,
+      "groundShadow": true,
+      "sceneDepthClipping": true,
+      "volumeTargetSize": {
+        "width": 180,
+        "height": 113
+      },
+      "volumeTargetHistory": true,
+      "localBottomM": 2611.683296040588,
+      "localTopM": 7051.544899309588,
+      "field": "3e55ebf8c17947569d2e62cbc61df90494a909279ab9b36a07e4e4ebccfcd585",
+      "quality": "PARAMETERIZED",
+      "wind": "PARAMETERIZED",
+      "local": "PARAMETERIZED"
+    },
+    "elevation_m": -8743.229634547246,
+    "observer_m": -8741.95078484315,
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        7.137180883202571e-11,
+        1.2793242512183642,
+        -6.2846535166201765
+      ],
+      "rotation": [
+        -0.06981317007977318,
+        0,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        5784642.041941878,
+        -1150636.843006558,
+        2385846.288882702
+      ]
+    }
+  }
+]

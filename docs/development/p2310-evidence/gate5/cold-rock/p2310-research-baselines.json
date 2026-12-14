@@ -1,0 +1,279 @@
+[
+  {
+    "archived_sample_count": 9344,
+    "blocker": "AMMONIA_RESERVOIR_AND_MIXTURE_EQUILIBRIUM",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "c1179eb1203a1ebb9ae8e6fa3daf7bb0a309b3144a10e2ca0d817101ecb1b026",
+    "environment_sha256": "e2dc3775cc2ce1b05bf93832473b95f6960aa7dc37a865ac066f7778f2d7a1e8",
+    "id": "D03",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 3031.219965751861,
+      "argon": 0.0,
+      "carbon_dioxide": 0.0,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 19944.142019995437,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "d5c5fbb4c9f81c9d8acaa514a3327902a756903bd4b4a8ae23bae4baf044203a",
+    "pure_saturation_reference": {
+      "formula": "NH3",
+      "in_domain_samples": 9344,
+      "partial_to_pure_saturation_pressure_ratio": [
+        0.8728782616563214,
+        0.896342552654649
+      ],
+      "quality": "REFERENCE_ONLY",
+      "source_sha256": "7ca8d44b58cb5ed76037824a628bb76f7f2851edd0fff210bd0cf511307747bb"
+    },
+    "run_id": "p2310-d03-r-c1179eb1203a1ebb",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      200004.82094683478,
+      200004.82181348125
+    ],
+    "surface_temperature_range_k": [
+      224.6793814927178,
+      225.13761493330458
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "blocker": "HIGH_PRESSURE_CO2_EOS_AND_RESERVOIR",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "49bdc069c242f2f516d3c5bb6d75f5943c57d603034e346173dbc956b2016640",
+    "environment_sha256": "6c5c9693302146fc5e9514cb5db00edbedf1e21a7f9b8b5762bafc4ff5d9b8a4",
+    "id": "D04",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 301572.0292887334,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 3917.5483610922606,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "55be2fa21ee3a9065de17683ed8457279876da22ce6de837f29051455a2eca69",
+    "pure_saturation_reference": {
+      "formula": "CO2",
+      "in_domain_samples": 9344,
+      "partial_to_pure_saturation_pressure_ratio": [
+        1.7084215626524761,
+        1.72536312734621
+      ],
+      "quality": "REFERENCE_ONLY",
+      "source_sha256": "7ca8d44b58cb5ed76037824a628bb76f7f2851edd0fff210bd0cf511307747bb"
+    },
+    "run_id": "p2310-d04-r-49bdc069c242f2f5",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      3000065.9339845744,
+      3000065.934072611
+    ],
+    "surface_temperature_range_k": [
+      248.53703702314962,
+      248.8467453038382
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "blocker": "ACID_WATER_ACTIVITY_AND_MINERAL_NEUTRALIZATION",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "bd8c2f229131d6e012e4d5c390de8dd566013a32414937b42c7e5cc03d2471c3",
+    "environment_sha256": "2f9cc8a8dcbb5e724723deaa9e85f6a836bcd07f3fa1da9ed3e9a136c3c77278",
+    "id": "D05",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 12057.622455549523,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 2046.679320881725,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 1170.1771060600338,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "5d5e5fedc130881d90229509787310f7228b59d3ef63f382b61811c916f72356",
+    "run_id": "p2310-d05-r-bd8c2f229131d6e0",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      155196.34556028672,
+      155196.5073150313
+    ],
+    "surface_temperature_range_k": [
+      306.54815435022044,
+      308.84322372796055
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "blocker": "MAGMATIC_ENERGY_AND_VOLATILE_EVENT_BUDGET",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "ec0731266e7c2f1070909bf5f72d5f7e50033fe46ea67e4308a80cd0c7bca9f2",
+    "environment_sha256": "8477348305d032ec6e6d61a7b669faaf9d6f66dc23ce21dc84ef9f0f1394de46",
+    "id": "D06",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 7740.196864992779,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 289.81607695369087,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 1325.605373579441,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "28bccfe295832689d26a68b3c0847935672b63a98cde6962c0790ebcb439ec8b",
+    "run_id": "p2310-d06-r-ec0731266e7c2f10",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      294003.0547815628,
+      294003.0547815628
+    ],
+    "surface_temperature_range_k": [
+      498.1234193461057,
+      506.34219599407663
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "blocker": "SUBSURFACE_CRYOMAGMA_AND_FINITE_RELEASE",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "87ca523177084d07e0f7f9d15d2577ffc03710e4034c8bc822f11cfd137d0cde",
+    "environment_sha256": "2573e7be0bc77b2f3b627f4760239fef43f390dce9f0b296f0b283361aeaddee",
+    "id": "D07",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 0.0,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 109.65304061850408,
+      "nitrogen": 1723.2844252804498,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 0.0,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "e999dd5cad058383ccc0d7b0abe8a99f54f430d43118c3a2023c69de1febd54b",
+    "run_id": "p2310-d07-r-87ca523177084d07",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      10000.000000478414,
+      10000.00000047866
+    ],
+    "surface_temperature_range_k": [
+      141.49255991699994,
+      141.5320581004837
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "baseline_weather": {
+      "max_archived_wind_m_s": 0.19366804949233055,
+      "moist_convection": "UNAVAILABLE",
+      "positive_water_cloud_samples": 5830,
+      "validated_band_dynamics": "UNAVAILABLE"
+    },
+    "blocker": "VALIDATED_DEEP_CONVECTION_AND_PARTICLE_OPTICS",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "a34b40534867d44b738073ab8b757338dbdb92eaa98bba9c54b4c1857c8a8d03",
+    "environment_sha256": "b971bc2f2468e2ad382f1b4aa3447ac92b1c861a6ebe00c26446bf679341c50c",
+    "id": "D08",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 142.27975181627409,
+      "carbon_dioxide": 0.0,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 7782.309221070918,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 2393.321512235667,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "c4f4e1a91deccea5534c2b607699bbef94ae92f61b00dfc2efa7b625551287d1",
+    "run_id": "p2310-d08-r-a34b40534867d44b",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      103640.47018570454,
+      103640.64943620368
+    ],
+    "surface_temperature_range_k": [
+      292.7560906656202,
+      294.33730835367913
+    ]
+  },
+  {
+    "archived_sample_count": 9344,
+    "baseline_weather": {
+      "max_archived_wind_m_s": 0.0678933812000743,
+      "moist_convection": "UNAVAILABLE",
+      "positive_water_cloud_samples": 5920,
+      "validated_band_dynamics": "UNAVAILABLE"
+    },
+    "blocker": "VALIDATED_BAND_DYNAMICS",
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "definition_sha256": "9c9cd81b02d6fd894866a02b7fb5e32d29143e083bd7684980d210cc6fa6e34c",
+    "environment_sha256": "3741631066d51fc169a067fb51765a8cd8273bf21928ee987c080718e2ad0328",
+    "id": "D09",
+    "initial_gas_inventory_kg_m2": {
+      "ammonia": 0.0,
+      "argon": 0.0,
+      "carbon_dioxide": 0.0,
+      "helium": 0.0,
+      "hydrogen": 0.0,
+      "methane": 0.0,
+      "nitrogen": 8025.961485791025,
+      "nitrogen_dioxide": 0.0,
+      "oxygen": 2291.948999331836,
+      "sulfur_dioxide": 0.0,
+      "water_vapor": 0.0
+    },
+    "initial_state_sha256": "a2a6db4a22c71f747b019fa2c225f12d42424d9e83cca7b6cc949c503309fbe6",
+    "run_id": "p2310-d09-r-9c9cd81b02d6fd89",
+    "status": "RESEARCH_BASELINE_ARCHIVED",
+    "surface_pressure_range_pa": [
+      103829.88103775092,
+      103830.06488709673
+    ],
+    "surface_temperature_range_k": [
+      294.07322786933,
+      295.3244610803504
+    ]
+  }
+]

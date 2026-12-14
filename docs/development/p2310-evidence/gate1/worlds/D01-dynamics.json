@@ -1,0 +1,184 @@
+[
+  {
+    "run": "p2310-d01-r-6a10c0aad6ac6254",
+    "environment": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+    "terrain": "2337259ead90c182190495a9bce78f0c961ee1e3a3a316bdd47d0896078fbe4d",
+    "spectrum": {
+      "bands": [
+        {
+          "amplitude_m": 0.008223131967125178,
+          "angular_frequency_rad_s": 6.998525559060597,
+          "east": 0.9997615375789926,
+          "north": -0.021837307015489752,
+          "wavelength_m": 1.26
+        },
+        {
+          "amplitude_m": 0.008857498191504639,
+          "angular_frequency_rad_s": 8.572381715358922,
+          "east": 0.991058290748428,
+          "north": -0.1334296231681866,
+          "wavelength_m": 0.84
+        },
+        {
+          "amplitude_m": 0.009181126613517268,
+          "angular_frequency_rad_s": 10.144968795042278,
+          "east": 0.9856201878718971,
+          "north": -0.1689758718260279,
+          "wavelength_m": 0.6
+        },
+        {
+          "amplitude_m": 0.008250592249883854,
+          "angular_frequency_rad_s": 11.960407328226449,
+          "east": 0.9073892719455955,
+          "north": -0.42029121946341214,
+          "wavelength_m": 0.432
+        },
+        {
+          "amplitude_m": 0.004927437038125079,
+          "angular_frequency_rad_s": 15.498218646350752,
+          "east": 0.7662948989518164,
+          "north": -0.642489009898555,
+          "wavelength_m": 0.258
+        },
+        {
+          "amplitude_m": 0.002635605857601787,
+          "angular_frequency_rad_s": 21.304839837806814,
+          "east": 0.5721120137057422,
+          "north": -0.8201754957163502,
+          "wavelength_m": 0.138
+        },
+        {
+          "amplitude_m": 0.0011459155902616464,
+          "angular_frequency_rad_s": 33.328761862810815,
+          "east": 0.9955564305732715,
+          "north": 0.09416683887763691,
+          "wavelength_m": 0.06
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.9856406843171526,
+          "north": -0.1688562744431343,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.9074402638222957,
+          "north": -0.420181112847927,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.7663728535692503,
+          "north": -0.642396022179562,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.000477464829275686,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.5722115304085379,
+          "north": -0.8201060690346822,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.0004230238984191724,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.9955449969457969,
+          "north": 0.09428763999694392,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.0003431413418974293,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.985661166250191,
+          "north": -0.16873667457406333,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.00032021318078205503,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.9074912423381734,
+          "north": -0.4200710000458479,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.00030990776792790426,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.7664507969028893,
+          "north": -0.6423030250021604,
+          "wavelength_m": 0.025
+        },
+        {
+          "amplitude_m": 0.00030203465632009735,
+          "angular_frequency_rad_s": 60.06311750549137,
+          "east": 0.5723110386862982,
+          "north": -0.8200366302780691,
+          "wavelength_m": 0.025
+        }
+      ],
+      "coriolis_s_inv": -1.81805130416076e-05,
+      "depth_m": 1135.1753491842453,
+      "dynamics_sha256": "f29e8bf109706896b14a73c325f73502b8213988897dd152000791586e5aebe1",
+      "fetch_sampled_m": 2000,
+      "fluid": "H2O",
+      "latitude_deg": -7.180755781458282,
+      "longitude_deg": -56.250000000000014,
+      "model": "p2310_wind_spectrum_v1",
+      "quality": "PARAMETERIZED_DISPLAY",
+      "source": {
+        "environment_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+        "run_id": "p2310-d01-r-6a10c0aad6ac6254",
+        "t_s": 259200,
+        "terrain_sha256": "2337259ead90c182190495a9bce78f0c961ee1e3a3a316bdd47d0896078fbe4d"
+      },
+      "source_properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+      "surface_temperature_k": 301.79676814598275,
+      "wind_duration_s": 3600,
+      "wind_stress_pa": 0.0021623041994985985
+    },
+    "display": {
+      "enabled": true,
+      "geometryBands": 2,
+      "reflection": true,
+      "normalBands": 8,
+      "spectrum": {
+        "quality": "PARAMETERIZED_DISPLAY",
+        "reason": null,
+        "sha256": "f29e8bf109706896b14a73c325f73502b8213988897dd152000791586e5aebe1",
+        "sourceTimeS": 259200,
+        "windStressPa": 0.0021623041994985985,
+        "fetchM": 2000,
+        "windDurationS": 3600,
+        "rmsHeightM": 0.011623249734913845
+      },
+      "shoreDepthM": 2.8,
+      "meanSeaLevelM": 758.8733932104738
+    },
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "camera": {
+      "frame": "local-ENU-metres",
+      "position": [
+        -1.9228386390321976,
+        1137.8258863134174,
+        -5.917888824079298
+      ],
+      "rotation": [
+        0.15707963267948966,
+        0.3141592653589793,
+        0
+      ],
+      "fovDeg": 60.16056848873644,
+      "near": 0.05,
+      "far": 500000,
+      "planetAngularDiameterDeg": null,
+      "originFixedM": [
+        3511569.021511027,
+        -5255434.433591019,
+        -796327.9622555026
+      ]
+    },
+    "glError": 0
+  }
+]

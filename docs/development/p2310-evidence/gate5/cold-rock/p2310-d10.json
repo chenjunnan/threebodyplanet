@@ -1,0 +1,47 @@
+{
+  "definition_sha256": "cb5d6d428c9b3787be4aad4d2fd85ec22efa1fc0fa541fd54d05898c99610613",
+  "evidence": {
+    "cold_dry_ice_cell_count": 128,
+    "environment_source_sha256": "0a2fa43f830bd9bb330c38b79e9190c9c7187df2b1e9e7ac9e24d4d6598f23be",
+    "relief_witness": {
+      "eligible_count": 2,
+      "full_slope_matrix_validated": false,
+      "grade_m_per_m": 0.29751425702965145,
+      "latitude_deg": -82.87552691487855,
+      "longitude_deg": -89.07364271455809,
+      "max_sampled_grade": 0.29751425702965145,
+      "sample_count": 57988,
+      "sampling": "GLOBAL_FIBONACCI_AND_ARCHIVED_FAULTS",
+      "slope_deg": 16.568492088316308,
+      "supported_subset": true
+    },
+    "supported_subset": true,
+    "terrain_origin": "PARAMETERIZED_GEOLOGY_PRIOR"
+  },
+  "id": "D10",
+  "readiness": {
+    "can_enter_game": true,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "created_at": "2026-12-11T09:11:34.844991+00:00",
+    "environment_result_sha256": "0a2fa43f830bd9bb330c38b79e9190c9c7187df2b1e9e7ac9e24d4d6598f23be",
+    "initial_state_sha256": "c211875998eac71bb06dc469a535606600a6e843349eaabb9a18a6d7eb3d35ed",
+    "issues": [],
+    "legacy": false,
+    "name": "D10 极寒石林 · 候选归档",
+    "next_action": null,
+    "orbit_run_id": "p2310-d10-r-cb5d6d428c9b3787",
+    "orbit_world_id": "candidate-000010",
+    "read_only": true,
+    "revision_id": "cb5d6d428c9b3787",
+    "run_id": "p2310-d10-r-cb5d6d428c9b3787",
+    "state": "GAME_READY",
+    "terrain_contract_sha256": "87f31ffcdd4123c3024afae168984de2d5014b1b96cea778f3eb28239161aa66",
+    "world_config_sha256": "cb5d6d428c9b3787be4aad4d2fd85ec22efa1fc0fa541fd54d05898c99610613",
+    "world_id": "p2310-d10"
+  },
+  "refused": [],
+  "status": "SUPPORTED_SUBSET_ARCHIVED"
+}
