@@ -1,0 +1,129 @@
+{
+  "types": [
+    {
+      "id": "V01",
+      "name": "shield",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V02",
+      "name": "stratovolcano",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V03",
+      "name": "caldera",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V04",
+      "name": "fissure",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V05",
+      "name": "dome",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V06",
+      "name": "lava_tube",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V07",
+      "name": "fumarole",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    },
+    {
+      "id": "V08",
+      "name": "geyser",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "subsurface_volatile_liquid",
+        "release_path"
+      ]
+    },
+    {
+      "id": "V09",
+      "name": "cryovolcano",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "subsurface_volatile_liquid",
+        "release_path"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "lava_field",
+      "required": [
+        "versioned_geology_prior",
+        "compatible_material",
+        "finite_energy_and_inventory",
+        "melt_or_historical_deposit"
+      ]
+    }
+  ],
+  "states": [
+    "dormant",
+    "geothermal",
+    "degassing",
+    "effusive",
+    "lava_flow",
+    "explosive",
+    "cooling",
+    "cryogenic"
+  ],
+  "events_required": [
+    "event_id",
+    "start_s",
+    "end_s",
+    "body_fixed_location",
+    "source_reservoir_id",
+    "mass_flux_by_species_kg_s",
+    "heat_flux_W",
+    "particle_size_distribution",
+    "provenance",
+    "quality"
+  ],
+  "policy": "Tidal tensor is not dissipation; no inferred eruption from core temperature alone. Debit reservoirs and energy; vacuum ballistic plume separate from atmospheric weather. Terrain revision immutable; active effects not automatic terrain mutations."
+}
