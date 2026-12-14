@@ -1,0 +1,104 @@
+{
+  "basin": {
+    "bottom_m": 1024.4572824246243,
+    "capacity_m3": 150117353.8823446,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "density_kg_m3": 997.4621900363538,
+    "half_cells": 24,
+    "inventory_kg": 170000000000.0,
+    "latitude_deg": -9.8515625,
+    "level_m": 1064.5909746746904,
+    "longitude_deg": 79.46875,
+    "model": "p2310_paired_water_basin_v2",
+    "quality": "PARAMETERIZED_CLOSED_RESERVOIR",
+    "receiver": {
+      "bottom_m": 1043.4913039882604,
+      "capacity_m3": 47325787.0581384,
+      "level_m": 1054.5372594466587,
+      "retained_kg": 20263615434.0542,
+      "spans": [
+        [
+          27,
+          23,
+          26
+        ],
+        [
+          28,
+          24,
+          26
+        ]
+      ],
+      "wet_cells": 3
+    },
+    "reference_pressure_range_pa": [
+      103289.75680187278,
+      103289.92972252514
+    ],
+    "reference_temperature_range_k": [
+      289.18452960934417,
+      303.38572180230585
+    ],
+    "retained_kg": 149736384565.9458,
+    "source": {
+      "environment_sha256": "f532dd8e7a644b937080b8019d95ccb224a4d6cbe69025caefdc8e992d84fdbc",
+      "properties_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+      "revision_sha256": "c63a47483b5b12d357ff4ba037f61f3d9161cc08a54e686d52cdbeb8b199f174",
+      "terrain_sha256": "a99ef2b8ef83f2311ca16ea77941c35c707c1b6e09336ecbc27df538ad568e8f"
+    },
+    "source_sha256": "9e30d099fe7f24d24af7ece1c47ab35239448164e1331b8c06ef00cf111c5c8f",
+    "spacing_deg": 0.0078125,
+    "spans": [
+      [
+        22,
+        23,
+        24
+      ],
+      [
+        23,
+        22,
+        26
+      ],
+      [
+        24,
+        22,
+        26
+      ],
+      [
+        25,
+        23,
+        26
+      ]
+    ],
+    "species": "H2O",
+    "spill_saddle_m": 1064.5909746746904,
+    "spilled_kg": 20263615434.0542,
+    "wet_cells": 12
+  },
+  "sea_level_m": 758.873392723023,
+  "status": {
+    "can_enter_game": true,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "created_at": "2026-12-14T03:37:56.403265+00:00",
+    "environment_result_sha256": "f532dd8e7a644b937080b8019d95ccb224a4d6cbe69025caefdc8e992d84fdbc",
+    "initial_state_sha256": "8fcfc153ab51316fa2bb7e10f755c9f82e675264594fccc399be8283e7c3f02e",
+    "issues": [],
+    "legacy": false,
+    "name": "D01 风浪海洋与独立纯水湖 · 参数化归档",
+    "next_action": null,
+    "orbit_run_id": "p2310-d01-r-6a10c0aad6ac6254",
+    "orbit_world_id": "candidate-000008",
+    "read_only": true,
+    "revision_id": "c63a47483b5b12d3",
+    "run_id": "p2310-d01-r-c63a47483b5b12d3",
+    "state": "GAME_READY",
+    "terrain_contract_sha256": "a99ef2b8ef83f2311ca16ea77941c35c707c1b6e09336ecbc27df538ad568e8f",
+    "world_config_sha256": "c63a47483b5b12d357ff4ba037f61f3d9161cc08a54e686d52cdbeb8b199f174",
+    "world_id": "p2310-d01"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "basin": null,
+  "sea_level_m": 758.8733932104738,
+  "status": {
+    "can_enter_game": true,
+    "coverage_s": [
+      0.0,
+      259200.0
+    ],
+    "created_at": "2026-12-11T09:13:01.766292+00:00",
+    "environment_result_sha256": "64e0ec268e19550c0038184b3ca1375ff8c41c157db48c24ded0d1487dca60fe",
+    "initial_state_sha256": "8fcfc153ab51316fa2bb7e10f755c9f82e675264594fccc399be8283e7c3f02e",
+    "issues": [],
+    "legacy": false,
+    "name": "D01 风浪海洋与独立纯水湖 · 参数化归档",
+    "next_action": null,
+    "orbit_run_id": "p2310-d01-r-6a10c0aad6ac6254",
+    "orbit_world_id": "candidate-000008",
+    "read_only": true,
+    "revision_id": "db8f8026f77093e5",
+    "run_id": "p2310-d01-r-db8f8026f77093e5",
+    "state": "GAME_READY",
+    "terrain_contract_sha256": "177773e54c85fbf632a16cdd80d1240afa55797d740c0c39eaf3bd466cd53e08",
+    "world_config_sha256": "db8f8026f77093e536e6539a63099091fc82d85980f5baa7b65cc08b18e37655",
+    "world_id": "p2310-d01"
+  }
+}

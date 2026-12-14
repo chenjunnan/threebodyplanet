@@ -1,3 +1,4 @@
+import {basinLevelAt} from './closed-water-basin';
 import type {Scenario} from './api';
 import {cross, dot, geodeticUnit, normalize, scale, sub, terrainHeight, tileNormal, type Vec3} from './physics';
 import {surfacePalette} from './surface-material';
@@ -41,7 +42,9 @@ worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number; max
   const east=heights[y*width+(x+1)%width]!-heights[y*width+(x+width-1)%width]!;
   const north=heights[Math.max(0,y-1)*width+x]!-heights[Math.min(height-1,y+1)*width+x]!;
   const slope=Math.hypot(east/Math.max(.1,Math.cos(latitude*Math.PI/180)),north)*height/(2*Math.PI*sc.radius_m);
-  const elevation=(h-sc.sea_level_m)/Math.max(1,relief);
+  const basin=basinLevelAt(sc.closed_water_basin,latitude,(x+.5)*360/width-180);
+  const waterLevel=basin??sc.sea_level_m;
+  const elevation=(h-waterLevel)/Math.max(1,relief);
   const unit=geodeticUnit(latitude,(x+.5)*360/width-180);
   const mottling=regionalNoise(unit[0]*18,unit[1]*18,unit[2]*18)*.84+
    regionalNoise(unit[0]*62+31,unit[1]*62-43,unit[2]*62+13)*.46-.65;
@@ -56,7 +59,8 @@ worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number; max
   });
   const sea=[.12-.08*depth,.33-.23*depth,.42-.23*depth].map((c,k)=>
    c*(1-frost)+[.75,.84,.90][k]!*frost);
-  const blend=hasWater?Math.max(0,Math.min(1,.5-(h-sc.sea_level_m)/Math.max(1,relief*.002))):0;
+  const blend=basin!==null?Number(h<basin):hasWater?
+   Math.max(0,Math.min(1,.5-(h-waterLevel)/Math.max(1,relief*.002))):0;
   for(let k=0;k<3;k++) pixels[i*4+k]=Math.round(255*Math.max(0,Math.min(1,land[k]!*(1-blend)+sea[k]!*blend)));
   pixels[i*4+3]=255;
   // Babylon's StandardMaterial reads the specular texture as the actual
@@ -70,7 +74,10 @@ worker.onmessage = ({data}: MessageEvent<{scenario:Scenario; quality:number; max
  const point=(unit:Vec3)=>{
   const ground=terrainHeight(unit,sc.terrain_modes,sc.terrain_model,
    relief,sc.parameters.terrain_shape_exponent);
-  return scale(unit,(sc.radius_m+(hasWater?Math.max(ground,sc.sea_level_m):ground))/metresPerUnit);
+  const lake=sc.closed_water_basin?basinLevelAt(sc.closed_water_basin,
+   Math.asin(unit[2])*180/Math.PI,Math.atan2(unit[1],unit[0])*180/Math.PI):null;
+  const level=lake??(hasWater?sc.sea_level_m:ground);
+  return scale(unit,(sc.radius_m+Math.max(ground,level))/metresPerUnit);
  };
  for(let face=0;face<6;face++)for(let row=0;row<4;row++)for(let column=0;column<4;column++){
   const tile={face,level:2,row,column},stride=resolution+1;

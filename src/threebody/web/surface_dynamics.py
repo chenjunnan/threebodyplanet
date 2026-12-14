@@ -10,6 +10,7 @@ from threebody.common.json import sha256_json
 from threebody.physics.environment.liquid_properties import pure_liquid_properties
 from threebody.physics.environment.wind_waves import MODEL, wind_spectrum
 from threebody.web.atmosphere_column import _geodetic, atmosphere_surface
+from threebody.web.closed_water_basin import basin_level_at
 from threebody.web.integrated_environment_science import _point_payload, _snapshot_bracket
 from threebody.web.planet_scenarios import environment_terrain_height
 
@@ -42,7 +43,10 @@ def _coastal_water(scene, lat, lon, east, north):
     u, v = (east/speed, north/speed) if speed else (0., 1.)
 
     def depths(points):
-        return sea - environment_terrain_height(
+        basin = scene.get("closed_water_basin")
+        local = (basin_level_at(basin, *point) for point in points)
+        levels = np.array([sea if level is None else level for level in local])
+        return levels - environment_terrain_height(
             np.array([_geodetic(*p) for p in points]), scene["terrain_modes"],
             scene["terrain_model"], params["relief_m"], params["terrain_shape_exponent"],
         )
@@ -76,6 +80,8 @@ def surface_dynamics(root, run_id, reader, point):
     cfg = reader.config
     identity = {"run_id": run_id, "environment_sha256": reader.manifest["result_sha256"],
                 "terrain_sha256": scene["terrain_contract_sha256"], "t_s": t_s}
+    if basin := scene.get("closed_water_basin"):
+        identity["closed_water_basin_sha256"] = basin["source_sha256"]
     basic = {"model": MODEL, "source": identity}
 
     def unavailable(reason):

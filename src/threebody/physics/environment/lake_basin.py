@@ -109,3 +109,27 @@ def connected_lake_basin(elevation_m, area_m2, seed: tuple[int, int]) -> LakeBas
     for values in (floor, area, mask):
         values.setflags(write=False)
     return LakeBasin(sill, capacity, floor, area, mask)
+
+
+def spill_receiver(source: LakeBasin) -> LakeBasin | None:
+    """Find one bounded, initially empty depression across the first face sill.
+
+    Reject forks, outlets to the grid boundary and nested pockets. Once both
+    sides reach the sill, further filling requires a merged catchment model.
+    """
+    from scipy.ndimage import label
+
+    floor = source.floor_m
+    labels, _ = label(floor <= source.sill_m)  # four-connected, including flat saddles
+    component = labels == labels[source.connected][0]
+    if component[[0, -1], :].any() or component[:, [0, -1]].any():
+        return None
+    other = component & (floor < source.sill_m) & ~source.connected
+    if not other.any():
+        return None
+    seed = np.unravel_index(np.argmin(np.where(other, floor, np.inf)), floor.shape)
+    receiver = connected_lake_basin(floor, source.area_m2, seed)
+    if (receiver is None or receiver.sill_m != source.sill_m
+            or not np.array_equal(receiver.connected, other)):
+        return None
+    return receiver

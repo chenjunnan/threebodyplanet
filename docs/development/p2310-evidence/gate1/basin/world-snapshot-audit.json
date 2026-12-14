@@ -1,0 +1,20 @@
+{
+  "dry": {
+    "closed_water_basin_sha256": null,
+    "closed_water_basin_status": "DRY",
+    "run": "p2310-d01-r-db8f8026f77093e5",
+    "world_snapshot_sha256": "77fa7078189b00b65e0b8adb98517211e11e923bde3c3e5c325cca798afd4d30"
+  },
+  "lake": {
+    "closed_water_basin_sha256": "825f538662824694ed1a53564ff2b6e111e33786c39674dd072f205f1c19a6d1",
+    "closed_water_basin_status": "PRESENT",
+    "run": "p2310-d01-r-0a4e61b2b91c2a12",
+    "world_snapshot_sha256": "4db9ceea8c8f2a973a3645d977037b772b2b7934f9a277a3c7d8e5b33e6a2c13"
+  },
+  "legacy": {
+    "closed_water_basin_sha256": null,
+    "closed_water_basin_status": null,
+    "run": "p2310-d01-r-6a10c0aad6ac6254",
+    "world_snapshot_sha256": "1473c0da8169880a260f4f57af6c3cf5c45a2a650d36ffcf9ca4f6909a5edcfb"
+  }
+}
