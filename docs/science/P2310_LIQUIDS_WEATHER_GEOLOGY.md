@@ -28,3 +28,12 @@
 PYTHONPATH=src python tools/p2310/audit_methane_density.py \
   richardson.json nbsir78-894.pdf "$COOLPROP_WHEEL" density-audit.json
 ```
+
+## 双盆地有限库存
+
+D01 的双盆地修订采用单次静态分配。先扣除全局初始液态水柱中的划拨量，再用同一
+参考密度将质量换算为体积。主湖按四邻接首个鞍点蓄水。以鞍点为上界标记连通区域，
+移除主湖和等高鞍点后，从剩余最低格独立重算接收盆地。要求接收盆地与剩余区域完全一致，
+且两个盆地的首个鞍点等高。连通区域接触网格边界时无法确认水的去向。若存在溢流且不能
+确定接收者，或水量足以漫过两个盆地，则返回不可用。两盆地相变、蒸发、径流时间和
+漫顶后的并湖演化仍未求解。[D01 质量账](../development/p2310-evidence/gate1/basin/D01-paired.json)

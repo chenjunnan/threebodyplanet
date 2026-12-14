@@ -1,0 +1,184 @@
+{
+  "candidate_configs_matched": 12,
+  "liquid_capabilities": [
+    {
+      "formula": "H2O",
+      "id": "L01",
+      "name_zh": "水",
+      "production_status": "ARCHIVED_WATER_VISUAL",
+      "reference_quality": "EOS_SATURATION_REFERENCE",
+      "temperature_domain_k": [
+        274,
+        332
+      ]
+    },
+    {
+      "formula": "CH4",
+      "id": "L02",
+      "name_zh": "甲烷",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "EOS_SATURATION_REFERENCE",
+      "temperature_domain_k": [
+        91,
+        126
+      ]
+    },
+    {
+      "formula": "C2H6",
+      "id": "L03",
+      "name_zh": "乙烷",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "EOS_SATURATION_REFERENCE",
+      "temperature_domain_k": [
+        91,
+        155
+      ]
+    },
+    {
+      "formula": "H2SO4_H2O",
+      "id": "L04",
+      "name_zh": "硫酸水溶液",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "UNAVAILABLE",
+      "temperature_domain_k": null
+    },
+    {
+      "formula": "NH3",
+      "id": "L05",
+      "name_zh": "液氨",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "EOS_SATURATION_REFERENCE",
+      "temperature_domain_k": [
+        200,
+        320
+      ]
+    },
+    {
+      "formula": "CO2",
+      "id": "L06",
+      "name_zh": "液态CO2",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "EOS_SATURATION_REFERENCE",
+      "temperature_domain_k": [
+        220,
+        290
+      ]
+    },
+    {
+      "formula": "NH3_H2O",
+      "id": "L07",
+      "name_zh": "氨水",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "UNAVAILABLE",
+      "temperature_domain_k": null
+    },
+    {
+      "formula": "BRINE",
+      "id": "L08",
+      "name_zh": "盐水",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "UNAVAILABLE",
+      "temperature_domain_k": null
+    },
+    {
+      "formula": "S",
+      "id": "L09",
+      "name_zh": "熔融硫",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "UNAVAILABLE",
+      "temperature_domain_k": null
+    },
+    {
+      "formula": "SILICATE_MELT",
+      "id": "L10",
+      "name_zh": "熔融岩石",
+      "production_status": "UNAVAILABLE",
+      "reference_quality": "UNAVAILABLE",
+      "temperature_domain_k": null
+    }
+  ],
+  "liquid_identity_fields": [
+    "id",
+    "name_zh",
+    "formula"
+  ],
+  "manifest_sha256": "3b92cbcf095e866d43981320ddf92b611d2e7c9ee83515ab6706244926f681d3",
+  "matching_configs": [
+    "cloud_shapes_48",
+    "geology",
+    "morphology_gates"
+  ],
+  "reported_cloud_status": {
+    "GATE_LOGIC_TESTED": 48
+  },
+  "reported_worlds": {
+    "D01": {
+      "blocker": "FULL_P2310_WORLD_ACCEPTANCE_PENDING",
+      "run_id": "p2310-d01-r-6a10c0aad6ac6254",
+      "scientific_status": "SUPPORTED_SUBSET_ARCHIVED"
+    },
+    "D02": {
+      "blocker": "NO_VALIDATED_MIXTURE_DENSITY_AND_FINITE_SURFACE_RESERVOIR",
+      "run_id": "p2310-d02-r-493cd1a3d322b922",
+      "scientific_status": "RESEARCH_BASELINE_GAS_UNDERSATURATED_WITHIN_EOS_DOMAIN"
+    },
+    "D03": {
+      "blocker": "AMMONIA_RESERVOIR_AND_MIXTURE_EQUILIBRIUM",
+      "run_id": "p2310-d03-r-c1179eb1203a1ebb",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D04": {
+      "blocker": "HIGH_PRESSURE_CO2_EOS_AND_RESERVOIR",
+      "run_id": "p2310-d04-r-49bdc069c242f2f5",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D05": {
+      "blocker": "ACID_WATER_ACTIVITY_AND_MINERAL_NEUTRALIZATION",
+      "run_id": "p2310-d05-r-bd8c2f229131d6e0",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D06": {
+      "blocker": "MAGMATIC_ENERGY_AND_VOLATILE_EVENT_BUDGET",
+      "run_id": "p2310-d06-r-ec0731266e7c2f10",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D07": {
+      "blocker": "SUBSURFACE_CRYOMAGMA_AND_FINITE_RELEASE",
+      "run_id": "p2310-d07-r-87ca523177084d07",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D08": {
+      "blocker": "VALIDATED_DEEP_CONVECTION_AND_PARTICLE_OPTICS",
+      "run_id": "p2310-d08-r-a34b40534867d44b",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D09": {
+      "blocker": "VALIDATED_BAND_DYNAMICS",
+      "run_id": "p2310-d09-r-9c9cd81b02d6fd89",
+      "scientific_status": "RESEARCH_BASELINE_ARCHIVED"
+    },
+    "D10": {
+      "blocker": "FULL_ROCK_FAMILY_COVERAGE_PENDING",
+      "run_id": "p2310-d10-r-cb5d6d428c9b3787",
+      "scientific_status": "SUPPORTED_SUBSET_ARCHIVED"
+    },
+    "D11": {
+      "blocker": "FULL_P2310_WORLD_ACCEPTANCE_PENDING",
+      "run_id": "p2310-d11-r-acd87dc55d803e7d",
+      "scientific_status": "SUPPORTED_SUBSET_ARCHIVED"
+    },
+    "D12": {
+      "blocker": "FULL_SLOPE_MATRIX_PENDING",
+      "run_id": "p2310-d12-r-7021f67dcf85a89e",
+      "scientific_status": "SUPPORTED_SUBSET_ARCHIVED"
+    }
+  },
+  "schema": "p2310_pack_audit_v1",
+  "scope": "CONFIG_COMPARISON_AND_EVIDENCE_PATHS_ONLY_NO_PHYSICS_OR_VISUAL_SIGNOFF",
+  "targets_only": {
+    "rock_families": 24,
+    "wave_presets": 12,
+    "world_tendencies": 24
+  },
+  "verified_members": 81
+}
