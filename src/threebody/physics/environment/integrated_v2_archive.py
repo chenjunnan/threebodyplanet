@@ -56,6 +56,8 @@ def advance_archive(
             published = json.loads(index.read_text())
             expected_hash = published.pop("result_sha256")
             if (published["schema_version"] != SCHEMA or published["driver_sha256"] != driver
+                    or sha256_json(published.get("inputs")) != driver
+                    or published.get("quality") != "PRESCRIBED_FORCING_REFERENCE"
                     or sha256_json(published) != expected_hash):
                 raise ValueError("v2 archive identity mismatch")
             manifest = published

@@ -220,3 +220,22 @@ def test_v2_archive_resumes_only_the_frozen_schedule(tmp_path):
     altered = [schedule[0], (3., setting(286.))]
     with pytest.raises(ValueError, match="identity"):
         advance_archive(root, engine, initial, altered, **options)
+
+
+def test_v2_resume_rejects_rehashed_inconsistent_input_descriptors(tmp_path):
+    import json
+
+    from threebody.common.json import sha256_json
+    from threebody.physics.environment.integrated_v2_archive import advance_archive
+
+    engine = EnvironmentV2([Species("N2", .028, {"N": 2})], [0, 100, 300])
+    initial = engine.initialize(np.ones((2, 4, 2, 1)))
+    schedule = [(2., setting())]
+    options = dict(max_step_s=1., forcing_source_sha256=SOURCE)
+    _, manifest = advance_archive(tmp_path, engine, initial, schedule, **options)
+    manifest.pop("result_sha256")
+    manifest["inputs"]["schedule"][0]["duration_s"] = 200.
+    manifest["result_sha256"] = sha256_json(manifest)
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="identity"):
+        advance_archive(tmp_path, engine, initial, schedule, **options)
