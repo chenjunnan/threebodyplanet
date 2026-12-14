@@ -3,7 +3,7 @@ import {spectralContext} from './spectral-context';
 import {createGraphics,requestedBackend} from './graphics-engine';
 import {PROFILE_EFFECTS,selectedProfile} from './graphics-profile';
 import buildVersion from '../package.json';
-import {validateManifest,type WorldManifest} from './world-contract';
+import {validateManifest,validateRockPrior,type WorldManifest} from './world-contract';
 import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {Light} from '@babylonjs/core/Lights/light';
 import {SpotLight} from '@babylonjs/core/Lights/spotLight';
@@ -82,7 +82,7 @@ function makeUi(root:HTMLElement):Ui{
   '<button type="submit">应用并重载观测</button></form></details>',
   '<pre id="render-diagnostic-values"></pre></details>',
   '<a id="spectrum-link" href="/#/surface" target="_blank" rel="noopener">当前观测的光谱与库存数据</a>',
-  '<div id="weather"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
+  '<div id="weather"></div><div id="procedural-environment"></div><div id="material"></div></details><div id="interaction"></div><div class="timeline">',
   '<button id="play">暂停</button><input id="time" type="range"><span id="time-text"></span>',
   '<select id="speed"><option value="1">1×</option><option value="60" selected>60×</option>',
   '<option value="3600">3600×</option></select></div>',
@@ -238,6 +238,7 @@ class Game{
   this.t=this.observation?.time??this.startT;
   if(this.t<this.startT||this.t>this.endT)throw Error('观察时间超出已验证归档');
   this.sc=await scenario(this.id,this.t);
+  await validateRockPrior(this.manifest,this.sc.rock_distribution_prior);
   if(this.world.initial_state_sha256!==this.hash||
      this.world.terrain_contract_sha256!==this.sc.terrain_contract_sha256||
      this.world.environment_result_sha256!==this.sc.integrated_environment_result_sha256||
@@ -786,6 +787,18 @@ class Game{
    const temp=environmentField(e,'surface_temperature'),air=environmentField(e,'air_temperature'),pressure=environmentField(e,'surface_pressure'),humidity=environmentField(e,'relative_humidity'),east=environmentField(e,'eastward_wind'),north=environmentField(e,'northward_wind'),cloud=environmentField(e,'cloud_fraction'),rain=environmentField(e,'precipitation_rate'),w=weatherState(e);
    get('#environment').textContent='地表 '+formatField(temp)+'　空气 '+formatField(air)+'　气压 '+formatField(pressure,0)+'　湿度 '+(humidity.value===null?'不可用 ['+humidity.quality+']':(humidity.value*100).toFixed(1)+'% ['+humidity.quality+']');
    get('#weather').textContent='天气 '+w.state+'　相态 '+w.phase+'　风 '+(east.value===null||north.value===null?'不可用':Math.hypot(east.value,north.value).toFixed(1)+' m/s')+'　云 '+(cloud.value===null?'不可用':(cloud.value*100).toFixed(0)+'%')+'　降水 '+formatField(rain,6)+(w.events.length?'　事件 '+w.events.join(', '):'');
+   const procedural=e.procedural_environment;
+   const proceduralWeather=procedural?.water_weather.state;
+   const weatherLabels={CLEAR:'晴',CLOUDY:'有云',RAIN_LIKE:'雨景',SNOW_LIKE:'雪景'};
+   const liquids=procedural?.nonwater_liquids.candidates
+    .filter(candidate=>candidate.status==='CONDENSATION_PLAUSIBLE').map(candidate=>candidate.formula)??[];
+   const vent=procedural?.volcanic_vent;
+   const priors=[
+    proceduralWeather?weatherLabels[proceduralWeather]:'',
+    liquids.length?'可能凝结 '+liquids.join('、'):'',
+    vent?.selected?(vent.type==='CRYOVOLCANIC'?'冰火山候选':'火山候选'):'',
+   ].filter(Boolean);
+   get('#procedural-environment').textContent=priors.length?'程序化环境 · '+priors.join('　'):'';
    const dynamics=e.surface_dynamics, waveSource=dynamics?.source;
    this.terrain.setSurfaceDynamics(waveSource?.run_id===this.id&&Math.abs(waveSource.t_s-query.t)<1e-6&&
      waveSource.environment_sha256===this.sc.integrated_environment_result_sha256&&
@@ -799,6 +812,7 @@ class Game{
    get('#optics-status').textContent='大气光学 UNAVAILABLE';
    get('#environment').textContent='环境不可用：'+String(error);
    get('#weather').textContent='天气 UNAVAILABLE';get('#material').textContent='地表相态 UNAVAILABLE';
+   get('#procedural-environment').textContent='';
    get('#quality-state').textContent='UNAVAILABLE';
   }finally{if(serial===this.serial)this.pending=false}
  }

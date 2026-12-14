@@ -87,7 +87,8 @@ export class LandscapeDetails {
     if(key===this.key)return;
     this.key=key;const rev=++this.revision;
     const input={world:this.scenario.world_id,seed:this.scenario.parameters.seed,radiusM:r,center:site,quality,
-      ice:this.ice,melted:this.melt,fracture:this.scenario.terrain_model.geology_profile?.indices.fracture,protectedRoute:this.route,waterLevelM:this.terrain.flooded?this.scenario.sea_level_m:null,
+      ice:this.ice,melted:this.melt,coldRockPrior:this.scenario.rock_distribution_prior,
+      localWaterLevel:(point:Site)=>this.terrain.waterLevelAt(point.latitude,point.longitude),fracture:this.scenario.terrain_model.geology_profile?.indices.fracture,protectedRoute:this.route,waterLevelM:this.terrain.flooded?this.scenario.sea_level_m:null,
       elevation:(point:Site)=>this.terrain.elevation(point.latitude,point.longitude)};
     const regional=regionalDressing(input,scaling,clearance,this.scenario.terrain_contract_sha256,view);
     const clip=dressing(input).concat(regional.filter(p=>this.terrain.hasCover(p.site.latitude,p.site.longitude)));

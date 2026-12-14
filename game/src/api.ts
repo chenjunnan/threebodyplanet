@@ -1,4 +1,5 @@
-import type {WorldManifest} from './world-contract';
+import type {ClosedWaterBasin} from './closed-water-basin';
+import type {RockDistributionPrior,WorldManifest} from './world-contract';
 import {scienceJson as request} from './performance-requests';
 import type{TerrainMode,TerrainModel,Vec3}from'./physics';
 import type{MaterialProfile}from'./surface-material';
@@ -11,7 +12,7 @@ export interface WorldReadiness {
 }
 export interface Body{id:string;kind:string;mass_kg:number;radius_m:number;rotation_rate_rad_s:number|null;rotation_axis_inertial_unit:Vec3|null;luminosity_w:number|null}
 export interface TrajectoryPoint{t_s:number;positions_m:Record<string,Vec3>;velocities_mps?:Record<string,Vec3>}
-export interface Scenario{scenario_sha256:string;world_id:string;run_id:string;terrain_modes:TerrainMode[];terrain_model:TerrainModel;terrain_contract_sha256:string;terrain_source_semantics:string;terrain_statistics?:{landing_site:{latitude:number;longitude:number}|null};parameters:{seed:number;relief_m:number;terrain_shape_exponent:number;rotation_rate_rad_s:number|null;rotation_axis:Vec3|null;longitude_phase_rad:number};sea_level_m:number;water_surface_visible?:boolean;has_surface_water?:boolean;radius_m:number;gravity_m_s2:number;pressure_pa:number;atmospheric_inventory_status?:'VACUUM'|'POTENTIAL_ATMOSPHERE';regions?:{elevation_m:number}[];atmospheric_optics?:{scale_height_m?:number|null;sky_display_srgb?:[number,number,number]};environment_material_profile?:MaterialProfile;integrated_environment_result_sha256:string;integrated_environment_coverage_s:[number,number]}
+export interface Scenario{scenario_sha256:string;world_id:string;run_id:string;terrain_modes:TerrainMode[];terrain_model:TerrainModel;terrain_contract_sha256:string;terrain_source_semantics:string;terrain_statistics?:{landing_site:{latitude:number;longitude:number}|null};parameters:{seed:number;relief_m:number;terrain_shape_exponent:number;rotation_rate_rad_s:number|null;rotation_axis:Vec3|null;longitude_phase_rad:number};sea_level_m:number;closed_water_basin?:ClosedWaterBasin|null;cold_rock_prior?:boolean;rock_distribution_prior?:RockDistributionPrior;water_surface_visible?:boolean;has_surface_water?:boolean;radius_m:number;gravity_m_s2:number;pressure_pa:number;atmospheric_inventory_status?:'VACUUM'|'POTENTIAL_ATMOSPHERE';regions?:{elevation_m:number}[];atmospheric_optics?:{scale_height_m?:number|null;sky_display_srgb?:[number,number,number]};environment_material_profile?:MaterialProfile;integrated_environment_result_sha256:string;integrated_environment_coverage_s:[number,number]}
 export interface OpticalColor { linear_srgb: Vec3; display_srgb: Vec3; xyz: Vec3 }
 export interface OpticalStar {
   id: string;
@@ -81,7 +82,14 @@ export interface SurfaceDynamics {
   latitude_deg?:number;longitude_deg?:number;bands:SurfaceWaveBand[];dynamics_sha256?:string;
   wind_stress_pa?:number;fetch_sampled_m?:number;wind_duration_s?:number;reason?:string;
 }
-export interface EnvironmentPoint{surface_dynamics?:SurfaceDynamics|null;atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
+export interface ProceduralEnvironment {
+  model:'p2310_procedural_environment_v1';
+  quality:'PROCEDURAL_GAMEPLAY_PRIOR';
+  nonwater_liquids:{candidates:{formula:string;status:string}[]};
+  water_weather:{state?:'CLEAR'|'CLOUDY'|'RAIN_LIKE'|'SNOW_LIKE'};
+  volcanic_vent:{selected?:boolean;probability?:number;type?:'MAGMATIC'|'CRYOVOLCANIC'};
+}
+export interface EnvironmentPoint{procedural_environment?:ProceduralEnvironment;surface_dynamics?:SurfaceDynamics|null;atmospheric_optics_v3?:OpticalFrame;grid_source?:{grid:[number,number];cell_id:number};t_s:number;latitude_deg:number;longitude_deg:number;surface_temperature_k?:number;air_temperature_k?:number;surface_pressure_pa?:number;relative_humidity?:number;wind_east_m_s?:number;wind_north_m_s?:number;cloud_fraction?:number;precipitation_rate_kg_m2_s?:number;weather_events?:unknown[];surface_material?:unknown;[key:string]:unknown}
 export const listRuns=async()=>(await request<{worlds:WorldReadiness[]}>('/api/v1/worlds/catalog')).worlds;
 export const worldReadiness=(run:string,signal?:AbortSignal)=>request<WorldReadiness&{trashed?:boolean}>(
   '/api/v1/worlds/'+encodeURIComponent(run)+'/readiness',{signal});

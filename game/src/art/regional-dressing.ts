@@ -1,7 +1,7 @@
 import streaming from '../low_altitude_streaming.json';
 import {cubeTileAt, dot, geodeticUnit, length, localFrame, sub, tileKey, tileNormal, tileRing, unitToGeodetic} from '../physics.ts';
 import {contentHash} from '../expedition/poi.ts';
-import {routeClear, type Detail, type DetailInput} from './detail-positions.ts';
+import {bareRockCandidate,routeClear, type Detail, type DetailInput} from './detail-positions.ts';
 
 export function dressingRadii(clearance:number,quality:number){
  const knots=streaming.radius_knots,h=Math.max(0,Math.min(clearance,500));
@@ -56,7 +56,7 @@ export function regionalDressing(input:DetailInput,quality:number,clearance:numb
    if(distance>180&&!ahead&&heading<-.34*length(tangent))continue;
    const geo=unitToGeodetic(n),site={latitude:geo.latitudeDeg,longitude:geo.longitudeDeg};
    const altitude=input.elevation(site);
-   if(altitude<(input.waterLevelM??-Infinity)+.4)continue;
+   if(altitude<(input.localWaterLevel?.(site)??input.waterLevelM??-Infinity)+.4)continue;
    const n2=tileNormal(tile,u+.08,v+.05),q=unitToGeodetic(n2);
    const slope=Math.abs(altitude-input.elevation({latitude:q.latitudeDeg,longitude:q.longitudeDeg}))
     / (length(sub(n,n2))*input.radiusM);
@@ -68,7 +68,8 @@ export function regionalDressing(input:DetailInput,quality:number,clearance:numb
    if(distance>120&&visibleSpan*pixelsPerRadian/Math.hypot(distance,clearance)
       <[1.5,2,2.5,3][kind]!)continue;
    if(!routeClear(site,input.protectedRoute,input.radiusM,kind===0?7+scale*5:4+scale))continue;
-   const asset=input.ice?(kind===0?'ice-ridge':'ice-shard'):
+   const iceCover=input.ice&&!bareRockCandidate(input.coldRockPrior,hash);
+   const asset=iceCover?(kind===0?'ice-ridge':'ice-shard'):
     input.melted&&kind>0?'stone-basalt':styles[(hash>>>24)%styles.length]!;
    visible.push({distance,detail:{id:`regional/${kind}/${key}`,asset,site,scale,yaw:seed*Math.PI*2}});
   }

@@ -34,3 +34,19 @@ test('local observation axes are east, up, north in metres', () => {
   assert.deepEqual(geodeticUnit(0, 0), [1, 0, 0]);
   assert.deepEqual(localToEcef(frame, 1, 2, 3), [109, 1, 3]);
 });
+
+test('D10 cold rock distribution is bound to the revision and verified before use',async()=>{
+  const {validateRockPrior}=await import('../src/world-contract.ts');
+  const {bareRockCandidate}=await import('../src/art/detail-positions.ts');
+  const fixture=new URL('../../docs/development/p2310-evidence/gate5/cold-rock/D10-manifest.json',import.meta.url);
+  const manifest=JSON.parse(await readFile(fixture,'utf8'));
+  const prior=manifest.rock_distribution_prior;
+  await validateRockPrior(manifest,prior);
+  await validateRockPrior({});
+  assert.deepEqual([0,1,2,3,4].map(h=>bareRockCandidate(prior,h)),[false,true,true,true,false]);
+  assert.equal(bareRockCandidate(undefined,1),false);
+  await assert.rejects(()=>validateRockPrior(manifest),/SOURCE_MISMATCH/);
+  await assert.rejects(()=>validateRockPrior(manifest,{...prior,ice_candidate_modulus:1}),/SOURCE_MISMATCH/);
+  const fake={...prior,source_sha256:'a'.repeat(64)};
+  await assert.rejects(()=>validateRockPrior({...manifest,rock_distribution_prior:fake},fake),/HASH_MISMATCH/);
+});

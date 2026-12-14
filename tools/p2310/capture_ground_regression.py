@@ -23,6 +23,7 @@ SLOPE_SITE = (-52.44373298906938, 38.045677711302616)
 SHORES = {
     "T03-gentle": ("p236-t03-r-ce2c109a20469aee", -.8333, 52.935, -14, -28),
     "T04-steep": ("p236-t04-r-9cb5fef3cf4f48cb", -6.9998991848, 7.4996291526, -18, 105.66),
+    "T04-steep-windy": ("p236-t04-r-9cb5fef3cf4f48cb", -8.4, 7.137791442871, -18, 0),
 }
 
 
@@ -151,6 +152,14 @@ def shore_regression(page, base, root, output, label, site):
     identity = open_site(page, base, root, run, 234000, lat, lon, pitch, yaw)
     page.wait_for_function("() => auditGame.terrain.waterDiagnostics.enabled && "
                            "!!auditGame.terrain.waterDiagnostics.spectrum", timeout=90000)
+    if label == "T04-steep-windy":
+        page.wait_for_function(
+            """() => {
+                const s=auditGame.terrain.waterDiagnostics.spectrum;
+                return s?.quality==='PARAMETERIZED_DISPLAY' && s.rmsHeightM>0;
+            }""",
+            timeout=90000,
+        )
     data = page.evaluate("""() => {
         const g=auditGame,depth=g.terrain.waterDiagnostics.shoreDepthM;
         const radius=140, totals={faces:0,slopeEligible:0,blended:0,steepBlended:0};
@@ -177,10 +186,13 @@ def shore_regression(page, base, root, output, label, site):
         return {radiusM:radius,...totals, water:g.terrain.waterDiagnostics};
     }""")
     assert data["faces"] > 0 and data["steepBlended"] == 0, data
-    if label == "T04-steep":
+    if label.startswith("T04-steep"):
         assert data["slopeEligible"] == data["blended"] == 0, data
     else:
         assert data["blended"] > 0, data
+    if label == "T04-steep-windy":
+        spectrum = data["water"]["spectrum"]
+        assert spectrum["fetchM"] > 0 and spectrum["windStressPa"] > 0, data
     page.locator("#world").screenshot(path=output / f"{label}.jpg")
     return {"identity": identity, **data}
 

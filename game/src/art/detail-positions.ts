@@ -1,3 +1,4 @@
+import type {RockDistributionPrior} from '../world-contract';
 import { cubeTileAt, dot, geodeticUnit, scale, sub, tileKey, tileNormal, tileRing, unitToGeodetic } from '../physics.ts';
 import type { Site } from '../player-motion';
 import { contentHash, geodesic } from '../expedition/poi.ts';
@@ -6,12 +7,15 @@ export const DETAIL_VERSION='p235-dressing-v2';
 export interface Detail {id:string;asset:string;site:Site;scale:number;yaw:number}
 export interface DetailInput {
   world:string;seed:number;radiusM:number;center:Site;quality:'high'|'medium'|'low';ice:boolean;
-  melted?:boolean;fracture?:number;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
+  melted?:boolean;coldRockPrior?:RockDistributionPrior;localWaterLevel?(site:Site):number|null;fracture?:number;protectedRoute:readonly Site[];elevation(site:Site):number;waterLevelM:number|null;
 }
 const SMALL=['gravel-sharp','gravel-coarse','stone-spall','stone-ledge'] as const;
 const BOULDERS=['boulder-scarp','boulder-rounded','boulder-iron','boulder-scarp','boulder-rounded','boulder-slab'] as const;
 const FORMATIONS=['spire-leaning','spire-mesa','cliff-terraced','cliff-split'] as const;
 const OUTCROPS=['strata-fold','strata-grey','strata-fold','strata-rust'] as const;
+export function bareRockCandidate(prior:RockDistributionPrior|undefined,hash:number){
+  return !!prior&&hash%prior.ice_candidate_modulus!==prior.ice_candidate_remainder;
+}
 export function routeClear(point:Site,route:readonly Site[],radiusM:number,clearanceM:number){
   if(!route.length)return true;
   const p=geodeticUnit(point.latitude,point.longitude);
@@ -50,7 +54,7 @@ export function dressing(input:DetailInput):Detail[]{
       const sizeRoll=next(),yaw=next()*Math.PI*2;
       if(distance>14*(extent+1)||roll<.10+patch*.20||(i===1&&patch>.64))continue;
       const h=input.elevation(site);
-      if(!Number.isFinite(h)||(input.waterLevelM??-Infinity)>h+.15)continue;
+      if(!Number.isFinite(h)||(input.localWaterLevel?.(site)??input.waterLevelM??-Infinity)>h+.15)continue;
       const edge=siteAt(u+.10,v+.065),span=geodesic(site,edge,radiusM).distanceM;
       const slope=Math.abs(h-input.elevation(edge))/Math.max(.25,span);
       // Draw shapes separately so a new silhouette does not move existing dressing.
@@ -58,10 +62,11 @@ export function dressing(input:DetailInput):Detail[]{
       if(i>=2&&roll<.35-slope*.18-(geology??0)*.2)continue;
       const extra=i>=2&&roll<.80;
       const cluster=geology!==undefined&&patch<.40+geology*.24&&slope>.16&&i===0&&roll>.39;
-      const formation=cluster&&(!input.ice&&!input.melted);
+      const bareRock=bareRockCandidate(input.coldRockPrior,shape);
+      const formation=cluster&&(!input.ice||bareRock)&&!input.melted;
       const asset=formation?FORMATIONS[(slope>.43?2:0)+shape%2]!:
-        extra&&!input.ice&&!input.melted?
-        SMALL[shape%SMALL.length]!:input.ice&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
+        extra&&(!input.ice||bareRock)&&!input.melted?
+        SMALL[shape%SMALL.length]!:input.ice&&!bareRock&&roll>.38?(slope>.35?'ice-ridge':'ice-shard'):
         input.melted&&roll>.54?'stone-basalt':
         slope>.32&&roll>.50?(roll>.93?'spire-broken':OUTCROPS[shape%OUTCROPS.length]!):
         roll>.87?BOULDERS[shape%BOULDERS.length]!:

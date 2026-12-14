@@ -1,4 +1,5 @@
 export interface WorldManifest {
+  rock_distribution_prior?:RockDistributionPrior;
   schema_version: string;
   world_id: string;
   revision_id: string | null;
@@ -82,4 +83,32 @@ export async function decodeOrbitField(data: ArrayBuffer, field: FieldDescriptor
     if (values[row * columns]! <= values[(row - 1) * columns]!) throw Error('NONMONOTONIC_ORBIT_FIELD');
   }
   return values;
+}
+
+export interface RockDistributionPrior {
+  model:'p2310_cold_rock_distribution_v1';
+  quality:'PROCEDURAL_VISUAL_PRIOR';
+  terrain_sha256:string;
+  definition_sha256:string;
+  ice_candidate_modulus:number;
+  ice_candidate_remainder:number;
+  source_sha256:string;
+}
+
+export async function validateRockPrior(manifest:WorldManifest, prior?:RockDistributionPrior){
+  const expected=manifest.rock_distribution_prior;
+  if(!expected&&!prior)return;
+  if(!expected||!prior||prior.model!=='p2310_cold_rock_distribution_v1'||
+     prior.quality!=='PROCEDURAL_VISUAL_PRIOR'||prior.terrain_sha256!==manifest.terrain_contract_sha256||
+     !sha256.test(prior.definition_sha256)||prior.definition_sha256.slice(0,16)!==manifest.revision_id||
+     prior.ice_candidate_modulus!==4||prior.ice_candidate_remainder!==0||
+     Object.keys(expected).length!==Object.keys(prior).length||
+     Object.keys(expected).some(k=>expected[k as keyof RockDistributionPrior]!==prior[k as keyof RockDistributionPrior])){
+    throw Error('ROCK_PRIOR_SOURCE_MISMATCH');
+  }
+  const {source_sha256,...fields}=prior;
+  const bytes=new TextEncoder().encode(JSON.stringify(fields,Object.keys(fields).sort()));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hash!==source_sha256)throw Error('ROCK_PRIOR_HASH_MISMATCH');
 }

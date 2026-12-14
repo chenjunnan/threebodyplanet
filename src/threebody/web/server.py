@@ -513,6 +513,17 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                         longitude_deg=longitude, optics_view=optics_view,
                         verified_reader=reader,
                     )
+                    from threebody.web.procedural_environment import (
+                        has_procedural_environment,
+                        procedural_environment,
+                    )
+
+                    definition = (load_catalog_definition(self.artifact_root, run_id)
+                                  if run_id.startswith("p2310-") else None)
+                    if has_procedural_environment(definition):
+                        result["procedural_environment"] = procedural_environment(
+                            reader, result, t_s, definition.world_id,
+                        )
                     if include_dynamics == "1":
                         from threebody.web.surface_dynamics import surface_dynamics
 

@@ -1,0 +1,1225 @@
+{
+  "model": "p2310_procedural_environment_v1",
+  "quality": "PROCEDURAL_GAMEPLAY_PRIOR",
+  "sampling": "ALL_ARCHIVE_CELLS_EVERY_3H_VENTS_COUNTED_ONCE_PER_CELL_DAY",
+  "worlds": [
+    {
+      "counts": {
+        "CH4:BELOW_PURE_SATURATION": 3200,
+        "VENT:NOT_SELECTED": 384,
+        "WEATHER:UNAVAILABLE": 3200
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "7e75c159515e28c5e5500c4056510b63d73096208728b6345f1a36b286db30db",
+      "first_witnesses": {
+        "CH4:BELOW_PURE_SATURATION": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "CH4",
+            "partial_pressure_pa": 7500.000000000002,
+            "partial_to_saturation_ratio": 0.22731983847847947,
+            "pure_saturation_pressure_pa": 32993.16087060317,
+            "saturated_pure_density_kg_m3": 439.43835055524113,
+            "source_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996",
+            "status": "BELOW_PURE_SATURATION"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.068491792064443,
+            "inputs": {
+              "local_centrifugal_over_gravity": 3.677554706384997e-05,
+              "radial_tide_over_gravity": 4.4932884416115085e-11,
+              "surface_temperature_k": 99.59787462866471
+            },
+            "probability": 0.0,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:UNAVAILABLE": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "status": "UNAVAILABLE",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "6fe539af373e77f69c681ac616ee93f504e0a1cfe87b4382e37312e59ef2d1d7",
+      "run_id": "p2310-d02-r-493cd1a3d322b922"
+    },
+    {
+      "counts": {
+        "NH3:BELOW_PURE_SATURATION": 3200,
+        "VENT:NOT_SELECTED": 384,
+        "WEATHER:CLEAR": 2516,
+        "WEATHER:CLOUDY": 684
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "e2dc3775cc2ce1b05bf93832473b95f6960aa7dc37a865ac066f7778f2d7a1e8",
+      "first_witnesses": {
+        "NH3:BELOW_PURE_SATURATION": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "NH3",
+            "partial_pressure_pa": 39999.58243849775,
+            "partial_to_saturation_ratio": 0.8907546485654948,
+            "pure_saturation_pressure_pa": 44905.27498555815,
+            "saturated_pure_density_kg_m3": 699.7997367704307,
+            "source_sha256": "7ca8d44b58cb5ed76037824a628bb76f7f2851edd0fff210bd0cf511307747bb",
+            "status": "BELOW_PURE_SATURATION"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.807710056563472,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.0005515527929539655,
+              "radial_tide_over_gravity": 1.9244386307044114e-08,
+              "surface_temperature_k": 224.78789473353459
+            },
+            "probability": 0.0,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.21386428134475655,
+            "draws": {
+              "cloud": 0.4365767347976873,
+              "precipitation": 0.7213734189397707
+            },
+            "inputs": {
+              "air_temperature_k": 224.78789473353459,
+              "pressure_pa": 200004.82131950537,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 630.8466901274135,
+              "water_vapor_kg_m2": 0.553857804425761
+            },
+            "precipitation_probability_if_cloudy": 0.0,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -78.75,
+          "result": {
+            "cloud_probability": 0.21386428134475655,
+            "draws": {
+              "cloud": 0.1713122494506294,
+              "precipitation": 0.28705404966721393
+            },
+            "inputs": {
+              "air_temperature_k": 224.78789473353459,
+              "pressure_pa": 200004.82131950537,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 568.1729890322574,
+              "water_vapor_kg_m2": 0.553857804425761
+            },
+            "precipitation_probability_if_cloudy": 0.0,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "72a4a1cee1d2431f91bdee7014b9f4c34afbb72499802faff457b7aadea3686c",
+      "run_id": "p2310-d03-r-c1179eb1203a1ebb"
+    },
+    {
+      "counts": {
+        "CO2:CONDENSATION_PLAUSIBLE": 3200,
+        "VENT:NOT_SELECTED": 384,
+        "WEATHER:CLEAR": 1495,
+        "WEATHER:CLOUDY": 1398,
+        "WEATHER:SNOW_LIKE": 307
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "6c5c9693302146fc5e9514cb5db00edbedf1e21a7f9b8b5762bafc4ff5d9b8a4",
+      "first_witnesses": {
+        "CO2:CONDENSATION_PLAUSIBLE": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "CO2",
+            "partial_pressure_pa": 2939907.918984861,
+            "partial_to_saturation_ratio": 1.724422236319205,
+            "pure_saturation_pressure_pa": 1704865.465699469,
+            "saturated_pure_density_kg_m3": 1052.3970964610307,
+            "source_sha256": "7ca8d44b58cb5ed76037824a628bb76f7f2851edd0fff210bd0cf511307747bb",
+            "status": "CONDENSATION_PLAUSIBLE"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.8810597916549592,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.0005146432242171424,
+              "radial_tide_over_gravity": 6.117164314360374e-09,
+              "surface_temperature_k": 248.55407782429324
+            },
+            "probability": 0.0,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -146.25,
+          "result": {
+            "cloud_probability": 0.5222198738062933,
+            "draws": {
+              "cloud": 0.8492135616548084,
+              "precipitation": 0.804736674372303
+            },
+            "inputs": {
+              "air_temperature_k": 248.55407782429324,
+              "pressure_pa": 3000065.9340280783,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 454.7882909625069,
+              "water_vapor_kg_m2": 6.714052796799749
+            },
+            "precipitation_probability_if_cloudy": 0.17798136463545677,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.5222198738062933,
+            "draws": {
+              "cloud": 0.20716184350747202,
+              "precipitation": 0.6060463495411113
+            },
+            "inputs": {
+              "air_temperature_k": 248.55407782429324,
+              "pressure_pa": 3000065.9340280783,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 494.77068620754847,
+              "water_vapor_kg_m2": 6.714052796799749
+            },
+            "precipitation_probability_if_cloudy": 0.17798136463545677,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:SNOW_LIKE": {
+          "latitude_deg": -38.68218745348944,
+          "longitude_deg": 11.250000000000012,
+          "result": {
+            "cloud_probability": 0.5222198738062933,
+            "draws": {
+              "cloud": 0.19069310096642067,
+              "precipitation": 0.10821569334303327
+            },
+            "inputs": {
+              "air_temperature_k": 248.55407782429324,
+              "pressure_pa": 3000065.9340280783,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 3.335665645301868,
+              "water_vapor_kg_m2": 6.714052796799749
+            },
+            "precipitation_probability_if_cloudy": 0.17798136463545677,
+            "state": "SNOW_LIKE",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "8b7a3132a20de7e23e51cb66cc7b4b279badee87bf8986be48dd8da82ca78a25",
+      "run_id": "p2310-d04-r-49bdc069c242f2f5"
+    },
+    {
+      "counts": {
+        "CO2:OUTSIDE_TEMPERATURE_DOMAIN": 3200,
+        "VENT:NOT_SELECTED": 381,
+        "VENT:SELECTED": 3,
+        "WEATHER:CLEAR": 817,
+        "WEATHER:CLOUDY": 1102,
+        "WEATHER:RAIN_LIKE": 1281
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "2f9cc8a8dcbb5e724723deaa9e85f6a836bcd07f3fa1da9ed3e9a136c3c77278",
+      "first_witnesses": {
+        "CO2:OUTSIDE_TEMPERATURE_DOMAIN": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "CO2",
+            "partial_pressure_pa": 107734.85345087083,
+            "status": "OUTSIDE_TEMPERATURE_DOMAIN"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.7751709591593758,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.00028948681362214257,
+              "radial_tide_over_gravity": 7.599520897296929e-08,
+              "surface_temperature_k": 306.70918893680636
+            },
+            "probability": 0.0048872617084163485,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "VENT:SELECTED": {
+          "latitude_deg": 7.180755781458282,
+          "longitude_deg": -146.25,
+          "result": {
+            "draw": 0.0026572224517236176,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.0012158446172129992,
+              "radial_tide_over_gravity": 5.065598518779771e-08,
+              "surface_temperature_k": 306.70918893680636
+            },
+            "probability": 0.00523181034965882,
+            "selected": true,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.5995217087245134,
+            "draws": {
+              "cloud": 0.9340410461631712,
+              "precipitation": 0.47723559585045094
+            },
+            "inputs": {
+              "air_temperature_k": 306.70918893680636,
+              "pressure_pa": 155196.43534618753,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 1.3093878764050142,
+              "water_vapor_kg_m2": 529.1522797304864
+            },
+            "precipitation_probability_if_cloudy": 0.24997657541068555,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -123.74999999999999,
+          "result": {
+            "cloud_probability": 0.599660943064055,
+            "draws": {
+              "cloud": 0.26674310450347305,
+              "precipitation": 0.8836508834490735
+            },
+            "inputs": {
+              "air_temperature_k": 306.70918893680636,
+              "pressure_pa": 155196.43534618753,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 1.5883828098195596,
+              "water_vapor_kg_m2": 529.1522797304864
+            },
+            "precipitation_probability_if_cloudy": 0.2501948668587424,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:RAIN_LIKE": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -101.25,
+          "result": {
+            "cloud_probability": 0.5997067931568981,
+            "draws": {
+              "cloud": 0.03553852177631056,
+              "precipitation": 0.24377670897400472
+            },
+            "inputs": {
+              "air_temperature_k": 306.70918893680636,
+              "pressure_pa": 155196.43534618753,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 1.6802562919067519,
+              "water_vapor_kg_m2": 529.1522797304864
+            },
+            "precipitation_probability_if_cloudy": 0.25026675058507897,
+            "state": "RAIN_LIKE",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "dac104dd56198fbd3bbcdbd78472553f2470970e529e8393a1462637037a5609",
+      "run_id": "p2310-d05-r-bd8c2f229131d6e0"
+    },
+    {
+      "counts": {
+        "CO2:OUTSIDE_TEMPERATURE_DOMAIN": 3200,
+        "VENT:NOT_SELECTED": 372,
+        "VENT:SELECTED": 12,
+        "WEATHER:CLEAR": 3032,
+        "WEATHER:CLOUDY": 168
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "8477348305d032ec6e6d61a7b669faaf9d6f66dc23ce21dc84ef9f0f1394de46",
+      "first_witnesses": {
+        "CO2:OUTSIDE_TEMPERATURE_DOMAIN": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "CO2",
+            "partial_pressure_pa": 42578.989902017594,
+            "status": "OUTSIDE_TEMPERATURE_DOMAIN"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.6394825250597993,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.001117057242064443,
+              "radial_tide_over_gravity": 3.529872219863762e-07,
+              "surface_temperature_k": 498.30693217300245
+            },
+            "probability": 0.04067710890324182,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "VENT:SELECTED": {
+          "latitude_deg": -7.180755781458282,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.058799538307431454,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.004691640416670661,
+              "radial_tide_over_gravity": 7.66386278423819e-07,
+              "surface_temperature_k": 498.30693217300245
+            },
+            "probability": 0.0647195265309006,
+            "selected": true,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.06201712989684845,
+            "draws": {
+              "cloud": 0.6350339747574716,
+              "precipitation": 0.5173038492336455
+            },
+            "inputs": {
+              "air_temperature_k": 498.30693217300245,
+              "pressure_pa": 294003.0547815628,
+              "relative_humidity": 0.06528478608812288,
+              "stellar_incident_w_m2": 7593.108656671319,
+              "water_vapor_kg_m2": 18150.18532582366
+            },
+            "precipitation_probability_if_cloudy": 0.0,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -38.68218745348944,
+          "longitude_deg": 168.75,
+          "result": {
+            "cloud_probability": 0.06201712989684845,
+            "draws": {
+              "cloud": 0.017533847090647647,
+              "precipitation": 0.3406971449207339
+            },
+            "inputs": {
+              "air_temperature_k": 498.30693217300245,
+              "pressure_pa": 294003.0547815628,
+              "relative_humidity": 0.06528478608812288,
+              "stellar_incident_w_m2": 2287.956719346597,
+              "water_vapor_kg_m2": 18150.18532582366
+            },
+            "precipitation_probability_if_cloudy": 0.0,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "97a9068fb15fa4bdea04ec80f9bdb0ed28ceefe782bba97c6ef6f36d92979826",
+      "run_id": "p2310-d06-r-ec0731266e7c2f10"
+    },
+    {
+      "counts": {
+        "CH4:OUTSIDE_TEMPERATURE_DOMAIN": 3200,
+        "VENT:NOT_SELECTED": 369,
+        "VENT:SELECTED": 15,
+        "WEATHER:CLEAR": 3200
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "2573e7be0bc77b2f3b627f4760239fef43f390dce9f0b296f0b283361aeaddee",
+      "first_witnesses": {
+        "CH4:OUTSIDE_TEMPERATURE_DOMAIN": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "formula": "CH4",
+            "partial_pressure_pa": 999.9999999766217,
+            "status": "OUTSIDE_TEMPERATURE_DOMAIN"
+          },
+          "t_s": 0.0
+        },
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.3386737448027777,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.00021711511021660696,
+              "radial_tide_over_gravity": 1.284133078155846e-10,
+              "surface_temperature_k": 141.5088677605637
+            },
+            "probability": 0.02079619404291707,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "CRYOVOLCANIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "VENT:SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": 56.250000000000014,
+          "result": {
+            "draw": 0.011372878087233862,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.00021711511021660696,
+              "radial_tide_over_gravity": 3.625575578420364e-10,
+              "surface_temperature_k": 141.5088677605637
+            },
+            "probability": 0.020823625650827092,
+            "selected": true,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "CRYOVOLCANIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 5.262813992432048e-08,
+            "draws": {
+              "cloud": 0.4182221947612037,
+              "precipitation": 0.3508427787817958
+            },
+            "inputs": {
+              "air_temperature_k": 141.5088677605637,
+              "pressure_pa": 10000.00000047854,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 58.47369661268696,
+              "water_vapor_kg_m2": 8.771357423420457e-08
+            },
+            "precipitation_probability_if_cloudy": 0.0,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "0e43ce3cf07d156fe178bb6233537c2ac8adad6b4c3badc1566e460275be83b3",
+      "run_id": "p2310-d07-r-87ca523177084d07"
+    },
+    {
+      "counts": {
+        "VENT:NOT_SELECTED": 384,
+        "WEATHER:CLEAR": 887,
+        "WEATHER:CLOUDY": 1243,
+        "WEATHER:RAIN_LIKE": 1070
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "b971bc2f2468e2ad382f1b4aa3447ac92b1c861a6ebe00c26446bf679341c50c",
+      "first_witnesses": {
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.36946105930499196,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.000804130037839285,
+              "radial_tide_over_gravity": 9.902793283519829e-09,
+              "surface_temperature_k": 293.00170034905585
+            },
+            "probability": 0.0031504721663098514,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.5977143686509665,
+            "draws": {
+              "cloud": 0.8705184777128055,
+              "precipitation": 0.6474544248321414
+            },
+            "inputs": {
+              "air_temperature_k": 293.00170034905585,
+              "pressure_pa": 103640.55703341315,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 0.6376722068562656,
+              "water_vapor_kg_m2": 235.79284672049099
+            },
+            "precipitation_probability_if_cloudy": 0.24804188520612927,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": 11.250000000000012,
+          "result": {
+            "cloud_probability": 0.5976484958417554,
+            "draws": {
+              "cloud": 0.11213947330359608,
+              "precipitation": 0.44912737912023626
+            },
+            "inputs": {
+              "air_temperature_k": 293.00170034905585,
+              "pressure_pa": 103640.55703341315,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 0.46845240028245366,
+              "water_vapor_kg_m2": 235.79284672049099
+            },
+            "precipitation_probability_if_cloudy": 0.24793890735423257,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:RAIN_LIKE": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -146.25,
+          "result": {
+            "cloud_probability": 0.5977114141077139,
+            "draws": {
+              "cloud": 0.26481553211918885,
+              "precipitation": 0.1705882383745949
+            },
+            "inputs": {
+              "air_temperature_k": 293.00170034905585,
+              "pressure_pa": 103640.55703341315,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 0.6300823189539494,
+              "water_vapor_kg_m2": 235.79284672049099
+            },
+            "precipitation_probability_if_cloudy": 0.24803726641848176,
+            "state": "RAIN_LIKE",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "cd78c2c79981056e8468378b7d77bb86ca66440df9ae6849cae0bd3a80e32876",
+      "run_id": "p2310-d08-r-a34b40534867d44b"
+    },
+    {
+      "counts": {
+        "VENT:NOT_SELECTED": 380,
+        "VENT:SELECTED": 4,
+        "WEATHER:CLEAR": 892,
+        "WEATHER:CLOUDY": 1219,
+        "WEATHER:RAIN_LIKE": 1089
+      },
+      "coverage_s": [
+        0.0,
+        259200.0
+      ],
+      "environment_sha256": "3741631066d51fc169a067fb51765a8cd8273bf21928ee987c080718e2ad0328",
+      "first_witnesses": {
+        "VENT:NOT_SELECTED": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.6827018184724029,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.007237170340553565,
+              "radial_tide_over_gravity": 2.943645078927293e-08,
+              "surface_temperature_k": 294.27524104380745
+            },
+            "probability": 0.006150826462309335,
+            "selected": false,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "VENT:SELECTED": {
+          "latitude_deg": -7.180755781458282,
+          "longitude_deg": -168.75,
+          "result": {
+            "draw": 0.005761388799750522,
+            "inputs": {
+              "local_centrifugal_over_gravity": 0.030396115430324985,
+              "radial_tide_over_gravity": 9.822010037130837e-09,
+              "surface_temperature_k": 294.27524104380745
+            },
+            "probability": 0.008388800051486086,
+            "selected": true,
+            "status": "PROCEDURAL_VENT_OCCURRENCE",
+            "type": "MAGMATIC",
+            "window": {
+              "cadence_s": 86400,
+              "end_s": 86400.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLEAR": {
+          "latitude_deg": -38.68218745348944,
+          "longitude_deg": -146.25,
+          "result": {
+            "cloud_probability": 0.6035786339026467,
+            "draws": {
+              "cloud": 0.9920368440038447,
+              "precipitation": 0.787051917759101
+            },
+            "inputs": {
+              "air_temperature_k": 294.27524104380745,
+              "pressure_pa": 103829.9754929084,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 14.769744469936017,
+              "water_vapor_kg_m2": 255.08130178391744
+            },
+            "precipitation_probability_if_cloudy": 0.2570913970728868,
+            "state": "CLEAR",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:CLOUDY": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -168.75,
+          "result": {
+            "cloud_probability": 0.8783082855101488,
+            "draws": {
+              "cloud": 0.31204113299872505,
+              "precipitation": 0.9954474912971173
+            },
+            "inputs": {
+              "air_temperature_k": 294.27524104380745,
+              "pressure_pa": 103829.9754929084,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 715.086541186575,
+              "water_vapor_kg_m2": 255.08130178391744
+            },
+            "precipitation_probability_if_cloudy": 0.6867408438369627,
+            "state": "CLOUDY",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        },
+        "WEATHER:RAIN_LIKE": {
+          "latitude_deg": -61.04497562814016,
+          "longitude_deg": -146.25,
+          "result": {
+            "cloud_probability": 0.8569672722832585,
+            "draws": {
+              "cloud": 0.8524896651054924,
+              "precipitation": 0.2786343368981886
+            },
+            "inputs": {
+              "air_temperature_k": 294.27524104380745,
+              "pressure_pa": 103829.9754929084,
+              "relative_humidity": 1.0,
+              "stellar_incident_w_m2": 646.7712791059604,
+              "water_vapor_kg_m2": 255.08130178391744
+            },
+            "precipitation_probability_if_cloudy": 0.6533656530897406,
+            "state": "RAIN_LIKE",
+            "status": "PROCEDURAL_WATER_WEATHER",
+            "window": {
+              "cadence_s": 10800,
+              "end_s": 10800.0,
+              "environment_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "orbit_bracket_s": [
+                0.0,
+                0.0
+              ],
+              "start_s": 0.0,
+              "window_index": 0
+            }
+          },
+          "t_s": 0.0
+        }
+      },
+      "orbit_sha256": "7054347047c334771b210688d90d277014ba6901aba648a3c0dd3925af154ebc",
+      "run_id": "p2310-d09-r-9c9cd81b02d6fd89"
+    }
+  ]
+}

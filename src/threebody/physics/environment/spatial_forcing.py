@@ -18,6 +18,7 @@ from threebody.world.models import WorldInitialState
 @dataclass(frozen=True)
 class SpatialForcingSample:
     t_s: float
+    relative_positions_m: np.ndarray
     star_direction_inertial: np.ndarray
     stellar_flux_w_m2: np.ndarray
     source_bracket_s: tuple[float, float]
@@ -187,6 +188,7 @@ class M5ASpatialForcing:
             raise ConfigError("spatial forcing produced invalid star distance")
         return SpatialForcingSample(
             t_s=t_s,
+            relative_positions_m=relative.copy(),
             star_direction_inertial=relative / distance[:, None],
             stellar_flux_w_m2=self.luminosities / (4.0 * math.pi * distance**2),
             source_bracket_s=bracket,

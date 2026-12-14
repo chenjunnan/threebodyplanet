@@ -12,6 +12,7 @@ import numpy as np
 from threebody.common.json import sha256_json, write_json_atomic
 from threebody.errors import ConfigError
 from threebody.physics.environment.integrated_archive import run_integrated_environment_archive
+from threebody.physics.environment.liquid_properties import pure_liquid_properties
 from threebody.physics.environment.methane_nitrogen import screen_binary_vapor
 from threebody.physics.longrun.runner import start_long_run
 from threebody.web.integrated_environment_science import _point_payload
@@ -37,7 +38,6 @@ FLUID_AND_VOLCANISM_BLOCKERS = {
     "D07": "SUBSURFACE_CRYOMAGMA_AND_FINITE_RELEASE",
     "D08": "VALIDATED_DEEP_CONVECTION_AND_PARTICLE_OPTICS",
     "D09": "VALIDATED_BAND_DYNAMICS",
-    "D10": "COLD_ROCK_FAMILY_ASSETS_AND_COVERAGE",
 }
 
 
@@ -49,7 +49,7 @@ def inputs(target, index):
     temp = prior["surface_temperature_target_K"]
     FLUX[alias] = (temp**4*.95*5.670374419e-8-.08)*4/.8
     RELIEF[alias] = 22000. if key == "D11" else 12500.
-    inventory = 1.4e21 if key == "D01" else 0.
+    inventory = 1.4e21 if key in {"D01", "D08", "D09"} else 0.
     base, flux = candidate({
         "id": alias, "name_zh": target["name_zh"], "seed": target["seed"],
         "planet_input_suggestion": {
@@ -71,6 +71,15 @@ def inputs(target, index):
     if key == "D01":
         env = source.environment.model_copy(update={"surface_material_column_mass_kg_m2": 5000.})
         update["environment"] = env
+    if key == "D10":
+        ice_kg = 5e19
+        ice_column = ice_kg / (4 * math.pi * source.environment.planet_radius_m**2)
+        update["environment"] = source.environment.model_copy(update={
+            "initial_surface_ice_kg_m2": ice_column,
+            "initial_surface_liquid_water_kg_m2": 0.,
+        })
+        update["generation_provenance"].update(p2310_cold_rock_prior=1,
+                                              surface_water_inventory_prior_kg=ice_kg)
     return freeze_definition(source.model_copy(update=update)), abs(math.log(flux/FLUX[alias]))
 
 
@@ -161,6 +170,15 @@ def verify(root, key, run_id):
                 "terrain_model": scene["terrain_model"]["model"]}
     if key == "D12":
         return check_slopes(scene, reader.config.planet_radius_m)
+    if key == "D10":
+        final = snapshots[-1]
+        candidates = [cell for cell in final.cells if cell.ice_kg_m2 > 0
+                      and cell.liquid_water_kg_m2 == 0 and cell.surface_temperature_k <= 180.]
+        geology = check_slopes(scene, reader.config.planet_radius_m)
+        return {"supported_subset": bool(candidates and geology["supported_subset"]),
+                "cold_dry_ice_cell_count": len(candidates), "relief_witness": geology,
+                "terrain_origin": "PARAMETERIZED_GEOLOGY_PRIOR",
+                "environment_source_sha256": manifest["result_sha256"]}
     for frame in reversed(snapshots[1:]):
         for cell in sorted(
             frame.cells,
@@ -177,7 +195,55 @@ def verify(root, key, run_id):
     return {"supported_subset": False, "reason": "NO_ARCHIVED_OBSERVABLE_WIND_WAVE_POSITIVE"}
 
 
-def screen(root, target):
+def research_baseline(reader, key):
+    samples = [cell for frame in reader.iter_snapshots() for cell in frame.cells]
+    if not samples:
+        raise ValueError("research archive has no surface samples")
+    result = {
+        "status": "RESEARCH_BASELINE_ARCHIVED",
+        "blocker": FLUID_AND_VOLCANISM_BLOCKERS[key],
+        "environment_sha256": reader.manifest["result_sha256"],
+        "initial_state_sha256": reader.forcing.source_contract["initial_state_sha256"],
+        "coverage_s": reader.manifest["coverage_s"],
+        "archived_sample_count": len(samples),
+        "surface_temperature_range_k": sorted(
+            (min(c.surface_temperature_k for c in samples),
+             max(c.surface_temperature_k for c in samples))),
+        "surface_pressure_range_pa": [min(c.surface_pressure_pa for c in samples),
+                                      max(c.surface_pressure_pa for c in samples)],
+        "initial_gas_inventory_kg_m2": reader.config.atmosphere.initial_species_column_mass(),
+    }
+    if key in {"D03", "D04"}:
+        formula, species = ("NH3", "ammonia") if key == "D03" else ("CO2", "carbon_dioxide")
+        ratios = []
+        density_hash = None
+        for cell in samples:
+            reference = pure_liquid_properties(formula, cell.surface_temperature_k)
+            if reference["quality"] == "EOS_INTERPOLATED":
+                density_hash = reference["source_sha256"]
+                ratios.append(cell.gas_partial_pressures_pa[species]
+                              / reference["properties"]["saturation_pressure_pa"])
+        result["pure_saturation_reference"] = {
+            "quality": "REFERENCE_ONLY", "formula": formula, "in_domain_samples": len(ratios),
+            "partial_to_pure_saturation_pressure_ratio": (
+                [min(ratios), max(ratios)] if ratios else None
+            ),
+            "source_sha256": density_hash,
+        }
+    if key in {"D08", "D09"}:
+        winds = [math.hypot(c.eastward_wind_m_s, c.northward_wind_m_s) for c in samples
+                 if c.eastward_wind_m_s is not None and c.northward_wind_m_s is not None]
+        result["baseline_weather"] = {
+            "max_archived_wind_m_s": max(winds) if winds else None,
+            "positive_water_cloud_samples": sum(c.cloud_water_kg_m2 > 0 for c in samples),
+            "moist_convection": "UNAVAILABLE",
+            "validated_band_dynamics": "UNAVAILABLE",
+        }
+    return result
+
+
+def screen(root, target, *, baseline=False):
+    root.mkdir(parents=True, exist_ok=True)
     key = target["id"]
     trials = []
     refused = []
@@ -197,6 +263,10 @@ def screen(root, target):
                                run_id=definition.run_id)
             if not (archive / "integrated_environment_manifest.json").exists():
                 run_integrated_environment_archive(run, archive, definition.environment)
+            if baseline:
+                return {"id": key, "run_id": definition.run_id,
+                        "definition_sha256": definition.config_sha256,
+                        **research_baseline(world_archive(root, definition.run_id), key)}
             info = readiness(root, definition.run_id)
             if not info["can_enter_game"]:
                 refused.append({"run": definition.run_id, "reason": info["issues"]})
@@ -217,14 +287,24 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("report", type=Path)
-    parser.add_argument("--research-d02", action="store_true",
-                        help="screen D02 under a separate p2310-research subdirectory")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--research-d02", action="store_true",
+                      help="screen D02 under a separate p2310-research subdirectory")
+    mode.add_argument("--research-baselines", action="store_true",
+                      help="archive the baseline conditions of D03–D09 under p2310-research")
     args = parser.parse_args()
     args.root.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     reports = []
     for file in sorted(Path(__file__).with_name("worlds").glob("D*.json")):
         target = json.loads(file.read_text())
+        if args.research_baselines:
+            if target["id"] in FLUID_AND_VOLCANISM_BLOCKERS and target["id"] != "D02":
+                row = screen(args.root / "p2310-research", target, baseline=True)
+                reports.append(row)
+                write_json_atomic(args.report, reports)
+                print(row["id"], row["status"], flush=True)
+            continue
         if args.research_d02:
             if target["id"] == "D02":
                 row = screen(args.root / "p2310-research", target)
@@ -233,7 +313,7 @@ if __name__ == "__main__":
                 print(row["id"], row["status"], flush=True)
             continue
         key = target["id"]
-        row = (screen(args.root.resolve(), target) if key in {"D01", "D11", "D12"} else {
+        row = (screen(args.root.resolve(), target) if key in {"D01", "D10", "D11", "D12"} else {
             "id": key, "status": "TARGET_UNAVAILABLE", "blocker": FLUID_AND_VOLCANISM_BLOCKERS[key],
             "candidate_sha256": sha256_json(target),
         })

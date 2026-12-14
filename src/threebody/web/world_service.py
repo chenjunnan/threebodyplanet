@@ -14,8 +14,16 @@ from threebody.web.atmosphere_column import MODEL as ATMOSPHERE_MODEL
 from threebody.web.atmosphere_column import atmosphere_diagnostics
 from threebody.web.integrated_environment_science import query_integrated_environment_point
 from threebody.web.planet_scenarios import environment_terrain_height
+from threebody.web.procedural_environment import MODEL as PROCEDURAL_MODEL
+from threebody.web.procedural_environment import has_procedural_environment, procedural_environment
 from threebody.web.science import BODY_IDS, query_body_metadata
-from threebody.web.world_catalog import readiness, world_archive, world_scenario
+from threebody.web.world_catalog import (
+    readiness,
+    rock_distribution_prior,
+    world_archive,
+    world_scenario,
+)
+from threebody.web.world_definition import load_definition
 
 SCHEMA = "1.0.0"
 UNAVAILABLE = {
@@ -42,6 +50,8 @@ def world_manifest(root: Path, run_id: str) -> dict:
     world_url = f"/api/v1/worlds/{encoded}"
     environment_url = f"/api/v1/environment/{encoded}"
     assets = files("threebody.web.static").joinpath("game/art/manifest.json").read_bytes()
+    definition = load_definition(root, run_id)
+    prior = rock_distribution_prior(definition, ready["terrain_contract_sha256"])
     return {
         "schema_version": SCHEMA,
         "world_id": ready["world_id"],
@@ -68,6 +78,7 @@ def world_manifest(root: Path, run_id: str) -> dict:
             "mass_kg": bodies["bodies"][-1]["mass_kg"],
         },
         "stellar_body_ids": list(BODY_IDS[:-1]),
+        **({"rock_distribution_prior": prior} if prior else {}),
         "terrain_resources": {"descriptor": f"{world_url}/snapshot"},
         "atmosphere_resources": {"column": f"{environment_url}/atmosphere"},
         "cloud_resources": {
@@ -78,8 +89,14 @@ def world_manifest(root: Path, run_id: str) -> dict:
             "local_water_state": f"{world_url}/snapshot",
             "surface_dynamics": f"{environment_url}/point?surface_dynamics=1",
             "capabilities": "/api/v1/liquids/capabilities",
+            **({"closed_water_basin": f"{world_url}/snapshot"}
+               if definition and definition.closed_water_basin else {}),
         },
         "weather_resources": {"wind_profile": f"{environment_url}/atmosphere"},
+        **({"procedural_environment_resource": {
+            "model": PROCEDURAL_MODEL, "uri": f"{world_url}/snapshot",
+            "quality": "PROCEDURAL_GAMEPLAY_PRIOR",
+        }} if has_procedural_environment(definition) else {}),
         "optics_resources": {"local_visible_spectrum": f"{environment_url}/spectrum"},
         "orbit_resources": {"relative_positions_binary": f"{world_url}/orbit-field"},
         "asset_manifest": {"uri": "/game/art/manifest.json", "sha256": sha256(assets).hexdigest()},
@@ -148,6 +165,8 @@ def world_snapshot(root: Path, run_id: str, t: float, lat: float, lon: float) ->
             "longitude_phase_rad": archive.config.longitude_phase_rad,
         },
         "terrain": {
+            **({"rock_distribution_prior": scenario["rock_distribution_prior"]}
+               if "rock_distribution_prior" in scenario else {}),
             "height_above_reference_radius_m": float(height[0]),
             "descriptor": {
                 "model": scenario["terrain_model"], "modes": scenario["terrain_modes"],
@@ -166,10 +185,17 @@ def world_snapshot(root: Path, run_id: str, t: float, lat: float, lon: float) ->
         "wind": atmosphere["wind"],
         "liquids": {"water": {key: value for key, value in fields.items()
                              if key.startswith("liquid_water") or key.startswith("ice")},
+                    **{key: scenario[key] for key in (
+                        "closed_water_basin", "closed_water_basin_status",
+                    ) if key in scenario},
                     "nonwater": "UNAVAILABLE"},
         "lighting": {"stellar_incident_w_m2": sample.stellar_flux_w_m2.tolist(),
                      "optics_resource": manifest["optics_resources"]["local_visible_spectrum"]},
     }
+    if "procedural_environment_resource" in manifest:
+        snapshot["procedural_environment"] = procedural_environment(
+            archive, point, t, manifest["world_id"],
+        )
     return {**snapshot, "snapshot_sha256": sha256_json(snapshot)}
 
 
