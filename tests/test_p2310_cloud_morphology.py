@@ -30,3 +30,19 @@ def test_selection_is_stable_against_configuration_order():
     output = resolve_morphology(presets, water, evidence, identity)
     assert output[0] is not None
     assert resolve_morphology(presets[::-1], water, evidence, identity) == output
+
+
+def test_dry_parcel_integrates_sign_changes_but_leaves_moist_gate_unavailable():
+    from threebody.physics.environment.parcel_buoyancy import dry_parcel_buoyancy
+
+    layer = [
+        {"z_m": 0., "P_Pa": 100000., "T_K": 300.},
+        {"z_m": 1000., "P_Pa": 88000., "T_K": 295.},
+        {"z_m": 2000., "P_Pa": 78000., "T_K": 270.},
+    ]
+    result = dry_parcel_buoyancy(layer, {"nitrogen": .79, "oxygen": .20}, 9.81)
+    assert result["quality"] == "DRY_PARCEL_REFERENCE"
+    assert result["positive_work_j_kg"] > 0 and result["negative_work_j_kg"] > 0
+    assert result["moist_convection"] == "UNAVAILABLE"
+    assert dry_parcel_buoyancy(layer, {"carbon_dioxide": 1.}, 9.81)["quality"] == "UNAVAILABLE"
+    assert dry_parcel_buoyancy(layer[::-1], {"nitrogen": 1.}, 9.81)["quality"] == "UNAVAILABLE"

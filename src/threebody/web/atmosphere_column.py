@@ -12,6 +12,7 @@ import numpy as np
 from threebody.common.json import sha256_json
 from threebody.physics.environment.atmospheric_optics import stellar_local_frame
 from threebody.physics.environment.integrated_models import GAS_MOLAR_MASS_KG_MOL
+from threebody.physics.environment.parcel_buoyancy import dry_parcel_buoyancy
 
 MODEL = "p237-atmosphere-column-v1"
 GAS_R = 8.31446261815324
@@ -390,5 +391,8 @@ def atmosphere_diagnostics(reader, scenario, t, latitude, longitude):
         "column": {"quality": status, "layers": diagnostics, "scale_height_m": scale,
                    "gas_mole_fractions": mixture, "stellar_incident_w_m2": incidence},
         "wind": _wind_levels(reader, bracket, heights, columns, index),
+        "dry_parcel_buoyancy": dry_parcel_buoyancy(
+            diagnostics, mixture, reader.config.surface_gravity_m_s2,
+        ),
         "registry_sha256": sha256_json(registry()),
     }
