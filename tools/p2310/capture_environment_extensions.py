@@ -28,10 +28,16 @@ def capture(root, output, water, dry, cold):
         witness = cold["evidence"]["relief_witness"]
         time = daylight(world_archive(root, water["status"]["run_id"]),
                         basin["latitude_deg"], basin["longitude_deg"])
-        for name, record, site, seconds in (
+        sites = [
             ("D01-lake", water, basin, time), ("D01-dry", dry, basin, time),
             ("D10-cold-rock", cold, witness, 259200.),
-        ):
+        ]
+        if basin.get("receiver"):
+            # Fixed control inside the D01 downstream pool, three rows north.
+            site = {**basin, "latitude_deg": basin["latitude_deg"] + 3 * basin["spacing_deg"],
+                    "level_m": basin["receiver"]["level_m"]}
+            sites.insert(1, ("D01-receiver", water, site, time))
+        for name, record, site, seconds in sites:
             page = browser.new_page(viewport={"width": 720, "height": 450})
             page.route("**/assets/game-*.js", diagnostic_hook)
             errors = []
@@ -47,19 +53,20 @@ def capture(root, output, water, dry, cold):
                         basinMeshes:basins.length, surfaceM:t.support(g.lat,g.lon),
                         terrainM:t.elevation(g.lat,g.lon), seaLevelM:g.sc.sea_level_m,
                         coldRockPrior:g.sc.cold_rock_prior??false,
+                        priorHash:g.sc.rock_distribution_prior?.source_sha256??null,
                         dressing:[...new Set([...d.placements].filter(([,p])=>p).map(
                             ([id])=>id.split('/').at(-1)))].sort(),
                         renderer:g.engine.getGlInfo().renderer, glError:g.engine._gl.getError()};
             }""")
             assert not errors and frame["glError"] == 0, (errors, frame)
-            if name == "D01-lake":
+            if name in {"D01-lake", "D01-receiver"}:
                 assert frame["lakeHash"] == basin["source_sha256"] and frame["basinMeshes"] > 0
-                assert abs(frame["surfaceM"] - (basin["level_m"] + .025)) < .001, frame
+                assert abs(frame["surfaceM"] - (site["level_m"] + .025)) < .001, frame
             elif name == "D01-dry":
                 assert frame["lakeHash"] is None and frame["basinMeshes"] == 0
                 assert abs(frame["surfaceM"] - frame["terrainM"]) < 2, frame
             else:
-                assert frame["coldRockPrior"] and any(
+                assert frame["priorHash"] and frame["coldRockPrior"] and any(
                     row.startswith(("boulder-", "cliff-", "spire-")) for row in frame["dressing"]
                 ), frame
             page.locator("#world").screenshot(path=output / f"{name}.jpg")

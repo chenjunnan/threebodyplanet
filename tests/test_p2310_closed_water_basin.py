@@ -98,3 +98,31 @@ def test_ambiguous_or_unbounded_receiver_is_unavailable(outlet):
         terrain[4, 8] = 0.
     model = connected_lake_basin(terrain, np.ones_like(terrain), (4, 4))
     assert spill_receiver(model) is None
+
+
+def test_paired_d01_revision_matches_both_captured_support_levels(tmp_path):
+    import json
+    import tarfile
+    from pathlib import Path
+
+    from threebody.web.world_service import world_snapshot
+
+    gate = Path(__file__).resolve().parents[1] / "docs/development/p2310-evidence/gate1"
+    for path in ("worlds/D01-D11-archives.tar.gz", "paired/D01-paired-revision.tar.gz"):
+        with tarfile.open(gate / path) as archive:
+            archive.extractall(tmp_path, filter="data")
+    captures = json.loads((gate / "paired/environment-extensions.json").read_text())
+    fixture = json.loads((gate / "basin/D01-paired.json").read_text())["basin"]
+    for name in ("D01-lake", "D01-receiver"):
+        frame = captures[name]
+        identity = frame["identity"]
+        lat, lon = identity["latitude"], identity["longitude"]
+        snapshot = world_snapshot(tmp_path, identity["run"], identity["timeS"], lat, lon)
+        basin = snapshot["liquids"]["closed_water_basin"]
+        assert basin["source"] == fixture["source"]
+        assert basin["inventory_kg"] == pytest.approx(
+            basin["retained_kg"] + basin["receiver"]["retained_kg"]
+        )
+        level = closed_water_basin.basin_level_at(basin, lat, lon)
+        assert level > snapshot["terrain"]["height_above_reference_radius_m"]
+        assert level + .025 == pytest.approx(frame["surfaceM"], abs=.001)
