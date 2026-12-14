@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "e0d69c5ee642f59781e25b8a5ce6db87f585988266e97eb194b2e4bc5d1e16e7",
+  "element_error": {
+    "Ar": 0.0,
+    "C": 0.0,
+    "H": 5.587935447692871e-09,
+    "He": 0.0,
+    "N": 0.0,
+    "O": 3.725290298461914e-09,
+    "S": 0.0
+  },
+  "ending_cloud_mol_m2_sum": 6078.879146123527,
+  "ending_deposited_mol_m2_sum": 6128.175138497674,
+  "fine_deposited_mol_m2_sum": 6043.315334793862,
+  "initial_liquid_cloud_mol_m2_sum": 20.985443645871545,
+  "latent_heat_j_m2_sum": 535071371.51445127,
+  "quality": "PRESCRIBED_FORCING_REFERENCE",
+  "restart_exact": true,
+  "source": {
+    "box_height_m": 1000.0,
+    "environment_sha256": "43c84f78781f4ce8098cb32a44981fb1face316aaa6e678d3dd288eaf863202d",
+    "forcing_and_rate_quality": "PARAMETERIZED_REFERENCE_ONLY",
+    "frames_s": [
+      3600.0,
+      7200.0,
+      10800.0
+    ],
+    "model": "COLUMN_REPLAY",
+    "phase_response_s": 10800.0,
+    "vertical_prior": "TWO_ISOTHERMAL_LAYERS_EQUAL_INITIAL_COLUMN_MASS",
+    "water_reference_sha256": "62f70d4ed0f378fdf5e48f9028db9e6759fd76c9ddd5331a63751cc7b9ec5996"
+  }
+}

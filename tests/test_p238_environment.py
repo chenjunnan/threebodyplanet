@@ -169,3 +169,54 @@ def test_render_sky_view_uses_the_layered_spectral_radiance():
         radius, 10, [], {}, [star], direction, {}, include_sky_view=True,
     )
     assert not any(vacuum["sky_view"]["linear_srgb"])
+
+
+def test_v2_checkpoint_retains_solver_state_and_checks_driver(tmp_path):
+    from threebody.physics.environment.integrated_v2_checkpoint import (
+        load_checkpoint,
+        save_checkpoint,
+    )
+
+    engine = EnvironmentV2([Species("N2", .028, {"N": 2})], [0, 100, 300])
+    gas = np.zeros((2, 4, 2, 1))
+    gas[0, 0, 0, 0] = 9.
+    initial = engine.initialize(gas)
+    first, _ = engine.advance(initial, setting(), 4., max_step_s=1.)
+    path = tmp_path / "environment.npz"
+    digest = save_checkpoint(path, engine, first, SOURCE)
+    restored = load_checkpoint(path, engine, SOURCE, expected_sha256=digest)
+    next_step, _ = engine.advance(first, setting(), 3., max_step_s=1.)
+    resumed, _ = engine.advance(restored, setting(), 3., max_step_s=1.)
+    for name in ("gas", "condensate", "deposited", "heat_j_m2"):
+        np.testing.assert_array_equal(getattr(next_step, name), getattr(resumed, name))
+    assert next_step.time_s == resumed.time_s == 7.
+    with pytest.raises(ValueError, match="identity"):
+        load_checkpoint(path, engine, "1" * 64, expected_sha256=digest)
+    with np.load(path, allow_pickle=False) as snapshot:
+        arrays = dict(snapshot)
+    arrays["gas"][0, 0, 0, 0] += 1
+    np.savez(path, **arrays)
+    with pytest.raises(ValueError, match="field hash"):
+        load_checkpoint(path, engine, SOURCE, expected_sha256=digest)
+
+
+def test_v2_archive_resumes_only_the_frozen_schedule(tmp_path):
+    from threebody.physics.environment.integrated_v2_archive import advance_archive
+
+    engine = EnvironmentV2([Species("N2", .028, {"N": 2})], [0, 100, 300])
+    gas = np.zeros((2, 4, 2, 1))
+    gas[0, 0, 0, 0] = 9.
+    initial = engine.initialize(gas)
+    schedule = [(2., setting()), (3., setting(285.))]
+    options = dict(max_step_s=1., forcing_source_sha256=SOURCE)
+    uninterrupted, full = advance_archive(tmp_path / "full", engine, initial, schedule, **options)
+    root = tmp_path / "resume"
+    first, partial = advance_archive(root, engine, initial, schedule, limit=1, **options)
+    assert first.time_s == 2. and len(partial["records"]) == 1
+    resumed, completed = advance_archive(root, engine, initial, schedule, **options)
+    assert resumed.time_s == uninterrupted.time_s == 5.
+    np.testing.assert_array_equal(resumed.gas, uninterrupted.gas)
+    assert completed["result_sha256"] == full["result_sha256"]
+    altered = [schedule[0], (3., setting(286.))]
+    with pytest.raises(ValueError, match="identity"):
+        advance_archive(root, engine, initial, altered, **options)
